@@ -1,8 +1,65 @@
-# Studio 01: la batteria tampone, la ritenzione, e la finestra che si chiude in silenzio
+# Sottoprogetto: conservazione del supporto e sostituzione della batteria
+
+Sostituire la batteria tampone delle cartucce di prima e seconda generazione, cominciando da Rosso e Argento, conservando il salvataggio che vi si trova. Il track nasce il 2026-09-01 su richiesta dell'utente e serve l'obiettivo dichiarato del progetto per una via che nessuno degli altri track copre: gli altri spostano un esemplare, questo evita che l'esemplare scompaia prima che qualcuno lo sposti.
+
+Sostituisce la pila tampone delle cartucce di prima e seconda generazione, conservando il salvataggio dove ce n'è ancora uno. È il solo track la cui scadenza non è su un calendario ma nella carica residua di una pila saldata negli anni Novanta: quando finisce, il salvataggio non si degrada ma cessa di esistere. Aperto il 2026-09-01, evita che gli esemplari scompaiano prima che qualcuno li sposti.
+
+## Dove siamo
+
+Al 2026-11-30 la scheda [[contesto/sub-cart-battery]] dà il runbook scritto e la diagnosi conclusa il 2026-09-01; l'[[memoria/index|indice di stato]] non ne porta novità. Il runbook è lo Studio 01 di questo documento. La pila di Smeraldo è esaurita e per questo l'orologio interno della cartuccia è stato rimandato.
+
+## Che cosa conta
+
+Un salvataggio perduto per esaurimento della pila non si recupera: la memoria è volatile e i bit non sono danneggiati ma assenti. Tutto ciò che si può fare va fatto prima, e la finestra si chiude senza preavviso. Su Rosso e Argento si è già chiusa: la diagnosi del 2026-09-01 ha constatato che i due salvataggi sono perduti, e l'operazione sulle cartucce diventa di rischio basso.
+
+Il risultato più importante riguarda il rischio. Il lettore del progetto, nella revisione a tensione controllata dal software, parte a 3,3 V, e inserire una cartuccia di seconda generazione in quella condizione può cancellarne il salvataggio prima di ogni backup. Il 2026-09-15 la domanda è stata chiusa sul sorgente di FlashGBX: la modalità Game Boy Advance scrive 3,3 V, la modalità Game Boy scrive 5 V, e il LED «Mode» è blu a 3,3 V e rosso a 5 V, quindi la modalità si legge a vista prima di inserire la cartuccia. Lo stesso giorno il lettore è stato validato su una cartuccia di prova (vedi [[hardware]]).
+
+## Perché è un track a sé, e perché ha una scadenza che non si legge sul calendario
+
+Gli altri sette track hanno una scadenza esterna o nessuna. Questo ne ha una che non è annunciata da nessuno e non è la stessa per due cartucce diverse: la carica residua di una pila al litio saldata dentro una cartuccia nel 1998. Quando finisce, il salvataggio non si degrada e non si corrompe: cessa di esistere, e nessuno strumento lo recupera. Il track esiste perché quella è la sola perdita, fra tutte quelle che questo progetto affronta, che non si può rimediare dopo.
+
+La sua materia non è un formato di dati e non è un protocollo, ed è la ragione per cui non sta dentro un altro track. È il supporto fisico: una memoria statica volatile, una pila che la tiene alimentata quando la console è spenta, e due saldature. Il ponte fra generazioni legge quei salvataggi, la correzione di Smeraldo li scrive, e nessuno dei due si occupa di ciò che li tiene in vita.
+
+## La domanda dell'utente, e la risposta
+
+La domanda era se si possa riprendere un salvataggio dopo il guasto della batteria. La risposta è no, e va data senza attenuazioni perché una speranza mal fondata fa perdere il tempo che serve alla sola azione utile. Il salvataggio vive in una memoria che perde il contenuto quando perde l'alimentazione: quando la pila non tiene più la tensione di ritenzione, i bit non sono danneggiati ma assenti, e non esiste strumento, servizio o laboratorio che li ricostruisca.
+
+Ciò che si può fare è tutto prima, e la finestra si chiude in silenzio. Le tre cose che contano stanno nello Studio 01 di questo documento: come sapere quanta finestra resta, come estrarre il salvataggio finché c'è, e come rimetterlo dentro dopo la sostituzione. Su una delle due cartucce, quella di seconda generazione, esiste anche un segnale d'allarme che il gioco stesso mostra, e riconoscerlo è la differenza fra arrivare in tempo e non arrivare.
+
+## Che cosa contiene
+
+Lo Studio 01 di questo documento è il documento da leggere, ed è un runbook e non uno studio: contiene la diagnosi dello stato della pila, la procedura di estrazione con il lettore, il trabocchetto di tensione che può cancellare il salvataggio prima che si sia fatto alcun backup, la sostituzione, e il ripristino con il seguito specifico della seconda generazione.
+
+Non c'è codice. Gli strumenti sono quelli che il progetto ha già, cioè il lettore di cartucce con il suo software, e per la parte di seconda generazione l'editor di salvataggi che il registro delle fonti già elenca.
+
+## Il punto che governa il track
+
+L'operazione è irreversibile due volte, e vale distinguerle perché si prevengono in modi diversi. La prima irreversibilità è quella comune a tutto il progetto, cioè che una scrittura sbagliata sovrascrive. La seconda è propria di questo track e non ha analogo altrove: staccare la pila mentre la memoria dipende da essa cancella il contenuto nell'istante in cui il contatto si apre, e nessun backup fatto dopo serve a nulla. Da qui l'ordine dei passi, che non è una preferenza ma un vincolo: prima si estrae, poi si verifica ciò che si è estratto, poi si tocca il ferro.
+
+## Perimetro
+
+Vale tutto ciò che `.claude/rules/hardware-and-perimeter.md` prescrive, e in particolare il backup in doppia copia su percorsi distinti prima di ogni scrittura, e il read-back verificato dopo.
+
+Un punto è specifico di questo track e va dichiarato qui. La saldatura è un'operazione manuale che l'agente non può eseguire né osservare, e su una cartuccia posseduta da vent'anni l'errore non è un file da riscrivere ma una piazzola di rame staccata. La procedura dichiara dove finisce l'assistenza tecnica e dove comincia una decisione dell'utente fra farlo da sé e affidarlo a chi lo fa di mestiere, che nella comunità del lettore è un servizio corrente e costa meno di una cartuccia.
+
+## Dove trovare il resto
+
+| Cosa cerchi | Dove sta |
+|---|---|
+| la diagnosi, l'estrazione, la sostituzione e il ripristino | lo Studio 01 di questo documento |
+| il formato dei salvataggi che si estraggono, byte per byte | `pokemon-gen12-gen3-bridge-original-hardware/DATA-FORMATS_Gen1-Gen2-Gen3.md`, sezioni 3 e 4 |
+| il lettore, i driver e la porta seriale | `.claude/context/sub-smeraldo-save-fix.md` e `docs/22-strumenti.md` |
+| il protocollo di verifica su hardware reale | `.claude/context/dev-testing.md` |
+| le fonti di questo track, con il livello di affidabilità | `SOURCES.md` alla radice, colonna BAT |
+| a che punto è il track e qual è il prossimo passo | `.claude/context/sub-cart-battery.md` |
+
+Lo stato canonico del track vive nella scheda, e il quadro d'insieme di tutti i sottoprogetti in `.claude/memory/index.md`. Questo file dice cos'è il sottoprogetto; quelli dicono a che punto è.
+
+## Studio 01: la batteria tampone, la ritenzione, e la finestra che si chiude in silenzio
 
 Questa nota è un runbook e non uno studio, e la differenza è che ogni sua affermazione deve essere eseguibile o scartata. È scritta il 2026-09-01 e le sue fonti sono di due tipi: la documentazione del produttore del lettore per la parte di procedura, e la testimonianza di campo del canale di assistenza di quel produttore per la parte di diagnosi e di trabocchetti, che nessuna documentazione scrive perché nessun produttore documenta i modi in cui il proprio strumento distrugge un dato. Quel canale è stato esportato il 2026-08-31 e conta cinquantaquattromilasettecentocinquantuno messaggi; le testimonianze citate qui sono state selezionate per filtro e sono attribuite al loro autore, secondo la disciplina che il progetto si è data sul materiale di terzi.
 
-## 1. Che cosa tiene in vita un salvataggio, e perché muore
+### 1. Che cosa tiene in vita un salvataggio, e perché muore
 
 Una cartuccia di prima e seconda generazione conserva il salvataggio in una memoria statica ad accesso casuale, che è volatile: mantiene il contenuto soltanto mentre è alimentata. Quando la console è accesa l'alimentazione viene dalla console; quando è spenta viene da una pila al litio a bottone saldata sulla scheda della cartuccia. Non c'è nulla di ridondante e non c'è nulla di persistente: quella pila è l'unica cosa che sta fra un salvataggio di vent'anni e il nulla.
 
@@ -10,7 +67,7 @@ Ne discende il modo in cui la perdita avviene, e va enunciato con precisione per
 
 Sulla soglia esiste una testimonianza numerica, e vale citarla perché trasforma una nozione in una misura: la tensione di ritenzione tipica dei chip impiegati sta fra 1,8 e 2 volt, e chi la riporta aggiunge che oltre quel punto si opera fuori specifica e che conviene sostituire la pila già quando la si misura sui due volt e qualcosa (AlexiG, canale del produttore). Una pila nuova di quel tipo dà circa tre volt. Il margine fra tre e due volt è tutta la finestra, e non si consuma in modo lineare né prevedibile.
 
-## 2. La differenza fra la prima e la seconda generazione, che decide l'ordine delle operazioni
+### 2. La differenza fra la prima e la seconda generazione, che decide l'ordine delle operazioni
 
 Le due cartucce che questo track deve trattare non sono nella stessa condizione, e trattarle nello stesso ordine sarebbe un errore.
 
@@ -20,13 +77,13 @@ In seconda generazione la stessa pila alimenta anche l'orologio in tempo reale, 
 
 Ne segue l'ordine operativo, che è l'unica raccomandazione di priorità di questa nota: si comincia dalla cartuccia di seconda generazione, perché è quella la cui finestra è più vicina alla chiusura, e non da quella di prima, che statisticamente ne ha di più.
 
-## 3. Il segnale d'allarme della seconda generazione, e come non leggerlo male
+### 3. Il segnale d'allarme della seconda generazione, e come non leggerlo male
 
 I giochi di seconda generazione mostrano un messaggio quando il controllo sull'orologio in tempo reale fallisce, e la dicitura dice che la batteria interna si è esaurita, che il gioco si può giocare ma che gli eventi legati al tempo non avverranno più.
 
 Quel messaggio va trattato come un allarme e non come un verdetto, e le due letture sbagliate sono simmetriche. Non è la prova che il salvataggio sia perduto, perché l'orologio è un carico maggiore della ritenzione e può cedere prima; e non è la prova che il salvataggio sia al sicuro, perché la tensione è un continuo e non un interruttore. La sola conclusione corretta è operativa: se quel messaggio compare, la finestra è nella sua fase terminale e l'estrazione va fatta subito, prima di qualunque altra cosa, compresa la lettura del resto di questa nota.
 
-## 4. La diagnosi, in due prove che costano nulla
+### 4. La diagnosi, in due prove che costano nulla
 
 La prima prova non richiede alcuno strumento e viene da chi assiste su quel canale (Lesserkuma). Si crea un salvataggio nuovo sulla cartuccia, si spegne, si attende almeno cinque minuti, si riaccende e si guarda se il salvataggio c'è ancora. Se non c'è, la pila è finita. La ragione per cui l'attesa deve essere di minuti e non di secondi è che una pila agonizzante mantiene il contenuto per un tempo breve dopo lo spegnimento, e una prova fatta in dieci secondi darebbe un falso rassicurante.
 
@@ -34,7 +91,7 @@ Va detto quando questa prova si può fare e quando no, perché è il genere di d
 
 La seconda prova richiede un multimetro e si fa a cartuccia aperta, misurando la tensione ai capi della pila. Tre volt e qualche centesimo è una pila sana; poco più di due volt è una pila alla fine della sua finestra; sotto i due volt si è già fuori specifica e ciò che è dentro la memoria è già perduto o lo sarà a breve. La misura va fatta senza rimuovere la pila, perché rimuoverla è precisamente l'operazione che cancella.
 
-## 5. Il trabocchetto di tensione, che è il pericolo maggiore di tutta la procedura
+### 5. Il trabocchetto di tensione, che è il pericolo maggiore di tutta la procedura
 
 Questa sezione va letta prima di collegare qualunque cosa, perché descrive un modo di perdere il salvataggio che avviene prima che si sia fatto alcun backup e senza che si sia premuto alcun pulsante.
 
@@ -58,7 +115,7 @@ RISOLTO il 2026-09-15, con l'esperimento appena descritto, eseguito dall'utente 
 
 Ulteriore corroborazione, letta dall'utente il 2026-09-15 sul manuale ufficiale `GBxCart-RW-Manual-Rev40.pdf` nonostante copra hardware fino alla v1.3 e sia quindi superato per la v1.4 Pro: pagina 4 dichiara esplicitamente che dalla board v1.3 in avanti la tensione è controllata dal software scegliendo GB o GBA mode nell'interfaccia, e che collegando il cavo si deve accendere "the correct voltage LED", senza nominarne il colore. Non aggiunge un dato nuovo rispetto a quanto già verificato empiricamente, ma conferma che il principio è quello giusto. Lo stesso manuale raccomanda di verificare ROM e salvataggi apribili in un emulatore (BGB per Game Boy, VisualBoyAdvance per Game Boy Advance) come controllo aggiuntivo dopo il backup: un'idea utile da tenere per la verifica del salvataggio del Rubino, oltre al confronto byte per byte già previsto.
 
-## 6. L'estrazione, e la verifica di ciò che si è estratto
+### 6. L'estrazione, e la verifica di ciò che si è estratto
 
 L'estrazione del salvataggio è l'operazione che apre la finestra invece di chiuderla, e va fatta per prima. La sequenza, che incorpora la sezione precedente, è questa.
 
@@ -68,7 +125,7 @@ Sulla verifica di ciò che si è ottenuto vale la regola generale del progetto, 
 
 Il salvataggio verificato va poi in doppia copia su due percorsi distinti, secondo la norma del progetto, e questo è il momento in cui la parte irreversibile della procedura diventa sicura. Nessuna delle due copie entra nel repository.
 
-## 7. La sostituzione, e dove finisce l'assistenza tecnica
+### 7. La sostituzione, e dove finisce l'assistenza tecnica
 
 Sul componente il progetto ha una risposta di campo e una regola. La risposta di campo è che le cartucce di questa famiglia usano una pila da tre volt del formato CR2025, e che il formato CR2032, un poco più spesso, funziona ugualmente purché sia della variante con le linguette (orangeglo, makho, sul canale del produttore); su altre famiglie di cartucce compaiono i formati CR1616 e CR1620, e una testimonianza riporta il CR1616 nella scheda tecnica di una cartuccia specifica (Ender). La regola che ne discende è la sola cosa da ricordare: il valore si legge sulla pila che sta dentro la cartuccia, prima di ordinare, e non su una guida, perché le revisioni di scheda differiscono e una guida non sa quale sia la propria.
 
@@ -82,7 +139,7 @@ Qui finisce l'assistenza che questo progetto può dare, e va dichiarato invece d
 
 Una testimonianza va riportata come contro-esempio e non come pratica: chi ha rimosso la pila facendo leva e ha fissato la nuova con nastro isolante racconta di averlo fatto e di volerlo rifare come si deve ora che ha gli strumenti (gokumon). Funziona finché il contatto tiene, e il giorno in cui non tiene il salvataggio è perduto senza preavviso.
 
-## 8. Il ripristino, e il seguito che riguarda la sola seconda generazione
+### 8. Il ripristino, e il seguito che riguarda la sola seconda generazione
 
 Rimessa la pila, la cartuccia è di nuovo in grado di conservare un salvataggio, e il salvataggio estratto si riscrive con lo stesso lettore. Vale la norma del progetto sul read-back: dopo la scrittura si rilegge e si confrontano i byte, e soltanto dopo si accende la console per il controllo di aspetto, che è la terza verifica e non la prima.
 
@@ -92,7 +149,7 @@ La sequenza completa la riporta un'altra testimonianza del canale, ed è in tre 
 
 Va registrato che il medesimo problema esiste in terza generazione e che il progetto lo incontrerà sul track di Smeraldo: una testimonianza riferisce che la sostituzione della pila ha alterato i tempi di crescita delle bacche e la definisce un problema comune (Speedy77). Non è una novità di questa nota ma un rinvio: quando quel track arriverà alla scrittura, questa sezione è il posto dove la conoscenza è già.
 
-## 10. La diagnosi su Rosso e Argento, arrivata il 2026-09-01
+### 10. La diagnosi su Rosso e Argento, arrivata il 2026-09-01
 
 Le nove sezioni precedenti descrivono una procedura che presuppone una finestra aperta. Su queste due cartucce la finestra è chiusa, e il fatto va scritto qui invece di lasciare il runbook a suggerire che ci sia ancora qualcosa da salvare.
 
@@ -110,7 +167,7 @@ La quarta è la sola che riguarda l'urgenza, e sposta la priorità del track. Qu
 
 Va enunciato senza giri di parole ciò che questa diagnosi significa per l'obiettivo del progetto. I salvataggi di prima e seconda generazione di queste due cartucce non sono recuperabili e non lo saranno: quanto vi era dentro è perduto in modo definitivo, e nessuna delle vie che il progetto studia lo riporta indietro, perché tutte spostano o costruiscono un dato che esiste e nessuna ricostruisce un dato che non esiste più. Ciò che resta possibile è rimettere le cartucce in condizione di funzionare e ricominciarvi a giocare, oppure ottenere per altra via gli esemplari di quelle generazioni che l'obiettivo di collezione richiede, dove per altra via si intendono le vie già studiate e non un recupero.
 
-## 9. Che cosa resta aperto
+### 9. Che cosa resta aperto
 
 Chiuso il 2026-09-01 dalla sezione 10: entrambe le cartucce hanno la pila esaurita e i salvataggi non esistono più. La domanda che resta al suo posto è se esistano altre cartucce di prima o seconda generazione non ancora provate, perché quelle sono le sole che abbiano ancora una finestra.
 
@@ -119,3 +176,11 @@ Quale sia il valore effettivo della pila dentro ciascuna delle due cartucce. Si 
 Chiuso il 2026-09-01: non esiste più. La previsione della sezione due, secondo cui una cartuccia di seconda generazione mai sottoposta a sostituzione ha con buona probabilità già perduto il salvataggio per via dell'orologio, si è verificata; e si è verificata anche sulla cartuccia di prima generazione, che secondo la stessa sezione avrebbe dovuto avere più margine.
 
 Se lo scostamento dell'ora della seconda generazione si corregga con l'editor già in uso nel progetto oppure richieda un passaggio ulteriore. La testimonianza lo dà per fatto con quell'editor; il progetto non l'ha verificato. La domanda perde urgenza per la cartuccia di questo track, per la ragione della sezione 10, e la conserva per il caso in cui si recuperasse un salvataggio di seconda generazione da un'altra cartuccia.
+
+## Decisioni
+
+ADR-022 apre il track come la sola priorità dichiarata del progetto. ADR-061 rimanda l'aggiornamento firmware del GBxCart RW da L14 a L15 come non necessario per cartucce genuine. Il testo sta in [[decisioni]].
+
+## Collegamenti
+
+Oggetti: [[hardware]], [[cartucce-e-giochi]]. Concetti: [[metodo]], [[riserve-dei-salvataggi]]. Track: [[gba-save-extraction-smeraldo]], [[pokemon-gen12-gen3-bridge-original-hardware]].

@@ -3,16 +3,16 @@ tipo: nota di lavoro
 livello: strumenti
 tags: [strumenti, fonti, potenziamento, ADR-100]
 up: "[[index]]"
-vedi_anche: ["[[22-strumenti]]", "[[strumenti-dal-web]]", "[[strumenti-interattivi]]", "[[censimento-fonti-codice]]"]
+vedi_anche: ["[[22-strumenti]]", "[[strumenti-esterni]]", "[[censimento-fonti-codice]]"]
 ---
 
 # Il potenziamento degli strumenti dalle fonti con codice
 
-> Documento autorato, aperto il 2026-10-07 per ADR-100: il codice del progetto si potenzia su tutte le fonti tecniche e con codice, e ogni potenziamento entra in [[22-strumenti]], in [[strumenti-dal-web]] e nella tesi. La parte deterministica del censimento è [[censimento-fonti-codice]], generato da `tools/censimento-fonti-codice.py`; qui sta il giudizio, una fonte alla volta, e ogni giudizio dice se poggia su una lettura del codice o soltanto sulla riga del registro.
+> Documento autorato, aperto il 2026-10-07 per ADR-100: il codice del progetto si potenzia su tutte le fonti tecniche e con codice, e ogni potenziamento entra in [[22-strumenti]], in [[strumenti-esterni]] e nella tesi. La parte deterministica del censimento è [[censimento-fonti-codice]], generato da `tools/censimento-fonti-codice.py`; qui sta il giudizio, una fonte alla volta, e ogni giudizio dice se poggia su una lettura del codice o soltanto sulla riga del registro.
 
 ## Che cosa è già fatto
 
-Gli strumenti interattivi delle fonti, cioè le applicazioni web e i calcolatori che il residuo del corpus lasciava come «saltati», sono stati studiati il 2026-10-05 in [[strumenti-interattivi]]: per diciannove indirizzi c'è una decisione, e l'unico da ereditare, il convertitore della Console Virtuale di `inject.sigkill.tech`, è diventato `tools/converti-salvataggio-vc.py`. Restano da fare le fonti con codice di `SOURCES.md`.
+Gli strumenti interattivi delle fonti, cioè le applicazioni web e i calcolatori che il residuo del corpus lasciava come «saltati», sono stati studiati il 2026-10-05 in [[strumenti-esterni]]: per diciannove indirizzi c'è una decisione, e l'unico da ereditare, il convertitore della Console Virtuale di `inject.sigkill.tech`, è diventato `tools/converti-salvataggio-vc.py`. Restano da fare le fonti con codice di `SOURCES.md`.
 
 ## La misura
 
@@ -43,4 +43,4 @@ Il terzo gruppo non ha niente da dare agli strumenti del progetto, perché sono 
 
 ## L'ordine di lettura
 
-Un lotto per giro, con una decisione scritta per ciascun repository (ereditare, usare come secondo parere, non serve) e il potenziamento eventuale documentato in [[22-strumenti]], in [[strumenti-dal-web]] e nella tesi. Primo lotto: `PKHeX-Plugins`, `OpenHome`, `PKForge` con il suo video, e la documentazione di Checkpoint. Secondo: i lettori di salvataggi di terza generazione, confrontati con `pokebridge` sulle riletture vere. Terzo: le periferiche e i generatori pseudocasuali. Quarto: `entralinked` e l'emulatore del servizio Wi-Fi, che possono allargare la collezione e quindi chiedono anche una decisione del proprietario.
+Un lotto per giro, con una decisione scritta per ciascun repository (ereditare, usare come secondo parere, non serve) e il potenziamento eventuale documentato in [[22-strumenti]], in [[strumenti-esterni]] e nella tesi. Primo lotto: `PKHeX-Plugins`, `OpenHome`, `PKForge` con il suo video, e la documentazione di Checkpoint. Secondo: i lettori di salvataggi di terza generazione, confrontati con `pokebridge` sulle riletture vere. Terzo: le periferiche e i generatori pseudocasuali. Quarto: `entralinked` e l'emulatore del servizio Wi-Fi, che possono allargare la collezione e quindi chiedono anche una decisione del proprietario.

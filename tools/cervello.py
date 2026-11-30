@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Genera le note meccaniche di `cervello/` e allarga il vault Obsidian del progetto.
+
+Perché esiste. Il 2026-11-30 il proprietario ha guardato il grafo del vault `_vault/` e non ci ha
+capito niente: il vault collegava soltanto memoria, contesto e `docs/`, i documenti si citano fra
+loro con percorsi fra apici inversi, che Obsidian non legge come collegamenti, e il grafo era un
+groviglio di nodi senza nome con un anello di orfani. Ha chiesto un vault che sia un cervello su
+cui ragionare (ADR-153). La risposta è la cartella tracciata `cervello/`, poche note dense e
+collegate fra loro, scritte a mano per ciò che richiede sintesi; questo strumento scrive le tre
+che si ricavano per costruzione da un registro, così che non invecchino:
+
+    cervello/giri-verso-home.md   dalla tabella corrente di pokedex-home-completo/ROADMAP.md
+    cervello/decisioni.md         dai titoli degli ADR in .claude/memory/decisions.md
+    cervello/strumenti.md         dalla prima riga del docstring di ogni tools/*.py
+
+E porta il vault oltre ciò che fa `vault-progetto.py` del template, che collega soltanto memoria,
+contesto e docs: aggiunge i collegamenti a `cervello/` e alle cartelle dei sottoprogetti, con lo
+stesso nome che hanno nel repository, così che un collegamento scritto in una nota valga uguale
+nel vault; scrive i gruppi di colore del grafo per area e nasconde dal grafo gli archivi.
+
+Uso:
+    python tools/cervello.py genera [--forza]
+    python tools/cervello.py --check
+    python tools/cervello.py vault [--cartella _vault]
+
+`--check` esce con 1 se una delle tre note generate non coincide con ciò che i registri dicono, o se
+un collegamento fra doppie quadre di una nota del cervello o della pagina di un sottoprogetto
+(`<cartella>/<cartella>.md`, la nota di cartella), non porta a nessuna nota del vault.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import re
+import sys
+from pathlib import Path
+
+RADICE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RADICE / "tools"))
+import rigenera_sicuro  # noqa: E402
+
+CERVELLO = RADICE / "cervello"
+TESTA = "> Nota generata da `tools/cervello.py`: non si scrive a mano, si rigenera con `python tools/cervello.py genera`.\n"
+
+# Le cartelle che il vault mostra oltre a memoria, contesto e docs, con il nome che hanno nel repository.
+CARTELLE_VAULT = [
+    "cervello", "pokedex-home-completo", "gba-save-extraction-smeraldo", "recreate-pokemon-distributions-events",
+    "pokemon-gen12-gen3-bridge-original-hardware", "3ds-related", "switch-modding", "poke-ace",
+    "cart-battery-restoration", "generation-from-switch", "poke-automation-study", "gba-switch-pokemon-trading",
+]
+# Gruppi di colore del grafo: il primo che corrisponde vince, quindi le note del cervello vengono prima.
+COLORI = [
+    ("path:cervello", 0xE8A33D), ("path:memoria", 0xD9534F), ("path:contesto", 0xC678DD),
+    ("path:pokedex-home-completo", 0x61AFEF),
+    ("path:gba-save-extraction-smeraldo", 0x98C379), ("path:recreate-pokemon-distributions-events", 0xE5C07B),
+    ("path:docs", 0x56B6C2),
+]
+IGNORATI = ["memoria/archivio/", "contesto/archivio/", "pokedex-home-completo/data/", "gba-save-extraction-smeraldo/tools/",
+            "docs/mappa-fonti/", "pokedex-home-completo/pedigree/"]
+
+
+def leggi(p: Path) -> str:
+    return p.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+
+
+def ancora_sicura(titolo: str) -> bool:
+    return not any(c in titolo for c in "#|^[]")
+
+
+def nota_giri() -> str:
+    testo = leggi(RADICE / "pokedex-home-completo" / "ROADMAP.md")
+    sezione = re.search(r"^## La roadmap al 2026-11-07.*?(?=^## |\Z)", testo, re.S | re.M)
+    if not sezione:
+        raise SystemExit("ROADMAP.md: non trovo la sezione corrente «La roadmap al 2026-11-07»")
+    righe = []
+    for riga in sezione.group(0).splitlines():
+        celle = [c.strip() for c in riga.strip().strip("|").split("|")]
+        if len(celle) != 8 or not celle[0].isdigit():
+            continue
+        giro, gruppo, _copia, gioco, esemplari, conformi, stato, dopo = celle
+        stato_breve = re.split(r"[:;(]", stato, maxsplit=1)[0].strip().rstrip(",")
+        ped = RADICE / "pokedex-home-completo" / "pedigree" / (gruppo + ".md")
+        gruppo_c = r"[[pokedex-home-completo/pedigree/%s\|%s]]" % (gruppo, gruppo) if ped.is_file() else gruppo
+        dopo_breve = re.split(r"[,;(]", dopo, maxsplit=1)[0].strip()
+        righe.append("| %s | %s | %s | %s | %s | %s | %s |" % (giro, gruppo_c, gioco, esemplari, conformi, stato_breve, dopo_breve))
+    if not righe:
+        raise SystemExit("ROADMAP.md: la tabella dei giri è vuota o ha cambiato forma")
+    return (
+        "# Giri verso HOME\n\n" + TESTA + "\n"
+        "Ogni giro è una copia di salvataggio di Rubino Omega o di Ultraluna riempita di esemplari controllati, che il proprietario porta con Bank in [[servizi-nintendo|HOME]]. La tabella è la vista breve di quella corrente in [[pokedex-home-completo/ROADMAP|ROADMAP]], che resta la fonte, con la procedura di ogni giro in [[pokedex-home-completo/RUNBOOK-PASSO-2|RUNBOOK-PASSO-2]]. Il gruppo apre il pedigree del giro quando esiste. Il contesto sta in [[catena-verso-home]] e nel README del fuoco, [[pokedex-home-completo]].\n\n"
+        "| Giro | Gruppo | Gioco | Esemplari | Conformi | Stato | HOME dopo il giro |\n|---|---|---|---|---|---|---|\n"
+        + "\n".join(righe) + "\n"
+    )
+
+
+def nota_decisioni() -> str:
+    testo = leggi(RADICE / ".claude" / "memory" / "decisions.md")
+    voci = []
+    for m in re.finditer(r"^## (ADR-(\d{3}))[: ]\s*(.*)$", testo, re.M):
+        intera, sigla, titolo = m.group(0)[3:], m.group(1), m.group(3).strip()
+        link = "[[memoria/decisions#%s|%s]]" % (intera, sigla) if ancora_sicura(intera) else "[[memoria/decisions|%s]]" % sigla
+        voci.append((int(m.group(2)), "- %s %s" % (link, titolo)))
+    voci.sort(reverse=True)
+    return (
+        "# Decisioni\n\n" + TESTA + "\n"
+        "L'indice degli ADR del registro [[memoria/decisions|decisions]], dal più recente. Il registro è append-only e porta il perché di ciascuna; le note del cervello citano gli ADR per numero, e da qui si arriva al testo.\n\n"
+        "Le decisioni sono %d.\n\n" % len(voci)
+        + "\n".join(v for _, v in voci) + "\n"
+    )
+
+
+def prima_riga_docstring(p: Path) -> str:
+    try:
+        testo = leggi(p)
+    except UnicodeDecodeError:
+        return ""
+    m = re.search(r'^(?:#.*\n|\s*\n)*(?:"""|\'\'\')\s*(.+)', testo)
+    return m.group(1).strip().rstrip('"').strip() if m else ""
+
+
+def accenti(testo: str) -> str:
+    """Gli accenti scritti con l'apostrofo nei docstring ASCII, convertiti con le regole di fix-accents.py."""
+    spec = importlib.util.spec_from_file_location("fix_accents", RADICE / "tools" / "fix-accents.py")
+    fa = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fa)
+    from collections import Counter
+    return fa.converti_prosa(testo, Counter(), Counter(), Counter())
+
+
+def nota_strumenti() -> str:
+    voci = []
+    for p in sorted((RADICE / "tools").glob("*.py")):
+        if p.name.startswith("_"):
+            continue
+        voci.append("| `%s` | %s |" % (p.name, accenti(prima_riga_docstring(p)).replace("|", "/") or "senza docstring"))
+    altri = sorted(p.name for p in (RADICE / "tools").iterdir() if p.is_file() and p.suffix in (".ps1", ".sh"))
+    return (
+        "# Strumenti\n\n" + TESTA + "\n"
+        "Gli strumenti deterministici del progetto, uno per misura riproducibile. Ogni file dice in testa perché esiste e come si usa; qui c'è la prima riga di ciascuno, per trovarlo. Il racconto di che cosa fanno e di che cosa hanno misurato sta in [[docs/22-strumenti|22-strumenti]], e quelli che `chiudi` lancia a ogni commit sono in `tools/controlli-progetto.txt`.\n\n"
+        "| Strumento | Che cosa fa |\n|---|---|\n" + "\n".join(voci) + "\n\n"
+        "Gli strumenti in PowerShell e in Bash sono %d: %s. Gli strumenti in C# che leggono i salvataggi con PKHeX stanno nelle sottocartelle `tools/pkhex-*`.\n" % (len(altri), ", ".join("`%s`" % a for a in altri))
+    )
+
+
+GENERATE = {"giri-verso-home.md": nota_giri, "decisioni.md": nota_decisioni, "strumenti.md": nota_strumenti}
+
+
+def genera(forza: bool) -> int:
+    CERVELLO.mkdir(exist_ok=True)
+    esito = 0
+    for nome, f in GENERATE.items():
+        esito |= rigenera_sicuro.scrivi(str(CERVELLO / nome), f(), schema=r"^#{1,6} ", forza=forza)
+        print("scritta cervello/%s" % nome)
+    return esito
+
+
+def file_del_vault() -> list[str]:
+    """I percorsi delle note come li vede il vault, senza estensione: memoria e contesto rinominati."""
+    radici = [("memoria", RADICE / ".claude" / "memory"), ("contesto", RADICE / ".claude" / "context"), ("docs", RADICE / "docs")]
+    radici += [(n, RADICE / n) for n in CARTELLE_VAULT]
+    visti = []
+    for nome, cartella in radici:
+        if cartella.is_dir():
+            visti += [nome + "/" + p.relative_to(cartella).with_suffix("").as_posix() for p in cartella.rglob("*.md")]
+    return visti
+
+
+def collegamenti_rotti() -> list[str]:
+    note = file_del_vault()
+    minuscole = [n.casefold() for n in note]
+    rotti = []
+    readme = [RADICE / c / (c + ".md") for c in CARTELLE_VAULT if (RADICE / c / (c + ".md")).is_file()]
+    for p in sorted(CERVELLO.rglob("*.md")) + readme:
+        for m in re.finditer(r"\[\[([^\]|#\\]+)", leggi(p)):
+            bersaglio = m.group(1).strip().removesuffix(".md").casefold()
+            if not any(n == bersaglio or n.endswith("/" + bersaglio) for n in minuscole):
+                rotti.append("%s: [[%s]]" % (p.relative_to(RADICE).as_posix(), m.group(1)))
+    return rotti
+
+
+def controlla() -> int:
+    diversi = [n for n, f in GENERATE.items() if not (CERVELLO / n).is_file() or leggi(CERVELLO / n) != f()]
+    for n in diversi:
+        print("disallineata cervello/%s: python tools/cervello.py genera" % n)
+    if not diversi:
+        print("cervello: le %d note generate coincidono con i registri" % len(GENERATE))
+    rotti = collegamenti_rotti()
+    for r in rotti:
+        print("collegamento che non porta a niente in %s" % r)
+    if not rotti:
+        print("cervello: tutti i collegamenti delle note portano a una nota del vault")
+    return 1 if diversi or rotti else 0
+
+
+def vault(cartella: str) -> int:
+    spec = importlib.util.spec_from_file_location("vault_progetto", RADICE / "tools" / "vault-progetto.py")
+    vp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vp)
+    v = RADICE / cartella
+    if not (v / ".obsidian").is_dir():
+        raise SystemExit("%s non è un vault: prima python tools/vault-progetto.py crea" % cartella)
+    for nome in CARTELLE_VAULT:
+        bersaglio, link = RADICE / nome, v / nome
+        if not bersaglio.is_dir():
+            print("saltato %s: non esiste" % nome)
+        elif link.exists() or vp.e_collegamento(link):
+            print("già presente %s" % nome)
+        else:
+            vp.collega(link, bersaglio.resolve())
+            print("collegato %s" % nome)
+    conf = v / ".obsidian"
+    grafo = vp.leggi_json(conf / "graph.json", {}) or {}
+    grafo["colorGroups"] = [{"query": q, "color": {"a": 1, "rgb": c}} for q, c in COLORI]
+    grafo.update({"showOrphans": False, "textFadeMultiplier": -1.5, "showArrow": True, "hideUnresolved": True})
+    vp.scrivi_json(conf / "graph.json", grafo)
+    app = vp.leggi_json(conf / "app.json", {}) or {}
+    app["userIgnoreFilters"] = sorted(set(app.get("userIgnoreFilters", [])) | set(IGNORATI))
+    vp.scrivi_json(conf / "app.json", app)
+    ws = conf / "workspace.json"
+    print("grafo: %d gruppi di colore, orfani nascosti, nomi visibili; ignorati: %s" % (len(COLORI), ", ".join(IGNORATI)))
+    if ws.is_file():
+        print("aprire in Obsidian la nota cervello/INIZIO.md come pagina iniziale")
+    return 0
+
+
+def misura() -> int:
+    """Nodi, archi e orfani del grafo del vault, come li conta Obsidian: note visibili, collegamenti che si risolvono."""
+    note = [n for n in file_del_vault() if not any((n + "/").startswith(i) for i in IGNORATI)]
+    minuscole = {n.casefold(): n for n in note}
+    def risolvi(b):
+        b = b.strip().removesuffix(".md").casefold()
+        if b in minuscole:
+            return minuscole[b]
+        trovati = [v for k, v in minuscole.items() if k.endswith("/" + b)]
+        return trovati[0] if len(trovati) == 1 else None
+    vero = {"memoria": RADICE / ".claude" / "memory", "contesto": RADICE / ".claude" / "context"}
+    archi = set()
+    for n in note:
+        testa, _, coda = n.partition("/")
+        p = (vero.get(testa, RADICE / testa) / coda).with_suffix(".md")
+        testo = leggi(p)
+        cartella = n.rsplit("/", 1)[0]
+        for m in re.finditer(r"\[\[([^\]|#\\]+)", testo):
+            r = risolvi(m.group(1))
+            if r and r != n:
+                archi.add((n, r))
+        for m in re.finditer(r"\]\(([^)#\s]+\.md)", testo):
+            r = risolvi((cartella + "/" + m.group(1)) if not m.group(1).startswith("/") else m.group(1))
+            r = r or risolvi(m.group(1).rsplit("/", 1)[-1])
+            if r and r != n:
+                archi.add((n, r))
+    toccati = {a for a, _ in archi} | {b for _, b in archi}
+    orfani = [n for n in note if n not in toccati]
+    per_area = {}
+    for n in note:
+        per_area[n.split("/")[0]] = per_area.get(n.split("/")[0], 0) + 1
+    print("nodi %d, archi %d, orfani %d" % (len(note), len(archi), len(orfani)))
+    print("per area: " + ", ".join("%s %d" % kv for kv in sorted(per_area.items(), key=lambda kv: -kv[1])))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("comando", nargs="?", choices=["genera", "vault", "misura"])
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--forza", action="store_true")
+    ap.add_argument("--cartella", default="_vault")
+    a = ap.parse_args()
+    if a.check:
+        return controlla()
+    if a.comando == "genera":
+        return genera(a.forza)
+    if a.comando == "misura":
+        return misura()
+    if a.comando == "vault":
+        return vault(a.cartella)
+    ap.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

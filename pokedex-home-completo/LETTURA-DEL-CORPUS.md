@@ -26,7 +26,7 @@ La misura del compito, fissata all'inizio perché serve a valutare l'avanzamento
 | 1) Dex completions / Gen 9 | 5 | letto il 2026-09-12, meno la voce in forma di video e i due scheletri JavaScript | `MARCHI.md` e questa nota |
 | 1) Dex completions / Spinoffs | 4 | letto il 2026-09-12, meno il profilo che richiede autenticazione | `MARCHI.md`, questa nota e `pending.md` |
 | Preambolo | 1 | letto il 2026-09-16: è la versione del giugno 2025 del post di raccolta, cioè il predecessore del seme | questa nota |
-| 7) General tools | 3 | letto il 2026-09-16 e riverificato il 2026-10-05: sono calcolatori interattivi, senza contenuto da leggere (blisy.net è BlisyDex, un Pokédex interattivo costruito su PokeAPI, smistato in `docs/strumenti-interattivi.md`, dragonflycave.com/calculators è un elenco di calcolatori di tasso di cattura, rotomlabs.net non risponde da questa macchina) | questa nota |
+| 7) General tools | 3 | letto il 2026-09-16 e riverificato il 2026-10-05: sono calcolatori interattivi, senza contenuto da leggere (blisy.net è BlisyDex, un Pokédex interattivo costruito su PokeAPI, smistato in `docs/strumenti-esterni.md`, dragonflycave.com/calculators è un elenco di calcolatori di tasso di cattura, rotomlabs.net non risponde da questa macchina) | questa nota |
 | 8) Shiny Hunting | 1 | letto il 2026-09-16 | questa nota |
 | 8) Shiny Hunting / Gen 1 | 1 | letto il 2026-09-16 | questa nota |
 | 8) Shiny Hunting / Gen 2 | 4 | letto il 2026-09-16: l'uovo misterioso porta il vincolo del Trasferitore sulla mossa Pugnorapido | questa nota |

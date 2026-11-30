@@ -695,7 +695,7 @@ La nozione esiste perché la differenza fra le due proprietà decide quali usi s
 
 L'esempio svolto è la conseguenza per questo progetto, ed è ironica nella direzione giusta. La proprietà che rende quel generatore inadatto alla crittografia, cioè la ricostruibilità dello stato da poche uscite, è esattamente la proprietà su cui questo lavoro si fonda: la ricerca inversa del seme di un esemplare autentico è un attacco elementare a un generatore che non pretende di resistervi. Ne segue che qui non si sta aggirando alcuna protezione, perché non ce n'è alcuna: si sta usando un generatore per ciò che è, e la sua debolezza rispetto a un uso che non ha mai avuto è la nostra strada.
 
-Si impiega in `poke-ace/STUDIO-01-ace-e-legalita-in-home.md` per la distinzione fra un valore imprevedibile e un valore riproducibile.
+Si impiega in `poke-ace/poke-ace.md` per la distinzione fra un valore imprevedibile e un valore riproducibile.
 ### 8.13 Identificabilità, e la differenza fra un dato assente e un dato perduto
 
 Un parametro si dice identificabile a partire da un'osservazione quando l'osservazione lo determina in modo unico, cioè quando due valori distinti del parametro non possono produrre la medesima osservazione. È una nozione della teoria della stima e non della crittografia, e la distinzione conta: qui non si chiede se un parametro sia difficile da ricavare, si chiede se sia ricavabile.

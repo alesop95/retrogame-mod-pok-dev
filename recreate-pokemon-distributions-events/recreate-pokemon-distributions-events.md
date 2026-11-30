@@ -1,5 +1,25 @@
 # Sottoprogetto: ricreazione delle distribuzioni e degli eventi Pokemon
 
+Ricrea su hardware originale e su cartucce possedute le distribuzioni di eventi, a cominciare dalla terza generazione, come gamba mancante dell'obiettivo dichiarato: avere in HOME ciò che nessuna partita può più dare, perché l'evento è finito. Aperto il 2026-08-28, è il track che ha portato il progetto dalla lettura dei formati alla loro scrittura, e oggi è la fabbrica da cui escono i lotti di esemplari che il track [[pokedex-home-completo]] porta in HOME.
+
+## Dove siamo
+
+Al 2026-11-30, secondo l'indice di stato, il track è attivo e produce i lotti dei giri verso HOME e quelli per le cartucce (per esempio il Celebi con la Baccamiracolo, ADR-152). L'ultima verifica della scheda [[contesto/sub-distributions-events]] è del 2026-09-29, quindi per i numeri recenti vale l'[[memoria/index|indice di stato]].
+
+## Che cosa conta
+
+Le fonti video lette il 2026-08-28 dicono che il canale di distribuzione della terza generazione è il multiboot, che la difesa della ROM di distribuzione è un checksum additivo aggiustabile, che i parametri dell'esemplare si impostano per indice e che la comunità ha già ricreato il corpus inglese, giapponese e da GameCube. Il 2026-08-29 la ricerca è salita di livello: la tabella degli eventi di PKHeX dichiara per ciascuna delle 177 distribuzioni il proprio metodo di generazione, quindi il metodo è un dato da leggere e non una congettura. Il catalogo [[EVENTI-GEN3]] è generato da quella tabella. La sigla BACD nomina l'ordine invertito con cui le estrazioni compongono personalità e valori individuali, ed è la firma di un esemplare da evento (vedi [[provenienza-ed-eventi]]).
+
+Il 2026-09-02 il generatore è risultato chiuso: 172 esemplari caricati nei box di un salvataggio vuoto e riletti da PKHeX senza contrassegni di non conformità, con la sola voce del canale televisivo fuori portata. La campagna è costata otto difetti, tutti nel codice del progetto e tutti nei campi di contorno e non nel generatore pseudocasuale, mentre la suite interna restava verde: la lezione di metodo è che le prove interne servono dove il fallimento è visibile e il giudizio esterno dove non lo è. Da ADR-081 la libreria PKHeX.Core non solo giudica ma produce i lotti: al 2026-09-29 il giudizio era 2010 conformi su 2010, e ADR-082 ha rigenerato il Parco Amici con la libreria dopo che il giudizio contestava 148 esemplari su 203 della sintesi software.
+
+Ogni esemplare ricreato ha una fedeltà che si misura sui campi che il verificatore incrocia (ADR-034), e un lotto resta un file completo (ADR-048). La scadenza è esterna e verificata su fonte ufficiale: Bank chiude il 2027-02-26 e con lei l'unico ingresso verso HOME per ciò che precede l'ottava generazione. Il tema della provenienza, cioè che byte uguali non sono storia uguale, è il filo che lega questo track a [[provenienza-ed-eventi]].
+
+## Decisioni
+
+ADR-017 apre il track e fissa l'obiettivo di collezione. ADR-028 sceglie il verificatore sul generatore quando discordano. ADR-034, ADR-036 e ADR-048 fissano il metodo di misura e di costruzione dei lotti. ADR-040 lascia aperte le ventotto voci coreane di quarta generazione. ADR-081 e ADR-082 fanno della libreria il generatore e chiudono la terza generazione. ADR-116 estende la produzione a tutti gli eventi della libreria. Il testo sta in [[decisioni]].
+
+## Il sottoprogetto in breve
+
 Ricreare, su hardware originale e su cartucce possedute, le distribuzioni di eventi della terza generazione, cioè i Pokemon che nei primi anni Duemila si ottenevano soltanto portando la propria copia del gioco in un luogo fisico, e che dopo la fine dell'evento non sono più ottenibili in alcun modo. Il track nasce il 2026-08-28 su richiesta dell'utente e serve un obiettivo più grande di sé, dichiarato nella sezione seguente.
 
 ## L'obiettivo finale, e perché ha una scadenza
@@ -40,7 +60,7 @@ Vale tutto ciò che `.claude/rules/hardware-and-perimeter.md` prescrive, e due p
 
 Il primo è il backup prima di ogni scrittura, in doppia copia su percorsi distinti e verificato leggibile, e il read-back verificato dopo. Ogni via di iniezione di un evento scrive sul salvataggio di una cartuccia di vent'anni: non esiste una seconda occasione, e una fonte fra quelle lette avverte esplicitamente che un salvataggio può contenere un evento non ancora preservato dalla comunità, che va esportato prima di sovrascrivere qualunque cosa.
 
-Il secondo è che l'assistenza tecnica di questo progetto non copre l'installazione e l'uso di Pokemon Bank e Pokemon Transporter su questa console. Il limite è dichiarato nella regola e la sua motivazione sta fuori dal version control. Questo track ha un obiettivo che dipende da quell'ultimo tratto, quindi la contraddizione è reale e va decisa esplicitamente dall'utente invece di essere aggirata dentro un altro lavoro: è registrata come decisione aperta in `.claude/memory/pending.md`.
+Il secondo è che l'assistenza tecnica di questo progetto non copre l'installazione e l'uso di Pokemon Bank e Pokemon Transporter su questa console. Il limite è dichiarato nella regola e la sua motivazione sta fuori dal version control. Questo track ha un obiettivo che dipende da quell'ultimo tratto, quindi la contraddizione è reale e va decisa esplicitamente dall'utente invece di essere aggirata dentro un altro lavoro: è registrata come decisione aperta in `.claude/memory/pending.md`. Limite tolto dal proprietario il 2026-11-17, ADR-132: al 2026-11-30 la decisione è chiusa e il paragrafo è storico.
 
 Sulla legittimità degli esemplari ricreati questo progetto non fa finta di niente. Un evento ricreato fedelmente riproduce il metodo di generazione dell'originale, quindi è coerente rispetto ai controlli che un verificatore sa fare, ma non è l'esemplare distribuito allora: è una copia costruita con la stessa procedura. La distinzione va dichiarata quando un esemplare viene scambiato o mostrato, e la si tiene scritta accanto al dato invece che nella memoria di chi lo ha prodotto.
 
@@ -64,3 +84,7 @@ Sulla legittimità degli esemplari ricreati questo progetto non fa finta di nien
 | a che punto è il track e qual è il prossimo passo | `.claude/context/sub-distributions-events.md` |
 
 Lo stato canonico del track vive nella scheda, e il quadro d'insieme di tutti i sottoprogetti in `.claude/memory/index.md`. Questo file dice cos'è il sottoprogetto; quelli dicono a che punto è. Dal 2026-09-02 il track porta anche `CATALOGO-EVENTI.md`, che è generato da `tools/catalogo-eventi.py` e non si modifica a mano: accanto a ciascun gruppo di evento sta la sua provenienza storica, cioè quando, dove e come quel dono venne consegnato, con il collegamento alla fonte e la data di lettura. I fatti meccanici vengono dalla tabella del verificatore e si rigenerano; i fatti storici sono autorati in `provenienze-eventi.json`, che è il file da modificare. Lo stato della copertura è scritto in testa al documento come numero, perché un catalogo che nasconda le proprie lacune è peggio di uno incompleto.
+
+## Collegamenti
+
+Concetti: [[provenienza-ed-eventi]], [[catena-verso-home]], [[collezione-e-sfide]]. Track: [[pokedex-home-completo]], che consuma i lotti, [[gba-save-extraction-smeraldo]], dove molti esemplari si scrivono, [[poke-ace]], che affronta la stessa gamba per un'altra via, [[pokemon-gen12-gen3-bridge-original-hardware]]. Dettaglio in [[recreate-pokemon-distributions-events]], [[recreate-pokemon-distributions-events/STUDIO-01-distribuzioni-gen3-e-ricreazione]] e [[recreate-pokemon-distributions-events/STUDIO-03-verifica-del-metodo-sul-corpus]].

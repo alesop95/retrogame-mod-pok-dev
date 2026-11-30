@@ -1,6 +1,6 @@
 {
  "archivio_censito_fino_a": "f1f3095183ee54dca63216164adb1f278714ec55",
- "segnato_il": "2026-11-24",
+ "segnato_il": "2026-11-30",
  "bulbapedia": {
   "List of 10th Anniversary event Pokémon distributions": [
    4047310,
@@ -43,8 +43,8 @@
    "2026-04-18T04:02:47Z"
   ],
   "List of German event Pokémon distributions in Generation III": [
-   4232869,
-   "2025-02-02T03:52:14Z"
+   4677836,
+   "2026-11-28T02:16:51Z"
   ],
   "List of Italian event Pokémon distributions in Generation III": [
    4232867,
@@ -55,8 +55,8 @@
    "2026-11-08T14:49:06Z"
   ],
   "List of Japanese event Pokémon distributions in Generation I": [
-   4231458,
-   "2025-01-31T12:40:18Z"
+   4677412,
+   "2026-11-27T07:13:41Z"
   ],
   "List of Japanese event Pokémon distributions in Generation II": [
    4231463,
@@ -191,8 +191,8 @@
    "2025-07-22T17:48:21Z"
   ],
   "List of Wi-Fi Japanese event Pokémon distributions in Generation IV": [
-   4340914,
-   "2025-07-22T17:43:52Z"
+   4677171,
+   "2026-11-26T20:56:26Z"
   ],
   "List of Wi-Fi Japanese event Pokémon distributions in Generation V": [
    4399057,
@@ -251,8 +251,8 @@
    "2026-11-17T15:44:45Z"
   ],
   "List of event distributions in Pokémon Champions": [
-   4675799,
-   "2026-11-23T16:55:50Z"
+   4677092,
+   "2026-11-26T17:59:15Z"
   ],
   "List of event distributions in Pokémon Pokopia": [
    4675306,
@@ -282,9 +282,9 @@
    4661879,
    "2026-11-02T18:20:05Z"
   ],
-  "List of game-based other distributions in Generation IX": [
-   4541095,
-   "2026-04-29T21:52:48Z"
+  "List of game-based distributions in Pokémon Champions": [
+   4677236,
+   "2026-11-27T00:18:30Z"
   ],
   "List of game-based other distributions in Generation VII": [
    4267253,
@@ -416,9 +416,8 @@
   ]
  },
  "serebii-notizie": [
-  "24f3312728c57b29",
   "341e68f6c3f1fe2d",
-  "4165b700328b5967"
+  "85a00e75a38dfd15"
  ],
  "serebii-doni-home": [
   "02e268ca14f18935",

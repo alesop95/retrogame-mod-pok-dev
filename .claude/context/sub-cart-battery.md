@@ -16,7 +16,7 @@ Obiettivo: sostituire la batteria tampone delle cartucce di prima e seconda gene
 
 ## Dove siamo
 
-Il track nasce il 2026-09-01. Il runbook è in `cart-battery-restoration/STUDIO-01-batteria-e-ritenzione.md` ed è completo in dieci sezioni: come muore un salvataggio, la differenza fra le due generazioni, il segnale d'allarme della seconda, le due prove di diagnosi, il trabocchetto di tensione, l'estrazione, la sostituzione, il ripristino con il seguito sull'orologio, ciò che resta aperto, e la diagnosi su Rosso e Argento che chiude una parte del track lo stesso giorno in cui è nato.
+Il track nasce il 2026-09-01. Il runbook è in `cart-battery-restoration/cart-battery-restoration.md` ed è completo in dieci sezioni: come muore un salvataggio, la differenza fra le due generazioni, il segnale d'allarme della seconda, le due prove di diagnosi, il trabocchetto di tensione, l'estrazione, la sostituzione, il ripristino con il seguito sull'orologio, ciò che resta aperto, e la diagnosi su Rosso e Argento che chiude una parte del track lo stesso giorno in cui è nato.
 
 La risposta alla domanda che ha aperto il track è no, e non è negoziabile: un salvataggio perduto per esaurimento della pila non si recupera, perché la memoria è volatile e i bit non sono danneggiati ma assenti. Tutto ciò che si può fare va fatto prima, e la finestra si chiude senza preavviso. Su queste due cartucce si è chiusa, e la risposta è passata da avvertimento a constatazione.
 

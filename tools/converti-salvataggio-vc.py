@@ -9,7 +9,7 @@ Il residuo del corpus della collezione cita due volte il convertitore web dell'i
 da leggere. Il proprietario ha chiesto che la logica degli strumenti interattivi utili non resti fuori dal progetto, e
 questa serve al ponte fra le generazioni 1 e 2 e la terza e al ramo `tools/pkhex-mew-vc`, che lavorano su salvataggi di
 Virtual Console. La logica è letta nel pacchetto compilato della pagina, componente `3DSVCSaveView`, e descritta in
-`docs/strumenti-interattivi.md`: la pagina copia i primi 0x8010 byte del file in un buffer di 0x8010 byte azzerato e lo
+`docs/strumenti-esterni.md`: la pagina copia i primi 0x8010 byte del file in un buffer di 0x8010 byte azzerato e lo
 offre come `sav.dat`, quindi un salvataggio grezzo di 0x8000 byte riceve 16 byte finali a zero, e nessuna somma di
 controllo viene ricalcolata.
 

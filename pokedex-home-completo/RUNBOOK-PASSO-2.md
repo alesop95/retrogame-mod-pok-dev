@@ -518,7 +518,7 @@ Come stanno nei box. Box 1 e box 2 posti 1-10: le 20 coppie con entrambe le met�
 
 Gli scambi, dopo il punto 17, sono del proprietario e si fanno in HOME, nella scheda «Trades»: ogni coppia si scambia per prima, una metà dopo l'altra, così che ogni scambio conti anche per il suo canale; poi i Pokémon dei contatori fino a 50 nel GTS, 50 nella Scatola Magica e 50 negli scambi in stanza. Se dopo la prima coppia l'icona della sfida resta grigia, fermati e dimmelo: vuol dire che la sfida chiede altro, e il resto delle coppie si ripensa prima di dare via altri Pokémon.
 
-Stato al 2026-11-27: copia pronta, punti 1-18 da fare.
+Stato al 2026-11-30: punti 1-14 fatti. Il proprietario ha chiamato le due riserve `20261130-prima18` e `20261130-rilett18`, con la data del giorno; `rilett18` ha lo SHA-256 `f8acd026…` della copia e il giudizio dà 93 conformi negli stessi posti (`_notes/lavoro/giudizi-copie/rilettura-passo2-giro18.json`), `prima18` (`dc17a7b7…`) ha i box vuoti; entrambe sono nelle due riserve, e `J:/backup-sd-3ds/sd-20261130.sha256` ha 68 righe verificate su E: e su J:. Da fare: punti 15-18.
 
 ## Dopo il giro 4
 

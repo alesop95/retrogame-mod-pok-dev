@@ -1,6 +1,6 @@
 # Runbook delle estrazioni di Verde Foglia e Diamante
 
-Scritto il 2026-11-17 su richiesta del proprietario, che vuole ogni passo esplicito perché le due cartucce sono le sue originali. Le due estrazioni sono di sola lettura: non scrivono niente sulla cartuccia. Valgono `.claude/rules/hardware-and-perimeter.md` (doppia copia su due dischi, due letture confrontate sui byte) e la sequenza di inserimento di `cart-battery-restoration/STUDIO-01-batteria-e-ritenzione.md`, sezioni 5 e 6.
+Scritto il 2026-11-17 su richiesta del proprietario, che vuole ogni passo esplicito perché le due cartucce sono le sue originali. Le due estrazioni sono di sola lettura: non scrivono niente sulla cartuccia. Valgono `.claude/rules/hardware-and-perimeter.md` (doppia copia su due dischi, due letture confrontate sui byte) e la sequenza di inserimento di `cart-battery-restoration/cart-battery-restoration.md`, sezioni 5 e 6.
 
 ## Le fonti dei nomi dei pulsanti
 
