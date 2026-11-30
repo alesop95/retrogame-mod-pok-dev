@@ -79,3 +79,7 @@ Il 2026-11-20 in retrogame-mod-pok-dev, istanziato vault-di-progetto, tools/vaul
 ## L-018 - 2026-11-26 - Un'impossibilità si misura su tutto lo spazio, non su quello che la fonte nomina
 
 Una voce di un elenco comunitario chiedeva un esemplare a un livello basso e nominava un gruppo di giochi; la misura cercò l'incontro solo in quei giochi, non lo trovò e dichiarò la voce impossibile. L'incontro esisteva in un gioco gemello che la fonte non nominava, perché la colonna indicava dove avviene l'evoluzione e non da dove viene l'esemplare. Prima di dichiarare impossibile qualcosa si interroga la libreria o la fonte autorevole su tutto lo spazio che può produrlo, e la colonna di una fonte comunitaria si legge come un indizio, non come un perimetro.
+
+## L-019 - 2026-11-30 - Un vault di soli collegamenti alle cartelle non è un cervello
+
+Il vault di progetto di vault-progetto.py collega tre cartelle fisse (memoria, contesto, docs). In un progetto istanziato con molti documenti che si citano per percorso fra apici inversi, il grafo risultante era illeggibile: Obsidian non vede collegamenti, mostra un anello di orfani e la mappa delle fonti generata domina. Serve un livello di note dense collegate con doppie quadre (ingresso, una nota per track, oggetto e concetto, più note generate dai registri), un controllo che ogni collegamento porti a una nota, e un elenco di cartelle del vault configurabile dal progetto, con i gruppi di colore del grafo per area. Nel progetto lo fa tools/cervello.py (ADR-153).

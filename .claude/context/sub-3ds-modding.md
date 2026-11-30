@@ -16,7 +16,7 @@ Obiettivo: portare un Old 3DS XL su custom firmware e dumpare le cartucce possed
 
 ## Dove siamo
 
-Lo step 02, installazione del custom firmware boot9strap più Luma3DS v13.4 tramite MSET9 partendo dal firmware 11.17.0-50E, è completato e verificato. Lo step 03, il dump delle cartucce con GodMode9, è a metà: tre titoli 3DS sono stati dumpati con successo, Omega Ruby, Y e Moon, tutti e tre soggetti alla seed encryption introdotta dopo il 2014 e quindi risolti generando `seeddb.bin` con SEEDconv. Restano cinque cartucce Nintendo DS, che non hanno cifratura e si dumpano in modo diretto.
+Lo step 02, installazione del custom firmware boot9strap più Luma3DS v13.4 tramite MSET9 partendo dal firmware 11.17.0-50E, è completato e verificato. Lo step 03, il dump delle cartucce con GodMode9, è a metà: tre titoli 3DS sono stati dumpati con successo, Omega Ruby, Y e Moon, tutti e tre soggetti alla seed encryption introdotta dopo il 2014 e quindi risolti generando `seeddb.bin` con SEEDconv. Restano cinque cartucce Nintendo DS, che non hanno cifratura e si dumpano in modo diretto. Al 2026-11-30 di Diamante è estratto il salvataggio con Checkpoint, il 2026-11-17 (ADR-129, giro 14 in HOME); il dump della cartuccia in sé non risulta fatto, e lo stato di Perla, Platino, Nera 2 e SoulSilver si chiede al proprietario.
 
 ## Prossimo passo concreto
 

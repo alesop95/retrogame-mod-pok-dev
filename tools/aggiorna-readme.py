@@ -19,7 +19,7 @@ def sottoprogetti():
     for cartella in sorted(RADICE.iterdir(), key=lambda p: p.name.casefold()):
         if not cartella.is_dir() or cartella.name.startswith(".") or cartella.name in ESCLUSE:
             continue
-        ingresso = cartella / "README.md"
+        ingresso = cartella / (cartella.name + ".md")
         if not ingresso.is_file():
             continue
         prima = ingresso.read_text(encoding="utf-8").splitlines()[0]
@@ -35,7 +35,7 @@ def sottoprogetti():
 def blocco():
     righe = [INIZIO, "## Sottoprogetti", "", "| Area | Punto di ingresso |", "|---|---|"]
     for nome, titolo in sottoprogetti():
-        righe.append(f"| `{nome}/` | [{titolo}]({nome}/README.md) |")
+        righe.append(f"| `{nome}/` | [{titolo}]({nome}/{nome}.md) |")
     righe.extend([FINE])
     return "\n".join(righe)
 

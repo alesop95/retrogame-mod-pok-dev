@@ -1,5 +1,25 @@
 # Sottoprogetto: ponte Pokemon da Gen 1 e 2 verso Gen 3 su hardware originale
 
+Costruisce un trasferimento di Pokémon dalle generazioni 1 e 2 alla generazione 3 su hardware originale, cioè un ponte che Nintendo non ha mai fornito. È il primo track diventato codice vero: il pacchetto `pokebridge/` ha la sua suite di prove, e la conoscenza dei formati che ha prodotto serve anche agli altri track che leggono e scrivono salvataggi.
+
+## Dove siamo
+
+Al 2026-11-30 l'[[memoria/index|indice di stato]] dà la decisione ADR-008 ancora aperta; la scheda [[contesto/sub-gen12-gen3-bridge]], verificata il 2026-09-29, dice che le tre generazioni sono scritte e collaudate, che dal 2026-09-09 esiste lo strato del salvataggio da 128 KiB e che il modulo del Parco Amici non produce più lotti dopo ADR-082.
+
+## Che cosa conta
+
+La referenza [[DATA-FORMATS_Gen1-Gen2-Gen3]] descrive byte per byte strutture, salvataggi, codifiche di testo, indici di specie e protocollo del cavo Link, ed è verificata sul disassemblato e non sull'enciclopedia: undici punti dubbi sono chiusi, fra cui l'ordine dei nibble dei DV, l'algoritmo del checksum di Gen 3 e il modo in cui Poke Transporter GB ottiene l'esecuzione di codice. Le tabelle di caratteri sono generate dai charmap dei disassemblati e non si correggono a mano, perché le fonti secondarie le sbagliavano in due punti producendo nomi plausibili e sbagliati. La cifratura e il checksum di Gen 3 sono nella nota [[formati-e-cifratura]].
+
+Il 2026-09-16 una verifica sul sorgente ha ritirato un'idea attraente: non esiste alcuna conversione dai formati di prima e seconda generazione a quello di terza, perché la libreria del verificatore la rifiuta esplicitamente, quindi una catena software da prima a quarta generazione non c'è. Lo stesso giorno il pacchetto si è esteso con `parco_amici.py`, che sintetizzava il passaggio dalla terza alla quarta, ma il giudizio della libreria ne ha contestato 148 su 203 e da ADR-082 il lotto si genera con la libreria; il modulo resta come descrizione della trasformazione.
+
+Le quattro strade di ADR-008 sono: usare o contribuire a Poke Transporter GB, un tool software su PC che applichi il metodo di conversione ai dump della SRAM, riprodurre da zero il ponte hardware, o un bridge su microcontrollore. La scelta resta bloccata su una verifica hardware, cioè quali console, flashcart, cavo e capacità di saldatura siano disponibili.
+
+## Decisioni
+
+ADR-008 resta una proposta non decisa. ADR-013 ritira l'handoff di ricerca e assorbe la sua conoscenza nella referenza dei formati. ADR-082 toglie al modulo del Parco Amici il compito di produrre lotti. ADR-092 fa passare il trasferimento per la scrittura diretta nei salvataggi di sesta e settima generazione. Il testo sta in [[decisioni]].
+
+## Il sottoprogetto in breve
+
 Costruire un trasferimento di Pokemon dalle generazioni 1 e 2 alla generazione 3, che ufficialmente non è mai esistito perché Nintendo non lo ha mai fornito. È l'unico dei quattro sottoprogetti destinato a diventare software vero: gli altri tre sono runbook operativi su hardware fisico.
 
 ## Che cosa c'è in questa cartella
@@ -32,3 +52,7 @@ Lo stato canonico del track vive nella scheda, e il quadro d'insieme di tutti i 
 Il trasferimento è a senso unico e distruttivo sulla sorgente, cioè il Pokemon viene rimosso dal gioco di partenza, e modifica entrambi i salvataggi: il backup in doppia copia richiesto da `.claude/rules/hardware-and-perimeter.md` non è prudenza, è il presupposto.
 
 La verifica finale del ponte richiede hardware reale, perché nessun emulatore riproduce l'interazione fra Game Boy e Game Boy Advance. Il collegamento fra due Game Boy invece si emula, quindi tutto il lato protocollo si collauda senza cartucce, come spiegato in `docs/21-collaudo.md`.
+
+## Collegamenti
+
+Concetti: [[formati-e-cifratura]], [[tecniche-di-trasferimento]]. Oggetti: [[cartucce-e-giochi]]. Track: [[recreate-pokemon-distributions-events]], [[poke-ace]] per l'esecuzione di codice, [[pokedex-home-completo]]. Dettaglio in [[pokemon-gen12-gen3-bridge-original-hardware]] e nella scheda sopra.

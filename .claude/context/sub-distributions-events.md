@@ -5,7 +5,7 @@ generated-date: 2026-08-28
 covers-paths:
   - recreate-pokemon-distributions-events/
 last-verified-commit: 6ee3543
-stato: attivo; dal 2026-09-25 la libreria PKHeX.Core produce e giudica i lotti (ADR-081), 2010 conformi su 2010, il Parco Amici di quarta e' rigenerato con la libreria (ADR-082); la produzione che resta, le 40 voci da periferiche, si governa dalla coda del primo tempo, e qui resta aperta ADR-040
+stato: attivo; dal 2026-09-25 la libreria PKHeX.Core produce e giudica i lotti (ADR-081), 2010 conformi su 2010, il Parco Amici di quarta e' rigenerato con la libreria (ADR-082); la produzione che resta, le 40 voci da periferiche, si governa dalla coda del primo tempo, ADR-040 è chiusa (al 2026-11-30 27 delle 28 voci coreane sono già nelle copie per HOME, e la ventottesima, Rayquaza `EVT-4-0235`, ha la decisione finale)
 ---
 
 # Sottoprogetto: ricreazione delle distribuzioni e degli eventi
@@ -38,7 +38,7 @@ Il lavoro che resta su questo track è quindi di altra natura. Le ventotto voci 
 
 ## Prossimo passo concreto
 
-Aggiornato il 2026-09-29. Il lettore è arrivato e gli eventi dalla quarta alla settima generazione sono contati, catalogati e prodotti, quindi il passo che questa sezione indicava fino al 2026-09-16 è fatto. La produzione che resta sotto la scadenza di Bank è quella delle voci da periferiche, cioè 29 dal Pokewalker, 8 da My Pokemon Ranch e 3 dal Dream Radar, e la si governa dalla coda del primo tempo del track del Pokedex, `pokedex-home-completo/CODA-PRIMO-TEMPO.md`, voce SECONDO di `pending.md`. Qui resta la decisione di ADR-040 sulle 28 voci coreane.
+Aggiornato il 2026-09-29. Il lettore è arrivato e gli eventi dalla quarta alla settima generazione sono contati, catalogati e prodotti, quindi il passo che questa sezione indicava fino al 2026-09-16 è fatto. La produzione che resta sotto la scadenza di Bank è quella delle voci da periferiche, cioè 29 dal Pokewalker, 8 da My Pokemon Ranch e 3 dal Dream Radar, e la si governa dalla coda del primo tempo del track del Pokedex, `pokedex-home-completo/CODA-PRIMO-TEMPO.md`, voce SECONDO di `pending.md`. ADR-040 sulle 28 voci coreane è chiusa: al 2026-11-30 27 sono già nelle copie per HOME e la ventottesima, Rayquaza `EVT-4-0235`, ha la decisione finale. Le 40 voci da periferiche sono prodotte dal 2026-09-30 e `pokedex-home-completo/ROADMAP.md` dichiara chiusa la produzione per HOME (2026-11-07).
 
 Esiste un secondo passo che non richiede hardware e che la ricerca ha reso possibile: leggere l'archivio degli eventi di Project Pokemon per stabilire se i campioni degli eventi dichiarati non chiusi manchino davvero, cioè se il progetto possa contribuire alla conservazione invece di consumarla soltanto.
 

@@ -18,7 +18,7 @@ Obiettivo: far comunicare un PC con una Nintendo Switch tramite LDN, il protocol
 
 Fase di ricerca conclusa, nessun ambiente allestito e nessun repository clonato. Sono identificati i due progetti su cui il lavoro si appoggerebbe: `kinnay/LDN`, la libreria Python del protocollo, e `tornadus/frlg-ldn-trade`, il proof of concept che la usa per il trade. Il funzionamento lato gioco dipende dalla decompilazione comunitaria `pret/pokefirered`, quindi un aggiornamento del gioco sulla console potrebbe romperne la compatibilità.
 
-Questo track ribalta il presupposto con cui era stato aperto: non è una via verso Pokemon Home né una sovrapposizione con il track 3DS, come si era ipotizzato quando la cartella era vuota. È un lavoro di rete e di reverse engineering, ed è il secondo destinato a produrre software vero, accanto al ponte fra generazioni.
+Questo track ribalta il presupposto con cui era stato aperto: non è una via verso Pokemon Home né una sovrapposizione con il track 3DS, come si era ipotizzato quando la cartella era vuota. È un lavoro di rete e di reverse engineering, ed è destinato a produrre software vero, dopo il ponte fra generazioni che già lo è; al 2026-11-30 la ricerca è conclusa e i sorgenti dei due repository non sono ancora letti.
 
 ## Prossimo passo concreto
 

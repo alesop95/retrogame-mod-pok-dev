@@ -1,5 +1,25 @@
 # Sottoprogetto: correzione dell'inventario corrotto di Pokemon Smeraldo
 
+Nato per correggere un inventario corrotto della cartuccia di Pokémon Smeraldo, dove oggetti rari erano finiti nella tasca Strumenti Base, agendo sul salvataggio estratto fisicamente con un lettore GBxCart RW e FlashGBX, senza invalidarlo. Il track è cresciuto: oggi le due cartucce possedute, Smeraldo e Rubino, sono la collezione di terza generazione del progetto, e ogni scrittura su di esse è un'operazione irreversibile su hardware che non si ricompra.
+
+## Dove siamo
+
+Al 2026-11-30, secondo l'indice di stato, Smeraldo ha l'ultimo giro di ADR-134 scritto dal 2026-11-20 con rilettura identica; sono pronti come file Smeraldo con Salvadanaio e Grotta Mutevole e Rubino con lo scambio della grotta, da scrivere oggi con J: collegato (ADR-151). Lo stato sta nell'[[memoria/index|indice di stato]] e nella scheda [[contesto/sub-smeraldo-save-fix]], corretta il 2026-11-30.
+
+## Che cosa conta
+
+Il lavoro si è svolto per giri di scrittura. Dopo l'inventario e le isole, il deposito è stato riordinato per intero (ADR-074) e la cartuccia è diventata la collezione completa di terza generazione (ADR-076 a ADR-079): 176 eventi in tutte le lingue, 14 incontri da biglietto, 19 scambi in gioco, le catture vere e il lotto del Parco Lotta. Il giudizio di PKHeX sul giro12 fu 423 legali su 423 (2026-09-23). Sul Rubino il complemento di 376 esemplari è scritto dal 2026-09-28 (ADR-088), con PKHeX 382 legali su 382, e il 2026-11-20 il Rubino ha ricevuto un Pokédex coerente con i box e il Biglietto Eone (ADR-135).
+
+Il vincolo che regge tutto è la disciplina di [[metodo]]: backup in doppia copia su due percorsi, rilettura byte per byte dopo ogni scrittura, nessun file di dump in git. Ogni scrittura registra impronte e percorsi in un registro che sta sotto `_notes/` e non si apre dal cervello. La collezione di terza generazione non si riapre per ragioni di metodo, salvo un difetto misurato su un esemplare preciso (ADR-082).
+
+Il Pokédex di una cartuccia non registra gli esemplari scritti direttamente nel deposito: sul Rubino a partita appena iniziata 280 specie presenti risultavano non catturate, e ADR-089 lo risana toccando i soli contrassegni. Il Parco Lotta ha prodotto squadre per edificio (ADR-068), la guida d'uso [[GUIDA-PARCO-LOTTA]] e le mappe stampabili [[MAPPA-BOX-SMERALDO]] e [[MAPPA-BOX-RUBINO]]. La Grotta Mutevole, rimandata a lungo, torna su Smeraldo con ADR-150, mentre ADR-149 ha scoperto che il Salvadanaio mancava dalla ricostruzione di settembre e ha tolto le Safari Ball.
+
+## Decisioni
+
+ADR-006 chiude Action Replay e apre l'estrazione fisica. ADR-029 distingue l'iniezione di uno stato dall'importazione di un esemplare. ADR-066 riapre gli eventi delle quattro isole sulla cartuccia vera. ADR-074 e ADR-076 riordinano il deposito. ADR-082 chiude la collezione di terza generazione. ADR-134 chiude Smeraldo come lo Smeraldo più completo che un giocatore italiano potesse avere. ADR-149, ADR-150 e ADR-151 governano gli ultimi file. Il testo sta in [[decisioni]].
+
+## Il sottoprogetto in breve
+
 Riparare la tasca oggetti corrotta su una cartuccia originale di Pokemon Smeraldo, agendo sul salvataggio estratto fisicamente dalla cartuccia con un lettore invece che con codici trucco. È un runbook operativo su hardware fisico, dove gli errori sono irreversibili, non un progetto software.
 
 ## Che cosa c'è in questa cartella
@@ -47,3 +67,7 @@ Lo stato canonico del track vive nella scheda, e il quadro d'insieme di tutti i 
 ## L'avvertenza che non si negozia
 
 Nessuna scrittura sulla cartuccia avviene senza un backup del salvataggio originale in doppia copia su due percorsi distinti, verificato leggibile, e nessuna scrittura si considera riuscita senza aver riletto i byte e confrontati con quelli che si intendeva scrivere. È la regola `.claude/rules/hardware-and-perimeter.md`, ed è normativa perché un salvataggio di vent'anni non ha una seconda occasione.
+
+## Collegamenti
+
+Oggetti: [[hardware]], [[cartucce-e-giochi]], [[riserve-dei-salvataggi]]. Concetti: [[formati-e-cifratura]], [[provenienza-ed-eventi]], [[metodo]]. Track vicini: [[pokedex-home-completo]], che ne usa le estrazioni, [[cart-battery-restoration]] per l'orologio interno rimandato, [[recreate-pokemon-distributions-events]], che produce gli esemplari scritti. Dettaglio in [[gba-save-extraction-smeraldo]], nei cinque studi della cartella e nel runbook [[gba-save-extraction-smeraldo/RUNBOOK-RUBINO-SID-POKEDEX]].

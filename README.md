@@ -7,12 +7,12 @@ Questo repository raccoglie ricerca tecnica, codice e procedure per leggere, ver
 | Tema | Cosa si trova qui |
 |---|---|
 | Formati delle generazioni 1, 2 e 3 | La [referenza byte per byte](pokemon-gen12-gen3-bridge-original-hardware/DATA-FORMATS_Gen1-Gen2-Gen3.md) distingue strutture di box e squadra, codifiche dei nomi, checksum, cifratura e protocollo del cavo Link. Le [tabelle dei caratteri](pokemon-gen12-gen3-bridge-original-hardware/data/) sono estratte dai disassemblati. |
-| Libreria e verifiche | [pokebridge](pokemon-gen12-gen3-bridge-original-hardware/README.md) legge e scrive strutture e salvataggi delle prime tre generazioni. Le [prove](pokemon-gen12-gen3-bridge-original-hardware/tests/) includono simmetria byte per byte e casi di formato; il modulo `parco_amici.py` sintetizza il passaggio dei dati dalla terza alla quarta generazione. |
-| Salvataggi su cartuccia | Il [caso Smeraldo](gba-save-extraction-smeraldo/README.md) documenta checksum delle sezioni, ricomposizione degli slot, quantità dello zaino mascherate e verifica della scrittura tramite rilettura. I salvataggi e i dump personali restano fuori da Git. |
-| Distribuzioni ed eventi | Il [track degli eventi](recreate-pokemon-distributions-events/README.md) separa il dato meccanico della distribuzione dalla sua provenienza storica. Cataloghi e schede sono generati da strumenti riproducibili e confrontati con un verificatore indipendente. |
-| Catena verso Home | Il [track della collezione](pokedex-home-completo/README.md) collega ottenibilità, forme, eventi, vincoli di trasferimento e lotti prodotti. Le tabelle CSV sono in [`data/`](pokedex-home-completo/data/) e i documenti generati dichiarano il programma che li produce. |
+| Libreria e verifiche | [pokebridge](pokemon-gen12-gen3-bridge-original-hardware/pokemon-gen12-gen3-bridge-original-hardware.md) legge e scrive strutture e salvataggi delle prime tre generazioni. Le [prove](pokemon-gen12-gen3-bridge-original-hardware/tests/) includono simmetria byte per byte e casi di formato; il modulo `parco_amici.py` descrive la trasformazione dei dati dalla terza alla quarta generazione; dal 2026-09-24 non produce più lotti, che passano da `tools/pkhex-parco-amici` (ADR-082). |
+| Salvataggi su cartuccia | Il [caso Smeraldo](gba-save-extraction-smeraldo/gba-save-extraction-smeraldo.md) documenta checksum delle sezioni, ricomposizione degli slot, quantità dello zaino mascherate e verifica della scrittura tramite rilettura. I salvataggi e i dump personali restano fuori da Git. |
+| Distribuzioni ed eventi | Il [track degli eventi](recreate-pokemon-distributions-events/recreate-pokemon-distributions-events.md) separa il dato meccanico della distribuzione dalla sua provenienza storica. Cataloghi e schede sono generati da strumenti riproducibili e confrontati con un verificatore indipendente. |
+| Catena verso Home | Il [track della collezione](pokedex-home-completo/pokedex-home-completo.md) collega ottenibilità, forme, eventi, vincoli di trasferimento e lotti prodotti. Le tabelle CSV sono in [`data/`](pokedex-home-completo/data/) e i documenti generati dichiarano il programma che li produce. |
 
-Il [percorso di studio](docs/index.md) spiega i meccanismi in ordine didattico. La tesi che li compone in un documento unico vive nella cartella locale `tesi/`, esclusa da Git. Il [catalogo dei documenti](MAPPA-DOCUMENTI.md) distingue materiale autorato, generato, normativo e di stato.
+Per orientarsi si parte dal [cervello del progetto](cervello/INIZIO.md), una cartella di note collegate che porta dai track, dagli oggetti e dai concetti ai documenti che li descrivono; tre note si generano dai registri con `tools/cervello.py` (ADR-153). Il [percorso di studio](docs/index.md) spiega i meccanismi in ordine didattico. La tesi che li compone in un documento unico vive nella cartella locale `tesi/`, esclusa da Git. Il [catalogo dei documenti](MAPPA-DOCUMENTI.md) distingue materiale autorato, generato, normativo e di stato.
 
 ## Fonti e tracciabilità
 
@@ -25,17 +25,17 @@ Una fonte catalogata e una fonte letta sono stati diversi. Le note indicano la d
 
 | Area | Punto di ingresso |
 |---|---|
-| `3ds-related/` | [modding del Nintendo 3DS e dump delle cartucce possedute](3ds-related/README.md) |
-| `cart-battery-restoration/` | [conservazione del supporto e sostituzione della batteria](cart-battery-restoration/README.md) |
-| `gba-save-extraction-smeraldo/` | [correzione dell'inventario corrotto di Pokemon Smeraldo](gba-save-extraction-smeraldo/README.md) |
-| `gba-switch-pokemon-trading/` | [trading wireless locale fra PC e Nintendo Switch](gba-switch-pokemon-trading/README.md) |
-| `generation-from-switch/` | [generazione e scambio dai giochi su console moderna](generation-from-switch/README.md) |
-| `poke-ace/` | [esecuzione di codice arbitrario come via di generazione](poke-ace/README.md) |
-| `poke-automation-study/` | [studio dell'automazione dei giochi Pokemon](poke-automation-study/README.md) |
-| `pokedex-home-completo/` | [Pokedex completo in Pokemon Home](pokedex-home-completo/README.md) |
-| `pokemon-gen12-gen3-bridge-original-hardware/` | [ponte Pokemon da Gen 1 e 2 verso Gen 3 su hardware originale](pokemon-gen12-gen3-bridge-original-hardware/README.md) |
-| `recreate-pokemon-distributions-events/` | [ricreazione delle distribuzioni e degli eventi Pokemon](recreate-pokemon-distributions-events/README.md) |
-| `switch-modding/` | [una Switch modificata per la fase Switch](switch-modding/README.md) |
+| `3ds-related/` | [modding del Nintendo 3DS e dump delle cartucce possedute](3ds-related/3ds-related.md) |
+| `cart-battery-restoration/` | [conservazione del supporto e sostituzione della batteria](cart-battery-restoration/cart-battery-restoration.md) |
+| `gba-save-extraction-smeraldo/` | [correzione dell'inventario corrotto di Pokemon Smeraldo](gba-save-extraction-smeraldo/gba-save-extraction-smeraldo.md) |
+| `gba-switch-pokemon-trading/` | [trading wireless locale fra PC e Nintendo Switch](gba-switch-pokemon-trading/gba-switch-pokemon-trading.md) |
+| `generation-from-switch/` | [generazione e scambio dai giochi su console moderna](generation-from-switch/generation-from-switch.md) |
+| `poke-ace/` | [esecuzione di codice arbitrario come via di generazione](poke-ace/poke-ace.md) |
+| `poke-automation-study/` | [studio dell'automazione dei giochi Pokemon](poke-automation-study/poke-automation-study.md) |
+| `pokedex-home-completo/` | [Pokedex completo in Pokemon Home](pokedex-home-completo/pokedex-home-completo.md) |
+| `pokemon-gen12-gen3-bridge-original-hardware/` | [ponte Pokemon da Gen 1 e 2 verso Gen 3 su hardware originale](pokemon-gen12-gen3-bridge-original-hardware/pokemon-gen12-gen3-bridge-original-hardware.md) |
+| `recreate-pokemon-distributions-events/` | [ricreazione delle distribuzioni e degli eventi Pokemon](recreate-pokemon-distributions-events/recreate-pokemon-distributions-events.md) |
+| `switch-modding/` | [una Switch modificata per la fase Switch](switch-modding/switch-modding.md) |
 <!-- indice-pubblico:fine -->
 
 ## Riprodurre e mantenere

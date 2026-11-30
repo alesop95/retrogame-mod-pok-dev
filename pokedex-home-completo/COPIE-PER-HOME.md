@@ -2,7 +2,7 @@
 
 > Documento autorato, aggiornato a ogni giro di lavoro che cambia una copia o il suo stato. Nasce il 2026-09-30 su richiesta del proprietario, che vuole il riepilogo delle copie per gruppo ogni volta, con quello che è già passato a HOME e con ciò che le fonti aggiungono. Le copie si scrivono con `tools/pkhex-scrivi-salvataggio` secondo ADR-092, e stanno fuori da Git sotto `_notes/salvataggi/prove/`; accanto a ciascuna c'è il suo `main.rapporto.json`, con box, posto e impronta di ogni esemplare. La sostituzione delle copie sulla console si fa tutta alla fine, quando i lotti sono completi e si passa a HOME, e i passi si danno al proprietario in quel momento.
 
-## Stato al 2026-11-17, la copia dei Pokémon veri di Diamante, che prevale sulle sezioni sotto
+## Stato al 2026-11-26, i giri da 14 a 17, che prevale sulle sezioni sotto
 
 Giro 16, ZAFFIRO1 `oras-zaffiro-1` (ADR-140, ADR-141): 67 esemplari, tutti conformi, in HOME il 2026-11-25 (7892 dalla foto del proprietario). I Pokémon della cartuccia di Zaffiro conformi, squadra compresa, meno i 4 identici a uno già in HOME e il Tropius con sole mosse MN, più Seedot, Wurmple e Wynaut di Smeraldo; lo Sceptile porta il Training Ribbon. Dopo il giro 16 il controllo prima di Bank (`CONTROLLO-PRIMA-DI-BANK.md`, ADR-142) chiede un giro 17 di 725 esemplari.
 
@@ -84,42 +84,6 @@ ADR-099 dà all'allenatore del progetto un solo identificativo segreto, 58164. L
 
 Misure del 2026-10-07. Il confronto fra ogni copia `-fin` e la sua `-fin2` dà «diverso» esattamente nei posti sostituiti e «uguale» in tutti gli altri; gli offset cambiati sono la costante di cifratura e il PID dove il lotto è stato rigenerato, il SID (0x0E-0x0F nel formato della sesta generazione), la somma di controllo, e i due campi che la conversione assegna da sé, cioè il sentimento del ricordo del detentore e la data d'incontro. Ogni esemplare sostituito è stato riletto senza differenze e giudicato conforme. `pkhex-identificativi --tid 42317` sulle quattro copie nuove trova l'allenatore del progetto solo con SID 58164: 191, 48, 155 e 12 esemplari, e 156 nella `oras-giro-3-fin3`. Il Manaphy di Ranger, che ADR-099 metteva nel giro 1, pieno con 930 esemplari su 930 posti, è entrato nel giro 3 per ADR-103: `oras-giro-3-fin3` è la `-fin2` con un esemplare in più, riletto senza differenze e conforme, e il confronto con `pkhex-confronta-copie` dà 914 posti uguali e un solo posto nuovo. Il totale per HOME è 3272. Le copie `-fin` restano su disco, superate, e non vanno sulla console.
 
-## Le copie definitive del 2026-10-05, superate il 2026-10-07 dalle `-fin2`
-
-Sono le copie da portare sulla console, con suffisso `-fin`: stessi esemplari delle copie della tabella sotto negli stessi posti, più i lotti nuovi, e la geolocalizzazione d'origine assegnata come la assegna il gioco a chi riceve l'esemplare (`--regione-del-ricevente` di `tools/pkhex-scrivi-salvataggio`, che segue `WC6.cs`, `WC7.cs`, `EncounterTrade6.cs`, `EncounterTrade7.cs` e i convertitori della libreria). Prima gli esemplari convertiti portavano la regione americana dell'allenatore di riserva della libreria. Tutte sono rilette senza differenze e tutti gli esemplari sono legali per la libreria.
-
-| Gruppo | Copia | Esemplari | Note |
-|---|---|---|---|
-| per HOME | `per-home/oras-giro-1-fin/main` | 930 | |
-| per HOME | `per-home/oras-giro-2-mn-fin/main` | 721 | più le 3 Ombre e-Reader giapponesi di Colosseum e, dal 2026-10-06, i 36 che erano a parte per la macchina nascosta (sostituisce `oras-giro-2-fin`, di cui conserva identici i 685) |
-| per HOME | `per-home/oras-giro-3-fin/main` | 914 | |
-| per HOME | `per-home/luna-giro-1-fin/main` | 93 | |
-| per HOME | `per-home/ultraluna-giro-1-scambi-fin/main` | 613 | più i 26 scambi in gioco e i 12 statici di Ohana |
-| superata il 2026-10-06 | `a-parte/oras-macchine-nascoste-fin/main` | 36 | i 36 sono entrati in `oras-giro-2-mn-fin`: nelle copie non conoscono più la macchina nascosta, che la conversione toglie come il Cancellamosse |
-| decisione finale | `a-parte/luna-eventi-da-cartuccia-fin/main` | 121 | |
-| da provare a parte | `per-home/luna-giappone-14/main` | 14 | |
-
-Per HOME sono 3271 esemplari dal 2026-10-06 (erano 3235). 176 esemplari conservano la geolocalizzazione dell'allenatore che li ha ricevuti nel lotto, perché il sorgente la assegna a lui e non a chi li tiene ora. Le copie `-eu` e quelle senza suffisso erano passi intermedi e non vanno sulla console; il 2026-11-04 sono superate, e con loro le copie intermedie della produzione, e si tolgono con `_notes/pulizia-2026-11-04.ps1`, che il proprietario lancia una volta. Si rifanno, se servisse, con la catena di comandi di `docs/22-strumenti.md`, perché i lotti di partenza restano.
-
-## Stato al 2026-09-30, sera
-
-Nessun esemplare è ancora passato alla banca o al deposito. Ogni copia è stata ricontrollata nello stesso contesto in cui PKHeX apre il salvataggio.
-
-| Gruppo | Copia | Gioco | Esemplari | Stato |
-|---|---|---|---|---|
-| per HOME | `per-home/oras-giro-1/main` | Rubino Omega, appoggio europeo | 930 | pronta, non trasferita |
-| per HOME | `per-home/oras-giro-2/main` | Rubino Omega, appoggio europeo | 682 | pronta, non trasferita |
-| per HOME | `per-home/oras-giro-3/main` | Rubino Omega, appoggio europeo | 914 | pronta, non trasferita |
-| per HOME | `per-home/luna-giro-1/main` | Luna del proprietario | 93 | pronta, non trasferita |
-| per HOME | `per-home/ultraluna-giro-1-scambi/main` | Ultraluna, appoggio europeo dalla rete | 601 | pronta, non trasferita; dal 2026-10-05 sostituisce `ultraluna-giro-1`, di cui conserva identici i 575 esemplari, e aggiunge i 26 scambi in gioco di sesta e settima generazione del passo 3b |
-| decisione finale, con la community | `a-parte/oras-macchine-nascoste/main` | Rubino Omega | 36 | pronta, in attesa di decisione |
-| decisione finale, con la community | `a-parte/luna-eventi-da-cartuccia/main` | Luna del proprietario | 121 | pronta, in attesa di decisione |
-| da provare a parte | `per-home/luna-giappone-14/main` | Luna del proprietario, regione 0, paese Giappone | 14 | pronta il 2026-10-05, non trasferita: i 13 della voce di `pending.md` più il Mew delle manifestazioni giapponesi `GB-tour-jp-151-Mew`; si prova sulla console un esemplare alla volta, perché non è verificato se il gioco su una console europea riscriva i campi di regione |
-| generati, senza copia | `_notes/lotti/lotto-eventi-switch-scelta/` | formati Switch: una carta di dono per carta, una distribuzione per tipo, specie e forma | 701 | generati il 2026-10-01 e conformi; entrano in un gioco solo con una console Switch modificata, poi in HOME, che non ha scadenza. L'archivio completo di 29449 righe d'incontro sta in `lotto-eventi-switch-completo/` e non va in HOME |
-
-Il gruppo per HOME conta 3194 esemplari, 3220 dal 2026-10-05 con la copia di Ultraluna che porta gli scambi in gioco, 0 non legali nel contesto di PKHeX, 0 specie che il gioco non conosca e 0 file ripetuti fra una copia e l'altra. Il gruppo della decisione finale conta 158 esemplari: le 36 voci con macchina nascosta, cioè le 31 di prima, il Phione del Ranch con Surf, due Pokéwalker del secondo tempo e due Suicune Ombra di Colosseum con Surf; e i 122 eventi di Game Boy da cartuccia, cioè i 121 della copia più il Mew `EVT-2-0006`. Il proprietario ha deciso che per entrambi si decide alla fine, dopo aver chiesto alla community.
-
-Il giro 3 di Rubino Omega e la copia di Ultraluna sono il secondo tempo della collezione, cioè le voci sotto scadenza oltre la prima di ogni specie: 742 doni di sesta generazione e 167 periferiche nel primo, i 3 esclusivi di Ultrasole e Ultraluna e 572 doni di settima generazione nella seconda.
 
 ## La roadmap dei passaggi a HOME
 
@@ -163,3 +127,5 @@ Il Mew `EVT-2-0006` è contestato per cromaticità in ogni contesto, e resta da 
 - 2026-09-30, notte: aggiunta la roadmap dei passaggi a HOME e il catalogo stampabile.
 - 2026-09-30, notte: tolti i doppioni. Luna scende da 147 a 93: portava, convertiti, i 45 doni di sesta generazione già in Rubino Omega e i 9 Greninja con Morfosi già in Ultraluna.
 - 2026-10-05: copie ricontate dai rapporti (3194 per HOME, 158 a parte), condizione su Discord caduta (ADR-094), passo 3b e asse senza scadenza rimandati a `ROADMAP.md`.
+
+Le sezioni superate fino al 2026-11-30 sono conservate identiche in `archivio/pokedex-home-completo/COPIE-PER-HOME-sezioni-superate.md`.

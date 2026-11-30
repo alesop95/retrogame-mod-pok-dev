@@ -16,7 +16,7 @@ Obiettivo: una Switch su cui gestire salvataggi propri e produrre gli esemplari 
 
 ## Dove siamo
 
-Studio scritto il 2026-11-17 in `switch-modding/STUDIO-01-switch-usata-da-modificare.md`, su fonti lette (NH Switch Guide, ismyswitchpatched): senza saldare si modificano solo le Switch del primo modello con numero di serie anteriore alla correzione; V2, Lite e OLED chiedono un modchip saldato. Nessun acquisto fatto. Guida di riferimento, scelta dal proprietario il 2026-11-17: NH Switch Guide, https://switch.hacks.guide/user_guide/getting_started, letta e salvata in `_notes/fonti/raccolte/switch-modding-2026-11-17/`.
+Studio scritto il 2026-11-17 in `switch-modding/switch-modding.md`, su fonti lette (NH Switch Guide, ismyswitchpatched): senza saldare si modificano solo le Switch del primo modello con numero di serie anteriore alla correzione; V2, Lite e OLED chiedono un modchip saldato. Nessun acquisto fatto. Guida di riferimento, scelta dal proprietario il 2026-11-17: NH Switch Guide, https://switch.hacks.guide/user_guide/getting_started, letta e salvata in `_notes/fonti/raccolte/switch-modding-2026-11-17/`.
 
 ## Prossimo passo concreto
 
