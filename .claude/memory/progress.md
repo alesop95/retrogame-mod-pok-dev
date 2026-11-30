@@ -4,6 +4,22 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-11-27, quinta parte. Il Celebi delle cartucce con la Baccamiracolo
+
+Il proprietario ha chiarito che il Celebi con la bacca era quello dei lotti per le cartucce GBC. La bacca su cartuccia viene dal Dono Segreto (pokecrystal), quindi il Celebi «PCNYa» di `lotto-gb-epoca-cartucce` la tiene: un byte cambiato, conforme, rapporto aggiornato (ADR-152, che corregge ADR-151). Un primo tentativo aveva scritto il file nel formato sbagliato, ripristinato subito dalla copia.
+
+**Didattica:** nessuna.
+
+**Template:** nessuna.
+
+## 2026-11-27, quarta parte. Commit `c1d72f8`, Celebi con la Baccamiracolo verificato, foglio con la scheda in inglese
+
+`chiudi-allineamento` non aveva niente da committare per questo progetto e `chiudi` ha committato e spinto `c1d72f8`. Il proprietario ha indicato il video di BlueBoyPhin come fonte del Celebi con la Baccamiracolo: sottotitoli scaricati al secondo tentativo (il primo ha avuto 429), fatto confermato su pokecrystal, ma PKHeX ammette quel Celebi solo nella Console Virtuale e il Transporter toglie lo strumento, quindi né lotti né HOME (ADR-151). Verde Foglia: sostituire i 7. Lunedì giro 18, Verde Foglia, Smeraldo e Rubino con J:. Foglio dell'Azienda: scheda «Corrections» in inglese, messaggio aggiornato, da ricordare a ogni giro.
+
+**Didattica:** nessuna.
+
+**Template:** nessuna.
+
 ## 2026-11-27, terza parte. Scambio della Grotta Mutevole preparato, foglio Emerald Frontier corretto
 
 Il secondo `chiudi` del proprietario si è fermato sui 40 file della passata di allineamento del template delle 16:19, che aspettano `chiudi-allineamento`; nessuno coincide con i file di questi giri. Il proprietario ha detto sì allo scambio della Grotta Mutevole e che Smeraldo non è stata salvata; due file nuovi, Smeraldo con Salvadanaio, senza Safari Ball e con la grotta nel box 13, Rubino con gli otto di Smeraldo al posto della grotta, ciascuno con i soli settori previsti (ADR-150). Ha chiesto dove trovare il foglio dell'Azienda e come rimandarlo corretto: copia corretta con 16 celle in giallo e messaggio in inglese, dopo aver scoperto che «X» è il set 10 e che Raticate 1 sta in due schede. Il Celebi con la Baccamiracolo non ha fonte su disco né su Bulbapedia: chiesta la fonte.
