@@ -1965,3 +1965,25 @@ Il foglio. La colonna Set del foglio Emerald Frontier scrive il set 10 di Dragon
 Il Celebi. Il proprietario dice che il Celebi dei lotti di Argento deve tenere la Baccamiracolo. Il lotto dell'epoca Game Boy ha un solo Celebi, il dono generico della libreria senza strumento (`lotto-gb-epoca-cartucce`, `0161-Celebi.pk2`); la lista giapponese della seconda generazione di Bulbapedia (revisione 4231463, dall'API) ha tre Celebi, Space World 2000, Shogakukan e World Hobby Fair, senza strumento indicato, e nessuna fonte su disco nomina la Baccamiracolo per un Celebi. Non si cambia finché il proprietario non indica dove l'ha letto.
 
 `chiudi` fermato. La passata di allineamento del template delle 16:19 ha consegnato 40 file che aspettano `chiudi-allineamento`; nessuno coincide con i file di questi giri. Il proprietario lancia prima `chiudi-allineamento.ps1 -Solo retrogame-mod-pok-dev -Applica` dal template, che committa e spinge solo quei 40, poi `chiudi`.
+
+## ADR-151: il Celebi della GS Ball tiene la Baccamiracolo nel 2% dei casi, ma solo nella Console Virtuale, e in HOME non arriva; Verde Foglia si sostituisce; i messaggi alle comunità in inglese
+
+Data: 2026-11-27. Stato: accettata, sulle risposte del proprietario dello stesso giorno.
+
+La fonte. Il proprietario ha indicato il video «13 Obscure Pokemon Facts You DONT Know» di BlueBoyPhin (YouTube `GEAKkJa5_bo`, 2026-11-26), letto dai sottotitoli automatici inglesi con `yt-dlp` (`_notes/fonti/consegne/2026-11-27-video-celebi/`): nell'evento della GS Ball di Cristallo il Celebi selvatico del Bosco di Lecciaia tiene la Baccamiracolo con probabilità 1 su 50. Il sorgente lo conferma: `data/pokemon/base_stats/celebi.asm` di pokecrystal ha `NO_ITEM, MIRACLEBERRY`, `maps/IlexForest.asm` avvia una lotta selvatica normale (`loadwildmon CELEBI, 30`), e `engine/battle/core.asm` dà nelle lotte selvatiche il 75% senza strumento, il 23% lo strumento 1 e il 2% lo strumento 2.
+
+Che cosa ne segue, misurato sulla libreria. PKHeX ammette quel Celebi solo come incontro della Console Virtuale del 3DS (`Encounters2.CelebiVC`, offerto solo con `AllowGBVirtualConsole3DS`), non sulle cartucce dell'epoca: sulle cartucce europee e americane l'evento non è mai stato attivato. Il Celebi del lotto delle cartucce (`lotto-gb-epoca-cartucce/0161-Celebi.pk2`) è un altro, il dono «PCNYa» di livello 5, conforme con l'epoca delle cartucce, che come dono non tira lo strumento selvatico. Il Poké Transporter non porta lo strumento tenuto: `PK2.ConvertToPK7` non lo copia. Quindi la Baccamiracolo esiste solo su un Celebi preso giocando l'evento nella Cristallo della Console Virtuale e tenuto lì; nei lotti e in HOME non si può mettere. DA DIRE dal proprietario: se ha Cristallo per 3DS e vuole farlo in gioco, con il ripristino fino al 2%.
+
+Verde Foglia. Il proprietario sceglie di sostituire i 7 contestati; il Celebi resta quello proposto, «10 ANIV», salvo sua indicazione diversa. Si scrive lunedì 2026-11-30 con il disco J: collegato, insieme al giro 18, a Smeraldo e al Rubino.
+
+Le comunità. Le spiegazioni e i messaggi per le comunità esterne si scrivono in inglese: il foglio corretto dell'Azienda Lotta ha ora una prima scheda «Corrections» in inglese con il perché di ogni cella, e il messaggio la cita. Al prossimo giro l'agente ricorda al proprietario di mandarli.
+
+## ADR-152: il Celebi del lotto per le cartucce Game Boy Color tiene la Baccamiracolo
+
+Data: 2026-11-27. Stato: accettata, su richiesta del proprietario dello stesso giorno, che intendeva il Celebi dei lotti pronti per le cartucce e non quello della GS Ball. Corregge ADR-151, che diceva che la bacca nei lotti delle cartucce non si poteva mettere.
+
+Il fatto. Sulle cartucce la Baccamiracolo si ottiene dal Dono Segreto di Oro, Argento e Cristallo (`data/items/mystery_gift_items.asm` di pokecrystal), e il giocatore può darla da tenere a qualunque Pokémon. ADR-151 aveva cercato la bacca solo come strumento selvatico del Celebi della GS Ball, e aveva escluso il resto senza misurarlo.
+
+Decisione. Il Celebi «PCNYa» 65 di livello 5 di `_notes/lotti/lotto-gb-epoca-cartucce/0161-Celebi.pk2`, il lotto dei doni da iniettare nelle cartucce di Rosso e Argento (ADR-117), tiene la Baccamiracolo, strumento 109 di seconda generazione. Cambia il solo byte dello strumento, all'offset 4 del file a lista di 73 byte; PKHeX lo giudica conforme nell'epoca delle cartucce. SHA-256 da `5a3c99a4…` a `1b866cef…`, rapporto del lotto aggiornato, originale in `sostituiti-20261127/`. Il Celebi «PCNYa» 1000 del lotto di settembre `lotto-gb`, che ha schede e giudizi generati da `tools/genera-evento-gb.py`, non si tocca: le cartucce ricevono il lotto di ADR-117.
+
+Conseguenze. Prima di scrivere un file di esemplare se ne verifica il formato su disco: un primo tentativo aveva sovrascritto il file con i soli 48 byte della struttura, ed è stato ripristinato dalla copia fatta un momento prima.
