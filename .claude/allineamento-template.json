@@ -1,7 +1,7 @@
 {
-    "template_commit":  "2ba5943c0fcb1d4cce94285e209e160974eb6767",
-    "template_albero_claude":  "cfd3b59bd65c2952dc16c417d22917fbf48778bf",
-    "data_commit_template":  "2026-11-27",
-    "allineato_il":  "2026-11-27",
+    "template_commit":  "f4436446f0d8469375abac0906ee060499ad5df1",
+    "template_albero_claude":  "cfd8eb76df9629640a5286f4a2105287ec00ed3e",
+    "data_commit_template":  "2026-12-01",
+    "allineato_il":  "2026-12-01",
     "strumento":  "allinea-tutti.ps1"
 }
