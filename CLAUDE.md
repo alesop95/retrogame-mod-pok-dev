@@ -70,7 +70,7 @@ Fuori da `.claude/`, alla radice e nelle cartelle dei sottoprogetti, stanno la c
 ```
 <slug>/<slug>.md                              pagina di ciascun sottoprogetto, nota di cartella; l'unico README e' alla radice
 MAPPA-DOCUMENTI.md                            che cosa e' ciascun file Markdown, chi lo scrive, se va aperto
-cervello/INIZIO.md                            ingresso del vault Obsidian: oggetti, concetti, giri, ADR e strumenti collegati (ADR-153)
+brain/INIZIO.md                               ingresso del vault: note locali dell'agente, non versionate (ADR-153, ADR-154)
 README.md                                    ingresso pubblico ai risultati tecnici, ai track e alle fonti
 SOURCES.md                                    registro delle fonti, con il sottoprogetto servito da ciascuna
 docs/index.md                                 indice del percorso di studio tecnico, leggibile come vault Obsidian
@@ -105,7 +105,7 @@ Gli handoff dei track 3DS, Smeraldo e scambio GBA-Switch sono in `archivio/hando
 
 ## Come si aggiunge un sottoprogetto
 
-Si crea la cartella con un nome in ASCII puro e la sua pagina `<cartella>/<cartella>.md`, collegata da `cervello/INIZIO.md`, si istanzia una scheda da `.claude/templates/context/sub-subproject.md` con il `covers-paths` sulla nuova cartella, e si aggiunge una riga in tre posti: la tabella di verifica e il blocco del punto di ripresa in `memory/index.md`, e la tabella dei track in `current-work.md`.
+Si crea la cartella con un nome in ASCII puro e la sua pagina `<cartella>/<cartella>.md`, collegata da `brain/INIZIO.md`, si istanzia una scheda da `.claude/templates/context/sub-subproject.md` con il `covers-paths` sulla nuova cartella, e si aggiunge una riga in tre posti: la tabella di verifica e il blocco del punto di ripresa in `memory/index.md`, e la tabella dei track in `current-work.md`.
 
 C'è un quarto passo che non va dimenticato, e va detto perché dimenticarlo non produce alcun errore visibile: il `covers-paths` delle schede trasversali che parlano del nuovo track va esteso alla sua cartella. Una scheda che descrive un'area senza dichiararla fra i percorsi coperti è un punto cieco permanente, perché `sync-context` non segnalerà mai un drift su un'area che nessuno dichiara di coprire, e la scheda resta indefinitamente verde mentre invecchia. È esattamente ciò che era accaduto a `dev-testing.md`, che ha dichiarato per un giorno l'assenza di test automatici mentre 63 prove passavano.
 

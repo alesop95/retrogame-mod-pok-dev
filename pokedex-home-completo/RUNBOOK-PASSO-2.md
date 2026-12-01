@@ -518,7 +518,34 @@ Come stanno nei box. Box 1 e box 2 posti 1-10: le 20 coppie con entrambe le met�
 
 Gli scambi, dopo il punto 17, sono del proprietario e si fanno in HOME, nella scheda «Trades»: ogni coppia si scambia per prima, una metà dopo l'altra, così che ogni scambio conti anche per il suo canale; poi i Pokémon dei contatori fino a 50 nel GTS, 50 nella Scatola Magica e 50 negli scambi in stanza. Se dopo la prima coppia l'icona della sfida resta grigia, fermati e dimmelo: vuol dire che la sfida chiede altro, e il resto delle coppie si ripensa prima di dare via altri Pokémon.
 
-Stato al 2026-11-30: punti 1-14 fatti. Il proprietario ha chiamato le due riserve `20261130-prima18` e `20261130-rilett18`, con la data del giorno; `rilett18` ha lo SHA-256 `f8acd026…` della copia e il giudizio dà 93 conformi negli stessi posti (`_notes/lavoro/giudizi-copie/rilettura-passo2-giro18.json`), `prima18` (`dc17a7b7…`) ha i box vuoti; entrambe sono nelle due riserve, e `J:/backup-sd-3ds/sd-20261130.sha256` ha 68 righe verificate su E: e su J:. Da fare: punti 15-18.
+Stato al 2026-11-30: punti 1-14 fatti. Il proprietario ha chiamato le due riserve `20261130-prima18` e `20261130-rilett18`, con la data del giorno; `rilett18` ha lo SHA-256 `f8acd026…` della copia e il giudizio dà 93 conformi negli stessi posti (`_notes/lavoro/giudizi-copie/rilettura-passo2-giro18.json`), `prima18` (`dc17a7b7…`) ha i box vuoti; entrambe sono nelle due riserve, e `J:/backup-sd-3ds/sd-20261130.sha256` ha 68 righe verificate su E: e su J:. Punti 15-17 fatti lo stesso giorno: HOME a 8647. Punto 18 fatto: giudizio `dopo-20261130-giro18.json` di 20 copie, le 19 di prima identiche; GIRO18 «in HOME» in `tools/stampa-collezione.py` con i soli box 4 posti 2 e 3 nella collezione (`COLLEZIONE_DEL_GIRO18`), catalogo da 7525 a 7527 esemplari, pedigree `GIRO18.md` con i 91 «da scambiare»; l'elenco degli scambi è `_notes/stampa/scambi-giro18.md`. Da fare: gli scambi, provando prima una coppia.
+
+## Giro 19
+
+Scritto il 2026-12-01 per decisione del proprietario dello stesso giorno. Porta due Pokémon della collezione, che restano in HOME: Rattata e Raticate di Alola cromatici, nati da uova in Ultrasole. Dopo la chiusura di Bank il Rattata di Alola cromatico si avrà ancora, ma solo da GO o dallo scambio con un personaggio di Let's Go, cioè mai catturato né nato in un gioco della serie principale: la misura che lo dice è la sezione «I cromatici che si perdono con Bank» di `CONTROLLO-PRIMA-DI-BANK.md`, e sono gli unici due della classe che mancavano. Elenco `_notes/lotti/lotto-giro19/elenco-giro19.json`, prodotto da `pkhex-produci-elenco` nel lotto `_notes/lotti/lotto-giro19/`, 2 su 2 conformi. La copia è `_notes/salvataggi/prove/per-home/ultraluna-giro-19/main`, sulla copia del giro 18 svuotata, con `--svuota --regione-dal-salvataggio --data-poke-transfer`: 2 Pokémon, 445440 byte, SHA-256 `b7dd4a6be941551d383a0569ac89e76701e640e8f010e7e6a98bf008731a1f29`, riletti senza differenze e giudicati 2 conformi, entrambi cromatici (`_notes/lavoro/giudizi-copie/giro19-20261201.json`).
+
+Come stanno nei box: box 1 posto 1 Rattata di Alola cromatico livello 1, box 1 posto 2 Raticate di Alola cromatico livello 20. Tutto il resto è vuoto.
+
+1. Proprietario: spegni il 3DS del tutto.
+2. Proprietario: SD nel PC, lettera `I:`, e dimmelo.
+3. Agente: copia di `/3ds/Checkpoint/saves/` nelle due riserve, con lo SHA-256 di ogni file.
+4. Agente: cartella `20261201-giro19` di Pokémon Ultra Moon con la copia di nome `main`, riletta dalla SD.
+5. Proprietario: espelli la SD e rimettila nel 3DS.
+6. Proprietario: avvia Checkpoint.
+7. Proprietario: scegli Pokémon Ultra Moon, Backup, nome `20261201-prima19`. È la partita com'è adesso. Non si rifà e non si cancella.
+8. Proprietario: seleziona `20261201-giro19`, Restore, conferma.
+9. Proprietario: avvia Ultraluna senza salvare e controlla: box 1 posto 1 Rattata di Alola cromatico livello 1; box 1 posto 2 Raticate di Alola cromatico livello 20; nient'altro nei box.
+10. Proprietario: esci senza salvare.
+11. Proprietario: Checkpoint, Pokémon Ultra Moon, Backup, nome `20261201-rilett19`.
+12. Proprietario: spegni, SD nel PC, e dimmelo.
+13. Agente: SHA-256 di `20261201-rilett19/main` uguale a quello della copia.
+14. Agente: giudizio della rilettura, 2 conformi negli stessi posti; `prima19` giudicata; `prima19` e `rilett19` nelle due riserve.
+15. Proprietario: SD nel 3DS.
+16. Proprietario: il passaggio alla banca e a HOME. Se qualcuno resta nei box, lascialo lì e dimmi box e posto.
+17. Proprietario: foto del totale di HOME, che è quello di prima più 2.
+18. Agente: GIRO19 «in HOME» in `tools/stampa-collezione.py`, `CONTROLLO-PRIMA-DI-BANK.md` rigenerato, che deve dire tutte le misure complete.
+
+Se il giro 19 si fa prima della liberazione, il totale finale dell'elenco da liberare cresce di 2: da 7651 a 7653.
 
 ## Dopo il giro 4
 

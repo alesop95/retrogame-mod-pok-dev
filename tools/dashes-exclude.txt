@@ -13,4 +13,4 @@ docs/mappa-fonti/collezione/1- Dex completions - Pokemon Collection Trackers.md 
 pokedex-home-completo/pedigree/ # generato da tools/stampa-collezione.py --pedigree, riporta i titoli delle carte evento come la libreria li legge dai dati di gioco: normalizzarli renderebbe il titolo non confrontabile con la carta, e verrebbe disfatto alla rigenerazione
 archivio/ # copie identiche, byte per byte, di documenti tolti dall'uso il 2026-11-20: si conservano come erano per ricostruire la storia, e correggerle le renderebbe non più identiche all'originale
 .claude/memory/archivio/ # stessa ragione: registri della memoria copiati identici il 2026-11-20 prima della riduzione
-_vault/ # vista di Obsidian fatta di soli collegamenti alle cartelle vere, ignorata da git: i file che mostra si controllano al loro percorso vero
+_vaultretrogame-mod-pok-dev/ # vista di Obsidian fatta di soli collegamenti alle cartelle vere, ignorata da git: i file che mostra si controllano al loro percorso vero

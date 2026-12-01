@@ -12,7 +12,7 @@ import os
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
 # il giudizio di tutte le copie dopo l'ultimo giro passato a HOME: si aggiorna al punto 18 di ogni giro
-GIUDIZIO_CORRENTE = os.path.join(RADICE, "_notes", "lavoro", "giudizi-copie", "dopo-20261126-giro17.json")
+GIUDIZIO_CORRENTE = os.path.join(RADICE, "_notes", "lavoro", "giudizi-copie", "dopo-20261130-giro18.json")
 
 _s = importlib.util.spec_from_file_location("stampa_collezione", os.path.join(QUI, "stampa-collezione.py"))
 _sc = importlib.util.module_from_spec(_s)
@@ -23,7 +23,7 @@ GRUPPI_IN_HOME = frozenset(g for g, (_, testo) in _sc.STATO_GRUPPO.items() if te
 
 def in_home(gruppo, esemplare):
     """Vero se l'esemplare di quel gruppo è passato a HOME."""
-    return gruppo in GRUPPI_IN_HOME and _sc.resta_in_console(esemplare) is None
+    return gruppo in GRUPPI_IN_HOME and _sc.resta_in_console(esemplare) is None and not _sc.da_scambiare(gruppo, esemplare)
 
 
 def esemplari_in_home(copie):

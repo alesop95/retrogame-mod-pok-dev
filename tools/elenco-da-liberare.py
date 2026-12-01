@@ -70,6 +70,10 @@ GIRO16_ZAFFIRO = 67
 # Il giro 17, GIRO17 (ADR-142, ADR-143, ADR-144), è entrato in HOME il 2026-11-26, prima della liberazione: foto del
 # proprietario con 8557, cioè 7892 più 665.
 GIRO17_CHIUSURA = 665
+# Il giro 18, GIRO18 (ADR-146, ADR-147), è entrato in HOME il 2026-11-30, dopo i tre «ウッツ?» e prima delle altre voci:
+# foto del proprietario con 8647, cioè 8554 più 93. I 91 degli scambi lasciano HOME uno per uno con uno scambio, che porta
+# in cambio un altro Pokémon, quindi non spostano il totale.
+GIRO18_SCAMBI = 93
 # Da liberare anche fuori dalla ridatazione (ADR-144): i tre Pokémon dello staff del Daisuki Club passati il 2026-11-07
 # con l'allenatore «ウッツ?», perché la libreria scriveva «?» al posto del trattino largo della fonte. I sostituti, con
 # «ウッツー» e le date degli scambi GTS, sono nel giro 17. In HOME il vecchio sta sotto «Bank 19», il nuovo sotto «Bank 23».
@@ -134,8 +138,9 @@ def componi():
     dopo15 = dopo14 + GIRO15_VERDEFOGLIA
     dopo16 = dopo15 + GIRO16_ZAFFIRO
     dopo17 = dopo16 + GIRO17_CHIUSURA
-    finale = dopo17 - len(sostituzioni) - len(ALTRI_DA_LIBERARE)
-    inizio = dopo17 - (len(ALTRI_DA_LIBERARE) if ALTRI_LIBERATI else 0)  # il totale da cui parte la liberazione delle etichette
+    dopo_utz = dopo17 - (len(ALTRI_DA_LIBERARE) if ALTRI_LIBERATI else 0)
+    inizio = dopo_utz + GIRO18_SCAMBI  # il totale da cui parte la liberazione delle etichette
+    finale = dopo17 + GIRO18_SCAMBI - len(sostituzioni) - len(ALTRI_DA_LIBERARE)
     o = ["# Esemplari da liberare in HOME dopo i giri 12 e 13", "",
          "> Documento generato da `tools/elenco-da-liberare.py --stampa`, insieme al PDF accanto. Non si modifica a mano e non si tiene: si rigenera. Il legame fra esemplare vecchio e nuovo sta in `pokedex-home-completo/data/sostituzioni-ridata.json`.", "",
          "Ogni voce è un esemplare già in HOME con la data di incontro fuori dalla finestra dell'evento (ADR-126). Il suo sostituto è uguale in tutto, specie, sesso, livello, sfera, natura, abilità, mosse, allenatore, lingua e statistiche, salvo la data di incontro, e arriva in HOME con i giri 12 (RIDATA2, Ultraluna) e 13 (RIDATA1, Rubino Omega). Si libera solo dopo che entrambi i giri sono passati: se un sostituto non arrivasse, il vecchio sarebbe ancora lì.", "",
@@ -149,9 +154,10 @@ def componi():
          "| Dopo il giro 15 (VERDEFOGLIA1, %d esemplari, entrato prima della liberazione) | %d |" % (GIRO15_VERDEFOGLIA, dopo15),
          "| Dopo il giro 16 (ZAFFIRO1, %d esemplari, entrato prima della liberazione) | %d |" % (GIRO16_ZAFFIRO, dopo16),
          "| Dopo il giro 17 (GIRO17, %d esemplari, entrato prima della liberazione) | %d |" % (GIRO17_CHIUSURA, dopo17),
-         ] + (["| Dopo i %d «ウッツ?», liberati il %s | %d |" % (len(ALTRI_DA_LIBERARE), ALTRI_LIBERATI, inizio)] if ALTRI_LIBERATI else []) + [
+         ] + (["| Dopo i %d «ウッツ?», liberati il %s | %d |" % (len(ALTRI_DA_LIBERARE), ALTRI_LIBERATI, dopo_utz)] if ALTRI_LIBERATI else []) + [
+         "| Dopo il giro 18 (GIRO18, %d esemplari, entrato il 2026-11-30 prima della liberazione) | %d |" % (GIRO18_SCAMBI, inizio),
          "| Dopo la liberazione di tutte le %d voci | %d |" % (len(sostituzioni) + len(ALTRI_DA_LIBERARE), finale), "",
-         "Il totale cresce di %d rispetto a prima dei giri: sono i due Jirachi cromatici, che non sostituiscono nessuno, i %d di Diamante, i %d di Verde Foglia, i %d di Zaffiro e i %d del giro 17, meno i %d di «ウッツ?»." % (finale - HOME_OGGI, GIRO14_DIAMANTE, GIRO15_VERDEFOGLIA, GIRO16_ZAFFIRO, GIRO17_CHIUSURA, len(ALTRI_DA_LIBERARE)), "",
+         "Il totale cresce di %d rispetto a prima dei giri: sono i due Jirachi cromatici, che non sostituiscono nessuno, i %d di Diamante, i %d di Verde Foglia, i %d di Zaffiro, i %d del giro 17 e i %d del giro 18, meno i %d di «ウッツ?». Gli scambi del giro 18 non lo cambiano, perché ogni scambio porta un Pokémon in cambio." % (finale - HOME_OGGI, GIRO14_DIAMANTE, GIRO15_VERDEFOGLIA, GIRO16_ZAFFIRO, GIRO17_CHIUSURA, GIRO18_SCAMBI, len(ALTRI_DA_LIBERARE)), "",
          "## Riepilogo per etichetta, nell'ordine di liberazione", "",
          "| Etichetta | Voci | Totale prima | Totale dopo |", "|---|---|---|---|"]
     totale = inizio
@@ -176,7 +182,7 @@ def componi():
                 s["data_vecchia"], s["box_nuovo"], s["data_nuova"], s["gruppo_nuovo"], s["box_nuovo"], s["posto_nuovo"],
                 s["gruppo_vecchio"], s["box_vecchio"], s["posto_vecchio"]))
     o += ["", "## Da liberare per l'allenatore «ウッツ?» (ADR-144)", "",
-          ("Voci: %d. Liberate il %s, prima delle etichette: HOME da %d a %d." % (len(ALTRI_DA_LIBERARE), ALTRI_LIBERATI, dopo17, inizio)
+          ("Voci: %d. Liberate il %s, prima delle etichette: HOME da %d a %d." % (len(ALTRI_DA_LIBERARE), ALTRI_LIBERATI, dopo17, dopo_utz)
            if ALTRI_LIBERATI else "Voci: %d. HOME prima: %d; dopo: %d." % (len(ALTRI_DA_LIBERARE), totale, totale - len(ALTRI_DA_LIBERARE))), ""]
     for a in ALTRI_DA_LIBERARE:
         numero += 1
@@ -248,7 +254,7 @@ def pdf(c):
 \pagestyle{plain}
 \newcommand{\V}[1]{\par\hangindent=4mm\hangafter=1\noindent$\square$\,#1\par}
 \begin{document}
-{\DStitoli\bfseries\fontsize{15}{18}\selectfont\color{DSrosso} Da liberare in HOME}\hfill{\DSdati\small %(n)d esemplari \textbullet\ HOME con Diamante, Verde Foglia, Zaffiro e il giro 17, prima di liberare: \textbf{%(d13)d} \textbullet\ a liberazione finita: \textbf{%(fin)d}}\par\smallskip
+{\DStitoli\bfseries\fontsize{15}{18}\selectfont\color{DSrosso} Da liberare in HOME}\hfill{\DSdati\small %(n)d esemplari \textbullet\ HOME con tutti i giri fino al 18, prima di liberare: \textbf{%(d13)d} \textbullet\ a liberazione finita: \textbf{%(fin)d}}\par\smallskip
 {\footnotesize\textbf{Come si libera in sicurezza.} 1) In HOME scegli l'etichetta \textbf{Bank N} del riquadro e cerca la specie. 2) Apri la scheda: allenatore, ID e livello devono essere quelli della riga, e la data di incontro (\emph{fateful encounter on\dots}) deve essere la \textbf{data da liberare}. 3) Solo allora libera. Dopo la freccia ci sono l'etichetta e la data del sostituto, identico salvo la data: una scheda con quella data è il sostituto e non si tocca. Dove è scritto \textbf{stessa data}, vecchio e sostituto differiscono solo per il gioco d'origine e decide l'etichetta: si libera quello sotto la Bank del riquadro. Le date sono scritte come le mostra HOME, mese/giorno/anno. Un \textbf{\texttimes 2} significa due esemplari identici nella stessa etichetta: si liberano entrambi. $\bigstar$ = cromatico.}\par\smallskip
 \hrule\smallskip
 \begin{multicols}{2}\footnotesize

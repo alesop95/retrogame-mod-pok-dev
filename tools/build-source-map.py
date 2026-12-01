@@ -801,6 +801,34 @@ FONTI = [
      "È entrata nel registro per rimediare a un errore e non per previsione: le fonti di questo fronte sono tutte in inglese e i nomi degli edifici erano stati tradotti invece che verificati, con quattro su sette usciti in una forma che nel gioco italiano non esiste. La cartuccia di questo progetto è italiana e il giocatore legge quei nomi sullo schermo, quindi una fonte in italiano sui nomi non è un di più ma un requisito; ed è la stessa che il progetto usava già per i nomi degli strumenti nella correzione dell'inventario.",
      [("[[14-caso-smeraldo]]", "i nomi italiani dei sette edifici, e l'errore di traduzione che li aveva sostituiti")],
      [("corregge", "bulbapedia-parco-lotta")]),
+
+    ("pokemaps-prima-di-bank", "PokeMaps, la lista di controllo prima della chiusura di Bank", "https://pokemaps.net/guides/before-pokemon-bank-shuts-down", 4, "2026-12-01", ["PKD"],
+     "Guida pubblicata il 2026-09-01 che elenca, gioco per gioco, ciò che un collezionista dovrebbe portare in HOME prima della chiusura: i cromatici senza blocco dei giochi del 3DS e della Console Virtuale, gli eventi delle periferiche (My Pokémon Ranch, disco bonus di Colosseum, Pokémon Ranger), le forme distribuite una volta sola come il Vivillon a motivo Poké Ball, i fiocchi che solo i giochi vecchi conferiscono e il marchio Game Boy. Letta il 2026-12-01 con una richiesta locale, è la fonte più ricca del controllo finale, con diciannove voci estratte.",
+     "Il controllo finale l'ha trasformata in predicati eseguiti sulla collezione: sedici voci sono coperte da una misura del progetto, due sono procedure e una è falsa, cioè il Pikachu con il berretto di Partner cromatico in Ultrasole e Ultraluna, che la libreria PKHeX smentisce perché l'unico Pikachu fisso di quei giochi è quello di Ohana, senza berretto. Una guida di quarto livello conferma così di essere un indice di dove guardare e non un elenco da credere.",
+     [("[[CONTROLLO-PRIMA-DI-BANK]]", "la sezione «Le liste della comunità, voce per voce»"),
+      ("[[29-assi-della-collezione]]", "il controllo finale come seconda applicazione del metodo del predicato")],
+     [("conferma", "bank-exclusives"), ("documenta", "bank-fine-servizio")]),
+
+    ("lugia-note-spinoff", "Ichino Lugia, la lista dei titoli collaterali prima della chiusura di Bank", "https://note.com/lugia_jp/n/na0372f8af239", 4, "2026-12-01", ["PKD", "EVT"],
+     "Articolo giapponese su note.com del 2026-09-05, aggiornato il 2026-09-08, letto il 2026-12-01 nella traduzione inglese della piattaforma. Elenca gli esemplari che vengono soltanto dai titoli collaterali e dalle versioni dimostrative, con allenatore e identificativo: Celebi di Agate, Pikachu di Colosseum e Ho-Oh del Monte Lotta dal disco bonus, i venti esemplari di Hayley di My Pokémon Ranch, il Pikachu di Poketopia di Battle Revolution, lo Steelix della demo di Rubino Omega e Zaffiro Alpha e il Greninja di Ash della demo di Sole e Luna, con i fiocchi Nazionale e del Ricordo che portano.",
+     "Delle tredici voci estratte dodici sono coperte da una misura del progetto e una è una procedura: è la lista che controlla l'asse degli eventi sulle periferiche e sulle demo, che nessun catalogo di distribuzioni elenca, e la collezione in HOME ha già ciascuno degli esemplari che nomina.",
+     [("[[CONTROLLO-PRIMA-DI-BANK]]", "la sezione «Le liste della comunità, voce per voce»"),
+      ("[[29-assi-della-collezione]]", "il controllo finale come seconda applicazione del metodo del predicato")],
+     [("conferma", "bank-exclusives")]),
+
+    ("reddit-lista-prima-di-bank", "Reddit, la lista per generazione di ciò che va raccolto prima della chiusura di Bank", "https://www.reddit.com/r/pokemon/comments/1wztgst/", 5, "2026-12-01", ["PKD", "EVT"],
+     "Discussione di r/pokemon con una lista personale divisa per generazione, dalla seconda alla settima: Celebi cromatico di Cristallo, i ventotto Unown cromatici, le sei forme di Rotom, i Victini giapponesi con le mosse d'evento, le venti forme di Vivillon, i fiocchi della stella scintillante. Letta il 2026-12-01 dall'archivio Arctic Shift, post e albero dei commenti, e non dalla fonte viva.",
+     "Sei voci estratte: cinque coperte da una misura e una fuori dagli assi adottati, cioè i cromatici di ogni specie presi nel gioco della propria regione, obiettivo che il progetto non ha mai fatto suo. È il caso in cui una lista di quinto livello non aggiunge una mancanza ma rende visibile il confine dichiarato della collezione.",
+     [("[[CONTROLLO-PRIMA-DI-BANK]]", "la sezione «Le liste della comunità, voce per voce»"),
+      ("[[29-assi-della-collezione]]", "gli obiettivi da collezionista che il progetto non ha adottato")],
+     [("conferma", "bank-exclusives")]),
+
+    ("methodical-cromatici", "Methodical, i cromatici che la chiusura di Bank rende impossibili", "https://www.youtube.com/watch?v=q1txaHAI8ng", 4, "2026-11-30", ["PKD"],
+     "Video del 2026-11-15 indicato dal proprietario senza collegamento e riconosciuto per titolo e data, quindi l'identificazione è la migliore corrispondenza e non una certezza. I sottotitoli automatici inglesi sono stati letti per intero il 2026-11-30 con `yt-dlp`. Elenca i cromatici che dopo la chiusura non si potranno più ottenere: Celebi della Console Virtuale, Tipo Zero e Silvally, Poipole e Naganadel, Mew, Darkrai, Rattata di Alola.",
+     "Ha spinto il progetto a misurare i cromatici su tutto lo spazio degli incontri invece che sulla sola lista del video: la misura con la libreria PKHeX trova ventotto cromatici ottenibili soltanto dai giochi del 3DS, tutti già nella collezione, e fa emergere Rattata e Raticate di Alola cromatici con origine in Ultrasole e Ultraluna, che il proprietario ha deciso di portare nel giro 19 (ADR-155).",
+     [("[[CONTROLLO-PRIMA-DI-BANK]]", "la sezione «I cromatici che si perdono con Bank»"),
+      ("[[29-assi-della-collezione]]", "la misura dei cromatici su tutto lo spazio")],
+     [("conferma", "bank-exclusives")]),
 ]
 # ---------------------------------------------------------------------------------------
 # I riferimenti teorici canonici dei concetti impiegati nell'analisi quantitativa.

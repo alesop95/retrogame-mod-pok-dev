@@ -166,7 +166,8 @@ STATO_GRUPPO = {"HOME1": ("DSstatoinhome", "in HOME"), "HOME2": ("DSstatoinhome"
                 "DIAMANTE1": ("DSstatoinhome", "in HOME"),  # il giro 14 dal 2026-11-17, HOME a 7466 prima di liberare (ADR-130)
                 "VERDEFOGLIA1": ("DSstatoinhome", "in HOME"),  # il giro 15 dal 2026-11-24, HOME a 7825 prima di liberare (ADR-140)
                 "ZAFFIRO1": ("DSstatoinhome", "in HOME"),  # il giro 16 dal 2026-11-25, HOME a 7892 prima di liberare (ADR-141)
-                "GIRO17": ("DSstatoinhome", "in HOME")}  # il giro 17 dal 2026-11-26, HOME a 8557 prima di liberare (ADR-142, ADR-143, ADR-144)
+                "GIRO17": ("DSstatoinhome", "in HOME"),  # il giro 17 dal 2026-11-26, HOME a 8557 prima di liberare (ADR-142, ADR-143, ADR-144)
+                "GIRO18": ("DSstatoinhome", "in HOME")}  # il giro 18 dal 2026-11-30, HOME a 8647 (8554 + 93); i 91 degli scambi non sono della collezione, vedi da_scambiare (ADR-146, ADR-147)
 
 
 # Gli esemplari che il gioco non lascia uscire dalla console anche se la libreria li giudica conformi nel loro gioco: il
@@ -207,11 +208,26 @@ SOSTITUITI = {x["impronta_vecchia"]: x for x in _sost}
 SOSTITUTI = {x["impronta_nuova"]: x for x in _sost}
 
 
-def stato_esemplare(e):
-    """Lo stato proprio dell'esemplare, se diverso da quello del gruppo: fermo in console, oppure sostituito."""
+# Gli esemplari che passano da HOME ma non sono della collezione (ADR-146): del giro 18 solo Electivire livello 15 e
+# Magmortar livello 14 di HeartGold (ADR-147), box 4 posti 2 e 3, restano; gli altri 91 sono copie fatte per le sfide
+# della scheda «Trades» dell'app di HOME e lasciano HOME con gli scambi, quindi non entrano nel catalogo della
+# collezione, nei conteggi e nelle sfide, e non sono da liberare.
+COLLEZIONE_DEL_GIRO18 = {(4, 2), (4, 3)}
+
+
+def da_scambiare(gruppo, e):
+    return gruppo == "GIRO18" and (e["box"], e["posto"]) not in COLLEZIONE_DEL_GIRO18
+
+
+def stato_esemplare(e, gruppo=None):
+    """Lo stato proprio dell'esemplare, se diverso da quello del gruppo: fermo in console, da scambiare, oppure sostituito."""
     fermo = resta_in_console(e)
     if fermo:
         return fermo
+    if da_scambiare(gruppo, e):
+        return ("DSstatoincopia", "da scambiare",
+                "Da scambiare: copia fatta solo per le sfide della scheda «Trades» dell'app di HOME (ADR-146), non è un "
+                "Pokémon della collezione e lascia HOME con lo scambio.")
     x = SOSTITUITI.get(e.get("impronta"))
     if x:
         return ("DSstatoincopia", "da liberare in HOME",
@@ -406,7 +422,7 @@ def scheda_tex(e, gruppo, per_codice, per_file, img, storie=None):
         righe_storia.append(r"{\DSdati\tiny\color{DSseppia} Fonti: %s}\par" % "; ".join(r"\url{%s}" % u for u in collegamenti))
     gen = "DSgen" + "ABCDEFG"[max(1, min(7, e["generazione"])) - 1]
     colore, stato = STATO_GRUPPO.get(gruppo, ("DSstatoincopia", "in copia"))
-    fermo = stato_esemplare(e)
+    fermo = stato_esemplare(e, gruppo)
     if fermo:
         colore, stato = fermo[0], fermo[1]
         righe_storia.insert(0, r"{\scriptsize\itshape %s}\par" % tex(fermo[2]))
@@ -458,6 +474,8 @@ def pedigree(dati, cartella_immagini, pdf, solo=None):
                                                             sum(e["conforme"] for e in esemplari)) +
               ("".join(" Restano fuori da HOME, perché il gioco non li lascia uscire: %d." % n
                        for n in [sum(1 for e in esemplari if resta_in_console(e))] if n)) +
+              ("".join(" Da scambiare con le sfide dell'app di HOME, non della collezione (ADR-146): %d." % n
+                       for n in [sum(1 for e in esemplari if da_scambiare(gruppo, e))] if n)) +
               ("".join(" Da liberare in HOME dopo i giri delle copie RIDATA, perché hanno un sostituto con la data "
                        "dentro la finestra dell'evento (ADR-126): %d." % n
                        for n in [sum(1 for e in esemplari if e.get("impronta") in SOSTITUITI)] if n)), "",
@@ -495,7 +513,7 @@ def pedigree(dati, cartella_immagini, pdf, solo=None):
             md.append("| " + " | ".join(str(x).replace("|", "/") for x in [
                 e["box"], e["posto"], "%d %s" % (e["numero"], e["specie"]), e["forma"], e["sesso"],
                 "sì" if e["cromatico"] else "", evento_di(e, per_codice, per_file),
-                " ".join(x for x in [(stato_esemplare(e) or ("", "", ""))[2], storia_di(e, storie)[0]] if x),
+                " ".join(x for x in [(stato_esemplare(e, gruppo) or ("", "", ""))[2], storia_di(e, storie)[0]] if x),
                 " ".join(storia_di(e, storie)[1])] + valori +
                 ["conforme" if e["conforme"] else "NON conforme", e["impronta"]]) + " |")
         corpo.append(r"\end{document}")
@@ -634,7 +652,8 @@ def esemplari_in_home(dati):
     for gruppo in STATO_GRUPPO:
         if gruppo in per_gruppo and STATO_GRUPPO[gruppo][1] == "in HOME":
             yield gruppo, [e for e in per_gruppo[gruppo]
-                           if not resta_in_console(e) and e.get("impronta") not in SOSTITUITI]
+                           if not resta_in_console(e) and not da_scambiare(gruppo, e)
+                           and e.get("impronta") not in SOSTITUITI]
 
 
 def check_racconti(dati):

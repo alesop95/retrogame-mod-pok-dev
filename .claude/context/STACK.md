@@ -69,7 +69,7 @@ Aggiornato il 2026-09-29, e supera i due numeri di questa sezione. La cartella `
 
 Aggiornato il 2026-10-07, contando i file di primo livello di `tools/` con estensione `.py` e `.ps1` e i file `.csproj` nelle sue sottocartelle: 89 programmi Python, uno script PowerShell, `chiudi-sessione.ps1`, e 18 progetti C#, tutti `pkhex-*`. Il conto dei cinque progetti C# scritto il 2026-09-29 era già superato prima di questo giorno; gli ultimi due nati sono `pkhex-identificativi` e `pkhex-correggi-sid`, per ADR-099. La scheda nel suo insieme non è stata riverificata con `sync-context` in questo giro.
 
-Aggiornato il 2026-11-30, con lo stesso perimetro del 2026-10-07 (`ls tools/*.py`, `ls tools/*.ps1` e i file `.csproj` nelle sottocartelle di `tools/`): 116 programmi Python, 3 script PowerShell e 33 progetti C#. Il conteggio dei Python comprende `tools/cervello.py` (ADR-153), non ancora tracciato. I numeri di sopra (52, 75, 89, 18) sono storico e non vanno citati.
+Aggiornato il 2026-11-30, con lo stesso perimetro del 2026-10-07 (`ls tools/*.py`, `ls tools/*.ps1` e i file `.csproj` nelle sottocartelle di `tools/`): 116 programmi Python, 3 script PowerShell e 33 progetti C#. Il conteggio dei Python comprende `tools/brain.py` (ADR-153), non ancora tracciato. I numeri di sopra (52, 75, 89, 18) sono storico e non vanno citati.
 
 ## Gli strumenti di lettura delle fonti, e da dove passano
 

@@ -1,0 +1,1504 @@
+{
+ "nota": "Controllo finale del 2026-12-01 prima del giro 19, richiesto dal proprietario: ogni voce delle liste pubbliche su ciò che si perde con la chiusura di Pokémon Bank, raccolte da un agente il 2026-12-01 (copie in _notes/fonti/raccolte/controllo-finale-2026-12-01/), confrontata dall'agente principale con le misure di CONTROLLO-PRIMA-DI-BANK.md e con riscontri sugli esemplari in HOME. Le citazioni sono in inglese come nelle fonti.",
+ "letto_il": "2026-12-01",
+ "fonti": [
+  {
+   "titolo": "Before Pokemon Bank Closes: DS, 3DS & GBA Checklist (PokeMaps)",
+   "url": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "tipo": "guida web",
+   "data_pubblicazione": "2026-09-01",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "[Pokemon Bank] Checklist Before Shutdown: Spin-off Titles etc. (note.com, Ichino Lugia)",
+   "url": "https://note.com/lugia_jp/n/na0372f8af239",
+   "tipo": "blog giapponese (traduzione automatica della piattaforma)",
+   "data_pubblicazione": "2026-09-05 (agg. 2026-09-08)",
+   "letta": true,
+   "come": "curl con UA browser sulla versione ?hl=en tradotta dalla piattaforma"
+  },
+  {
+   "titolo": "Pokemon Bank Closes on February 26, 2027: How to Rescue Your Oldest Pokemon (Pokeled)",
+   "url": "https://pokeled.com/en/blogs/pokemon/pokemon-bank-closing-transfer-to-home",
+   "tipo": "blog di negozio",
+   "data_pubblicazione": "2026-08-18 (agg. 2026-11-14)",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "Pokemon Bank Shuts Down: The End of GBA and DS Transfers (Bill's Archive)",
+   "url": "https://billsarchive.com/articles/pokemon-bank-shutdown.html",
+   "tipo": "articolo web",
+   "data_pubblicazione": "2026-08-15",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito (letta quasi tutta, manca la coda)"
+  },
+  {
+   "titolo": "Pokemon Bank closes in February 2027: how to transfer to Pokemon HOME (TheDashDouble)",
+   "url": "https://thedashdouble.com/pokemon-bank-closes-february-2027-transfer-guide/",
+   "tipo": "articolo web",
+   "data_pubblicazione": "2026-08-14",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "Pokemon Bank Shutdown Date and Transfer Checklist (Pixel Twelve)",
+   "url": "https://pixeltwelve.com/articles/pokemon-bank-shutdown-february-26-2027-transfer-guide",
+   "tipo": "articolo web",
+   "data_pubblicazione": "2026-10 (dopo HOME 4.1.0 del 2026-10-06)",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "PSA: Pokemon Bank is Closing Soon (And Why It Matters) (The Candid Gamer)",
+   "url": "https://www.thecandidgamer.com/2026/09/16/psa-pokemon-bank-closing-soon-why-it-matters/",
+   "tipo": "blog",
+   "data_pubblicazione": "2026-09-16",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito; letti solo i primi ~7000 caratteri su 37000 (introduzione e perimetro, non le procedure per generazione)"
+  },
+  {
+   "titolo": "Pokemon Bank is shutting down in 2027 (GosuGamers)",
+   "url": "https://www.gosugamers.net/entertainment/news/78968-pokemon-bank-is-shutting-down-in-2027-trainers-will-need-to-move-old-pokemon-to-home",
+   "tipo": "notizia",
+   "data_pubblicazione": "2026-08",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "Pokemon Bank is shutting down, announcement released (Nintendo Everything)",
+   "url": "https://nintendoeverything.com/pokemon-bank-is-shutting-down-announcement-released/",
+   "tipo": "notizia con testo dell annuncio ufficiale",
+   "data_pubblicazione": "2026-08-13",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "Pokemon Bank Shutdown Date Confirmed (Vice)",
+   "url": "https://www.vice.com/en/article/pokemon-bank-shutdown-date-classic-game-transfers-ending/",
+   "tipo": "notizia",
+   "data_pubblicazione": "2026-08",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "Pokemon Bank End of Service (Nintendo Support)",
+   "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/61543/~/pok%C3%A9mon-bank-service-update",
+   "tipo": "avviso ufficiale",
+   "data_pubblicazione": "2026-08-13",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "Pokemon Bank (Bulbapedia)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Bank",
+   "tipo": "enciclopedia",
+   "data_pubblicazione": "copia Wayback 2026-11-13",
+   "letta": true,
+   "come": "Bulbapedia diretta 403 anti-bot su pagina e API; letta la copia Wayback Machine 20261113213143 (suffisso id_, gzip); lette introduzione, Passes, Rewards, Event distributions"
+  },
+  {
+   "titolo": "Pokemon Bank Is Not Too Big To Fail, And That's Terrible (Nintendo World Report)",
+   "url": "https://www.nintendoworldreport.com/editorial/76866/pokemon-bank-is-not-too-big-to-fail-and-thats-terrible",
+   "tipo": "editoriale",
+   "data_pubblicazione": "2026-08-18",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "Large-Scale Pokemon Eviction Looms With Pokemon Bank Server Shutdown (Hackaday)",
+   "url": "https://hackaday.com/2026/08/14/large-scale-pokemon-eviction-looms-with-pokemon-bank-server-shutdown/",
+   "tipo": "notizia",
+   "data_pubblicazione": "2026-08-14",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "Pokemon Announces It's Ending Support For Bank Storage App (Kotaku)",
+   "url": "https://kotaku.com/pokemon-3ds-bank-transporter-app-shutdown-online-services-2000724131",
+   "tipo": "notizia",
+   "data_pubblicazione": "2026-08-13",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "PokeMondays: Things I Need To Do Before Game Freak Pulls The Plug on Pokemon Bank (FBTB, 2023)",
+   "url": "https://www.fbtb.net/video-games/nintendo-3ds/2023/08/07/pokemondays-things-i-need-to-do-before-game-freak-pulls-the-plug-on-pokemon-bank/",
+   "tipo": "blog, checklist personale vecchia di 3 anni",
+   "data_pubblicazione": "2023-08-07",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito"
+  },
+  {
+   "titolo": "Catching Many Shiny Pokemon Before Bank Shuts Down (EternalRadiant)",
+   "url": "https://www.youtube.com/watch?v=Wq19dx0tC44",
+   "tipo": "video YouTube",
+   "data_pubblicazione": "2026-09-26",
+   "letta": true,
+   "come": "yt-dlp sottotitoli automatici en convertiti in srt (unico video su 7 che non ha dato 429); trascrizione non rivista, nomi di specie storpiati dal riconoscimento"
+  },
+  {
+   "titolo": "Pokemon Bank shutdown: Every Shiny, form and Ribbon affected (TigerJek)",
+   "url": "https://tigerjek.com/pokemon-bank-shutdown-every-shiny-form-and-ribbon-affected/",
+   "tipo": "ripubblicazione dell articolo Dexerto, versione del 2026-08-14",
+   "data_pubblicazione": "2026-08-14",
+   "letta": false,
+   "come": "scaricata; letto solo l inizio, riconosciuta come copia della versione precedente di Dexerto 3398610 (gia nel progetto); non estratta"
+  },
+  {
+   "titolo": "Pokemon Bank shutdown: Every Shiny, form and Ribbon affected (Dexerto)",
+   "url": "https://www.dexerto.com/pokemon/pokemon-bank-shutdown-shiny-forms-ribbons-3398610/",
+   "tipo": "articolo",
+   "data_pubblicazione": "2026-11-04 (stato delle compatibilita)",
+   "letta": true,
+   "come": "curl con user agent da browser, HTML ripulito; gia nel progetto, riletto per intero ma non riestratto: nessuna voce in questo file"
+  },
+  {
+   "titolo": "All of the Pokemon that you should collect before the Pokemon Bank shutdown (lista personale di ShadowRider_777)",
+   "url": "https://www.reddit.com/r/pokemon/comments/1wztgst/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-07",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Obscure things to do before bank closes?",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1xjtnei/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-30",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Anyone else have specific goals before Bank shutdown?",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1x6lfc2/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-15",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "What are your 3DS goals before bank shuts down?",
+   "url": "https://www.reddit.com/r/pokemon/comments/1wpc272/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-09-24",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Gen VI and Gen VII: The Post-Bank Ark",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1x5rw3w/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-14",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Pokemon Bank Shutdown (discussione sugli obiettivi)",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1xiotwm/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-29",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "PSA: Bank shutdown cannot be bypassed, not even with a modded Switch",
+   "url": "https://www.reddit.com/r/pokemon/comments/1vzt788/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-08-27",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "One thing I have not seen people talking about in regard to the bank shutdown (sfide HOME)",
+   "url": "https://www.reddit.com/r/pokemon/comments/1vppjtr/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-08-16",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "The 2027 Bank shutdown is killing the Ribbon Master challenge forever",
+   "url": "https://www.reddit.com/r/pokemon/comments/1vontvv/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-08-15",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Switch Unobtainable Pokemons?",
+   "url": "https://www.reddit.com/r/pokemon/comments/1vo8sep/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-08-14",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "What pokemon are unavailable in switch?",
+   "url": "https://www.reddit.com/r/pokemon/comments/1vpnyzn/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-08-16",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "What pokemon/forms are unobtainable in the switch pokemon games?",
+   "url": "https://www.reddit.com/r/pokemon/comments/1vpcjy2/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-08-15",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Moves removed from transfer",
+   "url": "https://www.reddit.com/r/pokemon/comments/1xosqkw/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-11-05",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "FRLG have no transfer moves",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1wzukf7/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-07",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "What moves and abilities will be impossible to obtain after Bank shuts down?",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1x104kl/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-08",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Pokemon Bank Closing: What You Should Get Done Before February 26, 2027 (post cancellato dall autore, generato con AI secondo i commentatori)",
+   "url": "https://www.reddit.com/r/pokemon/comments/1vp79s1/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-08-15",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Update on the bank 100% for pokemon home save file",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1xjqpuv/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-30",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "The pokemon bank exclusive challenges save file is here!",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1y8p8al/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-11-29",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Why cant these pokemon be moved into bank? (Totem USUM)",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1y8im3l/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-11-29",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "2,133 Japanese Pokemon events (archivio in 3 salvataggi Ultra Moon)",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1xpczbf/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-11-06",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Made a list of gen 5-7 interesting met locations",
+   "url": "https://www.reddit.com/r/pokemon/comments/1wxb8yh/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-04",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Unique Pokemon or Pokemon in Balls?",
+   "url": "https://www.reddit.com/r/pokemon/comments/1w8458p/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-09-05",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Which Bank Ball combinations will be unavailable (legitimately) after the shutdown",
+   "url": "https://www.reddit.com/r/BankBallExchange/comments/1vsgu6l/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-08-19",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Are there any Pokemon DS/3DS games worth playing through one last time for rare/unobtainable Pokemon?",
+   "url": "https://www.reddit.com/r/pokemon/comments/1wkrrv9/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-09-19",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Sad that I will probably be one of the last people to claim the Manaphy Egg on original hardware",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1y515lj/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-11-25",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "With the shutdown date of Pokemon Bank looming, how will veterans handle the separation between 3DS / Switch eras?",
+   "url": "https://www.reddit.com/r/pokemon/comments/1xfqblt/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-26",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Living Dex Before Pokemon Bank Shutdown. Part 03",
+   "url": "https://www.reddit.com/r/pokemon/comments/1xny0o6/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-11-04",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Well, it seems all my pokemons from the DS era will be stuck in the ultra games",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1xb0o3c/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-20",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Does GBA mons count for the FRLG HOME dex?",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1x03n74/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-07",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Bank Museum Boxes project",
+   "url": "https://www.reddit.com/r/pokemon/comments/1wh5m0x/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-09-15",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Hidden challenge question",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1x2lgag/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-10",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "LF: Help with Pokemon Home Challenges before Pokemon Bank shuts down",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1ws0tf9/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-09-28",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Origin Living Dex and DS games pokemon",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1x4prtz/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-13",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Pokemon bank shutdown and how it should be handled",
+   "url": "https://www.reddit.com/r/pokemon/comments/1vqcbtq/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-08-17",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Do you have a completed HGSS Safari? I need your help regarding Pokemon HOME",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1y8gxk2/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-11-29",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Jigglypuff with Gen II-Exclusive Moves (+Pound)",
+   "url": "https://www.reddit.com/r/PokemonHome/comments/1xcw8o5/",
+   "tipo": "thread reddit",
+   "data_pubblicazione": "2026-10-23",
+   "letta": true,
+   "come": "Arctic Shift API (post + albero commenti): copia da archivio, non dalla fonte viva"
+  },
+  {
+   "titolo": "Elenco di ~275 post r/pokemon, r/PokemonHome, r/ShinyPokemon, r/BankBallExchange da ricerche Arctic Shift (agosto-dicembre 2026)",
+   "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=PokemonHome&query=before%20bank&after=2026-08-01",
+   "tipo": "risultati di ricerca reddit",
+   "data_pubblicazione": "2026-08/12",
+   "letta": false,
+   "come": "solo titoli e primi caratteri dei post nei JSON di ricerca, senza commenti; i post non elencati come fonti qui non sono stati letti"
+  },
+  {
+   "titolo": "YouTube wSBPWz0Qs3A \"Rare Shinies AREN'T Lost Once Pokemon Bank Closes\"",
+   "url": "https://www.youtube.com/watch?v=wSBPWz0Qs3A",
+   "tipo": "video YouTube",
+   "data_pubblicazione": "2026-09/11",
+   "letta": false,
+   "come": "trovata con WebSearch; sottotitoli automatici rifiutati da YouTube con HTTP 429 (tre giri a distanza di minuti); non letta"
+  },
+  {
+   "titolo": "YouTube xhCnvNyNmQ8 (gia nel progetto, non riletto)",
+   "url": "https://www.youtube.com/watch?v=xhCnvNyNmQ8",
+   "tipo": "video YouTube",
+   "data_pubblicazione": "2026-09/11",
+   "letta": false,
+   "come": "trovata con WebSearch; sottotitoli automatici rifiutati da YouTube con HTTP 429 (tre giri a distanza di minuti); non letta"
+  },
+  {
+   "titolo": "YouTube H6aOwJxE44s \"Pokemon Bank Is Shutting Down?! (Explained)\"",
+   "url": "https://www.youtube.com/watch?v=H6aOwJxE44s",
+   "tipo": "video YouTube",
+   "data_pubblicazione": "2026-09/11",
+   "letta": false,
+   "come": "trovata con WebSearch; sottotitoli automatici rifiutati da YouTube con HTTP 429 (tre giri a distanza di minuti); non letta"
+  },
+  {
+   "titolo": "YouTube MuccGiKN_Ms \"Hunt These Shiny Pokemon Before Bank Shuts Down!\"",
+   "url": "https://www.youtube.com/watch?v=MuccGiKN_Ms",
+   "tipo": "video YouTube",
+   "data_pubblicazione": "2026-09/11",
+   "letta": false,
+   "come": "trovata con WebSearch; sottotitoli automatici rifiutati da YouTube con HTTP 429 (tre giri a distanza di minuti); non letta"
+  },
+  {
+   "titolo": "YouTube AsRAP2-5PFs \"Do These Shiny Hunts BEFORE Pokemon Bank Shuts Down!\"",
+   "url": "https://www.youtube.com/watch?v=AsRAP2-5PFs",
+   "tipo": "video YouTube",
+   "data_pubblicazione": "2026-09/11",
+   "letta": false,
+   "come": "trovata con WebSearch; sottotitoli automatici rifiutati da YouTube con HTTP 429 (tre giri a distanza di minuti); non letta"
+  },
+  {
+   "titolo": "YouTube I7Cc-pJ8X8E \"Pokemon Might Actually be Doing it!!\"",
+   "url": "https://www.youtube.com/watch?v=I7Cc-pJ8X8E",
+   "tipo": "video YouTube",
+   "data_pubblicazione": "2026-09/11",
+   "letta": false,
+   "come": "trovata con WebSearch; sottotitoli automatici rifiutati da YouTube con HTTP 429 (tre giri a distanza di minuti); non letta"
+  },
+  {
+   "titolo": "Bulbagarden: Celeste tries to outrun Pokemon Bank closure (blog)",
+   "url": "https://bulbagarden.net/threads/celeste-tries-to-outrun-pokemon-bank-closure-the-blog.307875/",
+   "tipo": "forum",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "403 Cloudflare con UA browser; Wayback non tentata"
+  },
+  {
+   "titolo": "The Click: Pokemon Bank Shutdown",
+   "url": "https://www.theclick.gg/pokemon-bank-shutdown/",
+   "tipo": "articolo",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "403 Cloudflare"
+  },
+  {
+   "titolo": "PokeCommunity: Pokemon Bank to end service",
+   "url": "https://www.pokecommunity.com/threads/pok%C3%A9mon-bank-to-end-service-26th-february-2027.543421/",
+   "tipo": "forum",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "403 Cloudflare; secondo la ricerca contiene una lista delle sfide HOME per gioco"
+  },
+  {
+   "titolo": "Smogon Public Announcements: Pokemon Bank EOS",
+   "url": "https://www.smogon.com/forums/threads/public-announcements-latest-pokemon-bank-eos-announced-for-feb-26-2027-08-13-26.3679115/",
+   "tipo": "forum",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "verifica del browser JavaScript, corpo non ottenuto"
+  },
+  {
+   "titolo": "Siliconera Pokemon Bank",
+   "url": "https://www.siliconera.com/?p=1121030",
+   "tipo": "notizia",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "403 Cloudflare"
+  },
+  {
+   "titolo": "Allthings.how Pokemon Bank shuts down",
+   "url": "https://allthings.how/pokemon-bank-shuts-down-transfer-your-pokemon-first/",
+   "tipo": "guida",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "403 Cloudflare"
+  },
+  {
+   "titolo": "Lib.ink The Pokemon Bank shutdown is real",
+   "url": "https://lib.ink/post/2621-the-pokemon-bank-shutdown-is-real-how-to-move-your-collection-to-pokemon-home-before-2027",
+   "tipo": "guida",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "404"
+  },
+  {
+   "titolo": "Automaton-media (JP)",
+   "url": "https://automaton-media.com/articles/newsjp/20260813-460079/",
+   "tipo": "notizia JP",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "connessione non riuscita"
+  },
+  {
+   "titolo": "Bulbapedia Pokemon Bank (API)",
+   "url": "https://bulbapedia.bulbagarden.net/w/api.php?action=parse&page=Pok%C3%A9mon_Bank&format=json",
+   "tipo": "enciclopedia",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "403 sia con parse sia con query; sostituita dalla copia Wayback (vedi fonte Bulbapedia)"
+  },
+  {
+   "titolo": "Serebii Pokemon Bank",
+   "url": "https://www.serebii.net/pokemonbank/",
+   "tipo": "sito",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "404; pagina generale HOME di Serebii scaricata, senza contenuto utile"
+  },
+  {
+   "titolo": "Gematsu, VGC, LevelUp, Vida Extra, Famitsu, Giga.de, ComicBook, Nintendo Life, Toy-People (notizie dell annuncio)",
+   "url": "https://gematsu.com/2026/08/pokemon-bank-to-end-service-on-february-26-2027-pokemon-home-to-add-pokemon-firered-and-leafgreen-version-support-in-october",
+   "tipo": "notizie",
+   "data_pubblicazione": "2026-08/11",
+   "letta": false,
+   "come": "scaricate (copie in raccolte/) ma non lette per l estrazione: riportano l annuncio gia coperto da Nintendo e NE; i riassunti di ricerca citano solo data e Poke Miles"
+  }
+ ],
+ "voci": [
+  {
+   "n": 0,
+   "categoria": "altro",
+   "testo": "Bank and Transporter can only be re-downloaded by an account that had them before the 3DS eShop closed in March 2023. If they are not on your system, nothing below has a way into HOME.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 1,
+   "categoria": "specie-forma",
+   "testo": "Spinda caught in Brilliant Diamond and Shining Pearl cannot enter HOME at all - its billions of spot patterns broke the transfer - so every Spinda in a modern game came through Bank.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "caselle di specie e forma: Spinda presente (36), Vivillon in tutte le 20 forme, Unown 28, Rotom 6, Victini, Celebi e gli altri mitici in HOME; le forme di taglia totem di Ultrasole e Ultraluna non entrano in Bank"
+  },
+  {
+   "n": 2,
+   "categoria": "cromatico",
+   "testo": "Catch Celebi in Virtual Console Crystal and shiny hunt it: Generation 2 has no shiny lock, so soft-resetting at 1 in 8,192 is the only legitimate way to own a shiny Celebi with your own name on it.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "cromatici misurati su tutto lo spazio (pkhex-cromatici-solo-3ds): i solo 3DS sono tutti in HOME; Rattata e Raticate di Alola nel giro 19 (ADR-155); gli altri si hanno cromatici anche dopo la chiusura; i leggendari cromatici con l'origine di Alola sono un asse non adottato"
+  },
+  {
+   "n": 3,
+   "categoria": "evento",
+   "testo": "Victini waits at level 15 in the basement of Liberty Garden... the one Victini outside Pokemon GO that can carry your own trainer name (Liberty Pass needed, via community Mystery Gift server). Must be Black/White, not the sequels.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 4,
+   "categoria": "cromatico",
+   "testo": "Omega Ruby and Alpha Sapphire's Delta Episode ends with Deoxys at level 80 as a normal catch - not shiny-locked, so it can be soft-reset. The most reliable Deoxys with your own OT outside GO.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "cromatici misurati su tutto lo spazio (pkhex-cromatici-solo-3ds): i solo 3DS sono tutti in HOME; Rattata e Raticate di Alola nel giro 19 (ADR-155); gli altri si hanno cromatici anche dopo la chiusura; i leggendari cromatici con l'origine di Alola sono un asse non adottato"
+  },
+  {
+   "n": 5,
+   "categoria": "cromatico",
+   "testo": "Two gifts with full 1-in-4,096 shiny odds and no Shiny Charm boost: Poipole at level 40 from the Ultra Recon Squad after Ultra Necrozma, and Type: Null from Gladion after you become Champion. Both lines have never been shiny anywhere else with you as OT.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "cromatici misurati su tutto lo spazio (pkhex-cromatici-solo-3ds): i solo 3DS sono tutti in HOME; Rattata e Raticate di Alola nel giro 19 (ADR-155); gli altri si hanno cromatici anche dopo la chiusura; i leggendari cromatici con l'origine di Alola sono un asse non adottato"
+  },
+  {
+   "n": 6,
+   "categoria": "evento",
+   "testo": "Oak's Letter opens the Seabreak Path to Shaymin, the Member Card opens Newmoon Island to Darkrai. Both items were Wi-Fi gifts, so today they come from a community Mystery Gift server or, in Diamond and Pearl, from the void glitch. Neither is shiny-locked, and the Switch remakes never offered Darkrai outside its 2022 event.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 7,
+   "categoria": "sfera",
+   "testo": "Hayley's Cherish Ball Mew and Phione from My Pokemon Ranch: the WiiWare ranch is the only source of a Mew and a Phione in Cherish Balls; the ranch only reads Diamond and Pearl outside Japan.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 8,
+   "categoria": "cromatico",
+   "testo": "Of all the Ash-hat Pikachu, only the Partner Cap Pikachu handed out through Ultra Sun and Ultra Moon's QR giveaway rolls full shiny odds; it shows no special colouring, only the shiny sparkle.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "smentita dalla libreria",
+   "motivo": "il Pikachu con il berretto di Partner non esce cromatico in Ultrasole e Ultraluna: l'unico Pikachu fisso è quello di Ohana senza berretto (Encounters7USUM.cs riga 39), il berretto esiste solo come dono evento con il cromatico bloccato"
+  },
+  {
+   "n": 9,
+   "categoria": "abilita",
+   "testo": "Battle Bond Greninja from the Sun/Moon demo: the only Ash-Greninja that ever existed. The demo cannot be downloaded any more, so this is only for systems that still have it installed.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "mosse e abilità: tutte le mosse fino alla settima generazione che sul 3DS si imparano e su Switch no sono in HOME; Hold Back su 60 esemplari e Hold Hands su 59; Forest's Curse e Zing Zap mancano in HOME ma si imparano su Switch (sonda della libreria del 2026-12-01), quindi restano alla fase Switch (ADR-108)"
+  },
+  {
+   "n": 10,
+   "categoria": "evento",
+   "testo": "A Manaphy Egg from Pokemon Ranger: the Ranger Net mission 'Recover the Precious Egg!' unlocks with a code and beams a Manaphy Egg to any Gen 4 game; it hatches with you as OT. One Egg per Ranger save.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 11,
+   "categoria": "sfera",
+   "testo": "Jirachi from the Colosseum Bonus Disc: the North American disc gifts a level 5 Jirachi to Ruby or Sapphire over the GameCube-GBA cable; the European Pokemon Channel does the same after a week of play. No later game ever handed Jirachi out in a plain Poke Ball.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 12,
+   "categoria": "evento",
+   "testo": "N's Pokemon, Dream Radar and other Gen 5 one-offs: N's Pokemon (his OT and ID, perfect IVs, found after Memory Link with a Black or White save), the Hidden Ability Therian Tornadus, Thundurus and Landorus from the Dream Radar app, and the Dream World Pokemon.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 13,
+   "categoria": "altro",
+   "testo": "Bring the GBA era up through Pal Park: original DS or DS Lite needed, six per day; fifty Pokemon is nine Pal Park sessions before the rest of the chain even begins.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 14,
+   "categoria": "marchio-origine",
+   "testo": "Send your Virtual Console Pokemon through Transporter: Pokemon arrive with the GB mark, and the old stat values decide whether they come out shiny - a Gen 1 or 2 shiny hunt done now is a HOME shiny later.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "marchio Game Boy (ADR-120), Dunsparce con la costante multipla di 100; il tracciamento di HOME conferma che dopo la chiusura nessun Pokémon con origine fino a Ultrasole e Ultraluna entra da altre vie"
+  },
+  {
+   "n": 15,
+   "categoria": "fiocco",
+   "testo": "Finish the ribbons only the old games award: Contest ribbons from Hoenn and Sinnoh, the Battle Frontier symbols, the Sinnoh and Kalos Champion ribbons, the Footprint and Effort ribbons - a Pokemon that leaves its generation can never go back for them. Every ribbon from Generation 3 to 7 has to be on the Pokemon before it steps into HOME.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "fiocchi che si perdono con Bank, misura completa"
+  },
+  {
+   "n": 16,
+   "categoria": "specie-forma",
+   "testo": "Vivillon - Poke Ball pattern: one-time 2014 distribution for X, Y, Omega Ruby and Alpha Sapphire. Never repeated; the pattern cannot be bred.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "caselle di specie e forma: Spinda presente (36), Vivillon in tutte le 20 forme, Unown 28, Rotom 6, Victini, Celebi e gli altri mitici in HOME; le forme di taglia totem di Ultrasole e Ultraluna non entrano in Bank"
+  },
+  {
+   "n": 17,
+   "categoria": "evento",
+   "testo": "Shiny Genesect: 2013 Japanese and Korean movie events for Black, White, Black 2 and White 2. Never distributed elsewhere; Pokemon GO offers a shiny with the GO stamp.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 18,
+   "categoria": "evento",
+   "testo": "Mew - Faraway Island: Japan-only Old Sea Map event for Emerald, 2005. Shiny Mew: Japan-only 20th-anniversary Mew for the Virtual Console Red, Green, Blue and Yellow; reproduced abroad only through save glitches.",
+   "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 19,
+   "categoria": "evento",
+   "testo": "Celebi (Agate) OT Agate ID 31121: Colosseum bonus disc; you can send one Celebi for every 48 Pokemon purified, one per save file, resettable by deleting data.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 20,
+   "categoria": "evento",
+   "testo": "Pikachu (Colosseum) OT Colosseum ID 31121: from the bonus disc once you reach the Silver rank title for Poke Coupons earned at Mt. Battle.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 21,
+   "categoria": "evento",
+   "testo": "Ho-Oh (Mt. Battle) OT Mt. Battle ID 10048: after purifying all 48 Pokemon, complete the 100-trainer challenge at Mt. Battle in Colosseum mode.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 22,
+   "categoria": "fiocco",
+   "testo": "Purified Pokemon (48 total) carry the National Ribbon, which is only obtained by purifying Shadow Pokemon in Colosseum and XD.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "fiocchi che si perdono con Bank, misura completa"
+  },
+  {
+   "n": 23,
+   "categoria": "fiocco",
+   "testo": "Dark Lugia (Purified) is the only Lugia that holds a National Ribbon; 83 Relive Pokemon carry a National Ribbon obtainable only by reliving Dark Pokemon from Colosseum and XD.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "fiocchi che si perdono con Bank, misura completa"
+  },
+  {
+   "n": 24,
+   "categoria": "sfera",
+   "testo": "Wii My Pokemon Ranch: Mew (Hayley) OT Hayley ID 01000 in a Cherish Ball (deposit 999 Pokemon, trade for an Egg); Phione (Hayley) same OT/ID and ball (deposit 250 Pokemon, trade for a Leafeon).",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 25,
+   "categoria": "evento",
+   "testo": "Other Hayley Pokemon (20 total): Pikachu, Eevee, Vulpix, Shellos (East), Shroomish, Pachirisu, Finneon, Croagunk, Wynaut, Wailmer, Aerodactyl, Lickitung, Buneary, Ponyta, Combee, Staravia, Tangela, Yanma, Snover - OT Hayley ID 01000, one a day by trade.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 26,
+   "categoria": "evento",
+   "testo": "Pokemon Battle Revolution: Pikachu (Poketopia) OT Poketopia ID 12146, sent via Mystery Gift from the shop after the Colosseum Mode ending, one per protagonist in D/P/Pt and HG/SS; it knows Surf, so it cannot go to Gen 5 unless it forgets the move.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 27,
+   "categoria": "abilita",
+   "testo": "Dream Radar: Tornadus/Thundurus/Landorus Therian and Lugia/Ho-Oh/Dialga/Palkia/Giratina with Hidden Ability in a Dream Ball; when transferred to HOME they have no origin mark, a Dream Ball and a Hidden Ability. Legendaries need the HGSS or DPPt cartridge inserted when launching the game.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "mosse e abilità: tutte le mosse fino alla settima generazione che sul 3DS si imparano e su Switch no sono in HOME; Hold Back su 60 esemplari e Hold Hands su 59; Forest's Curse e Zing Zap mancano in HOME ma si imparano su Switch (sonda della libreria del 2026-12-01), quindi restano alla fase Switch (ADR-108)"
+  },
+  {
+   "n": 28,
+   "categoria": "evento",
+   "testo": "ORAS Special Demo Version: Steelix (Omega), OT Omega, Origin Mark Kalos, Met Location Pokemon Link - the only Steelix with the OT Omega.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 29,
+   "categoria": "evento",
+   "testo": "Sun/Moon Special Demo Version: Greninja (Ash) OT Ash ID 131017 holds a Memorial Ribbon, Origin Mark Alola, Met Location Kalos - the only Greninja with the OT Ash.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 30,
+   "categoria": "fiocco",
+   "testo": "Ga-Ole QR Magearna (SM and USUM): OT yours, Cherish Ball, Wishing Ribbon, Origin Mark Alola, Met Location Lovely Place - the only one in a Cherish Ball with a Wishing Ribbon. Ga-Ole QR Ash's Pikachu (USUM): OT Ash ID 170715, I Choose You Cap, Wishing Ribbon.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 31,
+   "categoria": "altro",
+   "testo": "Pal Park from GBA to DPPt is limited to 6 Pokemon per day; no restrictions in HGSS. Careful of time-change penalties when changing consoles.",
+   "fonte": "https://note.com/lugia_jp/n/na0372f8af239",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 32,
+   "categoria": "altro",
+   "testo": "The Transport Box is not a normal Box: you cannot pull Pokemon out of it from Bank alone, you need a save file from a 3DS Pokemon game. As long as the Transport Box is not empty, Poke Transporter refuses the next run. Pokemon from the Virtual Console Gen 1/2 games are collected in Sun, Moon, Ultra Sun and Ultra Moon only. Without one of those games, the jam is permanent.",
+   "fonte": "https://pokeled.com/en/blogs/pokemon/pokemon-bank-closing-transfer-to-home",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 33,
+   "categoria": "sfera",
+   "testo": "A Pokemon coming from the Virtual Console arrives with a forced Hidden Ability, regenerated IVs, EVs wiped to zero and a plain Poke Ball whatever it was caught in; in exchange it gains a Game Boy origin mark.",
+   "fonte": "https://pokeled.com/en/blogs/pokemon/pokemon-bank-closing-transfer-to-home",
+   "esito": "coperta da una misura",
+   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange"
+  },
+  {
+   "n": 34,
+   "categoria": "sfera",
+   "testo": "Pokemon caught in a Pokemon GO Safari Ball change ball on arrival in HOME, where it becomes a Strange Ball.",
+   "fonte": "https://pokeled.com/en/blogs/pokemon/pokemon-bank-closing-transfer-to-home",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 35,
+   "categoria": "altro",
+   "testo": "The last hop runs from the console version of HOME on Switch or Switch 2; the mobile app on its own is not enough (Pokeled). The Moving Key from HOME expires after three minutes.",
+   "fonte": "https://pokeled.com/en/blogs/pokemon/pokemon-bank-closing-transfer-to-home",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 36,
+   "categoria": "pokedex-home",
+   "testo": "HOME update of October 2026: Celebi gift for completing the FireRed/LeafGreen Pokedex; Premium plan from 6,000 to 9,000 slots.",
+   "fonte": "https://pokeled.com/en/blogs/pokemon/pokemon-bank-closing-transfer-to-home",
+   "esito": "non dipende da Bank",
+   "motivo": "doni di HOME, sfida del Pokédex di Rosso Fuoco e Verde Foglia per Switch, ricompense dentro i giochi del 3DS (Amuleto cromatico, sfondi del Photo Club, dialoghi di Morimoto)"
+  },
+  {
+   "n": 37,
+   "categoria": "lingua",
+   "testo": "Pal Park unlocks only after the National Pokedex, moves six Pokemon at a time, and works only between games of the same language and region.",
+   "fonte": "https://billsarchive.com/articles/pokemon-bank-shutdown.html",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 38,
+   "categoria": "altro",
+   "testo": "After February 2027 a Ruby cartridge can still send Pokemon to Diamond, and Diamond to Black, because those steps involve no server; those Pokemon then sit in a Gen 5 save with nowhere to go.",
+   "fonte": "https://billsarchive.com/articles/pokemon-bank-shutdown.html",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 39,
+   "categoria": "altro",
+   "testo": "HOME Basic Plan holds 30 Pokemon and cannot do the Bank transfer at all; Premium storage rises from 6,000 to 9,000 in the October 2026 update.",
+   "fonte": "https://billsarchive.com/articles/pokemon-bank-shutdown.html",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 40,
+   "categoria": "altro",
+   "testo": "The official announcement says Bank and its HOME transfer function will end, but it does not say that Pokemon left in Bank will be deleted; claims that stored Pokemon will be gone forever are not established fact.",
+   "fonte": "https://thedashdouble.com/pokemon-bank-closes-february-2027-transfer-guide/",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 41,
+   "categoria": "altro",
+   "testo": "An expired Bank pass does not mean the stored Pokemon are gone: start Bank, update the 3DS, answer No when asked about a new pass, choose Use Pokemon Bank.",
+   "fonte": "https://pixeltwelve.com/articles/pokemon-bank-shutdown-february-26-2027-transfer-guide",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 42,
+   "categoria": "altro",
+   "testo": "Transfer without a 3DS (linked Nintendo Network ID) moves every Pokemon stored in Bank at once; you cannot choose individual Boxes.",
+   "fonte": "https://pixeltwelve.com/articles/pokemon-bank-shutdown-february-26-2027-transfer-guide",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 43,
+   "categoria": "altro",
+   "testo": "If HOME Premium expires after the transfer, the free Basic Box keeps only the 30 most recently deposited or traded Pokemon (Newest 30); others become unavailable until you re-enrol.",
+   "fonte": "https://pixeltwelve.com/articles/pokemon-bank-shutdown-february-26-2027-transfer-guide",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 44,
+   "categoria": "altro",
+   "testo": "Notes of the official notice: new downloads for Pokemon Bank have ended; you cannot transfer Pokemon from HOME to Bank; PokeMile Points received through Pokemon Bank cannot be transferred to Pokemon HOME.",
+   "fonte": "https://nintendoeverything.com/pokemon-bank-is-shutting-down-announcement-released/",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 45,
+   "categoria": "altro",
+   "testo": "Vice: after the shutdown the only way to access older Pokemon may be unofficial homebrew tools or PC emulator programs (opinione dell autore; la fonte da il 27 febbraio, probabile errore di fuso).",
+   "fonte": "https://www.vice.com/en/article/pokemon-bank-shutdown-date-classic-game-transfers-ending/",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 46,
+   "categoria": "altro",
+   "testo": "Even if third-party tools are used to simulate the transfer and inject the Pokemon into a game compatible with Pokemon HOME, HOME will usually block the Pokemon if it lacks a HOME tracker value and its original game would require it to have passed through HOME.",
+   "fonte": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Bank",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 47,
+   "categoria": "evento",
+   "testo": "Bank-exclusive distributions listed: Celebi via Pokemon Link (Dec 2013-Sep 2014, Hold Back, Classic Ribbon), Hidden Ability Johto starters Meganium/Typhlosion/Feraligatr (Feb-Nov 2015), Hidden Ability Regirock/Regice/Registeel, Mewnium Z, Hidden Ability Alola starters Decidueye/Incineroar/Primarina, Hidden Ability Oranguru/Passimian.",
+   "fonte": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Bank",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 48,
+   "categoria": "specie-forma",
+   "testo": "Only a few Pokemon are not permanently obtainable with Switches alone: Victini and Zarude have only been available in time-limited events; Celebi will require the HOME mobile app; Walking Wake and Iron Leaves appear only in specific raid events.",
+   "fonte": "https://www.nintendoworldreport.com/editorial/76866/pokemon-bank-is-not-too-big-to-fail-and-thats-terrible",
+   "esito": "coperta da una misura",
+   "motivo": "caselle di specie e forma: Spinda presente (36), Vivillon in tutte le 20 forme, Unown 28, Rotom 6, Victini, Celebi e gli altri mitici in HOME; le forme di taglia totem di Ultrasole e Ultraluna non entrano in Bank"
+  },
+  {
+   "n": 49,
+   "categoria": "cromatico",
+   "testo": "I could reset a wormhole in Ultra Sun all I want to get a shiny Articuno, but if it's stuck on the 3DS... (many legendaries are shiny-locked in recent appearances, so Ultra Wormhole shinies are a route that ends with Bank).",
+   "fonte": "https://www.nintendoworldreport.com/editorial/76866/pokemon-bank-is-not-too-big-to-fail-and-thats-terrible",
+   "esito": "coperta da una misura",
+   "motivo": "cromatici misurati su tutto lo spazio (pkhex-cromatici-solo-3ds): i solo 3DS sono tutti in HOME; Rattata e Raticate di Alola nel giro 19 (ADR-155); gli altri si hanno cromatici anche dopo la chiusura; i leggendari cromatici con l'origine di Alola sono un asse non adottato"
+  },
+  {
+   "n": 50,
+   "categoria": "altro",
+   "testo": "Hackaday cita un video di Kevdog Plays su cosa fare prima della chiusura (video non rintracciato).",
+   "fonte": "https://hackaday.com/2026/08/14/large-scale-pokemon-eviction-looms-with-pokemon-bank-server-shutdown/",
+   "esito": "fuori dagli assi adottati",
+   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione"
+  },
+  {
+   "n": 51,
+   "categoria": "cromatico",
+   "testo": "2023 checklist: complete the Gen VI National Dex with XY and ORAS; living shiny dex in Gen VII; all wormhole legendaries in shiny form (Deoxys excluded); shiny Shaymin and Darkrai in Platinum; living dex of Gen I down to HOME; Ranger Manaphy shiny (one egg per Ranger save).",
+   "fonte": "https://www.fbtb.net/video-games/nintendo-3ds/2023/08/07/pokemondays-things-i-need-to-do-before-game-freak-pulls-the-plug-on-pokemon-bank/",
+   "esito": "coperta da una misura",
+   "motivo": "cromatici misurati su tutto lo spazio (pkhex-cromatici-solo-3ds): i solo 3DS sono tutti in HOME; Rattata e Raticate di Alola nel giro 19 (ADR-155); gli altri si hanno cromatici anche dopo la chiusura; i leggendari cromatici con l'origine di Alola sono un asse non adottato"
+  },
+  {
+   "n": 52,
+   "categoria": "altro",
+   "testo": "Pokemon currently in these games cannot be transferred to Switch games after the cutoff: Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, Diamond, Pearl, Platinum, HeartGold, SoulSilver, Black, White, Black 2, White 2, X, Y, Alpha Sapphire, Omega Ruby, Sun, Moon, Ultra Sun, Ultra Moon.",
+   "fonte": "https://www.thecandidgamer.com/2026/09/16/psa-pokemon-bank-closing-soon-why-it-matters/",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 53,
+   "categoria": "altro",
+   "testo": "Bank's closure also means older event Pokemon, retro shinies, or even unique legacy ribbons and ribbon masters will be lost to history if not moved now.",
+   "fonte": "https://www.thecandidgamer.com/2026/09/16/psa-pokemon-bank-closing-soon-why-it-matters/",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 54,
+   "categoria": "cromatico",
+   "testo": "Shinies from 3DS games that are easier to get on 3DS: Morelull and Stufful (SOS call 9 percent), Pyukumuku (SOS), Spritzee/Spiro (SOS); plus the big hunts everyone does: Poipole, Type: Null and virtual console Celebi.",
+   "fonte": "https://www.youtube.com/watch?v=Wq19dx0tC44",
+   "esito": "coperta da una misura",
+   "motivo": "cromatici misurati su tutto lo spazio (pkhex-cromatici-solo-3ds): i solo 3DS sono tutti in HOME; Rattata e Raticate di Alola nel giro 19 (ADR-155); gli altri si hanno cromatici anche dopo la chiusura; i leggendari cromatici con l'origine di Alola sono un asse non adottato"
+  },
+  {
+   "n": 55,
+   "categoria": "cromatico",
+   "testo": "Gen 2 and 3 list: Shiny Celebi in Crystal; Japanese Shiny Mew (Emerald), shiny Ho-Oh in FireRed, shiny Lugia in LeafGreen, All Shiny Shadow Pokemon from Colosseum, All Shadow Pokemon from XD, Mt. Battle Ho-Oh, Shiny Jirachi from Colosseum Bonus Disk and Pokemon Channel, All 4 Forms of Deoxys.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wztgst/",
+   "esito": "coperta da una misura",
+   "motivo": "cromatici misurati su tutto lo spazio (pkhex-cromatici-solo-3ds): i solo 3DS sono tutti in HOME; Rattata e Raticate di Alola nel giro 19 (ADR-155); gli altri si hanno cromatici anche dopo la chiusura; i leggendari cromatici con l'origine di Alola sono un asse non adottato"
+  },
+  {
+   "n": 56,
+   "categoria": "mossa",
+   "testo": "Gen 4 list: All 28 forms of Shiny Unown (HG: A, B, C, D-M, !; SS: X, Y, Z, N-W, ?), All 6 Rotom forms, Movie ExtremeSpeed Shiny Raikou/Entei/Suicune, Nasty Plot Celebi, Pokemon Ranger 3 Deoxys with Meteor Mash or Detect, Heatran with Eruption, Battle Revolution Poketopia Pikachu/Electivire/Magmortar.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wztgst/",
+   "esito": "coperta da una misura",
+   "motivo": "mosse e abilità: tutte le mosse fino alla settima generazione che sul 3DS si imparano e su Switch no sono in HOME; Hold Back su 60 esemplari e Hold Hands su 59; Forest's Curse e Zing Zap mancano in HOME ma si imparano su Switch (sonda della libreria del 2026-12-01), quindi restano alla fase Switch (ADR-108)"
+  },
+  {
+   "n": 57,
+   "categoria": "evento",
+   "testo": "Gen 5 list: Japanese Victini with V-Create/Blue Flare/Bolt Strike/Glaciate (Christmas Eve, Christmas Day, New Year's Eve, New Year's Day), Movie Victini with V-Create/Fusion Flare/Fusion Bolt, Black Warlord Nobunaga's Japanese Shiny Rayquaza, White Valentine's Day V-Create Japanese Rayquaza, Lostlorn Forest Zoroark, Castelia Zorua, All 4 Season forms of Sawsbuck, All 18 Dream Radar Pokemon, Kyurem (x2).",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wztgst/",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 58,
+   "categoria": "evento",
+   "testo": "Gen 6/7 list: All 20 forms of Vivillon, 5 Pokemon with the Twinkling Star Ribbon, Event Shiny Metagross, Japanese Shiny Diancie, Galileo's Shiny Rayquaza (Alpha Sapphire), Pulverizing Pancake Snorlax, All 7 forms of Cap Pikachu, Japanese Shiny Necrozma (x4), Shiny Zygarde, shiny Solgaleo/Lunala (x2), shiny Tapus.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wztgst/",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 59,
+   "categoria": "marchio-origine",
+   "testo": "The list asks for All Shiny Pokemon from each region in its original game ('OG Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola' and 'Vintage Kanto/Johto').",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wztgst/",
+   "esito": "fuori dagli assi adottati",
+   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione"
+  },
+  {
+   "n": 60,
+   "categoria": "evento",
+   "testo": "A commenter: 'You forgot N's pokemon in gen 5.'",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wztgst/",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 61,
+   "categoria": "mossa",
+   "testo": "Alongside HOME's pokedex it has an ability dex and a move dex for every move in the games. There are moves that have never been in the Switch games, so the only way to get them is to deposit a mon from Bank that knows the move. I'm down to just needing a mon with Trump Card.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xjtnei/",
+   "esito": "coperta da una misura",
+   "motivo": "mosse e abilità: tutte le mosse fino alla settima generazione che sul 3DS si imparano e su Switch no sono in HOME; Hold Back su 60 esemplari e Hold Hands su 59; Forest's Curse e Zing Zap mancano in HOME ma si imparano su Switch (sonda della libreria del 2026-12-01), quindi restano alla fase Switch (ADR-108)"
+  },
+  {
+   "n": 62,
+   "categoria": "altro",
+   "testo": "Backgrounds for USUM's Photo Club are unobtainable since you have to trade forward Pokemon from older generations.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xjtnei/",
+   "esito": "non dipende da Bank",
+   "motivo": "doni di HOME, sfida del Pokédex di Rosso Fuoco e Verde Foglia per Switch, ricompense dentro i giochi del 3DS (Amuleto cromatico, sfondi del Photo Club, dialoghi di Morimoto)"
+  },
+  {
+   "n": 63,
+   "categoria": "evento",
+   "testo": "Extreme Speed Zigzagoon from Box RS; all of N's Pokemon in BW2; all Dream Radar Pokemon; SOS Salamence in Sun/Moon; Honey Tree Munchlax in DPPt; Ranger Manaphy; All Minior forms in SuMo; a full origin Dex from gens 1-7.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xjtnei/",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 64,
+   "categoria": "fiocco",
+   "testo": "The NPC trades in Pokemon XD Gale of Darkness and Colosseum; Earth ribbon and contest ribbons.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xjtnei/",
+   "esito": "coperta da una misura",
+   "motivo": "fiocchi che si perdono con Bank, misura completa"
+  },
+  {
+   "n": 65,
+   "categoria": "fiocco",
+   "testo": "A team with all the Champion Ribbons from Gen 3 and up; evolutions only found in later games for Pokemon without origin marks and for Kalos and Alola marked Pokemon (e.g. Galarian Weezing, Wyrdeer, Kingambit).",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x6lfc2/",
+   "esito": "coperta da una misura",
+   "motivo": "fiocchi che si perdono con Bank, misura completa"
+  },
+  {
+   "n": 66,
+   "categoria": "sesso",
+   "testo": "Bringing 5+ extra Eevee from FRLG and a few Hardy Serene Grace Dunsparce forward because 50 percent chance they will be 3-segment Dudunsparce; boxes labeled 'speculative' per generation (e.g. Castform).",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x6lfc2/",
+   "esito": "fuori dagli assi adottati",
+   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione"
+  },
+  {
+   "n": 67,
+   "categoria": "fiocco",
+   "testo": "Snorlax Ribbon Master from XD Gale of Darkness and Charizard from Fire Red; shiny Jirachi; shinies exclusive to USUM; shiny Ditto in Silver; Ageto Celebi disc to send Celebi up; all 4 eggs from Pokemon Box; a Trump Card mon for the moves dex.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x6lfc2/",
+   "esito": "coperta da una misura",
+   "motivo": "fiocchi che si perdono con Bank, misura completa"
+  },
+  {
+   "n": 68,
+   "categoria": "pokedex-home",
+   "testo": "Gen 4 and 6 don't require Bank or Transporter to complete the National Dex, so 5 and 7 are the only ones with a time limit (living dex).",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x6lfc2/",
+   "esito": "coperta da una misura",
+   "motivo": "caselle di specie e forma: Spinda presente (36), Vivillon in tutte le 20 forme, Unown 28, Rotom 6, Victini, Celebi e gli altri mitici in HOME; le forme di taglia totem di Ultrasole e Ultraluna non entrano in Bank"
+  },
+  {
+   "n": 69,
+   "categoria": "cromatico",
+   "testo": "Last 21 shiny legendary/UB hunts in USUM; shiny Celebi in Crystal; Odd Egg shiny Pichu; Type: Null x2 and Poipole x2; Latios and Latias shinies from ORAS Eon Ticket; Riolu, Darkrai and Manaphy from Pokemon Ranger Shadows of Almia; Johto GB mark shiny breeding challenge.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wpc272/",
+   "esito": "coperta da una misura",
+   "motivo": "cromatici misurati su tutto lo spazio (pkhex-cromatici-solo-3ds): i solo 3DS sono tutti in HOME; Rattata e Raticate di Alola nel giro 19 (ADR-155); gli altri si hanno cromatici anche dopo la chiusura; i leggendari cromatici con l'origine di Alola sono un asse non adottato"
+  },
+  {
+   "n": 70,
+   "categoria": "altro",
+   "testo": "Recovering Bank: if you had it before, the eShop may let you download it again: use the option about checking for problems and it starts the download (account only).",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wpc272/",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 71,
+   "categoria": "pokedex-home",
+   "testo": "Gen VI and Gen VII Pokedexes can no longer be completed legitimately after Bank: mythicals to bring in (Mew, Celebi, Jirachi, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta, Genesect, Diancie, Hoopa, Volcanion; plus Deoxys, Marshadow, Zeraora in Gen 7), non-spring Deerling, Pumpkaboo, first 6 cap Pikachu, Zen Mode Darmanitan, Own Tempo Rockruff.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x5rw3w/",
+   "esito": "coperta da una misura",
+   "motivo": "caselle di specie e forma: Spinda presente (36), Vivillon in tutte le 20 forme, Unown 28, Rotom 6, Victini, Celebi e gli altri mitici in HOME; le forme di taglia totem di Ultrasole e Ultraluna non entrano in Bank"
+  },
+  {
+   "n": 72,
+   "categoria": "pokedex-home",
+   "testo": "The Shiny Charm in Gen VI requires the National Dex, which will be extremely difficult after Bank; Gen VII has no national dex in game.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x5rw3w/",
+   "esito": "non dipende da Bank",
+   "motivo": "doni di HOME, sfida del Pokédex di Rosso Fuoco e Verde Foglia per Switch, ricompense dentro i giochi del 3DS (Amuleto cromatico, sfondi del Photo Club, dialoghi di Morimoto)"
+  },
+  {
+   "n": 73,
+   "categoria": "mossa",
+   "testo": "Some Sword and Shield content becomes permanently missable: Chansey with Wish and/or Seismic Toss, Blastoise with Counter and Mirror Coat, Gigantamax Meowth with Petal Dance, Purified Shadow Pokemon with Follow Me/Helping Hand/Heal Bell, many mons with Knock Off, Venusaur/Octillery/Mew with String Shot, Persian with Pay Day and Happy Hour; Lugia with Psycho Boost.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x5rw3w/",
+   "esito": "fuori dagli assi adottati",
+   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione"
+  },
+  {
+   "n": 74,
+   "categoria": "altro",
+   "testo": "Morimoto in the Game Freak office (Heahea City) has special dialogue for showing him Virtual Console transfers: Mankey, Exeggutor, Tauros, Diglett, Mew, Shuckle, Piloswine. Showing a Gen 2 VC mon in USUM gives a full set of Apricorn Poke Balls.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x5rw3w/",
+   "esito": "non dipende da Bank",
+   "motivo": "doni di HOME, sfida del Pokédex di Rosso Fuoco e Verde Foglia per Switch, ricompense dentro i giochi del 3DS (Amuleto cromatico, sfondi del Photo Club, dialoghi di Morimoto)"
+  },
+  {
+   "n": 75,
+   "categoria": "abilita",
+   "testo": "Hidden abilities are another thing with limited availability; a public spreadsheet simulates which Pokemon you must move between generations to have every Hidden Ability in Gen 6 and 7 (checkbox for Bank available).",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x5rw3w/",
+   "esito": "coperta da una misura",
+   "motivo": "abilità: le 11 che mancano in HOME sono 5 ottenibili su Switch (Imposter, Cheek Pouch, Stamina, Merciless, Queenly Majesty, sonda del 2026-12-01) e 6 solo di megaevoluzioni, forme archeo e Ultra Necrozma, che HOME non conserva"
+  },
+  {
+   "n": 76,
+   "categoria": "altro",
+   "testo": "Poke Transfer will overwrite the met date and location (Gen 4 to Gen 5).",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xiotwm/",
+   "esito": "da decidere dal proprietario",
+   "motivo": "le date: Poké Transfer riscrive la data dei Pokémon di quarta generazione; la ridatazione dei 1964 già in HOME (ADR-128) è rimandata alla fine e dopo la chiusura non si può più fare"
+  },
+  {
+   "n": 77,
+   "categoria": "pokedex-home",
+   "testo": "The Bank to HOME transfer includes shiny-locked Pokedex entries like Ash-Greninja and AZ's Floette - non-negotiable by nature.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xiotwm/",
+   "esito": "coperta da una misura",
+   "motivo": "Greninja di Ash è in HOME; il Floette Eterno non è mai stato distribuito"
+  },
+  {
+   "n": 78,
+   "categoria": "sfera",
+   "testo": "Shiny hunting Spinda in Safari Ball (caught in the HG Safari zone), Ribbon Master Battle Bond Greninja, Victini with own OT from Black.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xiotwm/",
+   "esito": "fuori dagli assi adottati",
+   "motivo": "Spinda in Safari Ball (2 in HOME) e Victini con l'allenatore del progetto (14) ci sono; il Greninja con il Fiocco Maestro è una combinazione di specie e fiocco che il progetto non ha adottato"
+  },
+  {
+   "n": 79,
+   "categoria": "marchio-origine",
+   "testo": "HOME's servers keep track of all Pokemon that have entered through Bank; since v3.1.0 Pokemon entering HOME with a USUM or earlier origin mark (or no origin mark) must match the Bank record, so with Bank's death no hacking can circumvent the transfer.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vzt788/",
+   "esito": "coperta da una misura",
+   "motivo": "marchio Game Boy (ADR-120), Dunsparce con la costante multipla di 100; il tracciamento di HOME conferma che dopo la chiusura nessun Pokémon con origine fino a Ultrasole e Ultraluna entra da altre vie"
+  },
+  {
+   "n": 80,
+   "categoria": "altro",
+   "testo": "The SwSh loophole (injecting into Sword/Shield) may be closed right after Bank shuts down.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vzt788/",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 81,
+   "categoria": "sfida-home",
+   "testo": "Pokemon HOME Challenges: some require moving certain Pokemon from certain games into HOME (Suicune from Gen 2, Torchic/Combusken/Blaziken from Omega Ruby, Reshiram from Black or White, Pikachu from Gen 1, Ho-Oh from HGSS); with Bank shut down no Gen 1-7 challenge can be completed any more.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vppjtr/",
+   "esito": "coperta da una misura",
+   "motivo": "sfide di HOME che dipendono da Bank e sfide della scheda Pokémon dell'app, complete"
+  },
+  {
+   "n": 82,
+   "categoria": "fiocco",
+   "testo": "Ribbon Master: Shadow Pokemon in Colosseum/XD (National Ribbon), Mt. Battle 100 (Earth Ribbon), original Hoenn contests, then DS and 3DS eras; once Bank closes these accolades vanish for any new Pokemon.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vontvv/",
+   "esito": "coperta da una misura",
+   "motivo": "fiocchi che si perdono con Bank, misura completa"
+  },
+  {
+   "n": 83,
+   "categoria": "altro",
+   "testo": "Poke Transporter from Gen 5 to Gen 6 relies on Bank; Gen 1 and 2 ports won't transfer into Sun and Moon any more.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vontvv/",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 84,
+   "categoria": "specie-forma",
+   "testo": "Only Spinda needs to be transferred from Bank among non-mythical Pokemon (BDSP reads the spot value in reverse); not available in the Switch era: Celebi, Zarude, Walking Wake, Iron Leaves.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vo8sep/",
+   "esito": "coperta da una misura",
+   "motivo": "caselle di specie e forma: Spinda presente (36), Vivillon in tutte le 20 forme, Unown 28, Rotom 6, Victini, Celebi e gli altri mitici in HOME; le forme di taglia totem di Ultrasole e Ultraluna non entrano in Bank"
+  },
+  {
+   "n": 85,
+   "categoria": "specie-forma",
+   "testo": "Four mythical Pokemon unobtainable through any Switch game: Deoxys, Victini, Celebi and Zarude; special Pokemon cut off: Pokemon Ranger Manaphy and Pokemon Box Jirachi. Partner Cap Pikachu and Poke Ball Vivillon are 3DS exclusive; Type: Null and Poipole shiny-locked on the Switch.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vpcjy2/",
+   "esito": "coperta da una misura",
+   "motivo": "caselle di specie e forma: Spinda presente (36), Vivillon in tutte le 20 forme, Unown 28, Rotom 6, Victini, Celebi e gli altri mitici in HOME; le forme di taglia totem di Ultrasole e Ultraluna non entrano in Bank"
+  },
+  {
+   "n": 86,
+   "categoria": "mossa",
+   "testo": "Pokemon from Colosseum/XD with moves learned only through purification or the XD tutor (e.g. Nightmare on a Roselia) keep the move up to HOME, but sent to a Switch game the moveset is replaced; the move stays in the internal data. Only SwSh attempts to preserve a Bank moveset; HOME tracks the moveset per game.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1xosqkw/",
+   "esito": "coperta da una misura",
+   "motivo": "mosse e abilità: tutte le mosse fino alla settima generazione che sul 3DS si imparano e su Switch no sono in HOME; Hold Back su 60 esemplari e Hold Hands su 59; Forest's Curse e Zing Zap mancano in HOME ma si imparano su Switch (sonda della libreria del 2026-12-01), quindi restano alla fase Switch (ADR-108)"
+  },
+  {
+   "n": 87,
+   "categoria": "mossa",
+   "testo": "FRLG Switch have no transfer moves: to register moves like Return, Barrage, Bone Club that were removed from Switch games you must bring them from Bank before the shutdown; also move combinations like Softboiled on Clefairy and Togetic.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1wzukf7/",
+   "esito": "coperta da una misura",
+   "motivo": "mosse e abilità: tutte le mosse fino alla settima generazione che sul 3DS si imparano e su Switch no sono in HOME; Hold Back su 60 esemplari e Hold Hands su 59; Forest's Curse e Zing Zap mancano in HOME ma si imparano su Switch (sonda della libreria del 2026-12-01), quindi restano alla fase Switch (ADR-108)"
+  },
+  {
+   "n": 88,
+   "categoria": "mossa",
+   "testo": "Jigglypuff with Zap Cannon, Curse and Detect: learnable only in the Gen II games (caught legitimately in Crystal VC).",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xcw8o5/",
+   "esito": "fuori dagli assi adottati",
+   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione"
+  },
+  {
+   "n": 89,
+   "categoria": "mossa",
+   "testo": "Event-only moves: Hold Back, Hold Hands, Celebrate, Happy Hour, V-Create. Of these only Hold Hands and Hold Back are still unavailable on the Switch (V-Create via a Sword/Shield Victini event, Celebrate via SV events, Happy Hour via an SV Zoroark event).",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x104kl/",
+   "esito": "coperta da una misura",
+   "motivo": "mosse e abilità: tutte le mosse fino alla settima generazione che sul 3DS si imparano e su Switch no sono in HOME; Hold Back su 60 esemplari e Hold Hands su 59; Forest's Curse e Zing Zap mancano in HOME ma si imparano su Switch (sonda della libreria del 2026-12-01), quindi restano alla fase Switch (ADR-108)"
+  },
+  {
+   "n": 90,
+   "categoria": "evento",
+   "testo": "A very limited Mew distribution existed at the Sun and Moon release party in London in 2016 (Virtual Console Mew).",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x104kl/",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 91,
+   "categoria": "sfida-home",
+   "testo": "Vivillon - all 18 patterns tied to the 3DS console region: the HOME challenge with the real deadline; after February the alternative route involves GO postcards in Scarlet/Violet, much slower.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vp79s1/",
+   "esito": "coperta da una misura",
+   "motivo": "sfide di HOME che dipendono da Bank e sfide della scheda Pokémon dell'app, complete"
+  },
+  {
+   "n": 92,
+   "categoria": "livello",
+   "testo": "Level 1 Dialga, Palkia and Giratina: Sinjoh Ruins in HeartGold/SoulSilver using an event Arceus; Cherish Ball Phione via My Pokemon Ranch (about 1000 deposits); Pokemon Ranger Rotom.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vp79s1/",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 93,
+   "categoria": "cromatico",
+   "testo": "Shiny Diancie (2015-16 distribution) unobtainable without hacking and cannot come through GTS because it is Mythical; Shiny Genesect; own-OT Alolan Rattata (the Let's Go in-game trade locks OT); own-OT Magearna QR; all 4 Oricorio forms; Deerling and Sawsbuck four seasonal forms.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vp79s1/",
+   "esito": "coperta da una misura",
+   "motivo": "cromatici misurati su tutto lo spazio (pkhex-cromatici-solo-3ds): i solo 3DS sono tutti in HOME; Rattata e Raticate di Alola nel giro 19 (ADR-155); gli altri si hanno cromatici anche dopo la chiusura; i leggendari cromatici con l'origine di Alola sono un asse non adottato"
+  },
+  {
+   "n": 94,
+   "categoria": "sfera",
+   "testo": "Safari Ball and Sport Ball combinations omitted because the author believes the Isle of Armor Cram-o-matic may make both (da verificare).",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1vp79s1/",
+   "esito": "coperta da una misura",
+   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange"
+  },
+  {
+   "n": 95,
+   "categoria": "sfida-home",
+   "testo": "Bank-exclusive HOME challenges save: 30 Pikachu for the HOME challenge and 30 Ditto for the HOME challenge; maxed Pokedex to add all entries to the HOME Pokedex; all Rotom forms; Unown A to S; Kanto starters; Pulverizing Snorlax; Shiny Partner Cap Pikachu.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xjqpuv/",
+   "esito": "coperta da una misura",
+   "motivo": "sfide di HOME che dipendono da Bank e sfide della scheda Pokémon dell'app, complete"
+  },
+  {
+   "n": 96,
+   "categoria": "mossa",
+   "testo": "Moves listed in the Bank-exclusive save: Assist, Bestow, Captivate, Chip Away, Embargo, Flame Burst, Grass Whistle, Heal Order, Heart Stamp, Ion Deluge, Lucky Chant, Magnet Bomb, Mat Block, Me First, Miracle Eye, Mirror Shot, Natural Gift, Needle Arm, Powder, Punishment, Rototiller, Sky Drop, Smelling Salts, Spotlight, Steamroller, Synchronoise, Telekinesis, Trump Card, Wake-Up Slap, Wring Out, Searing Shot, V-create, Celebrate, Happy Hour, Hold Back, Hold Hands; extras Poketransporter Eevee and Litwick, Event Shiny Metagross, Diancie, Shiny Genesect, Shiny Shaymin, Meloetta.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1y8p8al/",
+   "esito": "coperta da una misura",
+   "motivo": "mosse e abilità: tutte le mosse fino alla settima generazione che sul 3DS si imparano e su Switch no sono in HOME; Hold Back su 60 esemplari e Hold Hands su 59; Forest's Curse e Zing Zap mancano in HOME ma si imparano su Switch (sonda della libreria del 2026-12-01), quindi restano alla fase Switch (ADR-108)"
+  },
+  {
+   "n": 97,
+   "categoria": "specie-forma",
+   "testo": "USUM-exclusive Totem Pokemon obtained as sticker rewards cannot be moved into Bank (to stop them entering regular Sun/Moon, where the form data does not exist); the older Sun/Moon totems can.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1y8im3l/",
+   "esito": "coperta da una misura",
+   "motivo": "caselle di specie e forma: Spinda presente (36), Vivillon in tutte le 20 forme, Unown 28, Rotom 6, Victini, Celebi e gli altri mitici in HOME; le forme di taglia totem di Ultrasole e Ultraluna non entrano in Bank"
+  },
+  {
+   "n": 98,
+   "categoria": "evento",
+   "testo": "2,133 Japanese event distributions Gen 3 to Gen 7 gathered into 3 Ultra Moon saves from the Project Pokemon event gallery; a Pokemon transferred to Gen 5 loses its original receipt date, and Gen 6/7 dates in the database are overwritten with the current date.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xpczbf/",
+   "esito": "da decidere dal proprietario",
+   "motivo": "le date: Poké Transfer riscrive la data dei Pokémon di quarta generazione; la ridatazione dei 1964 già in HOME (ADR-128) è rimandata alla fine e dopo la chiusura non si può più fare"
+  },
+  {
+   "n": 99,
+   "categoria": "evento",
+   "testo": "Solgaleo and Lunala from 7-Eleven were dated 2019-11-26 although the distribution started in December: corrected to 2019-12-19.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xpczbf/",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 100,
+   "categoria": "altro",
+   "testo": "Interesting Gen 5-7 met locations (Entralink hatch, Poke Transfer Lab egg, Liberty Garden, Black City, Battle Subway, etc.); met locations from non-Switch Gen 3-4 are replaced by Poke Shifter on transfer to Gen 5; Gen 1-2 locations are wiped.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wxb8yh/",
+   "esito": "fuori dagli assi adottati",
+   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione"
+  },
+  {
+   "n": 101,
+   "categoria": "sfera",
+   "testo": "Unique ball combos: Shedinja keeps Nincada's ball in Gen 3 and DP, and a Nincada caught in the HGSS Bug Catching Contest keeps a Sport Ball; Bellsprout in a Safari Ball, Munna in a Dream Ball.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1w8458p/",
+   "esito": "coperta da una misura",
+   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange"
+  },
+  {
+   "n": 102,
+   "categoria": "sfera",
+   "testo": "Ball combos unavailable after shutdown: patrat line, elemental monkeys, Furfrou (not in ZA); Shedinja in most balls; Cherish Ball Phione; Victini in any ball from BW; Mew from Emerald in any ball; Darkrai in any ball from DPPt; Safari Ball Pokemon from Gen 3; Alola Regionals locked.",
+   "fonte": "https://www.reddit.com/r/BankBallExchange/comments/1vsgu6l/",
+   "esito": "coperta da una misura",
+   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange"
+  },
+  {
+   "n": 103,
+   "categoria": "sesso",
+   "testo": "A specific Dunsparce in Platinum guarantees evolution into a 3-segment Dudunsparce (gender and nature combination); N's Pokemon with Memory Link; Yancy/Curtis trades via Xtransceiver once a day in B2W2.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wkrrv9/",
+   "esito": "coperta da una misura",
+   "motivo": "marchio Game Boy (ADR-120), Dunsparce con la costante multipla di 100; il tracciamento di HOME conferma che dopo la chiusura nessun Pokémon con origine fino a Ultrasole e Ultraluna entra da altre vie"
+  },
+  {
+   "n": 104,
+   "categoria": "evento",
+   "testo": "Manaphy Egg from Pokemon Ranger claimed on original hardware before Bank closes (discussion of legitimacy and of wiping the Ranger cartridge to get more eggs).",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1y515lj/",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 105,
+   "categoria": "altro",
+   "testo": "Transferring a Pokemon into a Gen 7 game locks it from ever being passed back to a Gen 6 title (user lost the lake trio from ORAS); a Virtual Console Mew distribution exists for modded 3DS.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1xny0o6/",
+   "esito": "procedura, non una mancanza",
+   "motivo": "come si usano Bank, Transporter, Pal Park e HOME, piani e scadenze, opinioni sulla chiusura"
+  },
+  {
+   "n": 106,
+   "categoria": "pokedex-home",
+   "testo": "Bank's Pokedex data synchronises with HOME's: hacked mythicals recorded in Bank from a pre-owned save would pollute the HOME Pokedex; the user keeps all DS-era Pokemon stuck in Ultra games.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xb0o3c/",
+   "esito": "non dipende da Bank",
+   "motivo": "la sincronia del Pokédex di Bank con quello di HOME riguarda chi deposita Pokémon non suoi"
+  },
+  {
+   "n": 107,
+   "categoria": "marchio-origine",
+   "testo": "Pokemon transferred from the original GBA FireRed/LeafGreen have no origin mark while those from the Switch versions have a GBA mark; HOME checks the mark for the FRLG dex challenge.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x03n74/",
+   "esito": "non dipende da Bank",
+   "motivo": "doni di HOME, sfida del Pokédex di Rosso Fuoco e Verde Foglia per Switch, ricompense dentro i giochi del 3DS (Amuleto cromatico, sfondi del Photo Club, dialoghi di Morimoto)"
+  },
+  {
+   "n": 108,
+   "categoria": "evento",
+   "testo": "Bank Museum Boxes project: replay 11 games and keep one box per game, including nicknamed in-game trades (Miles Mr. Mime, Ricky Machamp in Yellow), Silph Lapras, Cinnabar fossils, Mew via the Fly/Teleport glitch.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1wh5m0x/",
+   "esito": "coperta da una misura",
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+  },
+  {
+   "n": 109,
+   "categoria": "sfida-home",
+   "testo": "Hidden challenge 'Move Pokemon from Pokemon Bank' sits under 'Other' challenges and cannot be completed after Bank closes.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x2lgag/",
+   "esito": "coperta da una misura",
+   "motivo": "sfide di HOME che dipendono da Bank e sfide della scheda Pokémon dell'app, complete"
+  },
+  {
+   "n": 110,
+   "categoria": "sfida-home",
+   "testo": "HOME challenge Pokemon by game: Blastoise from OG Kanto, Venusaur from FireRed/LeafGreen, Turtwig/Piplup/Palkia/Giratina from OG Sinnoh, Grovyle/Sceptile/Marshtomp/Combusken/Blaziken/Groudon/Kyogre from ORAS, Lugia/Ho-Oh from HGSS, Kyogre from OG Hoenn, Kyurem from Black/White 2.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1ws0tf9/",
+   "esito": "coperta da una misura",
+   "motivo": "sfide di HOME che dipendono da Bank e sfide della scheda Pokémon dell'app, complete"
+  },
+  {
+   "n": 111,
+   "categoria": "pokedex-home",
+   "testo": "Choice cited: transfer everything to HOME and permanently lose access to the living dex for all but Switch games, or keep the whole living Pokedex on the cartridge (e.g. Sun) at the risk of losing it.",
+   "fonte": "https://www.reddit.com/r/pokemon/comments/1xfqblt/",
+   "esito": "fuori dagli assi adottati",
+   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione"
+  },
+  {
+   "n": 112,
+   "categoria": "pokedex-home",
+   "testo": "Origin living dex of Gen 2 and Gen 5 needs a modded 3DS (VC / DS); without it only Gen 1, 3, 4, 6, 7-9 remain.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1x4prtz/",
+   "esito": "fuori dagli assi adottati",
+   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione"
+  },
+  {
+   "n": 113,
+   "categoria": "evento",
+   "testo": "Safari mons from HGSS with the Bank mark are time-limited to catch (in-game clock): wanted Bagon x3, Gible x3, Vibrava x2, Metang x2, Riolu x2.",
+   "fonte": "https://www.reddit.com/r/PokemonHome/comments/1y8gxk2/",
+   "esito": "fuori dagli assi adottati",
+   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione"
+  }
+ ]
+}
