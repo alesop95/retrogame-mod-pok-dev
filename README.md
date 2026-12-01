@@ -12,7 +12,7 @@ Questo repository raccoglie ricerca tecnica, codice e procedure per leggere, ver
 | Distribuzioni ed eventi | Il [track degli eventi](recreate-pokemon-distributions-events/recreate-pokemon-distributions-events.md) separa il dato meccanico della distribuzione dalla sua provenienza storica. Cataloghi e schede sono generati da strumenti riproducibili e confrontati con un verificatore indipendente. |
 | Catena verso Home | Il [track della collezione](pokedex-home-completo/pokedex-home-completo.md) collega ottenibilità, forme, eventi, vincoli di trasferimento e lotti prodotti. Le tabelle CSV sono in [`data/`](pokedex-home-completo/data/) e i documenti generati dichiarano il programma che li produce. |
 
-Per orientarsi si parte dal [cervello del progetto](cervello/INIZIO.md), una cartella di note collegate che porta dai track, dagli oggetti e dai concetti ai documenti che li descrivono; tre note si generano dai registri con `tools/cervello.py` (ADR-153). Il [percorso di studio](docs/index.md) spiega i meccanismi in ordine didattico. La tesi che li compone in un documento unico vive nella cartella locale `tesi/`, esclusa da Git. Il [catalogo dei documenti](MAPPA-DOCUMENTI.md) distingue materiale autorato, generato, normativo e di stato.
+Ogni sottoprogetto ha la sua pagina nella propria cartella, con il nome della cartella, elencata qui sotto. Il [percorso di studio](docs/index.md) spiega i meccanismi in ordine didattico. La tesi che li compone in un documento unico vive nella cartella locale `tesi/`, esclusa da Git. Il [catalogo dei documenti](MAPPA-DOCUMENTI.md) distingue materiale autorato, generato, normativo e di stato.
 
 ## Fonti e tracciabilità
 

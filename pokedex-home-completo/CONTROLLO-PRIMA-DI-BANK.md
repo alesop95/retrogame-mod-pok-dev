@@ -1,10 +1,10 @@
 # Controllo prima della chiusura di Bank: che cosa è in HOME e che cosa deve ancora passare
 
-> Documento generato da `tools/controllo-prima-di-bank.py --scrivi`. Non si modifica a mano: si rigenera dopo ogni giro. Conta i soli esemplari passati a HOME, letti dal giudizio `dopo-20261126-giro17.json` attraverso `tools/in_home.py`: 8521 esemplari in 17 gruppi (DIAMANTE1, GIAPPONE2, GIRO17, HOME1, HOME10, HOME2, HOME3, HOME4, HOME5, HOME6, HOME7, HOME8, HOME9, RIDATA1, RIDATA2, VERDEFOGLIA1, ZAFFIRO1). Il totale dell'app, 8557 il 2026-11-26 dopo il giro 17, comprende anche i 34 che erano in HOME prima del giro 1 e quelli arrivati da GO, che i giudizi non leggono, e i 996 vecchi da liberare, che hanno un sostituto identico salvo la data.
+> Documento generato da `tools/controllo-prima-di-bank.py --scrivi`. Non si modifica a mano: si rigenera dopo ogni giro. Conta i soli esemplari passati a HOME, letti dal giudizio `dopo-20261130-giro18.json` attraverso `tools/in_home.py`: 8523 esemplari in 18 gruppi (DIAMANTE1, GIAPPONE2, GIRO17, GIRO18, HOME1, HOME10, HOME2, HOME3, HOME4, HOME5, HOME6, HOME7, HOME8, HOME9, RIDATA1, RIDATA2, VERDEFOGLIA1, ZAFFIRO1). Il totale dell'app, 8557 il 2026-11-26 dopo il giro 17, comprende anche i 34 che erano in HOME prima del giro 1 e quelli arrivati da GO, che i giudizi non leggono, e i 996 vecchi da liberare, che hanno un sostituto identico salvo la data.
 
 ## Il verdetto
 
-Tutte le misure di questo documento sono complete sugli esemplari in HOME: caselle di specie e forma, sfide di Bank, fiocchi e sfere, voci del foglio «Bank Closing», statici, doni e uova, mosse e abilità, cromatici bloccati, Kyogre di blisy, marchio Game Boy, eventi della libreria contati sia per carta sia per allenatore e ID, varianti di terza generazione, Eventdex di Serebii e sfide della scheda Pokémon dell'app. La tabella «Gli obblighi delle decisioni» dice, per ogni decisione che ha chiesto di produrre qualcosa prima di Bank, quale misura la verifica. Restano fuori dalle misure, e sono scritte sotto: le sfide della scheda «Trades» dell'app, registrate il 2026-11-26 e non ancora misurate contro HOME; la ridatazione dei 1964 esemplari di terza e quarta generazione già in HOME con la data del 2026 (ADR-128), che il proprietario ha rimandato il 2026-11-26 alla fine, se avanza tempo (ADR-143), e che dopo la chiusura non si potrà più fare. Una misura vede soltanto ciò per cui è scritta: il 2026-11-25 le varianti di terza generazione erano sfuggite a ogni misura che contava per carta, e il 2026-11-26 si è aggiunta quella per allenatore e ID delle generazioni successive.
+Prima del 2027-02-26 deve passare da Bank il giro 19, con 2 cromatici che dopo la chiusura non si potranno più catturare né far nascere in un gioco della serie principale: 19 Rattata Alola, 20 Raticate Alola. Tutte le altre misure di questo documento sono complete sugli esemplari in HOME. Restano fuori dalle misure, e sono scritte sotto: le sfide della scheda «Trades» dell'app, registrate il 2026-11-26 e non ancora misurate contro HOME; la ridatazione dei 1964 esemplari di terza e quarta generazione già in HOME con la data del 2026 (ADR-128), che il proprietario ha rimandato il 2026-11-26 alla fine, se avanza tempo (ADR-143), e che dopo la chiusura non si potrà più fare. Una misura vede soltanto ciò per cui è scritta: il 2026-11-25 le varianti di terza generazione erano sfuggite a ogni misura che contava per carta, e il 2026-11-26 si è aggiunta quella per allenatore e ID delle generazioni successive.
 
 ## Le misure complete
 
@@ -13,7 +13,7 @@ Tutte le misure di questo documento sono complete sugli esemplari in HOME: casel
 | Caselle di specie e forma fino alla settima generazione | caselle che chiedono un esemplare: 936, coperte 936, mancanti 0 (specie 0, forme 0) | `tools/copertura-lotti.py` |
 | Sfide di HOME che dipendono da Bank | 47 sfide controllate, 0 non coperte dalle sole copie per HOME:; Non controllabile dai dati: «Move Pokémon from Pokémon Bank», già fatta il 2026-11-03. | `tools/sfide-bank.py` |
 | Sfere e fiocchi che si perdono con Bank | sfere: 82 coppie perse dall'eredità, 82 già nelle copie; 14 coppie precise del foglio, 13 già nelle copie; fiocchi: 63 che si ottengono giocando solo fino alla settima generazione, 27 che restano ottenibili; Fiocco Maestro dalla purificazione: 36 voci, da 18 specie Ombra | `tools/fiocchi-e-sfere-prima-di-bank.py` |
-| Voci del foglio comunitario «Bank Closing» per origine, scambi, sesso e forma, livelli minimi, stelle | voci: 1792, coperte dalle copie per HOME: 1788, da produrre: 4; mosse senza specie: 50; delle 4 voci rimaste, il Mew in Cura Ball non esiste: il foglio lo segna come abbinamento estetico fra sfera e Pokémon, e il generatore non trova nessun incontro di Mew in Cura Ball in nessun gioco fino alla settima generazione (ADR-116); Electivire al livello 15 e Magmortar al 14 vengono dall'Electabuzz e dal Magmar selvatici di HeartGold e SoulSilver a quei livelli, sono prodotti conformi in `lotto-livelli-minimi-hgss` ed entrano nel giro 18 (ADR-147, che corregge ADR-116); la voce dell'anziano di Batikopoli in X e Y chiede un Pokémon riavuto con l'affetto al massimo, e il formato di HOME nella libreria non ha il campo dell'affetto, quindi in HOME non resta niente che la distingua (ADR-147); le 50 mosse sono quelle che sul 3DS non si imparano e vanno alla fase Switch (`ELENCO-PRODUZIONE.md`) | `tools/elenco-produzione.py` |
+| Voci del foglio comunitario «Bank Closing» per origine, scambi, sesso e forma, livelli minimi, stelle | voci: 1792, coperte dalle copie per HOME: 1790, da produrre: 2; mosse senza specie: 50; delle 4 voci rimaste, il Mew in Cura Ball non esiste: il foglio lo segna come abbinamento estetico fra sfera e Pokémon, e il generatore non trova nessun incontro di Mew in Cura Ball in nessun gioco fino alla settima generazione (ADR-116); Electivire al livello 15 e Magmortar al 14 vengono dall'Electabuzz e dal Magmar selvatici di HeartGold e SoulSilver a quei livelli, sono prodotti conformi in `lotto-livelli-minimi-hgss` ed entrano nel giro 18 (ADR-147, che corregge ADR-116); la voce dell'anziano di Batikopoli in X e Y chiede un Pokémon riavuto con l'affetto al massimo, e il formato di HOME nella libreria non ha il campo dell'affetto, quindi in HOME non resta niente che la distingua (ADR-147); le 50 mosse sono quelle che sul 3DS non si imparano e vanno alla fase Switch (`ELENCO-PRODUZIONE.md`) | `tools/elenco-produzione.py` |
 | Eventi che la libreria PKHeX conosce fino alla settima generazione | 1654 gruppi, 1350 riconosciuti negli esemplari in HOME; dei 304 scoperti, 155 sono in HOME sotto una carta gemella con dati identici, 148 sono doni dell'epoca Game Boy, 1 prodotti e non in HOME, 0 mai prodotti | `pkhex-produci-elenco --carte` |
 | Varianti d'allenatore e ID delle carte dalla quarta alla settima generazione (ADR-045, ADR-118) | 1528 varianti su 1135 carte, 157 con più varianti: presenti 1528, mancanti 0 | `pkhex-produci-elenco --varianti-carte` |
 | Statici, doni e uova fino alla settima generazione (ADR-106, ADR-119) | 1460 gruppi: 1193 riconosciuti dalla libreria negli esemplari in HOME, 133 in HOME sotto un incontro gemello (stessa specie, gioco e livello), 112 doni dell'epoca Game Boy, 22 esclusi (Let's Go, che va in HOME da Switch, e il Pichu dalle orecchie a punta, che non si trasferisce (ADR-119)), residuo 0 | `pkhex-produci-elenco --statici` |
@@ -23,6 +23,7 @@ Tutte le misure di questo documento sono complete sugli esemplari in HOME: casel
 | Kyogre cromatico 6 IV di blisy (ADR-113, ADR-114) | 1 | questo strumento, sul giudizio |
 | Marchio Game Boy che si perde con Bank (ADR-120) | Raichu di Alola 1, Exeggutor di Alola 1, Marowak di Alola 1, Meowth 1, Butterfree 1, Dunsparce con la costante multipla di 100 1 | questo strumento, sul giudizio |
 | Eventi dell'Eventdex di Serebii dell'epoca di Bank | in HOME 1510; in HOME, non tutte le varianti d'allenatore 49; in HOME con una differenza di trascrizione 32 | questo strumento |
+| Cromatici che si perdono con Bank, su 1332 specie e forme che HOME deposita (dal 2026-12-01) | 1220 si avranno cromatici anche dopo la chiusura da un incontro su Switch o da GO; 84 non hanno nessuna via cromatica, perché bloccati o solo da eventi chiusi, che la riga degli eventi della libreria copre; 28 si hanno cromatici solo dai giochi del 3DS, in HOME 28; 2 dopo la chiusura restano cromatici solo dallo scambio di Let's Go o da GO, cioè mai catturati né nati da un uovo in un gioco della serie principale, in HOME 0; 2 (808 Meltan, 809 Melmetal) vengono solo da GO e non sono mai passati dal 3DS | `pkhex-cromatici-solo-3ds`, contato qui sugli esemplari in HOME |
 
 I doni dell'epoca Game Boy non passano da Bank per costruzione: esistono solo su cartuccia e il Trasportatore non li riceve, e vanno sulle cartucce dopo la sostituzione della pila (ADR-117).
 
@@ -167,6 +168,52 @@ Coppie con entrambe le metà nei giochi del 3DS (20): Cranidos e Shieldon; Elect
 Coppie con una sola metà nei giochi del 3DS (24), l'altra su Switch: Arcanine (con Arcanine di Hisui); Avalugg (con Avalugg di Hisui); Braviary (con Braviary di Hisui); Corsola (con Corsola di Galar); Darmanitan (con Darmanitan di Galar); Dugtrio (con Wugtrio); Electrode (con Electrode di Hisui); Farfetch'd (con Farfetch'd di Galar); Goodra (con Goodra di Hisui); Lilligant (con Lilligant di Hisui); Linoone (con Linoone di Galar); Meowth (con Meowth di Galar); Mr. Mime (con Mr. Mime di Galar); Quagsire (con Clodsire); Qwilfish (con Qwilfish di Hisui); Rapidash (con Rapidash di Galar); Scizor (con Kleavor); Slowking (con Slowking di Galar); Stunfisk (con Stunfisk di Galar); Tentacruel (con Toedscruel); Weavile (con Sneasler); Weezing (con Weezing di Galar); Yamask (con Yamask di Galar); Zoroark (con Zoroark di Hisui).
 
 Coppie della sola Switch (7): Armarouge e Ceruledge; Great Tusk e Iron Treads; Koraidon e Miraidon; Basculegion maschio e femmina; Polteageist e Sinistcha; Roaring Moon e Iron Valiant; Slither Wing e Iron Moth.
+
+## Le liste della comunità, voce per voce
+
+Controllo finale del 2026-12-01, chiesto dal proprietario prima del giro 19 perché a ogni giro emergeva qualcosa di nuovo. Un agente ha cercato sul web ogni lista, guida, video e discussione su ciò che si perde con la chiusura di Bank: 73 fonti trovate, 54 lette, 19 non leggibili (blocchi anti-bot, video senza sottotitoli) e dichiarate tali in `pokedex-home-completo/data/controllo-finale-esterno.json`, dove sta l'esito di ogni voce con il suo motivo. Le 114 voci estratte sono confrontate con le misure di questo documento e con riscontri diretti sugli esemplari in HOME: coperta da una misura 73; procedura, non una mancanza 22; fuori dagli assi adottati 10; non dipende da Bank 6; da decidere dal proprietario 2; smentita dalla libreria 1.
+
+- Da decidere dal proprietario (2): Le date: Poké Transfer riscrive la data dei Pokémon di quarta generazione; la ridatazione dei 1964 già in HOME (ADR-128) è rimandata alla fine e dopo la chiusura non si può più fare.
+- Smentita dalla libreria (1): Il Pikachu con il berretto di Partner non esce cromatico in Ultrasole e Ultraluna: l'unico Pikachu fisso è quello di Ohana senza berretto (Encounters7USUM.cs riga 39), il berretto esiste solo come dono evento con il cromatico bloccato.
+- Fuori dagli assi adottati (10): Obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione. Spinda in Safari Ball (2 in HOME) e Victini con l'allenatore del progetto (14) ci sono; il Greninja con il Fiocco Maestro è una combinazione di specie e fiocco che il progetto non ha adottato.
+- Non dipende da Bank (6): Doni di HOME, sfida del Pokédex di Rosso Fuoco e Verde Foglia per Switch, ricompense dentro i giochi del 3DS (Amuleto cromatico, sfondi del Photo Club, dialoghi di Morimoto). La sincronia del Pokédex di Bank con quello di HOME riguarda chi deposita Pokémon non suoi.
+
+## I cromatici che si perdono con Bank
+
+La misura nasce il 2026-11-30, quando il video di Methodical «These Shinies are About to Become Impossible» ha nominato il Rattata di Alola cromatico e il proprietario ha fatto notare che i cromatici erano stati coperti solo dove una fonte ne nominava uno (L-018). `tools/pkhex-cromatici-solo-3ds` chiede alla libreria PKHeX, per ogni specie e forma, se dopo la chiusura resta un incontro non bloccato che dia un cromatico legale su Switch o in GO. Per Deoxys e Silvally la forma si cambia in gioco anche su Switch, quindi conta un cromatico di qualunque forma. La regola dell'universo: specie+forma presenti in una tabella personale Gen1-Gen9 (ZA compresa), escluse forme da sola battaglia, fuse, totem, indici di forma inesistenti, Pichu orecchie a punta.
+
+| Specie e forma | Perché si perde | Cromatici in HOME |
+|---|---|---|
+| 151 Mew | solo dai giochi del 3DS | 5 |
+| 251 Celebi | solo dai giochi del 3DS | 1 |
+| 385 Jirachi | solo dai giochi del 3DS | 9 |
+| 386 Deoxys | solo dai giochi del 3DS | 2 |
+| 386 Deoxys Attack | solo dai giochi del 3DS | 2 |
+| 386 Deoxys Defense | solo dai giochi del 3DS | 2 |
+| 386 Deoxys Speed | solo dai giochi del 3DS | 2 |
+| 772 Tipo Zero | solo dai giochi del 3DS | 1 |
+| 773 Silvally | solo dai giochi del 3DS | 16 |
+| 773 Silvally Fighting | solo dai giochi del 3DS | 16 |
+| 773 Silvally Flying | solo dai giochi del 3DS | 16 |
+| 773 Silvally Poison | solo dai giochi del 3DS | 16 |
+| 773 Silvally Ground | solo dai giochi del 3DS | 16 |
+| 773 Silvally Rock | solo dai giochi del 3DS | 16 |
+| 773 Silvally Bug | solo dai giochi del 3DS | 16 |
+| 773 Silvally Ghost | solo dai giochi del 3DS | 16 |
+| 773 Silvally Steel | solo dai giochi del 3DS | 16 |
+| 773 Silvally Fire | solo dai giochi del 3DS | 16 |
+| 773 Silvally Water | solo dai giochi del 3DS | 16 |
+| 773 Silvally Grass | solo dai giochi del 3DS | 16 |
+| 773 Silvally Electric | solo dai giochi del 3DS | 16 |
+| 773 Silvally Psychic | solo dai giochi del 3DS | 16 |
+| 773 Silvally Ice | solo dai giochi del 3DS | 16 |
+| 773 Silvally Dragon | solo dai giochi del 3DS | 16 |
+| 773 Silvally Dark | solo dai giochi del 3DS | 16 |
+| 773 Silvally Fairy | solo dai giochi del 3DS | 16 |
+| 803 Poipole | solo dai giochi del 3DS | 14 |
+| 804 Naganadel | solo dai giochi del 3DS | 2 |
+| 19 Rattata Alola | dopo la chiusura solo dallo scambio di Let's Go o da GO, mai catturati né nati da un uovo in un gioco della serie principale | 0, giro 19 |
+| 20 Raticate Alola | dopo la chiusura solo dallo scambio di Let's Go o da GO, mai catturati né nati da un uovo in un gioco della serie principale | 0, giro 19 |
 
 ## Che cosa resta fuori da Bank, per scelta o perché non esiste fino al 3DS
 

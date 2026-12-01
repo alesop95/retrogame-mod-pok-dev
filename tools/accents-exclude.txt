@@ -30,4 +30,4 @@
 archivio/ # copie identiche, byte per byte, di documenti tolti dall'uso il 2026-11-20: si conservano come erano per ricostruire la storia, e correggerle le renderebbe non più identiche all'originale
 .claude/memory/archivio/ # stessa ragione: registri della memoria copiati identici il 2026-11-20 prima della riduzione
 tools/vault-progetto.py # copia dello strumento del pacchetto vault-di-progetto del template, scritta in ASCII come l'originale: correggerla qui la farebbe divergere dal template, che la riporta identica a ogni allineamento
-_vault/ # vista di Obsidian fatta di soli collegamenti alle cartelle vere, ignorata da git: i file che mostra si controllano al loro percorso vero
+_vaultretrogame-mod-pok-dev/ # vista di Obsidian fatta di soli collegamenti alle cartelle vere, ignorata da git: i file che mostra si controllano al loro percorso vero

@@ -176,7 +176,7 @@ bin/
 obj/
 
 # vista Obsidian del progetto: si ricrea con vault-progetto.py crea
-_vault/
+_vault*/
 
 # Generati pesanti, fuori da git dal 2026-11-20 su decisione del proprietario: restano su disco allo
 # stesso percorso, li rigenera il loro strumento, e la storia di git conserva tutte le versioni passate.
@@ -188,3 +188,6 @@ _vault/
 /pokedex-home-completo/SPOGLIO-CORPUS.md
 /recreate-pokemon-distributions-events/SCHEDE-ESEMPLARI.md
 /recreate-pokemon-distributions-events/SCHEDE-ESEMPLARI-GEN4.md
+
+# Il cervello dell'agente: note locali del vault, non si versionano (ADR-154)
+brain/

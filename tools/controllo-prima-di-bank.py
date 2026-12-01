@@ -16,6 +16,13 @@ Che cosa misura, e da dove.
    che distingue le differenze di trascrizione dalle mancanze vere.
 5. Sfide dell'app di HOME che si chiudono con Pokémon dell'epoca del 3DS: contatori letti dalle schermate del proprietario
    (`pokedex-home-completo/data/sfide-home-app-20261125.json`).
+6. Cromatici che si perdono con Bank (dal 2026-12-01, dopo il caso del Rattata di Alola del 2026-11-30, L-018): legge la
+   misura di `tools/pkhex-cromatici-solo-3ds`, cioè per ogni specie e forma le vie cromatiche che restano dopo la
+   chiusura, e conta sugli esemplari in HOME i cromatici che si hanno solo dal 3DS e quelli che dopo la chiusura restano
+   soltanto da GO o da uno scambio con un personaggio di Let's Go, cioè mai catturati né nati in un gioco.
+7. Le liste pubbliche su ciò che si perde con Bank, voce per voce (controllo finale del 2026-12-01): legge l'esito di
+   ogni voce da `pokedex-home-completo/data/controllo-finale-esterno.json` e scrive le voci che non sono coperte da una
+   misura, cioè da decidere, smentite, fuori dagli assi adottati o indipendenti da Bank.
 
 Uso:
     python tools/controllo-prima-di-bank.py            riepilogo
@@ -44,6 +51,14 @@ SFIDE_SCAMBI = os.path.join(RADICE, "pokedex-home-completo", "data", "sfide-home
 # delle mancanze perché un esemplare conta per tutte le sfide che soddisfa.
 LOTTO_SFIDE = os.path.join(RADICE, "_notes", "lotti", "lotto-sfide-app", "rapporto.json")
 USCITA = os.path.join(RADICE, "pokedex-home-completo", "CONTROLLO-PRIMA-DI-BANK.md")
+# la misura dei cromatici, scritta da tools/pkhex-cromatici-solo-3ds (2026-11-30)
+MISURA_CROMATICI = os.path.join(RADICE, "pokedex-home-completo", "data", "cromatici-solo-3ds.json")
+# il confronto voce per voce con le liste pubbliche su ciò che si perde con Bank, controllo finale del 2026-12-01
+ESTERNO = os.path.join(RADICE, "pokedex-home-completo", "data", "controllo-finale-esterno.json")
+# le vie cromatiche dopo la chiusura che non danno un'origine dei giochi principali: GO e lo scambio di Let's Go
+VIE_DEBOLI = {"EncounterSlot7GO", "EncounterSlot8GO", "EncounterTrade7b"}
+# i cromatici che servono e che passano con un giro già preparato ma non ancora in HOME
+CROMATICI_IN_GIRO = {(19, 1): "giro 19", (20, 1): "giro 19"}
 GIOCHI_BANK = ("Ruby", "Sapphire", "Emerald", "FireRed", "LeafGreen", "Colosseum", "XD", "Diamond", "Pearl", "Platinum",
                "HeartGold", "SoulSilver", "Black", "White", "X", "Y", "OmegaRuby", "AlphaSapphire", "Sun", "Moon", "Ultra",
                "Ranger", "Battle Revolution")
@@ -186,6 +201,27 @@ def gemelli(scoperti, esemplari):
     return esito
 
 
+def misura_cromatici(esemplari):
+    """Per ogni specie e forma della misura, quanti cromatici ci sono negli esemplari in HOME, e chi manca fra quelli che
+    Bank toglie: i solo 3DS e quelli che dopo la chiusura restano solo da GO o dallo scambio di Let's Go."""
+    d = json.load(open(MISURA_CROMATICI, encoding="utf-8"))
+    cr = collections.Counter((x["numero"], x.get("forma_n") or 0) for _, x in esemplari if x.get("cromatico"))
+    per_specie = collections.Counter()
+    for (n, _), k in cr.items():
+        per_specie[n] += k
+    solo3ds, deboli, solo_go = [], [], []
+    for v in d["voci"]:
+        k = per_specie[v["numero"]] if v.get("forma_cambiabile_in_gioco") else cr[(v["numero"], v["forma_n"])]
+        nome = "%s %s%s" % (v["numero"], v["specie"], " " + v["forma_en"] if v["forma_n"] else "")
+        if v.get("categoria") == "solo-3ds":
+            solo3ds.append((nome, k, (v["numero"], v["forma_n"])))
+        elif v["ottenibile_cromatico_dopo_bank"]:
+            classi = {p["classe"] for p in v["prove"]}
+            if classi <= VIE_DEBOLI:
+                (solo_go if classi <= {"EncounterSlot7GO", "EncounterSlot8GO"} else deboli).append((nome, k, (v["numero"], v["forma_n"])))
+    return d, solo3ds, deboli, solo_go
+
+
 def norma(s):
     return unicodedata.normalize("NFKC", str(s)).casefold().replace(" ", "").replace("－", "ー").replace("-", "ー")
 
@@ -286,6 +322,8 @@ def main():
     # il lotto delle sfide conta solo finché l'app dice che mancano esemplari: dopo il giro 17 sono tutte d'oro
     esemplari_app = (prodotti_app or servono_app) if servono_app else 0
     scambi = json.load(open(SFIDE_SCAMBI, encoding="utf-8")) if os.path.exists(SFIDE_SCAMBI) else None
+    cromi, solo3ds, deboli, solo_go = misura_cromatici(esemplari)
+    cromi_mancano = [x for x in solo3ds + deboli if not x[1]]
 
     print("esemplari in HOME dai giudizi: %d in %d gruppi" % (len(esemplari), len(gruppi)))
     for t, r in misure.items():
@@ -302,6 +340,9 @@ def main():
         print("%s: %s%s" % (t, esito, "" if not aperti else " -> APERTI %d" % aperti))
     print("Eventdex di Serebii: %s" % dict(conto_s))
     print("sfide dell'app chiudibili con l'epoca del 3DS: %d esemplari da aggiungere" % servono_app)
+    print("cromatici che Bank toglie: solo 3DS %d, mancanti %d; solo GO o scambio di Let's Go %d, mancanti %d: %s" % (
+        len(solo3ds), sum(1 for x in solo3ds if not x[1]), len(deboli), sum(1 for x in deboli if not x[1]),
+        ", ".join("%s (%s)" % (x[0], CROMATICI_IN_GIRO.get(x[2], "da produrre")) for x in cromi_mancano) or "nessuno"))
 
     if not a.scrivi:
         return
@@ -311,6 +352,9 @@ def main():
          "## Il verdetto", "",
          (("Prima del 2027-02-26 deve passare da Bank un altro giro con %d esemplari: %d varianti d'allenatore dei doni di terza generazione dei Pokémon Center giapponesi e di New York che ADR-118 vuole tutte, %d varianti d'allenatore delle carte dalla quarta alla settima generazione e %d esemplari che chiudono le sfide dell'app di HOME raggiungibili con i giochi del 3DS." % (lotto + vcar["mancanti"], len(mancanti3), vcar["mancanti"], esemplari_app))
           if lotto + vcar["mancanti"] + aperti_obblighi else
+          ("Prima del 2027-02-26 deve passare da Bank il %s, con %d cromatici che dopo la chiusura non si potranno più catturare né far nascere in un gioco della serie principale: %s. Tutte le altre misure di questo documento sono complete sugli esemplari in HOME." % (
+              " e ".join(sorted({CROMATICI_IN_GIRO.get(x[2], "giro ancora da preparare") for x in cromi_mancano})), len(cromi_mancano), ", ".join(x[0] for x in cromi_mancano)))
+          if cromi_mancano else
           "Tutte le misure di questo documento sono complete sugli esemplari in HOME: caselle di specie e forma, sfide di Bank, fiocchi e sfere, voci del foglio «Bank Closing», statici, doni e uova, mosse e abilità, cromatici bloccati, Kyogre di blisy, marchio Game Boy, eventi della libreria contati sia per carta sia per allenatore e ID, varianti di terza generazione, Eventdex di Serebii e sfide della scheda Pokémon dell'app. La tabella «Gli obblighi delle decisioni» dice, per ogni decisione che ha chiesto di produrre qualcosa prima di Bank, quale misura la verifica.") +
          " Restano fuori dalle misure, e sono scritte sotto: le sfide della scheda «Trades» dell'app, registrate il 2026-11-26 e non ancora misurate contro HOME; la ridatazione dei 1964 esemplari di terza e quarta generazione già in HOME con la data del 2026 (ADR-128), che il proprietario ha rimandato il 2026-11-26 alla fine, se avanza tempo (ADR-143), e che dopo la chiusura non si potrà più fare. Una misura vede soltanto ciò per cui è scritta: il 2026-11-25 le varianti di terza generazione erano sfuggite a ogni misura che contava per carta, e il 2026-11-26 si è aggiunta quella per allenatore e ID delle generazioni successive.", "",
          "## Le misure complete", "",
@@ -334,6 +378,10 @@ def main():
     for t, esito, aperti in righe_obblighi:
         r.append("| %s | %s%s | questo strumento, sul giudizio |" % (t, esito, "" if not aperti else "; APERTI %d" % aperti))
     r.append("| Eventi dell'Eventdex di Serebii dell'epoca di Bank | %s | questo strumento |" % "; ".join("%s %d" % (k, n) for k, n in conto_s.most_common()))
+    c = cromi["conteggi"]
+    r.append("| Cromatici che si perdono con Bank, su %d specie e forme che HOME deposita (dal 2026-12-01) | %d si avranno cromatici anche dopo la chiusura da un incontro su Switch o da GO; %d non hanno nessuna via cromatica, perché bloccati o solo da eventi chiusi, che la riga degli eventi della libreria copre; %d si hanno cromatici solo dai giochi del 3DS, in HOME %d; %d dopo la chiusura restano cromatici solo dallo scambio di Let's Go o da GO, cioè mai catturati né nati da un uovo in un gioco della serie principale, in HOME %d; %d (%s) vengono solo da GO e non sono mai passati dal 3DS | `pkhex-cromatici-solo-3ds`, contato qui sugli esemplari in HOME |" % (
+        c["universo"], c["ottenibili_dopo_bank"], c["senza_via_cromatico"], len(solo3ds), sum(1 for x in solo3ds if x[1]),
+        len(deboli), sum(1 for x in deboli if x[1]), len(solo_go), ", ".join(x[0] for x in solo_go)))
     r += ["", "I doni dell'epoca Game Boy non passano da Bank per costruzione: esistono solo su cartuccia e il Trasportatore non li riceve, e vanno sulle cartucce dopo la sostituzione della pila (ADR-117).", ""]
     resto = [(s, v) for s, v in gem if s in ("prodotto, non in HOME", "mai prodotto")]
     if resto:
@@ -372,6 +420,26 @@ def main():
         r += ["", "Coppie con entrambe le metà nei giochi del 3DS (%d): %s." % (len(scambi["coppie_entrambe_3ds"]), "; ".join(scambi["coppie_entrambe_3ds"])),
               "", "Coppie con una sola metà nei giochi del 3DS (%d), l'altra su Switch: %s." % (len(scambi["coppie_una_meta_3ds"]), "; ".join("%s (con %s)" % (c["3ds"], c["switch"]) for c in scambi["coppie_una_meta_3ds"])),
               "", "Coppie della sola Switch (%d): %s." % (len(scambi["coppie_solo_switch"]), "; ".join(scambi["coppie_solo_switch"]))]
+    if os.path.exists(ESTERNO):
+        est = json.load(open(ESTERNO, encoding="utf-8"))
+        conto_e = collections.Counter(v["esito"] for v in est["voci"])
+        lette = sum(1 for f in est["fonti"] if f.get("letta"))
+        r += ["", "## Le liste della comunità, voce per voce", "",
+              "Controllo finale del %s, chiesto dal proprietario prima del giro 19 perché a ogni giro emergeva qualcosa di nuovo. Un agente ha cercato sul web ogni lista, guida, video e discussione su ciò che si perde con la chiusura di Bank: %d fonti trovate, %d lette, %d non leggibili (blocchi anti-bot, video senza sottotitoli) e dichiarate tali in `pokedex-home-completo/data/controllo-finale-esterno.json`, dove sta l'esito di ogni voce con il suo motivo. Le %d voci estratte sono confrontate con le misure di questo documento e con riscontri diretti sugli esemplari in HOME: %s." % (
+                  est["letto_il"], len(est["fonti"]), lette, len(est["fonti"]) - lette, len(est["voci"]), "; ".join("%s %d" % (k, n) for k, n in conto_e.most_common())), ""]
+        for esito in ("da decidere dal proprietario", "smentita dalla libreria", "fuori dagli assi adottati", "non dipende da Bank"):
+            voci = [v for v in est["voci"] if v["esito"] == esito]
+            if voci:
+                motivi = []
+                for v in voci:
+                    if v["motivo"] not in motivi:
+                        motivi.append(v["motivo"])
+                r.append("- %s (%d): %s." % (esito[0].upper() + esito[1:], len(voci), " ".join(m[0].upper() + m[1:] + ("" if m.endswith(".") else ".") for m in motivi).rstrip(".")))
+    r += ["", "## I cromatici che si perdono con Bank", "",
+          "La misura nasce il 2026-11-30, quando il video di Methodical «These Shinies are About to Become Impossible» ha nominato il Rattata di Alola cromatico e il proprietario ha fatto notare che i cromatici erano stati coperti solo dove una fonte ne nominava uno (L-018). `tools/pkhex-cromatici-solo-3ds` chiede alla libreria PKHeX, per ogni specie e forma, se dopo la chiusura resta un incontro non bloccato che dia un cromatico legale su Switch o in GO. Per Deoxys e Silvally la forma si cambia in gioco anche su Switch, quindi conta un cromatico di qualunque forma. La regola dell'universo: %s." % cromi["regola_universo"], "",
+          "| Specie e forma | Perché si perde | Cromatici in HOME |", "|---|---|---|"]
+    r += ["| %s | solo dai giochi del 3DS | %d |" % (n, k) for n, k, _ in solo3ds]
+    r += ["| %s | dopo la chiusura solo dallo scambio di Let's Go o da GO, mai catturati né nati da un uovo in un gioco della serie principale | %s |" % (n, k if k else "0, " + CROMATICI_IN_GIRO.get(chiave, "da produrre")) for n, k, chiave in deboli]
     r += ["", "## Che cosa resta fuori da Bank, per scelta o perché non esiste fino al 3DS", "",
           "Gli eventi di Scarlatto e Violetto, che il proprietario non ha, si recuperano scambiando con la comunità dopo la chiusura di Bank, a cominciare dal Dragapult con il marchio dell'Imbattibile; le sfide della sola Switch qui sopra; le forme e i fiocchi che si prendono solo giocando su Switch (`COPERTURA-LOTTI.md`, `FIOCCHI-PRIMA-DI-BANK.md`). La loro sorte è in `pending.md`, nelle voci da ricordare sempre.", ""]
     with open(USCITA, "w", encoding="utf-8", newline="\n") as f:

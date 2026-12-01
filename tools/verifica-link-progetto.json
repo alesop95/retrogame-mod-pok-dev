@@ -8,7 +8,8 @@
   "_notes/fonti/corpus-residuo/esiti.json",
   "_notes/fonti/corpus-residuo/dimenticati.json",
   "_notes/fonti/da-leggere-corpus.json",
-  "_notes/fonti/raccolte/serebii-eventdex-2026-11-04/pagine-lette.json"
+  "_notes/fonti/raccolte/serebii-eventdex-2026-11-04/pagine-lette.json",
+  "_notes/fonti/raccolte/controllo-finale-2026-12-01/fonti.json"
  ],
  "_esclusi_tracciati": "i modelli del template e le due guide copiate intere dal template: non sono scritti dal progetto",
  "esclusi_tracciati": [
@@ -16,12 +17,12 @@
   "docs/separazione-ambienti/",
   "docs/anti-slop/"
  ],
- "_cartelle_non_tracciate": "sotto _notes/ si percorre il materiale scritto dal proprietario o dal progetto; i testi di terzi scaricati sotto fonti/ si saltano, salvo le consegne del proprietario, percorse a parte nei soli .md, .txt e .url fuori dalle cartelle di trascrizioni ed estratti",
+ "_cartelle_non_tracciate": "sotto _notes/ si percorre il materiale scritto dal proprietario o dal progetto; i testi di terzi scaricati sotto fonti/ si saltano, salvo le consegne del proprietario, percorse a parte nei soli .md, .txt e .url fuori dalle cartelle di trascrizioni ed estratti; si salta anche rigenerazioni/, dove rigenera_sicuro archivia la versione precedente di un file generato, che non è materiale scritto e porta gli indirizzi già nella versione corrente (la copia LaTeX della bibliografia, con gli escape, li spezzava; 2026-12-01)",
  "cartelle_non_tracciate": [
   {
    "percorso": "_notes",
    "saltate_in_radice": ["fonti", "lotti", "salvataggi", "media", "tmp"],
-   "saltate": ["bin", "obj", "cloni"]
+   "saltate": ["bin", "obj", "cloni", "rigenerazioni"]
   },
   {
    "percorso": "_notes/fonti/consegne",

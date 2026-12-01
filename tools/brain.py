@@ -1,30 +1,33 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Genera le note meccaniche di `cervello/` e allarga il vault Obsidian del progetto.
+"""Genera le note meccaniche di `brain/` e allarga il vault Obsidian del progetto.
 
-Perché esiste. Il 2026-11-30 il proprietario ha guardato il grafo del vault `_vault/` e non ci ha
+Perché esiste. Il 2026-11-30 il proprietario ha guardato il grafo del vault di Obsidian e non ci ha
 capito niente: il vault collegava soltanto memoria, contesto e `docs/`, i documenti si citano fra
 loro con percorsi fra apici inversi, che Obsidian non legge come collegamenti, e il grafo era un
 groviglio di nodi senza nome con un anello di orfani. Ha chiesto un vault che sia un cervello su
-cui ragionare (ADR-153). La risposta è la cartella tracciata `cervello/`, poche note dense e
-collegate fra loro, scritte a mano per ciò che richiede sintesi; questo strumento scrive le tre
-che si ricavano per costruzione da un registro, così che non invecchino:
+cui ragionare (ADR-153). La risposta è la cartella `brain/`, poche note dense e
+collegate fra loro, scritte a mano per ciò che richiede sintesi; questo strumento scrive quelle
+che si ricavano per costruzione da un registro, così che non invecchino. Dal 2026-11-30 la
+cartella è locale e non si versiona (ADR-154): è il cervello di questo agente, non il progetto;
+in un clone `--check` non trova `brain/` e non ha niente da controllare.
 
-    cervello/giri-verso-home.md   dalla tabella corrente di pokedex-home-completo/ROADMAP.md
-    cervello/decisioni.md         dai titoli degli ADR in .claude/memory/decisions.md
-    cervello/strumenti.md         dalla prima riga del docstring di ogni tools/*.py
+    brain/giri-verso-home.md   dalla tabella corrente di pokedex-home-completo/ROADMAP.md
+    brain/decisioni.md         dai titoli degli ADR in .claude/memory/decisions.md
+    brain/strumenti.md         dalla prima riga del docstring di ogni tools/*.py
+    brain/fonti.md             dai registri delle fonti che gli hook ricontrollano a ogni apertura
 
 E porta il vault oltre ciò che fa `vault-progetto.py` del template, che collega soltanto memoria,
-contesto e docs: aggiunge i collegamenti a `cervello/` e alle cartelle dei sottoprogetti, con lo
+contesto e docs: aggiunge i collegamenti a `brain/` e alle cartelle dei sottoprogetti, con lo
 stesso nome che hanno nel repository, così che un collegamento scritto in una nota valga uguale
 nel vault; scrive i gruppi di colore del grafo per area e nasconde dal grafo gli archivi.
 
 Uso:
-    python tools/cervello.py genera [--forza]
-    python tools/cervello.py --check
-    python tools/cervello.py vault [--cartella _vault]
+    python tools/brain.py genera [--forza]
+    python tools/brain.py --check
+    python tools/brain.py vault [--cartella _vault<nome del progetto>]
 
-`--check` esce con 1 se una delle tre note generate non coincide con ciò che i registri dicono, o se
+`--check` esce con 1 se una delle quattro note generate non coincide con ciò che i registri dicono, o se
 un collegamento fra doppie quadre di una nota del cervello o della pagina di un sottoprogetto
 (`<cartella>/<cartella>.md`, la nota di cartella), non porta a nessuna nota del vault.
 """
@@ -41,19 +44,20 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RADICE / "tools"))
 import rigenera_sicuro  # noqa: E402
+import subprocess  # noqa: E402
 
-CERVELLO = RADICE / "cervello"
-TESTA = "> Nota generata da `tools/cervello.py`: non si scrive a mano, si rigenera con `python tools/cervello.py genera`.\n"
+CERVELLO = RADICE / "brain"
+TESTA = "> Nota generata da `tools/brain.py`: non si scrive a mano, si rigenera con `python tools/brain.py genera`.\n"
 
 # Le cartelle che il vault mostra oltre a memoria, contesto e docs, con il nome che hanno nel repository.
 CARTELLE_VAULT = [
-    "cervello", "pokedex-home-completo", "gba-save-extraction-smeraldo", "recreate-pokemon-distributions-events",
+    "brain", "pokedex-home-completo", "gba-save-extraction-smeraldo", "recreate-pokemon-distributions-events",
     "pokemon-gen12-gen3-bridge-original-hardware", "3ds-related", "switch-modding", "poke-ace",
     "cart-battery-restoration", "generation-from-switch", "poke-automation-study", "gba-switch-pokemon-trading",
 ]
 # Gruppi di colore del grafo: il primo che corrisponde vince, quindi le note del cervello vengono prima.
 COLORI = [
-    ("path:cervello", 0xE8A33D), ("path:memoria", 0xD9534F), ("path:contesto", 0xC678DD),
+    ("path:brain", 0xE8A33D), ("path:memoria", 0xD9534F), ("path:contesto", 0xC678DD),
     ("path:pokedex-home-completo", 0x61AFEF),
     ("path:gba-save-extraction-smeraldo", 0x98C379), ("path:recreate-pokemon-distributions-events", 0xE5C07B),
     ("path:docs", 0x56B6C2),
@@ -142,10 +146,99 @@ def nota_strumenti() -> str:
         "Gli strumenti deterministici del progetto, uno per misura riproducibile. Ogni file dice in testa perché esiste e come si usa; qui c'è la prima riga di ciascuno, per trovarlo. Il racconto di che cosa fanno e di che cosa hanno misurato sta in [[docs/22-strumenti|22-strumenti]], e quelli che `chiudi` lancia a ogni commit sono in `tools/controlli-progetto.txt`.\n\n"
         "| Strumento | Che cosa fa |\n|---|---|\n" + "\n".join(voci) + "\n\n"
         "Gli strumenti in PowerShell e in Bash sono %d: %s. Gli strumenti in C# che leggono i salvataggi con PKHeX stanno nelle sottocartelle `tools/pkhex-*`.\n" % (len(altri), ", ".join("`%s`" % a for a in altri))
+        + attrezzi_del_template()
     )
 
 
-GENERATE = {"giri-verso-home.md": nota_giri, "decisioni.md": nota_decisioni, "strumenti.md": nota_strumenti}
+def prima_frase(testo: str) -> str:
+    testo = " ".join(testo.split())
+    m = re.match(r"(.+?[.!?])(\s|$)", testo)
+    return (m.group(1) if m else testo).replace("|", "/")
+
+
+def pacchetti_del_progetto() -> tuple[list, list]:
+    """Adottati e presenti secondo verifica-pacchetti.py del template, che è la fonte di quel conto."""
+    strumento = RADICE / ".claude" / "templates" / "tools" / "verifica-pacchetti.py"
+    if not strumento.is_file():
+        return [], []
+    uscita = subprocess.run([sys.executable, str(strumento), "--riepilogo", "--progetto", str(RADICE), "--template", str(RADICE)],
+                            capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+    def elenco(prefisso):
+        for riga in uscita.splitlines():
+            if riga.startswith(prefisso):
+                coda = riga[len(prefisso):].strip().rstrip(".")
+                return [] if coda.startswith("nessuno") else [x.strip() for x in coda.split(",") if x.strip()]
+        return []
+    return elenco("Pacchetti adottati:"), elenco("Pacchetti presenti ma mai registrati:")
+
+
+def descrizione_skill(testo: str) -> str:
+    """Il campo description del front matter di una SKILL.md, in linea o a blocco (> o |)."""
+    righe = testo.split("\n")
+    for i, r in enumerate(righe):
+        if r.startswith("description:"):
+            valore = r[len("description:"):].strip()
+            if valore and valore not in (">", "|", ">-", "|-"):
+                return valore.strip("'\"")
+            blocco = []
+            for seguente in righe[i + 1:]:
+                if seguente.startswith((" ", "\t")):
+                    blocco.append(seguente.strip())
+                else:
+                    break
+            return " ".join(blocco)
+    return ""
+
+
+def attrezzi_del_template() -> str:
+    """I pacchetti del template presenti nel progetto e le skill invocabili, letti dai loro file a ogni rigenerazione."""
+    adottati, presenti = pacchetti_del_progetto()
+    righe = []
+    for nome in sorted(set(adottati) | set(presenti)):
+        readme = RADICE / ".claude" / "templates" / nome / "README.md"
+        testo = leggi(readme) if readme.is_file() else ""
+        m = (re.search(r"readme-summary:\s*(.+?)\s*-->", testo) or re.search(r"^> (.+)$", testo, re.M)
+             or re.search(r"^([A-Za-zÀ-ÿ`].{40,})$", testo, re.M))
+        stato = "adottato" if nome in adottati else "presente, non ancora deciso dal gate"
+        righe.append("| `%s` | %s | %s |" % (nome, stato, prima_frase(m.group(1)) if m else "senza riassunto"))
+    skill = []
+    for p in sorted((RADICE / ".claude" / "skills").glob("*/SKILL.md")):
+        skill.append("| `%s` | %s |" % (p.parent.name, prima_frase(descrizione_skill(leggi(p))) or "senza descrizione"))
+    return (
+        "\n## Gli attrezzi del template\n\n"
+        "Il progetto è istanziato dal template, che porta con le sue passate pacchetti e skill. Questa sezione si rigenera da ciò che c'è adesso in `.claude/templates/` e in `.claude/skills/`, quindi dopo ogni passata del template `python tools/brain.py genera` la tiene vera. Un pacchetto presente non è un pacchetto adottato: si adotta quello che serve a questo progetto, al gate dei pacchetti.\n\n"
+        "| Pacchetto | Stato | Che cosa fa |\n|---|---|---|\n" + ("\n".join(righe) or "| nessuno | | |") + "\n\n"
+        "| Skill | Che cosa fa |\n|---|---|\n" + "\n".join(skill) + "\n"
+    )
+
+
+def nota_fonti() -> str:
+    """Le fonti che gli hook ricontrollano a ogni apertura, dai loro registri, e la regola per tutte le altre."""
+    dati = RADICE / "pokedex-home-completo" / "data"
+    vive = json.loads(leggi(dati / "fonti-sorvegliate.json"))
+    eventi = json.loads(leggi(dati / "controllo-eventi.json"))
+    righe_url = sum(1 for r in leggi(RADICE / "SOURCES.md").splitlines() if r.startswith("|") and "http" in r)
+    cella = lambda s: str(s).replace("|", "/").replace("\n", " ")
+    sorv = ["| %s | %s | %s |" % (cella(x["nome"]), cella(x.get("serve", "")), cella(x.get("censito", "")))
+            for x in vive["sorvegliate"]]
+    non = ["| %s | %s |" % (cella(x["nome"]), cella(x.get("motivo", ""))) for x in vive["non_sorvegliate"]]
+    return (
+        "# Fonti\n\n" + TESTA + "\n"
+        "Il registro di tutte le fonti lette è `SOURCES.md` alla radice, con %d righe che portano un indirizzo; la mappa che le lega ai documenti è in `docs/mappa-fonti/`. Una fonte che non cambia, come un video, un post o un commit fissato, si legge una volta e il fatto si scrive con la data di lettura. Una fonte che cambia, come una pagina di wiki, un foglio o un repository, si ricontrolla da sola soltanto se un fatto su cui poggia un lotto o una decisione può invecchiare: allora entra in uno dei due registri qui sotto, e gli hook di apertura della sessione dicono se è cambiata. Le altre fonti vive del registro sono lette per un fatto datato e non si sorvegliano; se un fatto nuovo comincia a dipendere da una di loro, la si aggiunge a `pokedex-home-completo/data/fonti-sorvegliate.json` nel giro in cui succede.\n\n"
+        "## Gli eventi, con `tools/controlla-eventi-nuovi.py`\n\n"
+        "A ogni apertura guarda cinque fonti e confronta con lo stato in `pokedex-home-completo/data/controllo-eventi.json`: il repository `projectpokemon/EventsGallery`, la libreria `kwsch/PKHeX` (clone locale e ultima release), le %d liste di distribuzioni di Bulbapedia raggiunte dall'indice «List of event Pokémon distributions», le notizie di Serebii e i doni di HOME su Serebii. Dopo aver letto le novità si segna con `--segna`. Le decisioni che ne dipendono sono in [[provenienza-ed-eventi]].\n\n"
+        "## Le fonti dei lotti di Bank, con `tools/controlla-fonti-vive.py`\n\n"
+        "Sono %d, nel registro `pokedex-home-completo/data/fonti-sorvegliate.json`; per ciascuna il controllo confronta la revisione, l'HEAD del repository, l'impronta del foglio o della pagina, e il post. Dopo aver riletto una fonte cambiata si segna con `--segna`.\n\n"
+        "| Fonte | Serve a | Censita |\n|---|---|---|\n%s\n\n"
+        "## Vive, ma dichiarate non sorvegliate\n\n"
+        "Sono %d, nello stesso registro, ciascuna con il motivo e con il modo in cui si controlla a mano.\n\n"
+        "| Fonte | Perché non si sorveglia |\n|---|---|\n%s\n"
+        % (righe_url, len(eventi.get("bulbapedia", {})), len(vive["sorvegliate"]), "\n".join(sorv), len(non), "\n".join(non))
+    )
+
+
+GENERATE = {"giri-verso-home.md": nota_giri, "decisioni.md": nota_decisioni, "strumenti.md": nota_strumenti,
+            "fonti.md": nota_fonti}
 
 
 def genera(forza: bool) -> int:
@@ -153,7 +246,7 @@ def genera(forza: bool) -> int:
     esito = 0
     for nome, f in GENERATE.items():
         esito |= rigenera_sicuro.scrivi(str(CERVELLO / nome), f(), schema=r"^#{1,6} ", forza=forza)
-        print("scritta cervello/%s" % nome)
+        print("scritta brain/%s" % nome)
     return esito
 
 
@@ -182,16 +275,19 @@ def collegamenti_rotti() -> list[str]:
 
 
 def controlla() -> int:
+    if not CERVELLO.is_dir():
+        print("brain: la cartella non c'è (è locale, ADR-154): niente da controllare")
+        return 0
     diversi = [n for n, f in GENERATE.items() if not (CERVELLO / n).is_file() or leggi(CERVELLO / n) != f()]
     for n in diversi:
-        print("disallineata cervello/%s: python tools/cervello.py genera" % n)
+        print("disallineata brain/%s: python tools/brain.py genera" % n)
     if not diversi:
-        print("cervello: le %d note generate coincidono con i registri" % len(GENERATE))
+        print("brain: le %d note generate coincidono con i registri" % len(GENERATE))
     rotti = collegamenti_rotti()
     for r in rotti:
         print("collegamento che non porta a niente in %s" % r)
     if not rotti:
-        print("cervello: tutti i collegamenti delle note portano a una nota del vault")
+        print("brain: tutti i collegamenti delle note portano a una nota del vault")
     return 1 if diversi or rotti else 0
 
 
@@ -222,7 +318,7 @@ def vault(cartella: str) -> int:
     ws = conf / "workspace.json"
     print("grafo: %d gruppi di colore, orfani nascosti, nomi visibili; ignorati: %s" % (len(COLORI), ", ".join(IGNORATI)))
     if ws.is_file():
-        print("aprire in Obsidian la nota cervello/INIZIO.md come pagina iniziale")
+        print("aprire in Obsidian la nota brain/INIZIO.md come pagina iniziale")
     return 0
 
 
@@ -267,7 +363,7 @@ def main() -> int:
     ap.add_argument("comando", nargs="?", choices=["genera", "vault", "misura"])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--forza", action="store_true")
-    ap.add_argument("--cartella", default="_vault")
+    ap.add_argument("--cartella", default="_vault" + RADICE.name)
     a = ap.parse_args()
     if a.check:
         return controlla()

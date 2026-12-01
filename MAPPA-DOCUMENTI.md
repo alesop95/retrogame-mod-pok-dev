@@ -15,7 +15,7 @@ Il progetto ha un solo `README.md`, alla radice: è la pagina pubblica che GitHu
 | Stato di un sottoprogetto | `.claude/context/sub-<nome>.md` |
 | Da dove viene un'informazione | `SOURCES.md` |
 | Come si lavora qui | `CLAUDE.md` e `.claude/rules/` |
-| Il cervello del progetto, per orientarsi | `cervello/INIZIO.md` |
+| Il cervello dell'agente, per orientarsi nel vault (locale, non in git) | `brain/INIZIO.md` |
 
 ## Memoria e regole, in `.claude/`
 
@@ -49,9 +49,8 @@ Il progetto ha un solo `README.md`, alla radice: è la pagina pubblica che GitHu
 | `docs/` | il percorso di studio tecnico, da `docs/index.md`; `docs/mappa-fonti/` è generata da `tools/build-source-map.py`, una nota per fonte; dal 2026-11-30 il vault la esclude dal grafo, e le fonti si leggono in `SOURCES.md` |
 | `SOURCES.md` | il registro delle fonti, con il sottoprogetto che ciascuna serve |
 | `archivio/` | documenti tolti dall'uso e conservati identici: la mappa precedente, la wiki `knowledge/` mai popolata e, dal 2026-11-23, i cinque handoff in `handoff/` (ADR-137) |
-| `cervello/` | il livello di note collegate per il vault, dal 2026-11-30 (ADR-153): ingresso `cervello/INIZIO.md`, quattro note di oggetti e sei di concetti; le pagine dei track sono le note di cartella `<cartella>/<cartella>.md`; tre note sono generate da `tools/cervello.py` (`giri-verso-home.md`, `decisioni.md`, `strumenti.md`) e non si scrivono a mano |
-| `_vault/` | il vault di Obsidian, fatto di soli collegamenti; si ricrea con `python tools/vault-progetto.py crea`, si allarga con `python tools/cervello.py vault` e non è in git |
+| `_vaultretrogame-mod-pok-dev/` | il vault di Obsidian, fatto di soli collegamenti, che porta il nome del progetto perché in Obsidian i vault dei progetti si distinguano (richiesta del proprietario del 2026-11-30); si ricrea con `python tools/vault-progetto.py crea --cartella _vaultretrogame-mod-pok-dev`, si allarga con `python tools/brain.py vault` e non è in git |
 
 ## Fuori da git
 
-`_notes/` tiene salvataggi, lotti, cloni dei disassemblati, fonti scaricate, consegne del proprietario e il file di ripresa; il suo registro dei salvataggi è `_notes/salvataggi/cartucce/LEGGIMI.md`. `tesi/` è il documento composto locale. Nessuno dei due entra nel repository.
+`brain/` è il cervello dell'agente: le note collegate con cui ragiona sul progetto e su cui si apre il vault Obsidian, con l'ingresso `brain/INIZIO.md`, quattro note di oggetti, sei di concetti e tre note generate da `tools/brain.py` (`giri-verso-home.md`, `decisioni.md`, `strumenti.md`). È locale e non si versiona (ADR-154): è il modo in cui questo agente su questa macchina tiene in mano il progetto, mentre ciò che serve a riprodurre il progetto e a capirlo sta nei file versionati, a cominciare dalle pagine dei sottoprogetti. `_notes/` tiene salvataggi, lotti, cloni dei disassemblati, fonti scaricate, consegne del proprietario e il file di ripresa; il suo registro dei salvataggi è `_notes/salvataggi/cartucce/LEGGIMI.md`. `tesi/` è il documento composto locale. Nessuno dei due entra nel repository.

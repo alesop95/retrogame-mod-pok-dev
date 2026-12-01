@@ -80,6 +80,11 @@ graph LR
   smogon-frontier-thread -- conferma --> pastebin-simboli-oro
   pastebin-simboli-oro -- conferma --> pokeemerald
   pokemoncentral-parco-lotta -- corregge --> bulbapedia-parco-lotta
+  pokemaps-prima-di-bank -- conferma --> bank-exclusives
+  pokemaps-prima-di-bank -- documenta --> bank-fine-servizio
+  lugia-note-spinoff -- conferma --> bank-exclusives
+  reddit-lista-prima-di-bank -- conferma --> bank-exclusives
+  methodical-cromatici -- conferma --> bank-exclusives
 ```
 
 ## Le fonti, per livello
@@ -197,6 +202,9 @@ graph LR
 | [[mankeymite-home]] | ACE, EVT, 3DS, LDN | [[CATENA-DI-TRASFERIMENTO]], [[STUDIO-09-la-regola-del-tracciatore-e-le-porte-dopo-la-chiusura]] |
 | [[amiibodoctor-generazione]] | GEN | [[24-fonti-di-community]] |
 | [[shacknews-dns]] | EVT, PKD | [[STUDIO-04-la-via-del-dns-e-il-servizio-rianimato]] |
+| [[pokemaps-prima-di-bank]] | PKD | [[CONTROLLO-PRIMA-DI-BANK]], [[29-assi-della-collezione]] |
+| [[lugia-note-spinoff]] | PKD, EVT | [[CONTROLLO-PRIMA-DI-BANK]], [[29-assi-della-collezione]] |
+| [[methodical-cromatici]] | PKD | [[CONTROLLO-PRIMA-DI-BANK]], [[29-assi-della-collezione]] |
 
 ### Livello 5
 
@@ -223,3 +231,4 @@ graph LR
 | [[foglio-arca]] | PKD | [[CHECKLIST-COMPLETA]] |
 | [[foglio-collezione-thundrosaur]] | PKD | [[STUDIO-06-le-enumerazioni-trasversali]] |
 | [[dns-eventi-gen45]] | PKD, EVT | [[30-produrre-dentro-il-gioco]] |
+| [[reddit-lista-prima-di-bank]] | PKD, EVT | [[CONTROLLO-PRIMA-DI-BANK]], [[29-assi-della-collezione]] |
