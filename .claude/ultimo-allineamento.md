@@ -2,48 +2,43 @@
 
 <!-- generato da allinea-dal-template.py -->
 
-Commit a monte: `2ba5943c0fcb1d4cce94285e209e160974eb6767`. File interessati dalla passata: 38. Commit e push del progetto restano manuali.
+Commit a monte: `f4436446f0d8469375abac0906ee060499ad5df1`. File interessati dalla passata: 33. Commit e push del progetto restano manuali.
 
 | Esito | File |
 |---|---|
-| NUOVO | `.claude/rules/artefatti-temporanei.md` |
-| NUOVO | `.claude/skills/analisi-codice/SKILL.md` |
-| VECCHIO | `.claude/skills/gate-pacchetti/SKILL.md` |
-| VECCHIO | `.claude/skills/init-project-system/SKILL.md` |
-| MERGE | `.claude/templates/PACKAGES.md` |
+| VECCHIO | `.claude/PROJECT-SYSTEM.md` |
+| NUOVO | `.claude/rules/parita-client.md` |
+| MERGE | `.claude/skills/riprendi/SKILL.md` |
+| VECCHIO | `.claude/templates/AGENTS.md` |
 | VECCHIO | `.claude/templates/agenti-terminale/README.md` |
-| VECCHIO | `.claude/templates/agenti-terminale/codex-agents.riferimento.md` |
-| NUOVO | `.claude/templates/agenti-terminale/tests/test-temporanei-agenti.ps1` |
+| NUOVO | `.claude/templates/agenti-terminale/tests/test-codex-fine-sessione.ps1` |
+| NUOVO | `.claude/templates/agenti-terminale/tests/test-installatori-idempotenti.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/Avvia-Codex.ps1` |
 | VECCHIO | `.claude/templates/agenti-terminale/tools/Installa-Claude.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/Installa-Codex.ps1` |
 | VECCHIO | `.claude/templates/agenti-terminale/tools/Pulisci-Codex.ps1` |
-| VECCHIO | `.claude/templates/alignment/README.md` |
-| VECCHIO | `.claude/templates/alignment/tools/Test-Allineamento.py` |
-| NUOVO | `.claude/templates/analisi-codice/README.md` |
-| NUOVO | `.claude/templates/analisi-codice/analisi-codice.esempio.json` |
-| NUOVO | `.claude/templates/analisi-codice/assets/documento.css` |
-| NUOVO | `.claude/templates/analisi-codice/tools/documento-estrai.py` |
-| NUOVO | `.claude/templates/analisi-codice/tools/documento-genera.py` |
-| NUOVO | `.claude/templates/analisi-codice/tools/dove-usato.py` |
-| NUOVO | `.claude/templates/analisi-codice/tools/ricerca.py` |
-| NUOVO | `.claude/templates/analisi-codice/tools/sorgenti.py` |
-| VECCHIO | `.claude/templates/comandi-ragionamento/skills/artefatto/SKILL.md` |
-| VECCHIO | `.claude/templates/fix-typography/tools/fix-dashes.py` |
-| VECCHIO | `.claude/templates/fix-typography/tools/test-tipografia.py` |
-| VECCHIO | `.claude/templates/fonti-a-monte.json` |
-| VECCHIO | `.claude/templates/fonti-a-monte.md` |
-| VECCHIO | `.claude/templates/lezioni-recepite.json` |
-| VECCHIO | `.claude/templates/riferimento-voci.json` |
+| NUOVO | `.claude/templates/agenti-terminale/tools/codex-account.py` |
+| NUOVO | `.claude/templates/agenti-terminale/tools/codex-fine-sessione.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/merge-claude-settings.js` |
+| NUOVO | `.claude/templates/parita-client.json` |
 | MERGE | `.claude/templates/tools/README.md` |
 | VECCHIO | `.claude/templates/tools/allinea-dal-template.py` |
+| VECCHIO | `.claude/templates/tools/allinea-tutti.ps1` |
 | VECCHIO | `.claude/templates/tools/check-raggiungibilita.py` |
-| VECCHIO | `.claude/templates/tools/chiudi-allineamento.ps1` |
-| VECCHIO | `.claude/templates/tools/session-end-wipe.ps1` |
-| VECCHIO | `.claude/templates/tools/stato-template.py` |
+| VECCHIO | `.claude/templates/tools/chiudi-sessione.ps1` |
+| VECCHIO | `.claude/templates/tools/chiudi-sessione.sh` |
+| NUOVO | `.claude/templates/tools/codex-parita.py` |
+| NUOVO | `.claude/templates/tools/codex-ponte.py` |
+| VECCHIO | `.claude/templates/tools/lezioni-template.py` |
+| VECCHIO | `.claude/templates/tools/pulisci-scratchpad.py` |
 | VECCHIO | `.claude/templates/tools/test-agenti-terminale.py` |
-| VECCHIO | `.claude/templates/tools/tests/test_gate_dovuto.py` |
-| VECCHIO | `.claude/templates/tools/verifica-pacchetti.py` |
-| NUOVO | `.claude/templates/tools/wipe-temporanei-perimetro.ps1` |
-| VECCHIO | `tools/fix-dashes.py` |
+| NUOVO | `.claude/templates/tools/test-parita.py` |
+| VECCHIO | `.claude/templates/tools/tests/test_codex_bridge.py` |
+| NUOVO | `.claude/templates/tools/tests/test_parita_passata.py` |
+| NUOVO | `.claude/templates/tools/verifica-parita.py` |
+| MERGE | `tools/chiudi-sessione.ps1` |
+| VECCHIO | `tools/chiudi-sessione.sh` |
+| MERGE | `AGENTS.md` |
 
 Conflitti ancora da risolvere: 0.
 
