@@ -1,6 +1,6 @@
 # Le sfide di HOME che dipendono da Bank, e se le copie le coprono
 
-> Documento generato da `tools/sfide-bank.py --scrivi`. Non si modifica a mano: si rigenera dopo ogni giro e dopo ogni copia nuova. L'elenco delle sfide viene dal post di r/PokemonHome `1voa411` del 2026-08-14, che lo dichiara preso da Serebii; il controllo legge i dati degli esemplari nelle copie giudicate da `tools/pkhex-elenco-copie`, cioè `_notes/lavoro/giudizi-copie/dopo-20261130-giro18.json`, e non lo stato delle sfide nell'app.
+> Documento generato da `tools/sfide-bank.py --scrivi`. Non si modifica a mano: si rigenera dopo ogni giro e dopo ogni copia nuova. L'elenco delle sfide viene dal post di r/PokemonHome `1voa411` del 2026-08-14, che lo dichiara preso da Serebii; il controllo legge i dati degli esemplari nelle copie giudicate da `tools/pkhex-elenco-copie`, cioè `_notes/lavoro/giudizi-copie/dopo-20261202-giro19.json`, e non lo stato delle sfide nell'app.
 
 Sfide controllate: 47. Non coperte dalle sole copie per HOME: 0. Le non coperte vanno prodotte prima della chiusura di Bank, dentro la produzione degli statici, dei doni e degli starter di ADR-106. «Move Pokémon from Pokémon Bank» è fatta dal 2026-11-03. Fonti dell'elenco: il post 1voa411, la pagina delle sfide di Serebii, la scheda «Home Challenges from bank» del foglio «Bank Closing all possible things checklist V0.5» la sezione «HOME Challenges» del foglio del post 1bwr0l1 e l'articolo di Bulbapedia «Challenge (HOME)», revisione 4643183, con 269 sfide.
 

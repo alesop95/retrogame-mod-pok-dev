@@ -299,6 +299,20 @@ def marcatori(nome):
             "<!-- generato da parco_lotta_percorso_oro.py: %s, fine -->" % nome)
 
 
+def accenti(blocco):
+    """Gli accenti dei blocchi generati, scritti con la stessa conversione di `tools/fix-accents.py`.
+
+    Gli strumenti da cui vengono le righe scrivono gli accenti con l'apostrofo, e fino al 2026-12-02 la
+    guida li aveva veri solo perche' corretti dopo la generazione: rigenerarla li riportava indietro e
+    fermava `chiudi`. Si converte qui la sola prosa dei blocchi, come fa lo strumento sui file Markdown;
+    le forme che dipendono dalla frase, come da', restano come sono.
+    """
+    fa = _modulo(RADICE.joinpath("tools", "fix-accents.py"), "fix_accents")
+    statistiche, residui, ambigui = {}, {}, {}
+    return "".join(fa.converti_prosa(c, statistiche, residui, ambigui) if t == "prosa" else c
+                   for t, c in fa.segmenta_markdown(blocco))
+
+
 def inserisci(testo, generati):
     """Sostituisce il contenuto fra i marcatori di ciascun blocco; un marcatore mancante o doppio ferma tutto, perche' scrivere a meta' una guida e' peggio che non scriverla."""
     for nome, blocco in generati.items():
@@ -307,7 +321,7 @@ def inserisci(testo, generati):
             raise SystemExit("la guida non ha una e una sola coppia di marcatori per il blocco %r" % nome)
         a = testo.index(apri) + len(apri)
         b = testo.index(chiudi)
-        testo = testo[:a] + "\n\n" + blocco + "\n\n" + testo[b:]
+        testo = testo[:a] + "\n\n" + accenti(blocco) + "\n\n" + testo[b:]
     return testo
 
 

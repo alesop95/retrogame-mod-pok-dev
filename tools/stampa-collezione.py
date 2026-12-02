@@ -167,7 +167,8 @@ STATO_GRUPPO = {"HOME1": ("DSstatoinhome", "in HOME"), "HOME2": ("DSstatoinhome"
                 "VERDEFOGLIA1": ("DSstatoinhome", "in HOME"),  # il giro 15 dal 2026-11-24, HOME a 7825 prima di liberare (ADR-140)
                 "ZAFFIRO1": ("DSstatoinhome", "in HOME"),  # il giro 16 dal 2026-11-25, HOME a 7892 prima di liberare (ADR-141)
                 "GIRO17": ("DSstatoinhome", "in HOME"),  # il giro 17 dal 2026-11-26, HOME a 8557 prima di liberare (ADR-142, ADR-143, ADR-144)
-                "GIRO18": ("DSstatoinhome", "in HOME")}  # il giro 18 dal 2026-11-30, HOME a 8647 (8554 + 93); i 91 degli scambi non sono della collezione, vedi da_scambiare (ADR-146, ADR-147)
+                "GIRO18": ("DSstatoinhome", "in HOME"),  # il giro 18 dal 2026-11-30, HOME a 8647 (8554 + 93); i 91 degli scambi non sono della collezione, vedi da_scambiare (ADR-146, ADR-147)
+                "GIRO19": ("DSstatoinhome", "in HOME")}  # il giro 19 dal 2026-12-02, HOME a 8649 (8647 + 2): Rattata e Raticate di Alola cromatici
 
 
 # Gli esemplari che il gioco non lascia uscire dalla console anche se la libreria li giudica conformi nel loro gioco: il
