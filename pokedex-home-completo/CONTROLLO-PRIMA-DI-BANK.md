@@ -1,10 +1,10 @@
 # Controllo prima della chiusura di Bank: che cosa è in HOME e che cosa deve ancora passare
 
-> Documento generato da `tools/controllo-prima-di-bank.py --scrivi`. Non si modifica a mano: si rigenera dopo ogni giro. Conta i soli esemplari passati a HOME, letti dal giudizio `dopo-20261130-giro18.json` attraverso `tools/in_home.py`: 8523 esemplari in 18 gruppi (DIAMANTE1, GIAPPONE2, GIRO17, GIRO18, HOME1, HOME10, HOME2, HOME3, HOME4, HOME5, HOME6, HOME7, HOME8, HOME9, RIDATA1, RIDATA2, VERDEFOGLIA1, ZAFFIRO1). Il totale dell'app, 8557 il 2026-11-26 dopo il giro 17, comprende anche i 34 che erano in HOME prima del giro 1 e quelli arrivati da GO, che i giudizi non leggono, e i 996 vecchi da liberare, che hanno un sostituto identico salvo la data.
+> Documento generato da `tools/controllo-prima-di-bank.py --scrivi`. Non si modifica a mano: si rigenera dopo ogni giro. Conta i soli esemplari passati a HOME, letti dal giudizio `dopo-20261202-giro19.json` attraverso `tools/in_home.py`: 8525 esemplari in 19 gruppi (DIAMANTE1, GIAPPONE2, GIRO17, GIRO18, GIRO19, HOME1, HOME10, HOME2, HOME3, HOME4, HOME5, HOME6, HOME7, HOME8, HOME9, RIDATA1, RIDATA2, VERDEFOGLIA1, ZAFFIRO1). Il totale dell'app, 8557 il 2026-11-26 dopo il giro 17, comprende anche i 34 che erano in HOME prima del giro 1 e quelli arrivati da GO, che i giudizi non leggono, e i 996 vecchi da liberare, che hanno un sostituto identico salvo la data.
 
 ## Il verdetto
 
-Prima del 2027-02-26 deve passare da Bank il giro 19, con 2 cromatici che dopo la chiusura non si potranno più catturare né far nascere in un gioco della serie principale: 19 Rattata Alola, 20 Raticate Alola. Tutte le altre misure di questo documento sono complete sugli esemplari in HOME. Restano fuori dalle misure, e sono scritte sotto: le sfide della scheda «Trades» dell'app, registrate il 2026-11-26 e non ancora misurate contro HOME; la ridatazione dei 1964 esemplari di terza e quarta generazione già in HOME con la data del 2026 (ADR-128), che il proprietario ha rimandato il 2026-11-26 alla fine, se avanza tempo (ADR-143), e che dopo la chiusura non si potrà più fare. Una misura vede soltanto ciò per cui è scritta: il 2026-11-25 le varianti di terza generazione erano sfuggite a ogni misura che contava per carta, e il 2026-11-26 si è aggiunta quella per allenatore e ID delle generazioni successive.
+Tutte le misure di questo documento sono complete sugli esemplari in HOME: caselle di specie e forma, sfide di Bank, fiocchi e sfere, voci del foglio «Bank Closing», statici, doni e uova, mosse e abilità, cromatici bloccati, Kyogre di blisy, marchio Game Boy, eventi della libreria contati sia per carta sia per allenatore e ID, varianti di terza generazione, Eventdex di Serebii e sfide della scheda Pokémon dell'app. La tabella «Gli obblighi delle decisioni» dice, per ogni decisione che ha chiesto di produrre qualcosa prima di Bank, quale misura la verifica. Restano fuori dalle misure, e sono scritte sotto: le sfide della scheda «Trades» dell'app, registrate il 2026-11-26 e non ancora misurate contro HOME; la ridatazione dei 1964 esemplari di terza e quarta generazione già in HOME con la data del 2026 (ADR-128), che il proprietario ha rimandato il 2026-11-26 alla fine, se avanza tempo (ADR-143), il 2026-12-01 ha lasciato fuori dal giro 19 dubitando di arrivare in tempo (ADR-156), e che dopo la chiusura non si potrà più fare. Una misura vede soltanto ciò per cui è scritta: il 2026-11-25 le varianti di terza generazione erano sfuggite a ogni misura che contava per carta, e il 2026-11-26 si è aggiunta quella per allenatore e ID delle generazioni successive.
 
 ## Le misure complete
 
@@ -23,7 +23,7 @@ Prima del 2027-02-26 deve passare da Bank il giro 19, con 2 cromatici che dopo l
 | Kyogre cromatico 6 IV di blisy (ADR-113, ADR-114) | 1 | questo strumento, sul giudizio |
 | Marchio Game Boy che si perde con Bank (ADR-120) | Raichu di Alola 1, Exeggutor di Alola 1, Marowak di Alola 1, Meowth 1, Butterfree 1, Dunsparce con la costante multipla di 100 1 | questo strumento, sul giudizio |
 | Eventi dell'Eventdex di Serebii dell'epoca di Bank | in HOME 1510; in HOME, non tutte le varianti d'allenatore 49; in HOME con una differenza di trascrizione 32 | questo strumento |
-| Cromatici che si perdono con Bank, su 1332 specie e forme che HOME deposita (dal 2026-12-01) | 1220 si avranno cromatici anche dopo la chiusura da un incontro su Switch o da GO; 84 non hanno nessuna via cromatica, perché bloccati o solo da eventi chiusi, che la riga degli eventi della libreria copre; 28 si hanno cromatici solo dai giochi del 3DS, in HOME 28; 2 dopo la chiusura restano cromatici solo dallo scambio di Let's Go o da GO, cioè mai catturati né nati da un uovo in un gioco della serie principale, in HOME 0; 2 (808 Meltan, 809 Melmetal) vengono solo da GO e non sono mai passati dal 3DS | `pkhex-cromatici-solo-3ds`, contato qui sugli esemplari in HOME |
+| Cromatici che si perdono con Bank, su 1332 specie e forme che HOME deposita (dal 2026-12-01) | 1220 si avranno cromatici anche dopo la chiusura da un incontro su Switch o da GO; 84 non hanno nessuna via cromatica, perché bloccati o solo da eventi chiusi, che la riga degli eventi della libreria copre; 28 si hanno cromatici solo dai giochi del 3DS, in HOME 28; 2 dopo la chiusura restano cromatici solo dallo scambio di Let's Go o da GO, cioè mai catturati né nati da un uovo in un gioco della serie principale, in HOME 2; 2 (808 Meltan, 809 Melmetal) vengono solo da GO e non sono mai passati dal 3DS | `pkhex-cromatici-solo-3ds`, contato qui sugli esemplari in HOME |
 
 I doni dell'epoca Game Boy non passano da Bank per costruzione: esistono solo su cartuccia e il Trasportatore non li riceve, e vanno sulle cartucce dopo la sostituzione della pila (ADR-117).
 
@@ -145,19 +145,19 @@ Ogni decisione che ha chiesto di produrre qualcosa prima di Bank, e dove si misu
 | ADR-118 | eventi senza carta e varianti per allenatore o ID | Eventdex di Serebii; varianti di terza generazione; varianti delle carte |
 | ADR-120 | il marchio Game Boy | marchio Game Boy |
 | ADR-121, ADR-122 | i 117 di FINALE in HOME | eventi della libreria (HOME10); i doni dell'epoca Game Boy vanno sulle cartucce dopo Bank (ADR-117) |
-| ADR-126, ADR-128 | date d'incontro nelle finestre; giorno di Poké Transfer | ADR-126 fatta (giri 12 e 13); ADR-128 sui 1964 già in HOME rimandata dal proprietario (ADR-143) |
+| ADR-126, ADR-128 | date d'incontro nelle finestre; giorno di Poké Transfer | ADR-126 fatta (giri 12 e 13); ADR-128 sui 1964 già in HOME rimandata dal proprietario (ADR-143) e lasciata fuori dal giro 19, da ricordare fino alla chiusura (ADR-156) |
 | ADR-141 | il Training Ribbon | fiocchi |
 | ADR-142, ADR-143, ADR-144 | varianti di terza generazione, sfide dell'app, i tre di ウッツー | varianti di terza generazione; sfide dell'app; giro 17 in HOME |
 | ADR-145 | le sfide degli scambi | da misurare: sezione qui sotto |
 
 ## Le sfide degli scambi dell'app, da misurare
 
-Le sfide della scheda «Trades» dell'app di HOME, mai misurate prima del 2026-11-26. Elenco da Bulbapedia, «Challenge (HOME)», copia del 2026-11-03 (`_notes/fonti/raccolte/bulbapedia-home-2026-11-03/challenge.wiki`, righe 1321-1667); stato dalle foto 4-9 del proprietario del 2026-11-26 (privato, `_notes/fonti/consegne/2026-11-26-home-giro17-e-scambi/`). Come si completa una sfida «Trade X and Y!» non lo dice né Bulbapedia né Serebii (letta il 2026-11-26): se basta scambiare via uno X e uno Y, o se serve uno scambio di X contro Y, non lo dice nemmeno il dettaglio della sfida nell'app (il proprietario, 2026-11-26): il giro 18 porta quindi entrambe le metà di ogni coppia del 3DS, che bastano per entrambe le letture. Ogni scambio dà via il Pokémon per sempre: per gli scambi servono esemplari in più, non quelli della collezione.
+Le sfide della scheda «Trades» dell'app di HOME, mai misurate prima del 2026-11-26. Elenco da Bulbapedia, «Challenge (HOME)», copia del 2026-11-03 (`_notes/fonti/raccolte/bulbapedia-home-2026-11-03/challenge.wiki`, righe 1321-1667); stato dalle foto 4-9 del proprietario del 2026-11-26 (privato, `_notes/fonti/consegne/2026-11-26-home-giro17-e-scambi/`). Come si completa una sfida «Trade X and Y!» non lo dice né Bulbapedia né Serebii (letta il 2026-11-26): se basta scambiare via uno X e uno Y, o se serve uno scambio di X contro Y, non lo dice nemmeno il dettaglio della sfida nell'app (il proprietario, 2026-11-26): il giro 18 porta quindi entrambe le metà di ogni coppia del 3DS, che bastano per entrambe le letture. La prova del 2026-12-01 ha scartato la prima lettura: Cranidos e Shieldon, mandati via ciascuno con uno scambio della Scatola Magica, hanno lasciato la sfida «Trade Cranidos and Shieldon!» a 0/1, mentre il contatore della Scatola Magica è salito da 30 a 40 (foto del proprietario del 2026-12-02, privato, `_notes/fonti/consegne/2026-12-02-telegram-scatola-magica/`). Resta la seconda, cioè uno scambio che dà via X e riceve Y, che si fa nel GTS o in uno scambio fra amici e che nessuna prova ha ancora confermato. Ogni scambio dà via il Pokémon per sempre: per gli scambi servono esemplari in più, non quelli della collezione.
 
 | Sfida | Soglie | Stato il 2026-11-26 |
 |---|---|---|
 | Trade using the GTS! | 5/25/50 | 29/50, detto dal proprietario il 2026-11-26: mancano 21 |
-| Trade using the Wonder Box! | 5/25/50 | 30/50, detto dal proprietario il 2026-11-26: mancano 20 |
+| Trade using the Wonder Box! | 5/25/50 | 40/50 dal 2026-12-01: la prova degli scambi in un colpo solo ha aggiunto 10 ai 30 del 2026-11-26 (barra a quattro quinti nella foto del 2026-12-02); mancano 10; il 2026-12-02 il proprietario ha rimesso nella Scatola Magica i 10 ricevuti, che non sono della collezione: a scambio avvenuto il contatore deve arrivare a 50 |
 | Trade using a Room Trade! | 5/25/50 | non cominciata, barra vuota nella foto 8 |
 | Host Room Trades! | 1/5/20 | non cominciata, barra vuota; chiede il piano Premium |
 | Have a Room Trade with 20 people in it! | una volta | non fatta; chiede una stanza piena, cioè la comunità |
@@ -212,8 +212,8 @@ La misura nasce il 2026-11-30, quando il video di Methodical «These Shinies are
 | 773 Silvally Fairy | solo dai giochi del 3DS | 16 |
 | 803 Poipole | solo dai giochi del 3DS | 14 |
 | 804 Naganadel | solo dai giochi del 3DS | 2 |
-| 19 Rattata Alola | dopo la chiusura solo dallo scambio di Let's Go o da GO, mai catturati né nati da un uovo in un gioco della serie principale | 0, giro 19 |
-| 20 Raticate Alola | dopo la chiusura solo dallo scambio di Let's Go o da GO, mai catturati né nati da un uovo in un gioco della serie principale | 0, giro 19 |
+| 19 Rattata Alola | dopo la chiusura solo dallo scambio di Let's Go o da GO, mai catturati né nati da un uovo in un gioco della serie principale | 1 |
+| 20 Raticate Alola | dopo la chiusura solo dallo scambio di Let's Go o da GO, mai catturati né nati da un uovo in un gioco della serie principale | 1 |
 
 ## Che cosa resta fuori da Bank, per scelta o perché non esiste fino al 3DS
 

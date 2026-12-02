@@ -2017,3 +2017,13 @@ Contesto. Il video di Methodical del 2026-11-15 sui cromatici che diventano impo
 Decisione. Il giro 19 porta in HOME un Rattata e un Raticate di Alola cromatici, nati da uova in Ultrasole con l'allenatore del progetto, conformi. La misura dei cromatici entra in `tools/controllo-prima-di-bank.py`, che la conta sugli esemplari in HOME a ogni rigenerazione: i cromatici che si hanno solo dal 3DS, 28, tutti in HOME, e quelli che dopo la chiusura restano solo da GO o dallo scambio di Let's Go, cioè mai catturati né nati in un gioco della serie principale, che sono esattamente Rattata e Raticate di Alola. Meltan e Melmetal escono solo da GO e non sono mai passati dal 3DS, quindi Bank non li riguarda.
 
 Conseguenze. Il verdetto del controllo prima di Bank dice che deve passare il giro 19; dopo il suo punto 18 deve dire tutte le misure complete. Il totale finale dell'elenco da liberare cresce di 2 se il giro 19 si fa prima della liberazione.
+
+## ADR-156: la ridatazione dei 1964 non si fa per ora e non entra nel giro 19
+
+Data: 2026-12-01. Stato: accettata, su risposta del proprietario dello stesso giorno («per ora no, e non credo di poter fare in tempo prima che Bank chiuda, ricordamelo»).
+
+Contesto. I 1964 esemplari di terza e quarta generazione già in HOME portano la data del 2026 e non quella di un trasferimento con Poké Transfer fra il 2011 e il 2013 (ADR-128); ADR-143 aveva rimandato la ridatazione alla fine. Il controllo finale del 2026-12-01 l'ha riproposta come decisione da prendere prima del giro 19, perché dopo la chiusura di Bank non si può più fare e conviene metterla nello stesso giro.
+
+Decisione. Il giro 19 porta soltanto Rattata e Raticate di Alola cromatici (ADR-155). La ridatazione resta non fatta e non decisa in negativo: il proprietario dubita di avere il tempo prima del 2027-02-26 e chiede che gli si ricordi.
+
+Conseguenze. La voce resta in `pending.md` come da ricordare a ogni giro, con la scadenza del 2027-02-26, fino a un sì o a un no definitivo. Se diventa un sì, va fatta a scaglioni perché il deposito tiene 9000 posti, e il conto dei posti si rifà allora. Il verdetto del controllo prima di Bank non la conta come mancanza, perché la data non è un asse adottato del controllo.

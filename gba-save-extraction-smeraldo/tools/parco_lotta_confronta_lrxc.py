@@ -615,6 +615,7 @@ def confronta(src, foglio_path):
             meta_su += 1
     p("Righe con una natura che modifica la velocità: %d; di queste, con parte decimale di almeno 0,5 dopo il 10%%: %d; righe sbagliate: %d. %s" % (
         modificate, meta_su, len(scarti),
+        "Il foglio tronca come il gioco in ogni riga." if not scarti else
         "Il foglio arrotonda sistematicamente dove il gioco tronca." if meta_su == len(scarti) else
         "Gli scarti non sono sistematici: il foglio tronca quasi sempre come il gioco, e i casi sbagliati sono refusi isolati."))
     tab = src.fabbrica[src.fabbrica.index("sFixedIVTable[][2] ="):]

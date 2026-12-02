@@ -110,7 +110,7 @@ OBBLIGHI = [
     ("ADR-118", "eventi senza carta e varianti per allenatore o ID", "Eventdex di Serebii; varianti di terza generazione; varianti delle carte"),
     ("ADR-120", "il marchio Game Boy", "marchio Game Boy"),
     ("ADR-121, ADR-122", "i 117 di FINALE in HOME", "eventi della libreria (HOME10); i doni dell'epoca Game Boy vanno sulle cartucce dopo Bank (ADR-117)"),
-    ("ADR-126, ADR-128", "date d'incontro nelle finestre; giorno di Poké Transfer", "ADR-126 fatta (giri 12 e 13); ADR-128 sui 1964 già in HOME rimandata dal proprietario (ADR-143)"),
+    ("ADR-126, ADR-128", "date d'incontro nelle finestre; giorno di Poké Transfer", "ADR-126 fatta (giri 12 e 13); ADR-128 sui 1964 già in HOME rimandata dal proprietario (ADR-143) e lasciata fuori dal giro 19, da ricordare fino alla chiusura (ADR-156)"),
     ("ADR-141", "il Training Ribbon", "fiocchi"),
     ("ADR-142, ADR-143, ADR-144", "varianti di terza generazione, sfide dell'app, i tre di ウッツー", "varianti di terza generazione; sfide dell'app; giro 17 in HOME"),
     ("ADR-145", "le sfide degli scambi", "da misurare: sezione qui sotto"),
@@ -356,7 +356,7 @@ def main():
               " e ".join(sorted({CROMATICI_IN_GIRO.get(x[2], "giro ancora da preparare") for x in cromi_mancano})), len(cromi_mancano), ", ".join(x[0] for x in cromi_mancano)))
           if cromi_mancano else
           "Tutte le misure di questo documento sono complete sugli esemplari in HOME: caselle di specie e forma, sfide di Bank, fiocchi e sfere, voci del foglio «Bank Closing», statici, doni e uova, mosse e abilità, cromatici bloccati, Kyogre di blisy, marchio Game Boy, eventi della libreria contati sia per carta sia per allenatore e ID, varianti di terza generazione, Eventdex di Serebii e sfide della scheda Pokémon dell'app. La tabella «Gli obblighi delle decisioni» dice, per ogni decisione che ha chiesto di produrre qualcosa prima di Bank, quale misura la verifica.") +
-         " Restano fuori dalle misure, e sono scritte sotto: le sfide della scheda «Trades» dell'app, registrate il 2026-11-26 e non ancora misurate contro HOME; la ridatazione dei 1964 esemplari di terza e quarta generazione già in HOME con la data del 2026 (ADR-128), che il proprietario ha rimandato il 2026-11-26 alla fine, se avanza tempo (ADR-143), e che dopo la chiusura non si potrà più fare. Una misura vede soltanto ciò per cui è scritta: il 2026-11-25 le varianti di terza generazione erano sfuggite a ogni misura che contava per carta, e il 2026-11-26 si è aggiunta quella per allenatore e ID delle generazioni successive.", "",
+         " Restano fuori dalle misure, e sono scritte sotto: le sfide della scheda «Trades» dell'app, registrate il 2026-11-26 e non ancora misurate contro HOME; la ridatazione dei 1964 esemplari di terza e quarta generazione già in HOME con la data del 2026 (ADR-128), che il proprietario ha rimandato il 2026-11-26 alla fine, se avanza tempo (ADR-143), il 2026-12-01 ha lasciato fuori dal giro 19 dubitando di arrivare in tempo (ADR-156), e che dopo la chiusura non si potrà più fare. Una misura vede soltanto ciò per cui è scritta: il 2026-11-25 le varianti di terza generazione erano sfuggite a ogni misura che contava per carta, e il 2026-11-26 si è aggiunta quella per allenatore e ID delle generazioni successive.", "",
          "## Le misure complete", "",
          "| Misura | Esito | Strumento |", "|---|---|---|"]
     for t, righe in misure.items():

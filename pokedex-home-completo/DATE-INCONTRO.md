@@ -12,9 +12,9 @@ Le classi, nell'ordine in cui si assegnano: *impossibile* è una data anteriore 
 |---|---|
 | impossibile | 20 |
 | anteriore-finestra | 21 |
-| produzione | 5602 |
+| produzione | 5604 |
 | storica | 3116 |
-| totale | 8759 |
+| totale | 8761 |
 
 ## Per gruppo
 
@@ -26,6 +26,7 @@ Le classi, nell'ordine in cui si assegnano: *impossibile* è una data anteriore 
 | GIAPPONE2 | in HOME | 0 | 0 | 23 | 0 |
 | GIRO17 | in HOME | 0 | 0 | 314 | 351 |
 | GIRO18 | in HOME | 0 | 0 | 93 | 0 |
+| GIRO19 | in HOME | 0 | 0 | 2 | 0 |
 | HOME1 | in HOME | 0 | 3 | 863 | 64 |
 | HOME10 | in HOME | 0 | 0 | 380 | 0 |
 | HOME2 | in HOME | 1 | 3 | 127 | 590 |

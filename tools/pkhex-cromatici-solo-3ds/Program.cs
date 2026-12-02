@@ -22,7 +22,7 @@
 // un incontro non-dono, non bloccato, che resti legale da cromatico.
 //
 // Uso:  dotnet run -c Release -- [COLLEZIONE.json] [USCITA.json]
-//       predefiniti: _notes/lavoro/giudizi-copie/dopo-20261130-giro18.json e pokedex-home-completo/data/cromatici-solo-3ds.json
+//       predefiniti: _notes/lavoro/giudizi-copie/dopo-20261202-giro19.json e pokedex-home-completo/data/cromatici-solo-3ds.json
 //       (i percorsi predefiniti si risolvono risalendo fino alla cartella con CLAUDE.md).
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -30,7 +30,7 @@ using PKHeX.Core;
 
 string radice = Directory.GetCurrentDirectory();
 while (!File.Exists(Path.Combine(radice, "CLAUDE.md")) && Directory.GetParent(radice) is { } p) radice = p.FullName;
-string collezione = args.Length > 0 ? args[0] : Path.Combine(radice, "_notes", "lavoro", "giudizi-copie", "dopo-20261130-giro18.json");
+string collezione = args.Length > 0 ? args[0] : Path.Combine(radice, "_notes", "lavoro", "giudizi-copie", "dopo-20261202-giro19.json");
 string uscita = args.Length > 1 ? args[1] : Path.Combine(radice, "pokedex-home-completo", "data", "cromatici-solo-3ds.json");
 
 var it = GameInfo.GetStrings("it");
