@@ -45,8 +45,11 @@ Legge le sole tabelle degli incontri selvatici. Gli incontri fissi, i doni e gli
 altrove, nei file di codice della fonte, quindi la frase "unica via nel gioco" che questo programma
 calcola vale sulle vie selvatiche e non su tutte: una specie che qui risulta ottenibile solo da una
 condizione potrebbe essere anche un dono altrove, e il censimento lo dichiara invece di tacerlo.
-Non copre inoltre la sesta generazione in avanti, dove il formato delle aree è un altro e dove la
-questione della scadenza non si pone.
+Non copre inoltre la sesta generazione in avanti, dove il formato delle aree è un altro.
+CORREZIONE del 2026-12-02 (ADR-160): qui era scritto che dalla sesta generazione la questione della
+scadenza non si pone, ed era falso, perché X, Y, Rubino Omega, Zaffiro Alpha, Sole, Luna, Ultrasole
+e Ultraluna passano da Bank. Quelle generazioni le misura `tools/pkhex-condizionati-67` con la
+libreria del verificatore, e `tools/condizionati-in-home.py` le confronta con HOME.
 
 Uso
 ---

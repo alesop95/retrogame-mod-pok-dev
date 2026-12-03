@@ -1,0 +1,1043 @@
+{
+ "nota": "Generato da tools/cromatici-da-doni.py --scrivi sul giudizio dopo-20261202-giro19.json, 2026-12-02, ADR-161.",
+ "voci": [
+  {
+   "numero": 25,
+   "specie": "Pikachu",
+   "forma_n": 1,
+   "forma": "Original",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 25,
+   "specie": "Pikachu",
+   "forma_n": 2,
+   "forma": "Hoenn",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 25,
+   "specie": "Pikachu",
+   "forma_n": 3,
+   "forma": "Sinnoh",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 25,
+   "specie": "Pikachu",
+   "forma_n": 4,
+   "forma": "Unova",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 25,
+   "specie": "Pikachu",
+   "forma_n": 5,
+   "forma": "Kalos",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 25,
+   "specie": "Pikachu",
+   "forma_n": 6,
+   "forma": "Alola",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 25,
+   "specie": "Pikachu",
+   "forma_n": 7,
+   "forma": "Partner",
+   "carte_che_ammettono_il_cromatico": [
+    "Simulated Partner Cap CHS",
+    "Simulated Partner Cap CHT",
+    "Simulated Partner Cap ENG",
+    "Simulated Partner Cap FRE",
+    "Simulated Partner Cap GER"
+   ],
+   "cromatici_in_home": 0,
+   "mancante": true
+  },
+  {
+   "numero": 25,
+   "specie": "Pikachu",
+   "forma_n": 8,
+   "forma": "Starter",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 25,
+   "specie": "Pikachu",
+   "forma_n": 9,
+   "forma": "World",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 133,
+   "specie": "Eevee",
+   "forma_n": 1,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 144,
+   "specie": "Articuno",
+   "forma_n": 1,
+   "forma": "Galar",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 145,
+   "specie": "Zapdos",
+   "forma_n": 1,
+   "forma": "Galar",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 146,
+   "specie": "Moltres",
+   "forma_n": 1,
+   "forma": "Galar",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 151,
+   "specie": "Mew",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 5,
+   "mancante": false
+  },
+  {
+   "numero": 251,
+   "specie": "Celebi",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 1,
+   "mancante": false
+  },
+  {
+   "numero": 385,
+   "specie": "Jirachi",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [
+    "いろちがいの　ジラーチ　プレゼント",
+    "いろちがいの　ジラーチ　プレゼント",
+    "いろちがいの　ジラーチ　プレゼント",
+    "Christmas Present　\"Shiny Jirachi\"",
+    "Event Gift"
+   ],
+   "cromatici_in_home": 9,
+   "mancante": false
+  },
+  {
+   "numero": 386,
+   "specie": "Deoxys",
+   "forma_n": 0,
+   "forma": "Normal",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 2,
+   "mancante": false
+  },
+  {
+   "numero": 386,
+   "specie": "Deoxys",
+   "forma_n": 1,
+   "forma": "Attack",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 386,
+   "specie": "Deoxys",
+   "forma_n": 2,
+   "forma": "Defense",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 386,
+   "specie": "Deoxys",
+   "forma_n": 3,
+   "forma": "Speed",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 483,
+   "specie": "Dialga",
+   "forma_n": 1,
+   "forma": "Origin",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 484,
+   "specie": "Palkia",
+   "forma_n": 1,
+   "forma": "Origin",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 490,
+   "specie": "Manaphy",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 1,
+   "mancante": false
+  },
+  {
+   "numero": 494,
+   "specie": "Victini",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 647,
+   "specie": "Keldeo",
+   "forma_n": 0,
+   "forma": "Ordinary",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 647,
+   "specie": "Keldeo",
+   "forma_n": 1,
+   "forma": "Resolute",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 648,
+   "specie": "Meloetta",
+   "forma_n": 0,
+   "forma": "Aria",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 649,
+   "specie": "Genesect",
+   "forma_n": 0,
+   "forma": "Normal",
+   "carte_che_ammettono_il_cromatico": [
+    "あかいゲノセクト　プレゼント",
+    "붉은 게노세크트 선물!"
+   ],
+   "cromatici_in_home": 2,
+   "mancante": false
+  },
+  {
+   "numero": 649,
+   "specie": "Genesect",
+   "forma_n": 1,
+   "forma": "Water",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 649,
+   "specie": "Genesect",
+   "forma_n": 2,
+   "forma": "Electric",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 649,
+   "specie": "Genesect",
+   "forma_n": 3,
+   "forma": "Fire",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 649,
+   "specie": "Genesect",
+   "forma_n": 4,
+   "forma": "Ice",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 658,
+   "specie": "Greninja",
+   "forma_n": 1,
+   "forma": "Ash",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 664,
+   "specie": "Scatterbug",
+   "forma_n": 19,
+   "forma": "Poké Ball",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 665,
+   "specie": "Spewpa",
+   "forma_n": 19,
+   "forma": "Poké Ball",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 666,
+   "specie": "Vivillon",
+   "forma_n": 19,
+   "forma": "Poké Ball",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 719,
+   "specie": "Diancie",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [
+    "색이 다른 디안시 선물",
+    "いろちがいのディアンシー　プレゼント"
+   ],
+   "cromatici_in_home": 3,
+   "mancante": false
+  },
+  {
+   "numero": 720,
+   "specie": "Hoopa",
+   "forma_n": 0,
+   "forma": "Confined",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 720,
+   "specie": "Hoopa",
+   "forma_n": 1,
+   "forma": "Unbound",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 721,
+   "specie": "Volcanion",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 772,
+   "specie": "Tipo Zero",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 1,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 0,
+   "forma": "Normal",
+   "carte_che_ammettono_il_cromatico": [
+    "Shiny Silvally present !",
+    "It's Shiny Silvally!",
+    "Un Silvallié chromatique !",
+    "Ein Schillerndes Amigento!",
+    "Un Silvally cromatico!"
+   ],
+   "cromatici_in_home": 16,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 1,
+   "forma": "Fighting",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 2,
+   "forma": "Flying",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 3,
+   "forma": "Poison",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 4,
+   "forma": "Ground",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 5,
+   "forma": "Rock",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 6,
+   "forma": "Bug",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 7,
+   "forma": "Ghost",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 8,
+   "forma": "Steel",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 9,
+   "forma": "Fire",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 10,
+   "forma": "Water",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 11,
+   "forma": "Grass",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 12,
+   "forma": "Electric",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 13,
+   "forma": "Psychic",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 14,
+   "forma": "Ice",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 15,
+   "forma": "Dragon",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 16,
+   "forma": "Dark",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 773,
+   "specie": "Silvally",
+   "forma_n": 17,
+   "forma": "Fairy",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 789,
+   "specie": "Cosmog",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 790,
+   "specie": "Cosmoem",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 801,
+   "specie": "Magearna",
+   "forma_n": 0,
+   "forma": "Normal",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 801,
+   "specie": "Magearna",
+   "forma_n": 1,
+   "forma": "Original",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 802,
+   "specie": "Marshadow",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 803,
+   "specie": "Poipole",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [
+    "A peculiar Poipole!",
+    "Un Vémini très spécial",
+    "Ein verblüffendes Venicro!",
+    "Un Poipole fuori dal comune!",
+    "はっこうのベベノム／せんこうのアーゴヨン"
+   ],
+   "cromatici_in_home": 14,
+   "mancante": false
+  },
+  {
+   "numero": 804,
+   "specie": "Naganadel",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 2,
+   "mancante": false
+  },
+  {
+   "numero": 807,
+   "specie": "Zeraora",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 888,
+   "specie": "Zacian",
+   "forma_n": 0,
+   "forma": "Hero",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 889,
+   "specie": "Zamazenta",
+   "forma_n": 0,
+   "forma": "Hero",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 890,
+   "specie": "Eternatus",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 891,
+   "specie": "Kubfu",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 892,
+   "specie": "Urshifu",
+   "forma_n": 0,
+   "forma": "Single Strike",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 892,
+   "specie": "Urshifu",
+   "forma_n": 1,
+   "forma": "Rapid Strike",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 893,
+   "specie": "Zarude",
+   "forma_n": 0,
+   "forma": "Normal",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 893,
+   "specie": "Zarude",
+   "forma_n": 1,
+   "forma": "Dada",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 896,
+   "specie": "Glastrier",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 897,
+   "specie": "Spectrier",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 898,
+   "specie": "Calyrex",
+   "forma_n": 0,
+   "forma": "Normal",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 900,
+   "specie": "Kleavor",
+   "forma_n": 1,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 901,
+   "specie": "Ursaluna",
+   "forma_n": 1,
+   "forma": "Bloodmoon",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 905,
+   "specie": "Enamorus",
+   "forma_n": 0,
+   "forma": "Incarnate",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 905,
+   "specie": "Enamorus",
+   "forma_n": 1,
+   "forma": "Therian",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 999,
+   "specie": "Gimmighoul",
+   "forma_n": 1,
+   "forma": "Roaming",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1001,
+   "specie": "Wo-Chien",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1002,
+   "specie": "Chien-Pao",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1003,
+   "specie": "Ting-Lu",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1004,
+   "specie": "Chi-Yu",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1007,
+   "specie": "Koraidon",
+   "forma_n": 0,
+   "forma": "Apex",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1007,
+   "specie": "Koraidon",
+   "forma_n": 1,
+   "forma": "Limited",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1007,
+   "specie": "Koraidon",
+   "forma_n": 2,
+   "forma": "Sprinting",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1007,
+   "specie": "Koraidon",
+   "forma_n": 3,
+   "forma": "Swimming",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1007,
+   "specie": "Koraidon",
+   "forma_n": 4,
+   "forma": "Gliding",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1008,
+   "specie": "Miraidon",
+   "forma_n": 0,
+   "forma": "Ultimate",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1008,
+   "specie": "Miraidon",
+   "forma_n": 1,
+   "forma": "Low-Power",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1008,
+   "specie": "Miraidon",
+   "forma_n": 2,
+   "forma": "Drive",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1008,
+   "specie": "Miraidon",
+   "forma_n": 3,
+   "forma": "Aquatic",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1008,
+   "specie": "Miraidon",
+   "forma_n": 4,
+   "forma": "Glide",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1009,
+   "specie": "Acquecrespe",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1010,
+   "specie": "Fogliaferrea",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1014,
+   "specie": "Okidogi",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1015,
+   "specie": "Munkidori",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1016,
+   "specie": "Fezandipiti",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1017,
+   "specie": "Ogerpon",
+   "forma_n": 0,
+   "forma": "Teal",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1017,
+   "specie": "Ogerpon",
+   "forma_n": 1,
+   "forma": "Wellspring",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1017,
+   "specie": "Ogerpon",
+   "forma_n": 2,
+   "forma": "Hearthflame",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1017,
+   "specie": "Ogerpon",
+   "forma_n": 3,
+   "forma": "Cornerstone",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1020,
+   "specie": "Vampeaguzze",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1021,
+   "specie": "Furiatonante",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1022,
+   "specie": "Massoferreo",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1023,
+   "specie": "Capoferreo",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1024,
+   "specie": "Terapagos",
+   "forma_n": 0,
+   "forma": "Normal",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  },
+  {
+   "numero": 1025,
+   "specie": "Pecharunt",
+   "forma_n": 0,
+   "forma": "",
+   "carte_che_ammettono_il_cromatico": [],
+   "cromatici_in_home": 0,
+   "mancante": false
+  }
+ ]
+}

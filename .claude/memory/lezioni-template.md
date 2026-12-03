@@ -99,3 +99,25 @@ Richiesta del proprietario del 2026-11-30: con più progetti aperti in Obsidian,
 ## L-021 - 2026-12-01 - Una coda che si mostra all'apertura e non ferma niente non si smaltisce
 
 Il template legge da solo i registri delle lezioni di tutti i progetti a ogni apertura di sessione, e stampa la coda con il prossimo passo «prima di qualunque funzionalità nuova». Il 2026-12-01 la coda era di 73 lezioni aperte in 9 progetti, la più vecchia del 2026-11-17, mentre gli ultimi commit del template erano funzionalità nuove (f443644, 577d42b, cb76c24): la raccolta è automatica, il recepimento no, e il proprietario credeva che lo fosse. Un avviso che non ferma nessun commit dipende dalla memoria di chi lavora, come il controllo dentro chiudi che mostra le lezioni aperte e non blocca. Proposta: nel template, chiudi si ferma su un commit che non recepisce nessuna lezione quando la più vecchia aperta ha più di sette giorni, salvo un'eccezione dichiarata nel messaggio; e la passata di allineamento dice in ogni progetto quante delle sue lezioni restano aperte e da quanti giorni.
+
+## L-022 - 2026-12-02 - Un verdetto «completo» vale sul suo perimetro: prima di dire che non manca niente si leggono il perimetro, tutte le decisioni e tutte le pendenze
+
+Il 2026-12-02 il proprietario ha chiesto se, prima della chiusura di un servizio irreversibile, mancasse ancora qualcosa alla collezione. L'agente ha risposto «no», citando il verdetto «tutte le misure complete» del controllo che il progetto rigenera a ogni giro. La risposta era sbagliata due volte, e nessuno dei due errori si vedeva dal verdetto.
+
+La prima volta il buco stava nel perimetro delle decisioni. La tabella degli obblighi del controllo partiva da una decisione presa a metà della storia (ADR-106), quindi gli obblighi delle decisioni precedenti non avevano nessuna misura. Fra quelli c'era una classe intera di esemplari, gli incontri condizionati della quarta e della quinta generazione: 160 voci su 177 mancanti. L'agente l'ha trovata solo perché il proprietario gli ha chiesto un recap senza perdere niente, e lui ha dovuto rileggere per intero il registro delle pendenze, dove la voce era aperta dal 2026-11-23.
+
+La seconda volta il buco stava nel perimetro del dominio. Lo strumento che censiva quella classe dichiarava nel proprio commento che dalla sesta generazione «la questione della scadenza non si pone», ed era falso. La premessa non era mai stata verificata e ha tenuto fuori altre 153 voci.
+
+In entrambi i casi l'agente ha preso un verdetto per una misura del mondo, invece che per una misura del proprio perimetro. Dire «sì» o «no» prima di aver letto il perimetro costa poco nell'immediato e moltissimo alla scadenza, perché il proprietario non lo verifica: crede al verdetto.
+
+Prescrizioni.
+1. Una domanda del tipo «manca qualcosa?» non si risponde dal verdetto di uno strumento. Prima si leggono il perimetro dichiarato (quali decisioni, quali generazioni, quali classi), l'intero registro delle decisioni e l'intero registro delle pendenze. La risposta dice su quale perimetro vale, e «niente» si scrive soltanto se perimetro e registro coincidono.
+2. Una tabella degli obblighi copre tutte le decisioni dalla prima. Un'estensione si data e si dichiara, e la tabella non comincia mai da una decisione recente.
+3. Un presupposto scritto nel commento di uno strumento che esclude una parte del dominio è un'affermazione da verificare quando lo strumento si usa per una scadenza, come le altre affermazioni del progetto.
+4. Quando il proprietario chiede la vista completa delle pendenze, si dà intera a ogni giro, in ordine di priorità, senza voci criptiche. Un elenco parziale perde pezzi alla compattazione successiva.
+
+Nel template: la skill o la regola della memoria aggiunga la prima prescrizione accanto a L-018. Il pacchetto del controllo prima di una scadenza, o la norma sulle prove che misurano, chieda che ogni verdetto «completo» stampi l'intervallo di decisioni che misura e fallisca se il registro delle decisioni ne ha altre senza riga.
+
+## L-023 - 2026-12-03 - Un'etichetta di misura che il proprietario usa per decidere si definisce alla granularità che lui intende
+
+Una misura chiamata «per gioco esatto» contava come un gioco solo il gruppo che la fonte scrive insieme (Rubino e Zaffiro, Diamante e Perla), mentre il proprietario intendeva la cartuccia, cioè il pedigree che l'applicazione mostra. Ha detto sì a 67 esemplari in più; portata alla cartuccia la stessa regola ne chiedeva 1859 in più e superava la capienza. Quando si offre al proprietario una scelta fra due regole di conteggio, si dice in una riga a quale unità si conta (gruppo della fonte, versione, cartuccia), con un esempio che la distingue dall'unità vicina, e si misurano entrambe prima di proporre il numero.

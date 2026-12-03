@@ -18,6 +18,10 @@ Obiettivo: una Switch su cui gestire salvataggi propri e produrre gli esemplari 
 
 Studio scritto il 2026-11-17 in `switch-modding/switch-modding.md`, su fonti lette (NH Switch Guide, ismyswitchpatched): senza saldare si modificano solo le Switch del primo modello con numero di serie anteriore alla correzione; V2, Lite e OLED chiedono un modchip saldato. Nessun acquisto fatto. Guida di riferimento, scelta dal proprietario il 2026-11-17: NH Switch Guide, https://switch.hacks.guide/user_guide/getting_started, letta e salvata in `_notes/fonti/raccolte/switch-modding-2026-11-17/`.
 
+## Che cosa entra in questa fase, oltre ai lotti
+
+Segnato il 2026-12-03 su richiesta del proprietario (ADR-162, ADR-163). Le taglie sono tutte di questa fase: Alfa XL, XXL, XXS, marchi Jumbo e Mini. Un esemplare che passa da Bank non ha un dato di taglia, perché il campo esiste solo da Let's Go in poi, e HOME gliene assegna una a caso all'arrivo; quindi nessun lotto da Bank può portare una taglia scelta. Il proprietario ha Leggende Pokémon Z-A con il DLC e vi ha già preso molti Alfa giocando: l'agente prepara la lista completa delle specie Alfa di Z-A e del DLC con la taglia XL, dalle tabelle della libreria, da confrontare con i suoi. I giochi per Switch il proprietario li compra originali anche sulla console modificata, perché interessano i dati e i salvataggi.
+
 ## Prossimo passo concreto
 
 Il proprietario cerca gli annunci con le parole, i link e il messaggio della sezione «Come si cercano gli annunci» dello studio, e manda all'agente il numero di serie del candidato, che l'agente confronta con la tabella prima dell'acquisto. Il proprietario non ha una Switch del primo modello (2026-11-17).

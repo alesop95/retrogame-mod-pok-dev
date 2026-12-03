@@ -1,0 +1,1707 @@
+{
+ "nota": "Generato da tools/verifica-decompilati.py --scrivi sul giudizio dopo-20261202-giro19.json, 2026-12-02, ADR-161.",
+ "voci": [
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Kecleon",
+   "numero": 352,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "R Static Encounter": 1,
+    "R Wild Encounter (R) Grass": 1,
+    "S Wild Encounter (S) Grass": 1,
+    "S Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Beldum",
+   "numero": 374,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": false,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "R",
+    "S"
+   ]
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Voltorb",
+   "numero": 100,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "S Wild Encounter (S) Grass": 1
+   },
+   "cartucce_mancanti": [
+    "R"
+   ]
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Rayquaza",
+   "numero": 384,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "S Static Encounter": 2,
+    "R Static Encounter": 2
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Registeel",
+   "numero": 379,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "R Event Gift": 1,
+    "R Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "S"
+   ]
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Electrode",
+   "numero": 101,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "R Static Encounter": 1,
+    "S Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Regice",
+   "numero": 378,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "R Event Gift": 1,
+    "S Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Lileep",
+   "numero": 345,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": false,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "R",
+    "S"
+   ]
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Anorith",
+   "numero": 347,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": false,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "R",
+    "S"
+   ]
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Regirock",
+   "numero": 377,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "R Event Gift": 1,
+    "R Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "S"
+   ]
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Castform",
+   "numero": 351,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "S Static Encounter": 2
+   },
+   "cartucce_mancanti": [
+    "R"
+   ]
+  },
+  {
+   "gioco": "Rubino e Zaffiro",
+   "specie": "Wynaut",
+   "numero": 360,
+   "classe": "uovo",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "R Event Gift": 1,
+    "R Static Encounter": 1,
+    "S Static Encounter": 2,
+    "R PCNY Gift": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Kecleon",
+   "numero": 352,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 3
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Totodile",
+   "numero": 158,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 1,
+    "E Egg": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Beldum",
+   "numero": 374,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": false,
+   "in_home_dello_stesso_gioco": {
+    "E Egg": 1
+   },
+   "cartucce_mancanti": [
+    "E"
+   ]
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Kyogre",
+   "numero": 382,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Voltorb",
+   "numero": 100,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Rayquaza",
+   "numero": 384,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": false,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "E"
+   ]
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Registeel",
+   "numero": 379,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Sudowoodo",
+   "numero": 185,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Egg": 1,
+    "E Static Encounter": 3
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Groudon",
+   "numero": 383,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 3
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Electrode",
+   "numero": 101,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 1,
+    "E Wild Encounter (E) Grass": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Chikorita",
+   "numero": 152,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 1,
+    "E Egg": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Regice",
+   "numero": 378,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Lileep",
+   "numero": 345,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": false,
+   "in_home_dello_stesso_gioco": {
+    "E Egg": 1
+   },
+   "cartucce_mancanti": [
+    "E"
+   ]
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Cyndaquil",
+   "numero": 155,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 1,
+    "E Egg": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Anorith",
+   "numero": 347,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": false,
+   "in_home_dello_stesso_gioco": {
+    "E Egg": 1
+   },
+   "cartucce_mancanti": [
+    "E"
+   ]
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Regirock",
+   "numero": 377,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Castform",
+   "numero": 351,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Static Encounter": 2
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Wynaut",
+   "numero": 360,
+   "classe": "uovo",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Event Gift": 2,
+    "E Egg": 1,
+    "E Wild Encounter (E) Grass": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Pichu",
+   "numero": 172,
+   "classe": "uovo",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Egg": 2
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Seedot",
+   "numero": 273,
+   "classe": "scambio",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E In-game Trade": 1,
+    "E Wild Encounter (RSE) SwarmGrass50": 3
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Plusle",
+   "numero": 311,
+   "classe": "scambio",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E In-game Trade": 1,
+    "E Wild Encounter (E) Grass": 2
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Horsea",
+   "numero": 116,
+   "classe": "scambio",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E In-game Trade": 1,
+    "E Wild Encounter (E) Super Rod": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Smeraldo",
+   "specie": "Meowth",
+   "numero": 52,
+   "classe": "scambio",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "E Egg": 1,
+    "E In-game Trade": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Moltres",
+   "numero": 146,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "LG Static Encounter": 2
+   },
+   "cartucce_mancanti": [
+    "FR"
+   ]
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Eevee",
+   "numero": 133,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Static Encounter": 2,
+    "LG Egg": 1
+   },
+   "cartucce_mancanti": [
+    "LG"
+   ]
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Magikarp",
+   "numero": 129,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Static Encounter": 1,
+    "LG Wild Encounter (LG) Old Rod": 2,
+    "LG Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Kabuto",
+   "numero": 140,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Static Encounter": 1,
+    "LG Egg": 1
+   },
+   "cartucce_mancanti": [
+    "LG"
+   ]
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Mewtwo",
+   "numero": 150,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "LG Static Encounter": 4
+   },
+   "cartucce_mancanti": [
+    "FR"
+   ]
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Aerodactyl",
+   "numero": 142,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Static Encounter": 1,
+    "LG Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Articuno",
+   "numero": 144,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "LG Static Encounter": 3
+   },
+   "cartucce_mancanti": [
+    "FR"
+   ]
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Snorlax",
+   "numero": 143,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Static Encounter": 3,
+    "LG Egg": 1
+   },
+   "cartucce_mancanti": [
+    "LG"
+   ]
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Electrode",
+   "numero": 101,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Static Encounter": 1,
+    "FR In-game Trade": 1,
+    "FR Wild Encounter (FR) Grass": 1,
+    "LG Wild Encounter (LG) Grass": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Hypno",
+   "numero": 97,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Event Gift": 2,
+    "LG Wild Encounter (LG) Grass": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Marowak",
+   "numero": 105,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Wild Encounter (FR) Grass": 1,
+    "LG Wild Encounter (LG) Grass": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Zapdos",
+   "numero": 145,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "LG Static Encounter": 1,
+    "FR Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Lapras",
+   "numero": 131,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Static Encounter": 1,
+    "LG Static Encounter": 3
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Omanyte",
+   "numero": 138,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Static Encounter": 1,
+    "LG Egg": 1
+   },
+   "cartucce_mancanti": [
+    "LG"
+   ]
+  },
+  {
+   "gioco": "Rosso Fuoco e Verde Foglia",
+   "specie": "Togepi",
+   "numero": 175,
+   "classe": "uovo",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "FR Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "LG"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Dialga",
+   "numero": 483,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Chimchar",
+   "numero": 390,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Drifloon",
+   "numero": 425,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Kabuto",
+   "numero": 140,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Registeel",
+   "numero": 379,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Heatran",
+   "numero": 485,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Azelf",
+   "numero": 482,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Darkrai",
+   "numero": 491,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 15
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Lileep",
+   "numero": 345,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Regirock",
+   "numero": 377,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Arceus",
+   "numero": 493,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Turtwig",
+   "numero": 387,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Egg": 1,
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Omanyte",
+   "numero": 138,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Eevee",
+   "numero": 133,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Shieldon",
+   "numero": 410,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Egg": 1
+   },
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Cranidos",
+   "numero": 408,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Egg": 1
+   },
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Uxie",
+   "numero": 480,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Shaymin",
+   "numero": 492,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Aerodactyl",
+   "numero": 142,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Anorith",
+   "numero": 347,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Rotom",
+   "numero": 479,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Regice",
+   "numero": 378,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Regigigas",
+   "numero": 486,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Spiritomb",
+   "numero": 442,
+   "classe": "fisso o dono",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Egg": 1
+   },
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Giratina",
+   "numero": 487,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 4
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Porygon",
+   "numero": 137,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Piplup",
+   "numero": 393,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Egg": 1,
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Palkia",
+   "numero": 484,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Togepi",
+   "numero": 175,
+   "classe": "uovo",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt Static Encounter": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Riolu",
+   "numero": 447,
+   "classe": "uovo",
+   "coperta": false,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {},
+   "cartucce_mancanti": [
+    "Pt"
+   ]
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Chatot",
+   "numero": 441,
+   "classe": "scambio",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt In-game Trade": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Magikarp",
+   "numero": 129,
+   "classe": "scambio",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt In-game Trade": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Haunter",
+   "numero": 93,
+   "classe": "scambio",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt In-game Trade": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "Platino",
+   "specie": "Abra",
+   "numero": 63,
+   "classe": "scambio",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "Pt In-game Trade": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Voltorb",
+   "numero": 100,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "SS In-game Trade": 1,
+    "HG Pokéwalker Encounter (TownOutskirts)": 1
+   },
+   "cartucce_mancanti": []
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Totodile",
+   "numero": 158,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Egg": 1,
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Kabuto",
+   "numero": 140,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Sudowoodo",
+   "numero": 185,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Lileep",
+   "numero": 345,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Bulbasaur",
+   "numero": 1,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Omanyte",
+   "numero": 138,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Tyrogue",
+   "numero": 236,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Eevee",
+   "numero": 133,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Wow! Shiny EEVEE! (carta 52)": 1,
+    "HG Un EVOLI de couleur différente! (carta 52)": 1,
+    "HG Wow! Ein andersfarbiges EVOLI! (carta 52)": 1,
+    "HG ぎんのイーブイ プレゼント (carta 52)": 1,
+    "HG ¡Un EEVEE de color diferente! (carta 52)": 1,
+    "HG Pokéwalker Encounter (Sightseeing)": 1,
+    "HG Static Encounter": 2
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Suicune",
+   "numero": 245,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG The Legendary Trio of Johto! (carta 61)": 2,
+    "HG Le trio légendaire de Johto! (carta 61)": 1,
+    "HG Das Legendäre Trio von Johto! (carta 61)": 1,
+    "HG Il leggendario trio di Johto! (carta 61)": 1,
+    "HG キミがえらんだ スイクン (carta 61)": 1,
+    "HG 내가 선택한 전설의 포켓몬 스이쿤 (carta 30)": 1,
+    "HG ¡El trío legendario de Johto! (carta 61)": 1,
+    "HG Static Encounter": 2
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Gyarados",
+   "numero": 130,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Cranidos",
+   "numero": 408,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Mewtwo",
+   "numero": 150,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Charmander",
+   "numero": 4,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG おたんじょうび きねん プレゼント (carta 67)": 1,
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Electrode",
+   "numero": 101,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 2,
+    "HG In-game Trade": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Chikorita",
+   "numero": 152,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Egg": 1,
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Torchic",
+   "numero": 255,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Pokéwalker Encounter (Sightseeing)": 1,
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Tentacool",
+   "numero": 72,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Pokéwalker Encounter (BlueLake)": 1,
+    "HG Egg": 1,
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Giratina",
+   "numero": 487,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Zapdos",
+   "numero": 145,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Lapras",
+   "numero": 131,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Palkia",
+   "numero": 484,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Moltres",
+   "numero": 146,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Dialga",
+   "numero": 483,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Groudon",
+   "numero": 383,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "SS Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "HG"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Mudkip",
+   "numero": 258,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Rayquaza",
+   "numero": 384,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Squirtle",
+   "numero": 7,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Articuno",
+   "numero": 144,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Treecko",
+   "numero": 252,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Cyndaquil",
+   "numero": 155,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Geodude",
+   "numero": 74,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Pokéwalker Encounter (RuggedRoad)": 3,
+    "HG Pokéwalker Encounter (NightSkysEdge)": 1,
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Koffing",
+   "numero": 109,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Pokéwalker Encounter (TownOutskirts)": 1,
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Dratini",
+   "numero": 147,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Pokéwalker Encounter (BlueLake)": 1,
+    "HG Static Encounter": 2
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Kyogre",
+   "numero": 382,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Shieldon",
+   "numero": 410,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Aerodactyl",
+   "numero": 142,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Snorlax",
+   "numero": 143,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 2
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Anorith",
+   "numero": 347,
+   "classe": "fisso o dono",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Mareep",
+   "numero": 179,
+   "classe": "uovo",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Pokéwalker Encounter (IcyMountainRoad)": 3,
+    "HG Egg": 1,
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Slugma",
+   "numero": 218,
+   "classe": "uovo",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Pokéwalker Encounter (VolcanoPath)": 1,
+    "HG Egg": 1,
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  },
+  {
+   "gioco": "HeartGold e SoulSilver",
+   "specie": "Wooper",
+   "numero": 194,
+   "classe": "uovo",
+   "coperta": true,
+   "coperta_in_famiglia": true,
+   "in_home_dello_stesso_gioco": {
+    "HG Pokéwalker Encounter (BeautifulBeach)": 1,
+    "HG Egg": 1,
+    "HG Static Encounter": 1
+   },
+   "cartucce_mancanti": [
+    "SS"
+   ]
+  }
+ ]
+}

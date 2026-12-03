@@ -4,6 +4,127 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-03. Gioco esatto scelto: giro 20 da 629; la regola per cartuccia misurata a 2488; taglie nella fase Switch (ADR-163)
+
+Il proprietario ha risposto «sì» ai 67 in più per gioco esatto, perché ogni esemplare ha il suo posto come pedigree, ha chiesto di segnare le taglie per la fase Switch e di rispondere sempre con la stessa forma alla riapertura. Prima di scrivere il numero l'agente ha ricontrollato che cosa contasse il «gioco esatto» delle misure: il gruppo di giochi della fonte, quindi Platino distinto da Diamante e Perla ma Rubino e Zaffiro un gioco solo, e per le tracce tutta la generazione. Correzione dell'affermazione del 2026-12-02, che lo presentava come il gioco d'origine mostrato da HOME.
+
+Fatto:
+- le quattro misure di origine scrivono `cartucce_mancanti` per ogni voce; i titoli di gruppo «XY», «RSE» e «XD» sono espansi;
+- `tools/elenco-giro20.py` dà il giro 20 da produrre, 629 (562 più 67), e la misura per singola cartuccia, 2488: 985 tracce, 1207 doni e incontri fissi, 207 scambi, 89 voci senza gioco;
+- controllato un campione di 12 voci per cartuccia: sono plausibili, per esempio Gyarados rosso di Oro, Sliggoo di Ultrasole con il richiamo d'aiuto, Yanma per scambio di Perla;
+- il verdetto di `controllo-prima-di-bank.py` porta i tre numeri, e ADR-163 è fra gli obblighi;
+- `CONTROLLO-PRIMA-DI-BANK.md` e `ELENCO-PRODUZIONE.md` sono rigenerati.
+
+Con la liberazione delle 996 voci fatta prima, HOME arriva a 8282 con il giro da 629, oppure a 10141 con la regola per cartuccia, 1141 oltre i 9000 posti: è la voce A4 delle pendenze, una decisione del proprietario.
+
+Le taglie, gli Alfa XL di Z-A e i giochi originali sono nella scheda `sub-switch-modding.md`. La forma della risposta è in `CLAUDE.local.md` e nel file di ripresa.
+
+**Template:** L-023.
+
+**Didattica:** nessuna.
+
+## 2026-12-02, dodicesima parte. La prova finita: elenco unico del giro 20 (562), presidio sulle decisioni, GTS a 36 e Scatola Magica completata (ADR-162)
+
+Il proprietario ha chiesto di fare le verifiche rimaste, ripercorrere tutte le fonti e correggere ciò che rende il progetto inaffidabile. Fatto, ciascuna verifica con il suo strumento e il suo file:
+- il foglio di greenpangolin17 riga per riga con `tools/confronta-foglio-greenpangolin.py`; il primo passaggio sbagliava su due punti, poi corretti: le uova regalate che PKHeX chiama incontri fissi e gli allenatori degli scambi con il nome tradotto;
+- incontri fissi, doni, uova e scambi della quarta-settima generazione per gioco esatto con `tools/pkhex-statici-per-gioco` e `tools/statici-per-gioco.py`;
+- Arceus di Platino tolto, perché la libreria non ha un incontro legale;
+- il Pikachu con il berretto Compagno cromatico confermato dalla carta dono della libreria; `tools/cromatici-da-doni.py` dice che è l'unico cromatico da carta dono mancante;
+- il riesame delle 114 voci del 2026-12-01, che ne ha riaperte quattro;
+- le taglie: i formati fino alla settima generazione non le hanno, e la taglia la decide HOME.
+
+`tools/elenco-giro20.py` fonde le misure senza doppioni: 562 Pokémon per famiglia di giochi, più 67 per gioco esatto. Il controllo prima di Bank le rigenera tutte da sé e ha `--check-obblighi` (162 decisioni classificate), aggiunto a `tools/controlli-progetto.txt`.
+
+Dalle 52 foto della sera, trascritte da un subagente e controllate a campione dall'agente (GTS 36/50, Latias e Latios completata):
+- 5 coppie chiuse: Gardevoir, Glalie, Hitmonlee, Latias, Meowstic;
+- Scatola Magica 50/50;
+- Lunatone depositato;
+- 15 catture di GO. Gli originali di Telegram sono cancellati dopo la verifica delle impronte.
+
+Il proprietario ha detto che ha Leggende Z-A con il DLC e vuole nella collezione gli Alfa XL, con la lista completa, e che i giochi per Switch li comprerà originali. Registrato in ADR-162 e nelle pendenze.
+
+**Template:** L-022.
+
+**Didattica:** nessuna.
+
+## 2026-12-02, undicesima parte. La prova con fonti indipendenti (ADR-161): giro 20 a circa 540, tre verifiche ancora aperte
+
+Il proprietario non si fida più (giustamente: in questa giornata ho dimenticato pezzi più volte) e ha chiesto la dimostrazione con le decompilazioni e tutte le fonti che gli ultimi giri sono gli ultimi, poi ha aggiunto il post di r/PokemonHome `1ya8lld`. Fatto, ogni livello con una fonte diversa e uno strumento rilanciabile: (1) dataset pokepc, specie e forme: niente manca; (2) `tools/pkhex-condizionati` (nuovo, al posto di `pkhex-condizionati-67`): tabelle degli incontri della libreria per riflessione, tre criteri del censimento, controllo incrociato esatto con `CENSIMENTO-CONDIZIONATI.md` per la terza-quinta generazione; `condizionati-in-home.py` riscritto: 539 voci, 430 mancanti, 31 non rappresentabili perché Parco Amici e Pokétrasferitore riscrivono il luogo (scoperto guardando i luoghi del giudizio: tutti i Pokémon di terza e quarta generazione hanno lo stesso); (3) `tools/verifica-decompilati.py` (nuovo) sugli script di pokeruby, pokeemerald, pokefirered e dei cloni nuovi pokeplatinum e pokeheartgold: 21 mancanti per gioco esatto, e la scoperta che la misura degli statici considerava gemelli i giochi della stessa famiglia; (4) il post (35 commenti, Arctic Shift) e la pagina «Bank-Exclusive Entities» di altissimo1, mai letta prima, con `tools/confronta-bank-exclusives.py` (nuovo): mosse tutte presenti, 84 combinazioni di sfera e 3 Mitici mancanti, 844 simboli d'origine per specie da decidere, e le voci cromatiche del Pokédex con lo scanner QR. Tutto dentro la tabella degli obblighi di `controllo-prima-di-bank.py`, che ora chiede un giro con almeno 538 esemplari; fonti in `SOURCES.md`; ADR-161 con il «non ancora fatto» dichiarato: il foglio di greenpangolin17 riga per riga, la misura per gioco esatto della quinta-settima generazione, Diamante e Perla.
+
+**Template:** L-022 (la stessa lezione, confermata tre volte nello stesso giorno).
+
+**Didattica:** nessuna.
+
+## 2026-12-02, decima parte. Sesta e settima generazione: 313 condizionati mancanti in tutto (ADR-160), perché ho sbagliato, lista completa e fogli da stampare
+
+Il proprietario, furioso a ragione: senza la sua richiesta di rileggere il registro si arrivava al 26 febbraio con una mancanza irrecuperabile; la nona parte chiudeva con «non c'è nient'altro di aperto» parlando solo fino alla quinta generazione. Perché ho sbagliato, scritto anche come L-022: ho preso il verdetto «complete» del controllo per una misura del mondo invece che del suo perimetro (la tabella degli obblighi partiva da ADR-106), e ho ereditato senza verificarla la premessa del commento di `censimento-condizionati.py` che dalla sesta generazione «la scadenza non si pone», falsa perché i giochi del 3DS passano da Bank.
+
+Misure. Nuovo `tools/pkhex-condizionati-67` (libreria PKHeX, 8 giochi, 8140 specie e forme): 207 voci che allo stato selvatico vengono solo da Safari Amici (109), richiamo d'aiuto (65), orda (28), spaccaroccia (5); `condizionati-in-home.py` esteso: coperte 54, mancanti 153 (103, 17, 28, 5). In tutto mancano 313. Altre casistiche, controllate sui tipi d'incontro della libreria fino alla settima generazione: incontri fissi, doni e uova fino alla settima (Island Scan, Ultravarchi, Pokéwalker, Foresta Intreccio e Dream World compresi) nella misura degli statici con residuo 0, gli altri assi con la loro misura; dichiarati non misurabili il Poké Radar di X e Y, il DexNav e le condizioni di prima e seconda generazione, cancellate dalla Virtual Console.
+
+Scritto: la misura dentro `controllo-prima-di-bank.py` (riga nella tabella degli obblighi, che ora copre anche ADR-031..099, e verdetto che dice un giro con almeno 313 esemplari), `CONTROLLO-PRIMA-DI-BANK.md` rigenerato; correzione datata nel commento di `censimento-condizionati.py`; `elenco-da-liberare.py` conta il giro 19 (da 8649 a 7653, prima diceva 8647 e 7651); ADR-160 con il giro 20 da 315 e la liberazione prima, per lo spazio (8649 + 315 = 8964 su 9000); L-022 registrata; regole del recap in `CLAUDE.local.md`; lista completa delle priorità in testa a `pending.md`, con tolte la campagna Champions e GO, le foto dei 34 e il `git rm --cached` già fatto (indice di git senza file ignorati). Fogli da stampare: `_notes/stampa/da-fare/DA-FARE.pdf` (due pagine, lualatex, guardate in immagine) e l'elenco da liberare rigenerato, entrambi copiati sul Desktop con SHA-256 uguale; cancellati il foglio e la cartella «Da fare in parallelo» del 2026-11-30 e l'elenco privato `scambi-giro18.md`, superati e sbagliati sulle metà da scambiare.
+
+**Template:** L-022.
+
+**Didattica:** nessuna.
+
+## 2026-12-02, nona parte. Correzione: 160 incontri condizionati mancanti, giro 20 necessario (ADR-159); ordine di priorità
+
+Il proprietario ha fissato le priorità: prima la prova di Cranidos e Shieldon nel GTS, poi le sfide che non dipendono da Bank su una Switch 1 modificata da comprare, e ha chiesto un recap ordinato di tutte le pendenze senza perderne nessuna. Rileggendo il registro per intero ho trovato una voce dello smistamento del 2026-11-23 (riga 1070 dell'archivio) ancora aperta sotto la scadenza di Bank: gli incontri condizionati di quarta e quinta generazione di ADR-050. La mia risposta «no» dell'ottava parte sul living dex era sbagliata: il controllo prima di Bank misura gli obblighi solo da ADR-106. Scritto `tools/condizionati-in-home.py` (misura per specie e condizione o specie e luogo, sull'etichetta d'incontro della libreria e sui nomi italiani dei luoghi del clone di PKHeX): 177 voci, coperte 17, mancanti 160. Un subagente in sola lettura ha passato le decisioni da ADR-001 ad ADR-105; dei suoi «non verificabile» ho controllato io Dream Radar (26 specie su 26 in HOME) e Deoxys (quattro forme); Alcremie è della sola Switch, le voci coreane stanno nella misura degli eventi. L'unico obbligo aperto è quello dei condizionati. Scritti ADR-159, la sezione «Ordine di priorità» in testa a `pending.md`, la voce dei condizionati, la decisione della Switch 1, e corretti ROADMAP, RUNBOOK, registro delle sfide, indice e scheda.
+
+**Template:** da valutare: una tabella degli obblighi che parte da una decisione a metà della storia fa dire «complete» a un verdetto che non ha misurato le decisioni precedenti (vicina a L-018).
+
+**Didattica:** nessuna.
+
+## 2026-12-02, ottava parte. Le due verifiche: nessun lotto più necessario (ADR-158)
+
+Il proprietario ha scelto la via del GTS per tutte le sfide di scambio e ha chiesto due verifiche: se una sfida di HOME, o il living dex, chiedano ancora in modo strettamente necessario un lotto. Sfide: confronto meccanico delle 217 sfide «Pokémon» di Bulbapedia (copia locale, revisione 4673325) con i registri. Le 116 non trovate per nome erano nature, tipi, mosse, sfere, Pokédex dei giochi per Switch, marchi e forme, oppure nomi scritti in modo diverso. Quelle legate a un gioco del 3DS o del GBA sono state rimisurate sugli 8525 esemplari in HOME: Charizard e Venusaur di Rosso Fuoco e Verde Foglia, Dialga, Palkia e Giratina di quarta generazione, Reshiram di Nero e Bianco, la linea di Cosmog e Necrozma di Alola, Metagross cromatico, Meloetta, Shaymin, 28 Unown, 20 Vivillon, 4 Oricorio, 7 Minior, 6 Rotom e le quattro stagioni di Deerling e Sawsbuck, tutti presenti. «Other»: solo «Move Pokémon from Bank!», fatta. Living dex: `controllo-prima-di-bank.py` tutto completo. Le due voci che restano non sono producibili (Mew in Cura Ball, anziano di Batikopoli). `ELENCO-PRODUZIONE.md` era fermo a 4 voci da produrre perché non era stato rigenerato dopo il giro 18: rigenerato, dice 2. Le copie del giro 18 per gli scambi sono già fuori dal conto (`da_scambiare`), quindi scambiarle non toglie niente. Scritto ADR-158; il giro 20 è riserva nella ROADMAP, nel RUNBOOK e nel registro delle sfide.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna.
+
+## 2026-12-02, settima parte. `chiudi` fermato dal perimetro, e la via del GTS che evita il giro 20
+
+Il `chiudi` del proprietario si è fermato con «perimetro preparato su un altro HEAD»: avevo scritto in `_notes/COMMIT-SCOPE.json` l'HEAD abbreviato `0d9774c`, mentre `tools/verifica-milestone.py` lo confronta con quello completo di `git rev-parse HEAD`; `chiudi -SoloControlli` non confronta l'HEAD del perimetro, quindi era verde lo stesso. Corretto con l'HEAD completo. Il proprietario ha obiettato che rifare un giro intero per due Pokémon è sproporzionato e che me ne sarei dovuto accorgere prima: è vero, l'esito della Scatola Magica è arrivato la mattina del 2026-12-02, quando il giro 19 non era ancora passato da Bank e la sua sezione diceva di aggiungere alla copia ciò che la prova avesse chiesto; io ho scritto che non chiedeva niente di nuovo e ho rimandato Cranidos e Shieldon a un giro successivo, invece di aggiungerli al giro 19. Proposta adesso una via senza 3DS: ricevere un Cranidos nel GTS dando un Pokémon in più, poi darlo per uno Shieldon; se la sfida si completa, il giro 20 non serve e resta come riserva fino al 2027-02-26. Non è provato che un Pokémon ricevuto conti: lo dirà la prova.
+
+**Template:** nessuna, per ora: due candidati da valutare, cioè il perimetro che `-SoloControlli` non verifica e l'esito di una prova da riportare nel giro ancora aperto invece che nel successivo.
+
+**Didattica:** nessuna.
+
+## 2026-12-02, sesta parte. Il lotto finale: giro 20 con Cranidos e Shieldon (ADR-157)
+
+Il proprietario, stanco di correggere, ha detto che tutti i Pokémon delle sfide di HOME che devono passare da Bank formano il lotto finale. Avevo rimandato Cranidos e Shieldon a «un giro futuro» senza farlo, e il controllo prima di Bank, che misura le copie trasferite e non sottrae quelle scambiate, continuava a dire tutto completo: è il buco. Misura rifatta su tutto lo spazio, cioè le 57 sfide di scambio e le 15 altre della copia locale di Bulbapedia (revisione 4673325) e il registro delle sfide: la scheda «Pokémon» è d'oro; nella scheda «Other» solo «Move Pokémon from Bank!» dipende da Bank, ed è fatta; nella scheda «Trades» Cranidos e Shieldon sono l'unica coppia senza metà in HOME, le altre hanno almeno una metà in HOME dal giro 18 oppure sono della sola Switch, e i contatori contano qualsiasi Pokémon. Prodotti Cranidos e Shieldon con `pkhex-produci-elenco` (2 su 2, uova di Ultrasole), copia `ultraluna-giro-20/main` sulla copia del giro 19 svuotata (445440 byte, SHA-256 `3cccd1c5…`, riletti senza differenze), giudicata 2 conformi in `giro20-20261202.json`. Scritti ADR-157, sezione «Giro 20» del RUNBOOK, riga 20 della ROADMAP, chiave `giro_20` del registro delle sfide, pendenze, indice, scheda. Il gate dei pacchetti resta aperto in attesa delle risposte del proprietario.
+
+**Template:** nessuna, per ora: la lezione (una misura che conta ciò che è stato trasferito non vede ciò che poi è uscito) è vicina a L-018 e va valutata prima di registrarla.
+
+**Didattica:** nessuna: produzione di un giro con gli strumenti esistenti.
+
+## 2026-12-02, quinta parte. Tre depositi nel GTS, lezioni del template, apertura del gate dei pacchetti
+
+Dallo screenshot del proprietario: il GTS tiene tre depositi alla volta, e ci sono Gardevoir, Glalie e Hitmonlee, depositati il 2026-12-02 (le prime tre righe del foglio `coppie-gts.docx`). Il proprietario chiede che la riga «Roadmap del fuoco» del recap non elenchi i passi fatti: registrato in `CLAUDE.local.md`. Ha chiesto di allineare le lezioni del template e i pacchetti. Lezioni: `lezioni-template.py controlla` dà 10 aperte (L-012 a L-021) e 11 recepite; `raccogli` lanciato nel template le vede tutte e dieci, quindi dal lato del progetto non c'è niente da allineare: si chiudono quando una sessione sul template le recepisce, cioè ne scrive la regola o lo strumento con la riga di parità e le prove, e le elenca in `lezioni-recepite.json`, che arriva qui con l'allineamento. Pacchetti: il template è allineato a `f8fad53`, `.claude/pacchetti.json` non esiste, 11 pacchetti presenti e mai registrati, gate dovuto su 106 voci; aperto il gate con la proposta dei settori.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna: nessuna scelta di strumenti o di architettura in questo giro.
+
+## 2026-12-02, quarta parte. «Trade the same Pokémon!» completata, GTS a 31
+
+Cinque foto del proprietario, assorbite in `_notes/fonti/consegne/2026-12-02-telegram-gts-2/` (privato, SHA-256 identiche 5 su 5, originali cancellati). Il Magmortar maschio di livello 60 del giro 18 è stato dato nel GTS per un Magmortar femmina giapponese di livello 36, incontrato nella regione di Hisui, e «Trade the same Pokémon!» è completata. Il contatore del GTS è a 31/50, cioè 29 più i due scambi del giorno. HOME è a 8649: il Mewtwo ripreso dal GTS era quindi già contato, e la mia ipotesi della terza parte (forse 8650) è smentita, perché un Pokémon depositato nel GTS resta nel totale. La stessa foto mostra i 10 della Scatola Magica ancora in attesa, come ha detto il proprietario. Il proprietario non aveva capito i passi per le altre coppie: li ho riscritti con una tabella delle 17 coppie rimaste, la metà da cercare e quella da dare, e con livello e sesso presi dall'elenco privato del giro 18. Registrato nel registro delle sfide, in `pending.md`, nell'indice e nel RUNBOOK.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna: è la registrazione di un esito.
+
+## 2026-12-02, terza parte. La prova nel GTS chiude la coppia Electivire e Magmortar
+
+Il proprietario ha confermato il `chiudi` del blocco precedente (commit `15f2b65`, poi `0d9774c` dell'allineamento) e ha mandato 10 foto della prova nel GTS, assorbite in `_notes/fonti/consegne/2026-12-02-telegram-gts/` (privato, SHA-256 identiche 10 su 10, originali cancellati da `Downloads/Telegram Desktop`). Si vede il menu del GTS, con «Deposit Pokémon», «Search for Pokémon» e «Wanted Pokémon»; la ricerca di Magmortar con sesso, livello, forma, giochi e lingua qualsiasi; un Magmortar maschio di livello 27 preso in GO, offerto in cambio di un Electivire; l'Electivire femmina di livello 60 del giro 18 (natura Vivace, ID 878221) dato in cambio; il Magmortar ricevuto; la sfida «Trade Electivire and Magmortar!» completata. La seconda lettura è quindi confermata: una coppia si chiude con un solo scambio che dà via X e riceve Y, e per ogni coppia basta una metà da dare. Il Magmortar di livello 60 del giro 18 resta in più, e nella stessa ricerca c'era un Magmortar giapponese offerto in cambio di un Magmortar, cioè la via per «Trade the same Pokémon!».
+
+Il proprietario ha anche ripreso dal GTS un Mewtwo di GO che vi era depositato dal 2026-09-05 in cambio di un Floette Fiore Eterno femmina (tre screenshot letti). Un Pokémon depositato nel GTS forse non entra nel totale di HOME, quindi il totale potrebbe essere passato da 8649 a 8650: non verificato, chiesta una foto. Il contatore del GTS è atteso a 30/50, anche questo da vedere. Registrato in `data/sfide-home-scambi-20261126.json` (nota, contatore, `stato_coppie`, `prova_20261201.gts_esito`), in `pending.md`, nell'indice e nella scheda. Per Cranidos e Shieldon, le cui metà sono andate nella Scatola Magica, in un giro successivo basta una metà sola.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna: è la registrazione di un esito, senza un cambio di strumenti o di architettura.
+
 ## 2026-12-02, seconda parte. Giro 19 in HOME, punto 18, e la prova nel GTS
 
 Il proprietario ha fatto i punti 15-17 del giro 19: HOME a 8649, cioè 8647 + 2. Ha detto che anche «Trade the same Pokémon!» è a 0/1, quindi neanche i due Magikarp mandati via separatamente la chiudono, e ha rimesso nella Scatola Magica i 10 ricevuti (screenshot letto: Sprigatito, Stufful, Eevee, Meditite, Pawniard, Bulbasaur, Stantler, Bunnelby, due Charmander), che non sono della collezione e devono portare il contatore a 50.

@@ -14,13 +14,13 @@
 | asse scambi | 345 | 343 | 2 |
 | asse altri unici | 214 | 213 | 1 |
 | asse stelle | 237 | 228, e 237 voci senza misura possibile | 9 |
-| asse livelli minimi | 101 | 94 | 7 |
+| asse livelli minimi | 101 | 96 | 5 |
 | pre-evoluzioni per Switch | 14 | 14 | 0 |
 | mosse senza specie | 50 | 0 | 50, da assegnare a un esemplare che le impari |
 
-Voci da produrre: 4, più 50 mosse. Esemplari stimati con la fusione delle voci compatibili: 4. Tetto, una voce un esemplare e una mossa un esemplare: 54. La stima non chiede alla libreria se una fusione sia legale, e può quindi essere ottimista; il tetto non lo è.
+Voci da produrre: 2, più 50 mosse. Esemplari stimati con la fusione delle voci compatibili: 2. Tetto, una voce un esemplare e una mossa un esemplare: 52. La stima non chiede alla libreria se una fusione sia legale, e può quindi essere ottimista; il tetto non lo è.
 
-I posti di HOME sono 9000. Con le 8666 copie già fatte e il tetto di 0 statici di ADR-106, che si sovrappone in parte agli altri esemplari unici e alle sfide, la stima porta a 8670 posti e il tetto a 8720. Restano rispettivamente 330 e 280 posti per il lavoro su Switch dopo Bank.
+I posti di HOME sono 9000. Con le 8761 copie già fatte e il tetto di 0 statici di ADR-106, che si sovrappone in parte agli altri esemplari unici e alle sfide, la stima porta a 8763 posti e il tetto a 8813. Restano rispettivamente 237 e 187 posti per il lavoro su Switch dopo Bank.
 
 Le coperture degli assi sono misurate sul gioco d'origine, sull'incontro di scambio, su un incontro non selvatico, sul livello, sul sesso e sulla forma di Alola, secondo l'asse. Le altre forme dell'asse del sesso e della forma, scritte in inglese nel foglio, e le stelle del Master Dex non hanno un campo corrispondente nelle copie e sono contate tutte da produrre.
 
@@ -29,8 +29,6 @@ Le coperture degli assi sono misurate sul gioco d'origine, sull'incontro di scam
 | Specie | Forma | Giochi d'origine | Sfera | Cromatico | Voci chiuse |
 |---|---|---|---|---|---|
 | 151 Mew |  | qualunque | Cura Ball |  | Mew in Cura Ball, da Rosso Fuoco e Verde Foglia giapponesi |
-| 466 Electivire |  | D, HG, P, Pt, SS |  |  | Electivire al livello 15.0, DPPt  |
-| 467 Magmortar |  | D, HG, P, Pt, SS |  |  | Magmortar al livello 14.0, DPPt  |
 | da scegliere |  | X, Y |  |  | Any Pokémon, XY: In Anistar City, an old man requests that you give him a Pokémon for him to take |
 
 ## Le voci che si completano su Switch, dopo Bank (ADR-110)
