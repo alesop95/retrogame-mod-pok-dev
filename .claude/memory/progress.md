@@ -4,6 +4,14 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-03, dopo il commit c59bb2e. Commit di riferimento dell'indice riallineato
+
+Dopo `chiudi` il proprietario ha chiesto se prima del wipe servisse registrare l'impronta di ripresa. `chiudi` l'aveva già registrata alle 10:28, dopo il push, con l'albero pulito. `tools/verifica-ripresa.py` segnalava però una divergenza: il campo «Commit di riferimento» di `index.md` era fermo a `125a6bc` da tre commit, perché nessun giro lo aggiorna e un indice non può contenere il commit che lo versiona. Riallineato a `c59bb2e`; il commit successivo tocca solo memoria, che lo strumento tollera.
+
+**Template:** L-024.
+
+**Didattica:** nessuna.
+
 ## 2026-12-03. Gioco esatto scelto: giro 20 da 629; la regola per cartuccia misurata a 2488; taglie nella fase Switch (ADR-163)
 
 Il proprietario ha risposto «sì» ai 67 in più per gioco esatto, perché ogni esemplare ha il suo posto come pedigree, ha chiesto di segnare le taglie per la fase Switch e di rispondere sempre con la stessa forma alla riapertura. Prima di scrivere il numero l'agente ha ricontrollato che cosa contasse il «gioco esatto» delle misure: il gruppo di giochi della fonte, quindi Platino distinto da Diamante e Perla ma Rubino e Zaffiro un gioco solo, e per le tracce tutta la generazione. Correzione dell'affermazione del 2026-12-02, che lo presentava come il gioco d'origine mostrato da HOME.
