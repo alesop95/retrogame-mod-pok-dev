@@ -658,7 +658,8 @@
    "testo": "Of all the Ash-hat Pikachu, only the Partner Cap Pikachu handed out through Ultra Sun and Ultra Moon's QR giveaway rolls full shiny odds; it shows no special colouring, only the shiny sparkle.",
    "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
    "esito": "smentita dalla libreria",
-   "motivo": "il Pikachu con il berretto di Partner non esce cromatico in Ultrasole e Ultraluna: l'unico Pikachu fisso è quello di Ohana senza berretto (Encounters7USUM.cs riga 39), il berretto esiste solo come dono evento con il cromatico bloccato"
+   "motivo": "il Pikachu con il berretto di Partner non esce cromatico in Ultrasole e Ultraluna: l'unico Pikachu fisso è quello di Ohana senza berretto (Encounters7USUM.cs riga 39), il berretto esiste solo come dono evento con il cromatico bloccato",
+   "riesame_20261202": "RIAPERTA il 2026-12-02 (ADR-161): la carta dono «Partner Cap» di Ultrasole e Ultraluna nella libreria ammette il cromatico (Shiny Random, `tools/pkhex-statici-per-gioco --pikachu-compagno`); in HOME non c'è: va nel giro 20."
   },
   {
    "n": 9,
@@ -858,7 +859,8 @@
    "testo": "A Pokemon coming from the Virtual Console arrives with a forced Hidden Ability, regenerated IVs, EVs wiped to zero and a plain Poke Ball whatever it was caught in; in exchange it gains a Game Boy origin mark.",
    "fonte": "https://pokeled.com/en/blogs/pokemon/pokemon-bank-closing-transfer-to-home",
    "esito": "coperta da una misura",
-   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange"
+   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange",
+   "riesame_20261202": "RIESAMINATA il 2026-12-02 (ADR-161): la misura delle sfere usava una sola fonte; la pagina «Bank-Exclusive Entities» aggiunge 84 combinazioni di specie e sfera mancanti (`tools/confronta-bank-exclusives.py`)."
   },
   {
    "n": 34,
@@ -1098,7 +1100,8 @@
    "testo": "Extreme Speed Zigzagoon from Box RS; all of N's Pokemon in BW2; all Dream Radar Pokemon; SOS Salamence in Sun/Moon; Honey Tree Munchlax in DPPt; Ranger Manaphy; All Minior forms in SuMo; a full origin Dex from gens 1-7.",
    "fonte": "https://www.reddit.com/r/PokemonHome/comments/1xjtnei/",
    "esito": "coperta da una misura",
-   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti",
+   "riesame_20261202": "RIAPERTA il 2026-12-02 (ADR-161): il Munchlax dell'albero del miele e gli altri incontri condizionati non erano misurati; `tools/condizionati-in-home.py` li conta, e i mancanti vanno nel giro 20."
   },
   {
    "n": 64,
@@ -1346,7 +1349,8 @@
    "testo": "Safari Ball and Sport Ball combinations omitted because the author believes the Isle of Armor Cram-o-matic may make both (da verificare).",
    "fonte": "https://www.reddit.com/r/pokemon/comments/1vp79s1/",
    "esito": "coperta da una misura",
-   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange"
+   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange",
+   "riesame_20261202": "RIESAMINATA il 2026-12-02 (ADR-161): vedi la voce 33."
   },
   {
    "n": 95,
@@ -1402,7 +1406,8 @@
    "testo": "Unique ball combos: Shedinja keeps Nincada's ball in Gen 3 and DP, and a Nincada caught in the HGSS Bug Catching Contest keeps a Sport Ball; Bellsprout in a Safari Ball, Munna in a Dream Ball.",
    "fonte": "https://www.reddit.com/r/pokemon/comments/1w8458p/",
    "esito": "coperta da una misura",
-   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange"
+   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange",
+   "riesame_20261202": "RIESAMINATA il 2026-12-02 (ADR-161): vedi la voce 33."
   },
   {
    "n": 102,
@@ -1410,7 +1415,8 @@
    "testo": "Ball combos unavailable after shutdown: patrat line, elemental monkeys, Furfrou (not in ZA); Shedinja in most balls; Cherish Ball Phione; Victini in any ball from BW; Mew from Emerald in any ball; Darkrai in any ball from DPPt; Safari Ball Pokemon from Gen 3; Alola Regionals locked.",
    "fonte": "https://www.reddit.com/r/BankBallExchange/comments/1vsgu6l/",
    "esito": "coperta da una misura",
-   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange"
+   "motivo": "sfere che si perdono con Bank, misura completa dal masterpost di r/BankBallExchange",
+   "riesame_20261202": "RIESAMINATA il 2026-12-02 (ADR-161): vedi la voce 33."
   },
   {
    "n": 103,
@@ -1458,7 +1464,8 @@
    "testo": "Bank Museum Boxes project: replay 11 games and keep one box per game, including nicknamed in-game trades (Miles Mr. Mime, Ricky Machamp in Yellow), Silph Lapras, Cinnabar fossils, Mew via the Fly/Teleport glitch.",
    "fonte": "https://www.reddit.com/r/pokemon/comments/1wh5m0x/",
    "esito": "coperta da una misura",
-   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti"
+   "motivo": "eventi della libreria contati per carta e per allenatore e ID, statici, doni e uova, periferiche (Ranch, Dream Radar, Battle Revolution, Ranger, Pokémon Box), esclusivi di Colosseum e XD, livelli minimi: tutti in HOME secondo CONTROLLO-PRIMA-DI-BANK.md; riscontri puntuali del 2026-12-01: Celebi アゲト, Pikachu コロシアム, Ho-Oh del Monte Battaglia, Pikachu ポケトピア, Steelix オメガ, Greninja di Ash, Magearna in Pregio Ball, Dialga, Palkia e Giratina al livello 1, Victini di Isola Libertà con l'allenatore del progetto (14), doni di Pokémon Link presenti",
+   "riesame_20261202": "RIAPERTA il 2026-12-02 (ADR-161): gli scambi in gioco con soprannome di Giallo e delle altre Virtual Console non sono in HOME per gioco esatto (`tools/confronta-foglio-greenpangolin.py`)."
   },
   {
    "n": 109,
@@ -1498,7 +1505,8 @@
    "testo": "Safari mons from HGSS with the Bank mark are time-limited to catch (in-game clock): wanted Bagon x3, Gible x3, Vibrava x2, Metang x2, Riolu x2.",
    "fonte": "https://www.reddit.com/r/PokemonHome/comments/1y8gxk2/",
    "esito": "fuori dagli assi adottati",
-   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione"
+   "motivo": "obiettivi da collezionista che il progetto non ha adottato: cromatici di ogni specie nel gioco della sua regione, Pokédex vivente per origine, combinazioni di mosse per Spada e Scudo, luoghi d'incontro particolari, catture a tempo, esemplari tenuti per speculazione",
+   "riesame_20261202": "RIAPERTA il 2026-12-02 (ADR-161): gli incontri della zona safari di HeartGold e SoulSilver sono ora misurati fra gli incontri condizionati."
   }
  ]
 }

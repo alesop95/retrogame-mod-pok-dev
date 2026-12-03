@@ -25,3 +25,6 @@ racconti-eventi.py verifica
 # Il cervello del vault, dal 2026-11-30 (ADR-153): le tre note generate seguono i registri e ogni
 # collegamento fra doppie quadre delle note di brain/ porta a una nota del vault.
 brain.py --check
+# Gli obblighi delle decisioni, dal 2026-12-02 (ADR-161, L-022): ogni ADR deve avere la sua misura nella tabella
+# del controllo prima di Bank, oppure stare fra quelle che non chiedono di portare esemplari; si ferma su una nuova.
+controllo-prima-di-bank.py --check-obblighi

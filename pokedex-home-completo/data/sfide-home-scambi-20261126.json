@@ -1,5 +1,5 @@
 {
- "nota": "Le sfide della scheda «Trades» dell'app di HOME, mai misurate prima del 2026-11-26. Elenco da Bulbapedia, «Challenge (HOME)», copia del 2026-11-03 (`_notes/fonti/raccolte/bulbapedia-home-2026-11-03/challenge.wiki`, righe 1321-1667); stato dalle foto 4-9 del proprietario del 2026-11-26 (privato, `_notes/fonti/consegne/2026-11-26-home-giro17-e-scambi/`). Come si completa una sfida «Trade X and Y!» non lo dice né Bulbapedia né Serebii (letta il 2026-11-26): se basta scambiare via uno X e uno Y, o se serve uno scambio di X contro Y, non lo dice nemmeno il dettaglio della sfida nell'app (il proprietario, 2026-11-26): il giro 18 porta quindi entrambe le metà di ogni coppia del 3DS, che bastano per entrambe le letture. La prova del 2026-12-01 ha scartato la prima lettura: Cranidos e Shieldon, mandati via ciascuno con uno scambio della Scatola Magica, hanno lasciato la sfida «Trade Cranidos and Shieldon!» a 0/1, mentre il contatore della Scatola Magica è salito da 30 a 40 (foto del proprietario del 2026-12-02, privato, `_notes/fonti/consegne/2026-12-02-telegram-scatola-magica/`). Resta la seconda, cioè uno scambio che dà via X e riceve Y, che si fa nel GTS o in uno scambio fra amici e che nessuna prova ha ancora confermato. Ogni scambio dà via il Pokémon per sempre: per gli scambi servono esemplari in più, non quelli della collezione.",
+ "nota": "Le sfide della scheda «Trades» dell'app di HOME, mai misurate prima del 2026-11-26. Elenco da Bulbapedia, «Challenge (HOME)», copia del 2026-11-03 (`_notes/fonti/raccolte/bulbapedia-home-2026-11-03/challenge.wiki`, righe 1321-1667); stato dalle foto 4-9 del proprietario del 2026-11-26 (privato, `_notes/fonti/consegne/2026-11-26-home-giro17-e-scambi/`). Come si completa una sfida «Trade X and Y!» non lo dice né Bulbapedia né Serebii (letta il 2026-11-26): se basta scambiare via uno X e uno Y, o se serve uno scambio di X contro Y, non lo dice nemmeno il dettaglio della sfida nell'app (il proprietario, 2026-11-26): il giro 18 porta quindi entrambe le metà di ogni coppia del 3DS, che bastano per entrambe le letture. La prova del 2026-12-01 ha scartato la prima lettura: Cranidos e Shieldon, mandati via ciascuno con uno scambio della Scatola Magica, hanno lasciato la sfida «Trade Cranidos and Shieldon!» a 0/1, mentre il contatore della Scatola Magica è salito da 30 a 40 (foto del proprietario del 2026-12-02, privato, `_notes/fonti/consegne/2026-12-02-telegram-scatola-magica/`). Resta la seconda, cioè uno scambio che dà via X e riceve Y, e la prova del 2026-12-02 l'ha confermata: un Electivire dato nel GTS in cambio di un Magmortar ha completato «Trade Electivire and Magmortar!» (foto del proprietario del 2026-12-02, privato, `_notes/fonti/consegne/2026-12-02-telegram-gts/`). Per ogni coppia basta quindi una metà da dare, purché nel GTS ci sia qualcuno che offre l'altra e chiede quella. Ogni scambio dà via il Pokémon per sempre: per gli scambi servono esemplari in più, non quelli della collezione.",
  "data": "2026-11-26",
  "contatori": [
   {
@@ -9,7 +9,7 @@
     25,
     50
    ],
-   "stato": "29/50, detto dal proprietario il 2026-11-26: mancano 21"
+   "stato": "36/50 nella foto del proprietario del 2026-12-02 sera (34 dopo Gardevoir, Glalie e Hitmonlee, 36 dopo Latias e Meowstic); mancano 14"
   },
   {
    "sfida": "Trade using the Wonder Box!",
@@ -18,7 +18,7 @@
     25,
     50
    ],
-   "stato": "40/50 dal 2026-12-01: la prova degli scambi in un colpo solo ha aggiunto 10 ai 30 del 2026-11-26 (barra a quattro quinti nella foto del 2026-12-02); mancano 10; il 2026-12-02 il proprietario ha rimesso nella Scatola Magica i 10 ricevuti, che non sono della collezione: a scambio avvenuto il contatore deve arrivare a 50"
+   "stato": "COMPLETATA, 50/50: la finestra della sfida mostra la medaglia d'oro nella foto del proprietario del 2026-12-02 sera, dopo che i 10 rimessi nella Scatola Magica sono stati scambiati"
   },
   {
    "sfida": "Trade using a Room Trade!",
@@ -178,7 +178,7 @@
   "Roaring Moon e Iron Valiant",
   "Slither Wing e Iron Moth"
  ],
- "stato_coppie": "tutte non cominciate, icona grigia nelle foto 4-9; il 2026-12-02 «Trade Cranidos and Shieldon!» è ancora a 0/1 dopo che le due metà sono state scambiate ciascuna nella Scatola Magica",
+ "stato_coppie": "al 2026-12-02 sera completate 7 coppie, tutte nel GTS: Electivire e Magmortar, lo stesso Pokémon, Gardevoir e Gallade, Glalie e Froslass, Hitmonlee e Hitmonchan, Latias e Latios, Meowstic maschio e femmina; depositato Lunatone che chiede Solrock; da fare le altre 12 coppie del 3DS e Cranidos e Shieldon",
  "giro_18": {
   "stima": "91 esemplari conformi dei giochi del 3DS, solo per essere scambiati: 40 per le 20 coppie con entrambe le metà sul 3DS (compreso «lo stesso Pokémon due volte»), 24 metà del 3DS delle coppie con l'altra metà su Switch, e altri 27 perché gli scambi arrivino a 21 nel GTS, 20 nella Scatola Magica e 50 negli scambi in stanza; ogni scambio di coppia conta anche nel contatore del suo canale. «Host Room Trades» e la stanza da 20 persone chiedono altre persone.",
   "data": "2026-11-26",
@@ -189,6 +189,27 @@
   "ricevuti": "tutti e 10 scambiati entro la sera del 2026-12-01 e ricevuti: Sprigatito per Cranidos, Stufful giapponese per Shieldon, Eevee giapponese e Meditite giapponese per i due Magikarp, Pawniard giapponese per Pikipek, Bulbasaur per Yungoos, Stantler per Grubbin, Bunnelby giapponese per Cutiefly, due Charmander (uno giapponese) per Rockruff e Wishiwashi",
   "esito": "«Trade Cranidos and Shieldon!» 0/1, icona grigia; Scatola Magica 40/50. Una coppia non si chiude mandando via le due metà con due scambi separati. «Trade the same Pokémon!» anche 0/1, detto dal proprietario il 2026-12-02: i due Magikarp mandati via separatamente non la chiudono, coerente con la lettura che chiede uno scambio di un Pokémon contro uno della stessa specie",
   "conseguenza": "le due metà di Cranidos e Shieldon del giro 18 sono andate via; per le altre 19 coppie con entrambe le metà in HOME la prova che resta è uno scambio di X contro Y nel GTS, per esempio Electivire contro Magmortar, prima di decidere che cosa aggiungere a un giro successivo",
-  "gts": "2026-12-02: passi dati al proprietario per la prova di Electivire contro Magmortar nel GTS. Le due metà del giro 18 si riconoscono in HOME dal livello 60: Electivire femmina, unica femmina e unica di livello 60 fra i 13 Electivire delle copie in HOME, Magmortar maschio, unico di livello 60 fra i 12 Magmortar; entrambi allenatore Alessio, ID 878221, Ultrasole. Gli Electivire e i Magmortar di HeartGold (livello 15 e 14) sono della collezione e non si scambiano"
+  "gts": "2026-12-02: passi dati al proprietario per la prova di Electivire contro Magmortar nel GTS. Le due metà del giro 18 si riconoscono in HOME dal livello 60: Electivire femmina, unica femmina e unica di livello 60 fra i 13 Electivire delle copie in HOME, Magmortar maschio, unico di livello 60 fra i 12 Magmortar; entrambi allenatore Alessio, ID 878221, Ultrasole. Gli Electivire e i Magmortar di HeartGold (livello 15 e 14) sono della collezione e non si scambiano",
+  "gts_esito": "2026-12-02, foto del proprietario: nella ricerca del GTS per Magmortar, con sesso e livello qualsiasi, c'era un Magmortar maschio di livello 27 preso in GO, offerto in cambio di un Electivire; il proprietario ha dato l'Electivire femmina di livello 60 del giro 18 (natura Vivace, ID 878221) e ha ricevuto quel Magmortar; la sfida «Trade Electivire and Magmortar!» è risultata completata. Lo scambio è uno contro uno e il totale di HOME non cambia. Restano in HOME il Magmortar maschio di livello 60 del giro 18, ora in più, e il Magmortar ricevuto. Nella stessa ricerca c'era anche un Magmortar giapponese offerto in cambio di un Magmortar, cioè la via per «Trade the same Pokémon!». Fatto lo stesso giorno: il Magmortar maschio di livello 60 del giro 18 dato per un Magmortar femmina giapponese di livello 36, incontrato nella regione di Hisui, e «Trade the same Pokémon!» è risultata completata (foto del proprietario, privato, `_notes/fonti/consegne/2026-12-02-telegram-gts-2/`). Nella stessa serie di foto HOME è a 8649 anche dopo che il proprietario ha ripreso dal GTS un Mewtwo di GO depositato dal 2026-09-05: un Pokémon depositato nel GTS resta contato nel totale di HOME"
+ },
+ "giro_20": {
+  "data": "2026-12-02",
+  "decisione": "ADR-157, il lotto finale: tutti i Pokémon delle sfide di HOME che devono passare da Bank",
+  "contenuto": "Cranidos femmina e Shieldon maschio, livello 1, ID 878221, per «Trade Cranidos and Shieldon!», le cui metà del giro 18 sono andate nella Scatola Magica; entrambi, così che nel GTS si possa dare l'uno o l'altro",
+  "copia": "`ultraluna-giro-20`, 2 conformi, SHA-256 3cccd1c5…",
+  "misura": "scheda Pokémon tutta d'oro; scheda Other: solo «Move Pokémon from Bank!» dipende da Bank, ed è fatta; scheda Trades: 2 coppie completate, 17 del 3DS con entrambe le metà in HOME, Cranidos e Shieldon senza metà, 24 con la metà del 3DS in HOME e l'altra su Switch, 7 della sola Switch; i contatori contano qualsiasi Pokémon scambiato",
+  "stato": "2026-12-02, ADR-158: riserva. Le sfide di scambio si fanno tutte nel GTS, anche con metà ricevute da altri giocatori; il giro 20 si fa solo se la prova di Cranidos e Shieldon con una metà ricevuta non completa la sfida. CORREZIONE del 2026-12-02 sera (ADR-159): il giro 20 si fa comunque, con i 313 incontri condizionati dalla quarta alla settima generazione mancanti (ADR-160), e Cranidos e Shieldon ci restano"
+ },
+ "gts_20261202_sera": {
+  "fonte": "foto del proprietario, privato, `_notes/fonti/consegne/2026-12-02-telegram-sera/` con la trascrizione",
+  "scambi": [
+   "Gardevoir dato, Gallade ricevuto",
+   "Glalie dato, Froslass ricevuto",
+   "Hitmonlee dato, Hitmonchan ricevuto",
+   "Latias dato, Latios ricevuto",
+   "Meowstic maschio dato, Meowstic femmina ricevuto"
+  ],
+  "deposito_attivo": "Lunatone livello 1, ID 878221, chiede Solrock",
+  "scatola_magica": "i 10 rimessi il 2026-12-02 scambiati: ricevuti Dhelmise, Impidimp, Oddish, Munna, Bellsprout, Porygon, Kricketune, Bagon, Rattata, Bellsprout cinese"
  }
 }

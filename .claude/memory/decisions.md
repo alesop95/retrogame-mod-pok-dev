@@ -2027,3 +2027,218 @@ Contesto. I 1964 esemplari di terza e quarta generazione già in HOME portano la
 Decisione. Il giro 19 porta soltanto Rattata e Raticate di Alola cromatici (ADR-155). La ridatazione resta non fatta e non decisa in negativo: il proprietario dubita di avere il tempo prima del 2027-02-26 e chiede che gli si ricordi.
 
 Conseguenze. La voce resta in `pending.md` come da ricordare a ogni giro, con la scadenza del 2027-02-26, fino a un sì o a un no definitivo. Se diventa un sì, va fatta a scaglioni perché il deposito tiene 9000 posti, e il conto dei posti si rifà allora. Il verdetto del controllo prima di Bank non la conta come mancanza, perché la data non è un asse adottato del controllo.
+
+## ADR-157: il lotto finale porta tutti i Pokémon delle sfide di HOME che devono passare da Bank, e oggi sono Cranidos e Shieldon (giro 20)
+
+Data: 2026-12-02. Stato: accettata, su direttiva del proprietario dello stesso giorno («tutti i Pokémon che servono per chiudere le sfide di HOME che devono essere trasferiti prima che Bank chiude devono costituire il lotto finale»).
+
+Contesto. Le prove degli scambi del 2026-12-01 e del 2026-12-02 hanno mostrato come si chiude una sfida di coppia: con un solo scambio che dà una metà e riceve l'altra («Trade Electivire and Magmortar!» e «Trade the same Pokémon!» completate nel GTS). Le due metà di Cranidos e Shieldon del giro 18 erano andate nella Scatola Magica nella prova precedente, quindi in HOME non resta nessuna metà da dare per «Trade Cranidos and Shieldon!». Il controllo prima di Bank misura le copie trasferite e non sottrae ciò che è stato scambiato via: per questo continuava a dire tutto completo.
+
+Misura, fatta il 2026-12-02 sull'elenco di Bulbapedia («Challenge (HOME)», 57 sfide di scambio e 15 altre, copia locale della revisione 4673325) e sul registro `data/sfide-home-scambi-20261126.json`. Scheda «Pokémon»: tutte d'oro dal 2026-11-26. Scheda «Other»: l'unica che dipende da Bank è «Move Pokémon from Bank!», fatta; le altre non chiedono Pokémon del 3DS. Scheda «Trades», 51 sfide di coppia: 2 completate; 17 del 3DS con entrambe le metà ancora in HOME dal giro 18, ne basta una; Cranidos e Shieldon senza metà; 24 con una metà del 3DS in HOME dal giro 18 e l'altra su Switch; 7 della sola Switch. I contatori del GTS, della Scatola Magica e degli scambi in stanza contano qualsiasi Pokémon scambiato, compresi quelli ricevuti, quindi non chiedono niente da Bank.
+
+Decisione. Il giro 20 è il lotto finale e porta Cranidos e Shieldon, entrambi, così che il GTS funzioni nei due versi: elenco `_notes/lotti/lotto-giro20/elenco-giro20.json`, 2 su 2 prodotti da `pkhex-produci-elenco`, copia `_notes/salvataggi/prove/per-home/ultraluna-giro-20/main` sulla copia del giro 19 svuotata, 2 conformi (`_notes/lavoro/giudizi-copie/giro20-20261202.json`). Passi nella sezione «Giro 20» di `RUNBOOK-PASSO-2.md`.
+
+Conseguenze. Un Pokémon dato via in uno scambio esce da HOME anche se il controllo prima di Bank lo conta ancora: ogni scambio di un esemplare dei giri si registra nel registro delle sfide, e prima del giro 20 non se ne fanno altri con metà del 3DS se non quelli del foglio `coppie-gts`. Se la prova delle 24 coppie con l'altra metà su Switch dicesse che serve qualcosa dal 3DS, entra nel giro 20 prima del passaggio a Bank. La ridatazione dei 1964 (ADR-156) è l'unica altra voce che dopo il 2027-02-26 non si potrà più fare: se diventa un sì, va decisa prima che il giro 20 passi da Bank.
+
+## ADR-158: le sfide di scambio si chiudono tutte nel GTS, e nessuna sfida né il living dex chiedono più un lotto da Bank
+
+Data: 2026-12-02. Stato: accettata, su direttiva del proprietario dello stesso giorno («esatto e facciamo quella, così per tutte le sfide di trading di HOME»). Supera la decisione di ADR-157 sul giro 20 come lotto finale, che resta solo come riserva.
+
+Contesto. ADR-157 aveva preparato il giro 20 con Cranidos e Shieldon. Il proprietario ha obiettato che un giro intero per due Pokémon è sproporzionato. Nel GTS c'è una via che non passa dal 3DS: si riceve una metà dando un Pokémon in più, e la si dà per l'altra. Il proprietario ha poi chiesto due verifiche: se una sfida di HOME chieda ancora in modo strettamente necessario un lotto, e se lo chieda il living dex prima della chiusura di Bank.
+
+Verifica delle sfide, fatta il 2026-12-02 sulla copia locale della pagina di Bulbapedia «Challenge (HOME)», revisione 4673325, con 217 sfide della scheda «Pokémon», 57 di «Trades» e 15 di «Other».
+
+- «Trades»: con la via del GTS nessuna sfida chiede un lotto. Le 51 coppie si chiudono dando una metà e ricevendo l'altra, anche con una metà ricevuta prima da un altro giocatore. I contatori contano qualsiasi scambio. Resta da provare con Cranidos e Shieldon che una metà ricevuta conti: solo se non contasse servirebbe il giro 20.
+- «Other»: l'unica che dipende da Bank è «Move Pokémon from Bank!», fatta il 2026-11-03.
+- «Pokémon»: le schermate del 2026-11-26 mostrano la scheda tutta d'oro. Le 47 sfide legate a Bank del registro sono coperte (`SFIDE-BANK.md`). Le sfide che chiedono un gioco d'origine del 3DS o del GBA sono state rimisurate sugli 8525 esemplari in HOME del giudizio corrente:
+  - Charizard e Venusaur di Rosso Fuoco e Verde Foglia ci sono;
+  - Dialga, Palkia e Giratina di Diamante, Perla e Platino ci sono;
+  - Reshiram di Nero e Bianco c'è;
+  - Cosmog, Cosmoem, Solgaleo, Lunala e Necrozma dei giochi di Alola ci sono;
+  - ci sono 5 Metagross cromatici, Meloetta e Shaymin;
+  - ci sono 28 forme di Unown, 20 di Vivillon, 4 di Oricorio, 7 colori di Minior, 6 forme di Rotom e le quattro stagioni di Deerling e Sawsbuck.
+- Le altre sfide della scheda, cioè nature, tipi, mosse, sfere, Pokédex dei giochi per Switch e marchi, non dipendono da Bank.
+
+Verifica del living dex, con `tools/controllo-prima-di-bank.py`: tutte le misure sono complete.
+- Le misure con zero mancanti sono:
+  - 936 caselle di specie e forma su 936;
+  - 47 sfide di Bank;
+  - le varianti d'allenatore;
+  - statici, doni e uova, con residuo 0;
+  - i cromatici che Bank toglie.
+- Le due voci che `elenco-produzione.py` dà ancora da produrre non sono producibili:
+  - il Mew in Cura Ball non esiste (ADR-116);
+  - la voce dell'anziano di Batikopoli non lascia traccia in HOME (ADR-147).
+- Le 50 mosse rimaste non si imparano sul 3DS.
+- I doni dell'epoca Game Boy non passano da Bank per costruzione (ADR-117).
+- `ELENCO-PRODUZIONE.md` era fermo a 4 voci da produrre, perché non era stato rigenerato dopo il giro 18: rigenerato, dice 2.
+
+Le copie del giro 18 fatte per gli scambi sono già escluse dal conto in HOME (`da_scambiare` in `tools/in_home.py`). Darle via non toglie quindi niente a nessuna misura.
+
+Decisione. Tutte le sfide di scambio si chiudono nel GTS, con le metà già in HOME o con metà ricevute da altri giocatori. Nessun lotto si genera per le sfide né per il living dex. Il giro 20 resta pronto come riserva, solo per il caso in cui la prova di Cranidos e Shieldon dicesse che una metà ricevuta non conta.
+
+Conseguenze.
+- La riga del giro 20 nella ROADMAP e la sua sezione nel RUNBOOK dicono «riserva».
+- Il proprietario prova per prima Cranidos e Shieldon nel GTS.
+- La ridatazione dei 1964 (ADR-156) resta l'unica cosa che dopo il 2027-02-26 non si potrà più fare. Non riguarda né le sfide né il living dex, ma la data registrata sugli esemplari.
+
+## ADR-159: correzione di ADR-158, il living dex chiede ancora un lotto per gli incontri condizionati di quarta e quinta generazione; le sfide non da Bank su una Switch 1 modificata
+
+Data: 2026-12-02. Stato: accettata. La parte sulla Switch è una decisione del proprietario dello stesso giorno («le altre sfide di HOME vorrei farle da Nintendo Switch 1 moddata che vorrei comprare»); la correzione è una misura dell'agente.
+
+Contesto. ADR-158 ha risposto «no» alla domanda se il living dex chieda ancora un lotto prima della chiusura di Bank, fidandosi del verdetto di `CONTROLLO-PRIMA-DI-BANK.md`. Quel verdetto misura soltanto gli obblighi delle decisioni da ADR-106 in avanti. ADR-050 (2026-09-09, «si produce tutto») mette nel perimetro anche gli incontri che una condizione sblocca, e per la quarta e la quinta generazione nessuno strumento li misurava.
+
+Misura. `tools/condizionati-in-home.py`, nuovo, uscita `pokedex-home-completo/data/condizionati-in-home.json`, sul giudizio `dopo-20261202-giro19.json`.
+- Le voci distinte sono 177; coperte 17, mancanti 160.
+- Delle 160, 116 sono di tipo di casella: zona safari, sciame, grotta nascosta, gara di scarabei, albero del miele, colpo di testa, spaccaroccia.
+- Le altre 44 sono di area monospecie o di luogo dedicato.
+- Vale quanto l'etichetta d'incontro che la libreria assegna.
+
+Verifica delle decisioni da ADR-001 ad ADR-105, fatta lo stesso giorno da un subagente in sola lettura e controllata dall'agente sui punti che non avevano una misura.
+- Dream Radar: 26 specie in HOME su 26.
+- Deoxys: le quattro forme sono in HOME.
+- Le 28 voci coreane di ADR-040 rientrano nella misura degli eventi della libreria.
+- Le 63 Alcremie di ADR-042 e ADR-054 sono della sola Switch e non dipendono da Bank.
+- Le altre decisioni che chiedono una produzione risultano fatte.
+- L'unico obbligo aperto è quello di ADR-050 per i condizionati.
+
+Decisione.
+- I 160 incontri condizionati si producono e vanno nel giro 20 insieme a Cranidos e Shieldon. Il giro 20 smette così di essere una riserva per due Pokémon.
+- Prima l'agente estende `pkhex-produci-elenco` alla classe d'incontro con tipo di casella e luogo.
+- La misura entra in `controllo-prima-di-bank.py`, e la tabella degli obblighi si estende alle decisioni da ADR-001 ad ADR-105, così che il verdetto non possa più dire «complete» con un obbligo non misurato.
+- Le sfide di HOME che non dipendono da Bank si faranno da una Switch 1 modificata che il proprietario vuole comprare (`switch-modding/`); le sfide di scambio restano nel GTS (ADR-158).
+- La prova di Cranidos e Shieldon nel GTS resta la priorità del proprietario.
+
+Conseguenze. Il verdetto di `CONTROLLO-PRIMA-DI-BANK.md` va letto come incompleto finché la misura dei condizionati non è dentro il controllo e a zero.
+
+## ADR-160: anche la sesta e la settima generazione, 153 incontri condizionati mancanti; il giro 20 porta 315 Pokémon e la liberazione viene prima
+
+Data: 2026-12-02. Stato: accettata. Nasce dall'obiezione del proprietario dello stesso giorno: ADR-159 parlava fino alla quinta generazione e chiudeva con «non c'è nient'altro di aperto», senza la sesta e la settima.
+
+Contesto. `tools/censimento-condizionati.py` si fermava alla quinta generazione e dichiarava nel commento che dalla sesta «la questione della scadenza non si pone». È falso: X, Y, Rubino Omega, Zaffiro Alpha, Sole, Luna, Ultrasole e Ultraluna passano da Bank come i giochi del DS. Il commento è corretto con la data. La lezione è registrata come L-022.
+
+Misura.
+- Lo strumento nuovo `tools/pkhex-condizionati-67` usa la libreria del verificatore su 8 giochi e 8140 specie e forme. Trova 207 voci che allo stato selvatico vengono solo da una condizione: Safari Amici 109, richiamo d'aiuto 65, orda 28, spaccaroccia 5.
+- `tools/condizionati-in-home.py` le confronta con HOME: coperte 54, mancanti 153 (Safari Amici 103, orda 28, richiamo d'aiuto 17, spaccaroccia 5).
+- Insieme alla quarta e alla quinta generazione le voci mancanti sono 313.
+- La misura è dentro `controllo-prima-di-bank.py`, il cui verdetto ora dice che deve passare da Bank un giro con almeno 313 esemplari.
+- La tabella degli obblighi copre anche le decisioni da ADR-031 ad ADR-099.
+
+Le altre casistiche, controllate lo stesso giorno sui tipi d'incontro della libreria fino alla settima generazione.
+- Gli incontri fissi, i doni e le uova sono nella misura degli statici fino alla settima generazione, con residuo 0. Comprendono Island Scan e Ultravarchi, Pokéwalker, Foresta Intreccio e Dream World.
+- Gli eventi, le varianti d'allenatore, gli scambi in gioco, il Dream Radar (26 specie su 26), i fiocchi, le sfere, le mosse, le abilità, i cromatici e il marchio Game Boy hanno ciascuno la sua misura.
+- Non si misurano, e lo si dichiara: il Poké Radar di X e Y e il DexNav di Rubino Omega e Zaffiro Alpha, che nella libreria non sono tipi di slot e non lasciano una traccia distinguibile. Nemmeno le condizioni di prima e seconda generazione, che il trasferimento della Virtual Console cancella dal dato.
+
+Decisione.
+- Il giro 20 porta i 313 incontri condizionati più Cranidos e Shieldon, cioè 315 Pokémon.
+- HOME oggi è a 8649: con 315 arriverebbe a 8964, a 36 posti dai 9000. Per questo la liberazione delle 996 voci va fatta prima del giro 20.
+- Prima della produzione, l'agente estende `pkhex-produci-elenco` alla classe d'incontro con tipo di slot e luogo.
+
+Regole del proprietario dello stesso giorno, per il recap.
+- La lista delle pendenze si dà completa a ogni giro, in ordine di priorità.
+- Contiene solo ciò che serve alla collezione: per esempio non la campagna Champions e GO, che non dà Pokémon.
+- Ogni voce dice dove e come, senza sigle.
+
+## ADR-161: la prova chiesta dal proprietario con fonti indipendenti; il giro 20 sale a 540 Pokémon, e i simboli d'origine sono da decidere
+
+Data: 2026-12-02. Stato: accettata per le misure; per i simboli d'origine si attende la decisione del proprietario.
+
+Contesto. Il proprietario ha chiesto di dimostrare con le decompilazioni e con tutte le fonti che gli ultimi giri sono davvero gli ultimi, e ha indicato il post di r/PokemonHome `1ya8lld`. Ogni livello della prova usa una fonte diversa, e ogni misura ha il suo strumento e il suo file.
+
+Le misure.
+1. Specie e forme, dal dataset pokepc, indipendente dalla libreria: una sola specie o forma depositabile in HOME si ottiene solo prima di Bank, il Pikachu con il berretto Compagno, che è in HOME. Spinda il dataset lo dà ottenibile in Diamante Lucente, Perla Splendente e GO, ma da lì non si deposita: è in HOME, 36 esemplari di cui 5 cromatici.
+2. Incontri selvatici con traccia unica dalla terza alla settima generazione. Lo strumento è `tools/pkhex-condizionati`, che legge per riflessione le tabelle degli incontri della libreria e usa i tre criteri del censimento. Il controllo incrociato con `CENSIMENTO-CONDIZIONATI.md` torna gioco per gioco per la terza, la quarta e la quinta generazione. Il confronto è di `tools/condizionati-in-home.py`.
+   - Le voci sono 539; ne mancano 430: terza 2, quarta 88, quinta 109, sesta 218, settima 13.
+   - Altre 31 non sono rappresentabili in HOME: il Parco Amici e il Pokétrasferitore riscrivono il luogo della terza e quarta generazione, e nel giudizio quei Pokémon hanno tutti lo stesso luogo.
+   - Il numero di ADR-160 (313) è sostituito: quella misura chiedeva il tipo d'incontro senza il luogo e copriva solo dalla quarta.
+3. Doni, incontri fissi, uova e scambi in gioco per gioco esatto, dagli script delle decompilazioni. Le fonti sono pokeruby, pokeemerald, pokefirered, pokeplatinum e pokeheartgold, queste ultime due clonate il 2026-12-02; lo strumento è `tools/verifica-decompilati.py`.
+   - Le voci sono 126; ne mancano 21.
+   - Terza generazione: Beldum, Lileep e Anorith regalati in Rubino e Zaffiro e in Smeraldo, dove in HOME ci sono solo esemplari nati da uova; l'uovo di Wynaut di Rubino e Zaffiro; Rayquaza di Smeraldo; l'uovo di Togepi di Rosso Fuoco e Verde Foglia.
+   - Platino: i sette fossili, Azelf, Spiritomb, Arceus, le uova di Riolu e di Togepi.
+   - La misura degli statici del controllo prima di Bank non li vedeva: considera gemelli i giochi della stessa famiglia e si fida dell'incontro che la libreria sceglie dopo il trasferimento.
+   - Arceus di Platino è da verificare: il Flauto Azzurro non è mai stato distribuito.
+4. La pagina «Bank-Exclusive Entities», misurata con `tools/confronta-bank-exclusives.py`.
+   - Mosse: tutte presenti.
+   - Combinazioni di specie e sfera: ne mancano 84, quasi tutte con le Ball Ghicocca, più l'Alolan Meowth in Master Ball e il Rattata di Alola in Premier Ball.
+   - Mitici e casi speciali: ne mancano 3. Pikachu con il berretto Compagno cromatico, che la pagina dice possibile per un difetto del codice QR di Ultrasole e Ultraluna e la libreria dà bloccato, quindi da verificare. Deoxys in Cura Ball e in Velox Ball.
+   - Fuori dai dati di un esemplare: le voci cromatiche del Pokédex di HOME registrate con lo scanner QR (Victini, Greninja di Ash, Floette Fiore Eterno, Hoopa vincolato e libero) e i nomi di soli spazi della Virtual Console.
+
+Decisione.
+- Il giro 20 porta i 430 incontri con traccia unica, i 21 delle decompilazioni, le 84 combinazioni di sfera, Deoxys nelle due sfere, Cranidos e Shieldon: 539 Pokémon, 540 se il Pikachu cromatico risulta legale. Si fa dopo la liberazione delle 996 voci: 7653 più 540 fa 8193.
+- La misura degli statici diventa per gioco esatto e non più per famiglia; dove mancano le decompilazioni si fa sulla libreria.
+- I simboli d'origine per specie mancano in gran numero: 6 senza simbolo, 487 con il simbolo di Kalos, 274 con quello di Alola, 77 con il simbolo Game Boy, in tutto 844. Non sono mai stati un asse del progetto e da soli porterebbero HOME oltre i 9000 posti (8193 più 844 fa 9037). Li decide il proprietario.
+- Le voci cromatiche del Pokédex con lo scanner QR le decide il proprietario, perché si fanno in Sole, Luna, Ultrasole o Ultraluna con codici QR che non sono distribuzioni ufficiali.
+
+Non ancora fatto, e dichiarato.
+- Il confronto riga per riga del foglio di greenpangolin17 (scambi, doni, interagibili con allenatore e ID) con HOME.
+- La misura per gioco esatto di doni, incontri fissi, uova e scambi della quinta, sesta e settima generazione, che non hanno decompilazioni.
+- Diamante e Perla, che non hanno una decompilazione completa.
+
+## ADR-162: la prova completa con tutte le fonti, l'elenco unico del giro 20 (562 per famiglia di giochi), il controllo che non lascia decisioni senza misura, e le indicazioni del proprietario sulla fase Switch
+
+Data: 2026-12-02. Stato: accettata per le misure e per i presidi; restano tre decisioni del proprietario.
+
+Contesto. Il proprietario ha chiesto di fare le verifiche rimaste aperte con ADR-161, di ripercorrere tutte le fonti e di correggere ciò che rende il progetto inaffidabile, perché teme di scoprire il 27 febbraio una mancanza che da Bank non si potrà più portare.
+
+Le verifiche fatte. Ciascuna ha il suo strumento e il suo file, rigenerati da `tools/controllo-prima-di-bank.py --scrivi`.
+1. Foglio di greenpangolin17, 591 righe confrontate riga per riga con HOME (`tools/confronta-foglio-greenpangolin.py`).
+   - Mancano 30 righe per famiglia di giochi e 76 per gioco esatto.
+   - Per famiglia mancano: 8 scambi delle Virtual Console di prima generazione; fossili e Beldum di Rubino, Zaffiro e Smeraldo; l'uovo di Togepi di HeartGold; Rotom di Lillian, Minccino e i 9 scambi di Curtis in Nero 2 e Bianco 2; gli scambi di Sill in Sole e Luna e in Ultrasole e Ultraluna.
+   - Le uova regalate PKHeX le classifica come incontri fissi; gli allenatori degli scambi hanno il nome tradotto. Il confronto tiene conto di entrambe le cose.
+2. Incontri fissi, doni, uova e scambi di Diamante, Perla, Platino e della quinta-settima generazione, gioco per gioco, dalle tabelle di PKHeX (`tools/pkhex-statici-per-gioco`, `tools/statici-per-gioco.py`). Le voci sono 917: ne mancano 21 per famiglia e 50 per gioco esatto. Fra quelle per famiglia ci sono i 9 fossili e il Magikarp di Nero e Bianco e 7 Pokémon del Dream World di Nero e Bianco.
+3. Arceus di Platino: PKHeX non ha un incontro legale, perché il Flauto Azzurro non è mai stato distribuito; esce dall'elenco.
+4. Pikachu con il berretto Compagno cromatico: la carta dono di Ultrasole e Ultraluna nella libreria ammette il cromatico (`--pikachu-compagno`); manca in HOME e va nel giro.
+5. Su 112 specie e forme senza via cromatica dopo Bank, le carte dono dalla terza alla settima generazione danno un cromatico mancante in HOME solo per quel Pikachu (`tools/cromatici-da-doni.py`).
+6. Riesame delle 114 voci del controllo finale del 2026-12-01: riaperte la 8 (Pikachu cromatico), la 63 (Munchlax dell'albero del miele e gli altri condizionati), la 108 (scambi con soprannome di Giallo) e la 113 (zona safari di HeartGold); riesaminate la 33, la 94, la 101 e la 102 (sfere). Il riesame è scritto nel file, campo `riesame_20261202`.
+7. Taglie. I formati da Rubino e Zaffiro a Ultrasole e Ultraluna non hanno dati di taglia: nel clone di PKHeX il campo c'è solo da Let's Go in poi. La taglia la assegna HOME all'arrivo, e il convertitore analogo di PKHeX dice che HOME genera valori nuovi. Nessun lotto da Bank può avere una taglia scelta: le taglie (Alfa XL, XXL, XXS, marchi Jumbo e Mini) sono della fase Switch.
+
+L'elenco unico. `tools/elenco-giro20.py` fonde le misure senza doppioni, con la fonte di ogni voce, in `pokedex-home-completo/data/giro20-elenco.json`.
+- Per famiglia di giochi: 562 esemplari.
+  - 430 incontri con traccia unica;
+  - 86 dalla pagina «Bank-Exclusive Entities»: 84 combinazioni di sfera, Deoxys in due sfere;
+  - il Pikachu cromatico;
+  - 43 fra doni, incontri fissi, uova e scambi;
+  - Cranidos e Shieldon.
+- Per gioco esatto se ne aggiungono 67.
+- Con la liberazione fatta prima, HOME va da 7653 a 8215, oppure a 8282 con il gioco esatto.
+
+I presidi, perché non si ripeta.
+- `controllo-prima-di-bank.py --check-obblighi` si ferma se una decisione del registro non ha una riga negli obblighi e non è classificata come senza produzione. Tutte le 161 sono classificate. Il controllo è in `tools/controlli-progetto.txt`, quindi `chiudi` non lascia passare una decisione nuova senza misura.
+- `controllo-prima-di-bank.py --scrivi` rilancia da sé tutte le misure di ADR-161 e di questa decisione, così il verdetto non legge mai un file vecchio.
+- Il verdetto dà il numero senza doppioni.
+- La lezione per il template è L-022.
+
+Indicazioni del proprietario dello stesso giorno, per la fase Switch.
+- Possiede Leggende Pokémon Z-A con il DLC. Nella collezione completa entrano gli Alfa di taglia XL, di cui ha già molti, giocati legittimamente. Serve la lista completa delle specie Alfa di Z-A e del DLC, da confrontare con i suoi.
+- I giochi per Switch li comprerà originali, anche quando la Switch 1 sarà modificata: interessano i dati e i salvataggi.
+
+Decisioni del proprietario ancora aperte.
+- Famiglia di giochi o gioco esatto: 67 Pokémon in più.
+- I simboli d'origine per specie: 844 Pokémon, che porterebbero HOME oltre i 9000 posti.
+- Le voci cromatiche del Pokédex con lo scanner QR.
+
+## ADR-163: il gioco esatto per il giro 20 (629), la misura per singola cartuccia (2488, decisione aperta), le taglie nella fase Switch e la forma della risposta
+
+Data: 2026-12-03. Stato: accettata per il giro 20 da 629; aperta la decisione sulla singola cartuccia.
+
+Il proprietario ha risposto «sì» ai 67 esemplari in più per gioco esatto, con la ragione: «ognuno ha il suo posto specifico come pedigree». Il giro 20 è quindi di 629 esemplari: 562 per famiglia di giochi e 67 per versione del gioco. Ogni esemplare porta il suo gioco d'origine, e i box del giro hanno il nome del gioco, così che in HOME ogni pedigree si riconosca.
+
+Correzione di un'affermazione del 2026-12-02. Il «gioco esatto» delle misure di ADR-161 e ADR-162 non è la cartuccia. È il gruppo di giochi della voce, come la fonte la scrive:
+- Platino è distinto da Diamante e Perla, Smeraldo da Rubino e Zaffiro, Ultrasole e Ultraluna da Sole e Luna, Nero 2 e Bianco 2 da Nero e Bianco;
+- ma Rubino e Zaffiro restano un gioco solo, e così Diamante e Perla, X e Y, e per gli incontri con traccia unica tutti i giochi della stessa generazione.
+
+Portata alla singola cartuccia, la stessa regola è misurata da `tools/elenco-giro20.py`, con il campo `cartucce_mancanti` aggiunto alle quattro misure di origine (`condizionati-in-home.py`, `verifica-decompilati.py`, `statici-per-gioco.py`, `confronta-foglio-greenpangolin.py`; i titoli di gruppo della libreria «XY», «RSE» e «XD» sono espansi). Risultato: 2488 esemplari, cioè 985 tracce, 1207 fra doni e incontri fissi, 207 scambi e 89 voci senza gioco. Il dettaglio per gioco è in `giro20-elenco.json`, campo `per_cartuccia_per_gioco`.
+
+Con la liberazione delle 996 voci fatta prima, HOME arriva a 8282 con il giro da 629, oppure a 10141 con la regola per cartuccia. Sono 1141 sopra i 9000 posti, quindi servirebbe liberare altri 1141 esemplari o aprire un secondo account HOME. La scelta resta al proprietario; finché non decide, si produce il giro da 629, che serve in entrambi i casi.
+
+Fase Switch. Le taglie (Alfa XL, XXL, XXS, marchi Jumbo e Mini) appartengono tutte alla fase Switch: un esemplare da Bank arriva senza dato di taglia, che esiste solo da Let's Go in poi, e HOME gliene assegna una a caso. Sono scritte nella scheda `sub-switch-modding.md`, insieme alla lista degli Alfa XL di Z-A con il DLC e ai giochi comprati originali.
+
+Forma della risposta. Alla riapertura e a ogni giro la risposta porta, nell'ordine:
+- che cosa è stato corretto nel progetto;
+- la lista completa delle pendenze in ordine di priorità, per gruppi da A a I;
+- che cosa spetta all'agente e che cosa spetta al proprietario;
+- il recap a campi fissi.
+
+La regola sta in `CLAUDE.local.md` e nel file di ripresa.
+
+Lezione per il template: L-023.

@@ -29,10 +29,12 @@ Uso:
     python tools/controllo-prima-di-bank.py --scrivi   scrive anche pokedex-home-completo/CONTROLLO-PRIMA-DI-BANK.md
 """
 import argparse
+import importlib.util
 import collections
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import unicodedata
@@ -41,6 +43,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import in_home  # noqa: E402
 
 RADICE = in_home.RADICE
+QUI = os.path.dirname(os.path.abspath(__file__))
 LAVORO = os.path.join(RADICE, "_notes", "lavoro", "controllo-prima-di-bank")
 ESEGUIBILE = os.path.join(RADICE, "tools", "pkhex-produci-elenco", "bin", "Release", "net10.0", "pkhex-produci-elenco.exe")
 EVENTDEX = os.path.join(RADICE, "_notes", "fonti", "raccolte", "serebii-eventdex-2026-11-04", "serebii-eventdex-eventi.json")
@@ -99,6 +102,18 @@ FAMIGLIE = {"RBY": ("RD", "GN", "BU", "YW"), "GSC": ("GD", "SI", "C"), "HG": ("H
             "SN": ("SN", "MN", "US", "UM"), "US": ("SN", "MN", "US", "UM"), "R": ("R", "S"), "S": ("R", "S"), "E": ("E",),
             "FR": ("FR", "LG"), "LG": ("FR", "LG"), "D": ("D", "P", "Pt"), "Pt": ("D", "P", "Pt"), "X": ("X", "Y"), "OR": ("OR", "AS")}
 OBBLIGHI = [
+    # dal 2026-12-02 (ADR-161): le decisioni che chiedono di portare esemplari e che prima non avevano una riga
+    ("ADR-041, ADR-155, ADR-161", "i cromatici come asse misurato, Rattata e Raticate di Alola, i cromatici che solo una carta dono dava", "cromatici che Bank toglie; cromatici da carte dono"),
+    ("ADR-096, ADR-146, ADR-147, ADR-148", "scambi in gioco di sesta e settima generazione, copia giapponese, giro 18, Electivire 15 e Magmortar 14", "statici per gioco esatto; foglio di greenpangolin17; voci del foglio"),
+    ("ADR-123, ADR-124, ADR-125, ADR-130, ADR-131, ADR-136, ADR-140", "giri di bonifica e delle cartucce, già eseguiti", "giri in HOME della ROADMAP"),
+    ("ADR-105, ADR-157, ADR-158, ADR-159, ADR-160, ADR-161, ADR-162, ADR-163", "prima si chiude tutto ciò che passa da Bank: il giro 20 e la prova con fonti indipendenti", "incontri con traccia unica; decompilazioni; statici per gioco esatto; foglio di greenpangolin17; Bank-Exclusive Entities; cromatici da carte dono"),
+    # dal 2026-12-02 le decisioni da ADR-001 ad ADR-105, passate da un subagente e verificate dall'agente (ADR-159)
+    ("ADR-031, ADR-045", "tutti gli esemplari da distribuzione, un esemplare per ogni allenatore dichiarato", "eventi della libreria; varianti delle carte; Eventdex di Serebii"),
+    ("ADR-035, ADR-047", "le forme ottenibili e conservabili, le quattro forme di Deoxys", "caselle di specie e forma"),
+    ("ADR-040", "le voci coreane di quarta generazione", "eventi della libreria"),
+    ("ADR-049", "ciò la cui sola via non esiste più, fra cui le 181 voci del Dream Radar (26 specie)", "eventi della libreria; statici, doni e uova; Dream Radar 26 specie su 26, verificate il 2026-12-02"),
+    ("ADR-050, ADR-051", "si produce tutto: scambi in gioco, incontri condizionati, fissi, doni e vaganti", "statici, doni e uova; voci del foglio (asse scambi); incontri condizionati dalla quarta alla settima generazione"),
+    ("ADR-076, ADR-080, ADR-099", "la terza generazione completa su Smeraldo e Rubino; un solo ID segreto", "voci del foglio (Smeraldo)"),
     ("ADR-106, ADR-119", "statici tipici, doni, vaganti, premi e uova", "statici, doni e uova"),
     ("ADR-107", "tutte le sfide di HOME", "sfide di Bank; sfide della scheda Pokémon dell'app; sfide degli scambi, da misurare"),
     ("ADR-108", "ciò che Bank porta con sé: mosse, abilità, cromatici bloccati", "mosse; abilità; cromatici bloccati"),
@@ -146,6 +161,29 @@ def misura_statici(copie, esemplari):
     return d, conto, residuo
 
 
+# Le decisioni che non chiedono di portare esemplari in HOME prima di Bank, classificate il 2026-12-02 (ADR-161): da
+# ADR-001 ad ADR-105 da un subagente in sola lettura e verificate dall'agente, le successive dall'agente. Ogni decisione
+# nuova deve finire qui o in OBBLIGHI: `--check-obblighi` si ferma altrimenti, ed è in tools/controlli-progetto.txt, così
+# che chiudi non lasci passare una decisione senza misura (il buco degli incontri condizionati di ADR-050).
+NON_PRODUZIONE = set(range(2, 31)) | {32, 33, 34, 36, 37, 38, 39, 42, 43, 44, 46, 48, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62,
+                  63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77, 78, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
+                  93, 94, 95, 97, 98, 100, 101, 102, 103, 104, 112, 127, 129, 132, 133, 134, 135, 137, 138, 139, 149, 150, 151,
+                  152, 153, 154}
+
+
+def controlla_obblighi():
+    dec = open(os.path.join(RADICE, ".claude", "memory", "decisions.md"), encoding="utf-8").read()
+    tutte = sorted({int(n) for n in re.findall(r"^## ADR-(\d+)", dec, re.M)})
+    con_riga = {int(n) for riga in OBBLIGHI for campo in riga for n in re.findall(r"ADR-(\d+)", campo)}
+    scoperte = [n for n in tutte if n not in con_riga and n not in NON_PRODUZIONE and n != 1]
+    if scoperte:
+        print("decisioni senza riga negli obblighi e non classificate come senza produzione: %s" % ", ".join("ADR-%03d" % n for n in scoperte))
+        print("aggiungerle a OBBLIGHI con la misura che le verifica, oppure a NON_PRODUZIONE con il motivo, in tools/controllo-prima-di-bank.py")
+        return 1
+    print("obblighi delle decisioni: tutte le %d decisioni sono classificate" % len(tutte))
+    return 0
+
+
 def obblighi(esemplari):
     """Le verifiche dirette, sui campi del giudizio, degli obblighi che nessuno strumento rifà sul giudizio corrente."""
     es = [e for _, e in esemplari]
@@ -161,7 +199,48 @@ def obblighi(esemplari):
           (("Raichu di Alola", 26, 1), ("Exeggutor di Alola", 103, 1), ("Marowak di Alola", 105, 1), ("Meowth", 52, None), ("Butterfree", 12, None))}
     gb["Dunsparce con la costante multipla di 100"] = sum(1 for e in es if e["numero"] == 206 and e["gioco"] in vc and int(e["ec"], 16) % 100 == 0)
     kyogre = sum(1 for e in es if e["numero"] == 382 and e["cromatico"] and e["allenatore"] == "blisy" and e["iv"] == [31] * 6)
-    return [
+    # dal 2026-12-02 (ADR-159, ADR-160): gli incontri condizionati di ADR-050 dalla quarta alla settima generazione, che la
+    # tabella degli obblighi, partita da ADR-106, non misurava; la misura e' di tools/condizionati-in-home.py
+    _cs = importlib.util.spec_from_file_location("condizionati_in_home", os.path.join(RADICE, "tools", "condizionati-in-home.py"))
+    _cm = importlib.util.module_from_spec(_cs)
+    _cs.loader.exec_module(_cm)
+    c37 = _cm.misura_37()
+    per = collections.Counter((x["generazione"], x["stato"]) for x in c37)
+    m37 = sum(x["stato"] == "mancante" for x in c37)
+    # dal 2026-12-02 (ADR-161): le due fonti indipendenti chieste dal proprietario, lette dai file che i loro strumenti scrivono
+    # con --scrivi (tools/verifica-decompilati.py e tools/confronta-bank-exclusives.py), da rigenerare insieme a questo
+    dec = json.load(open(os.path.join(RADICE, "pokedex-home-completo", "data", "verifica-decompilati.json"), encoding="utf-8"))["voci"]
+    dec_m = [x for x in dec if not x.get("coperta_in_famiglia", x["coperta"])]
+    dec_esatto = [x for x in dec if not x["coperta"]]
+    bex = json.load(open(os.path.join(RADICE, "pokedex-home-completo", "data", "confronto-bank-exclusives.json"), encoding="utf-8"))["mancanti"]
+    simboli = {k: len(v) for k, v in bex.items() if k.startswith("specie ")}
+    spg = json.load(open(os.path.join(RADICE, "pokedex-home-completo", "data", "statici-per-gioco.json"), encoding="utf-8"))["voci"]
+    spg_m = [x for x in spg if x["coperta"] is False and not x["coperta_in_famiglia"]]
+    fgp = json.load(open(os.path.join(RADICE, "pokedex-home-completo", "data", "confronto-foglio-greenpangolin.json"), encoding="utf-8"))["righe"]
+    fgp_m = [x for x in fgp if x["stato"] == "mancante" and not x.get("coperta_in_famiglia")]
+    cdd = json.load(open(os.path.join(RADICE, "pokedex-home-completo", "data", "cromatici-da-doni.json"), encoding="utf-8"))["voci"]
+    cdd_m = [x for x in cdd if x["mancante"]]
+    righe_fonti = [
+        ("Incontri fissi, doni, uova e scambi di Diamante, Perla, Platino e quinta-settima generazione, per famiglia di giochi (ADR-161)",
+         "%d voci; mancanti per famiglia %d (per gioco esatto %d)" % (len(spg), len(spg_m), sum(1 for x in spg if x["coperta"] is False)), len(spg_m)),
+        ("Foglio di greenpangolin17: scambi in gioco, doni, uova, interagibili, per famiglia di giochi (ADR-161)",
+         "%d righe; mancanti per famiglia %d (per gioco esatto %d)" % (len(fgp), len(fgp_m), sum(1 for x in fgp if x["stato"] == "mancante")), len(fgp_m)),
+        ("Cromatici che solo una carta dono dava (ADR-161)", "mancanti %d: %s" % (len(cdd_m), "; ".join("%s forma %d" % (x["specie"], x["forma_n"]) for x in cdd_m)), len(cdd_m)),
+        ("Doni, incontri fissi, uova e scambi dalle decompilazioni di terza e quarta generazione, per famiglia di giochi (ADR-161)",
+         "%d voci; mancanti per famiglia %d: %s (per gioco esatto %d)" % (len(dec), len(dec_m), "; ".join("%s %s" % (x["gioco"], x["specie"]) for x in dec_m), len(dec_esatto)), len(dec_m)),
+        ("Sfere, Mitici e mosse della pagina «Bank-Exclusive Entities» (ADR-161)",
+         "mosse mancanti %d; combinazioni di specie e sfera mancanti %d; Mitici e casi speciali mancanti %d (%s)" % (
+             len(bex["mosse del Move Dex di HOME che chiedono un trasferimento"]), len(bex["combinazioni di specie e sfera"]),
+             len(bex["Mitici e casi speciali"]), "; ".join(bex["Mitici e casi speciali"])),
+         len(bex["mosse del Move Dex di HOME che chiedono un trasferimento"]) + len(bex["combinazioni di specie e sfera"]) + len(bex["Mitici e casi speciali"])),
+        ("Simboli d'origine per specie della stessa pagina, asse NON adottato, decisione del proprietario (ADR-161)",
+         "; ".join("%s: %d" % kv for kv in simboli.items()), 0),
+    ]
+    return righe_fonti + [
+        ("Incontri selvatici con traccia unica dalla terza alla settima generazione (ADR-050, ADR-159, ADR-160, ADR-161)",
+         "%d voci; mancanti %d (%s); non rappresentabili in HOME %d, perché il Parco Amici e il Pokétrasferitore riscrivono il luogo della terza e quarta generazione (`pokedex-home-completo/data/condizionati-in-home.json`)" % (
+             len(c37), m37, ", ".join("generazione %d: %d" % (g, per[(g, "mancante")]) for g in (3, 4, 5, 6, 7)), sum(x["stato"] == "non rappresentabile" for x in c37)),
+         m37),
         ("Mosse del Pokédex delle mosse fino alla settima generazione (ADR-108)",
          "%d assenti dalle 184 che il 2026-11-03 nessuna copia conosceva: %d mosse Z e %s, che sul 3DS non si imparano" % (len(assenti), len(assenti) - len(altre), ", ".join(altre)),
          len([x for x in altre if x not in NON_IMPARABILI])),
@@ -288,7 +367,17 @@ def serebii(esemplari):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scrivi", action="store_true")
+    p.add_argument("--check-obblighi", action="store_true")
     a = p.parse_args()
+    if a.check_obblighi:
+        sys.exit(controlla_obblighi())
+    if a.scrivi:
+        # le misure di ADR-161 si rigenerano qui, così che il verdetto non legga mai un file vecchio
+        for s in ("condizionati-in-home.py", "verifica-decompilati.py", "confronta-bank-exclusives.py", "confronta-foglio-greenpangolin.py",
+                  "statici-per-gioco.py", "cromatici-da-doni.py", "elenco-giro20.py"):
+            rr = subprocess.run([sys.executable, os.path.join(QUI, s), "--scrivi"], capture_output=True, text=True, encoding="utf-8")
+            if rr.returncode != 0:
+                raise SystemExit("%s --scrivi fallito: %s" % (s, (rr.stdout + rr.stderr)[-600:]))
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except (AttributeError, ValueError):
@@ -347,16 +436,17 @@ def main():
     if not a.scrivi:
         return
     lotto = len(mancanti3) + esemplari_app
+    giro20 = json.load(open(os.path.join(RADICE, "pokedex-home-completo", "data", "giro20-elenco.json"), encoding="utf-8"))
     r = ["# Controllo prima della chiusura di Bank: che cosa è in HOME e che cosa deve ancora passare", "",
          "> Documento generato da `tools/controllo-prima-di-bank.py --scrivi`. Non si modifica a mano: si rigenera dopo ogni giro. Conta i soli esemplari passati a HOME, letti dal giudizio `%s` attraverso `tools/in_home.py`: %d esemplari in %d gruppi (%s). Il totale dell'app, 8557 il 2026-11-26 dopo il giro 17, comprende anche i 34 che erano in HOME prima del giro 1 e quelli arrivati da GO, che i giudizi non leggono, e i 996 vecchi da liberare, che hanno un sostituto identico salvo la data." % (os.path.basename(in_home.GIUDIZIO_CORRENTE), len(esemplari), len(gruppi), ", ".join(gruppi)), "",
          "## Il verdetto", "",
-         (("Prima del 2027-02-26 deve passare da Bank un altro giro con %d esemplari: %d varianti d'allenatore dei doni di terza generazione dei Pokémon Center giapponesi e di New York che ADR-118 vuole tutte, %d varianti d'allenatore delle carte dalla quarta alla settima generazione e %d esemplari che chiudono le sfide dell'app di HOME raggiungibili con i giochi del 3DS." % (lotto + vcar["mancanti"], len(mancanti3), vcar["mancanti"], esemplari_app))
+         (("Prima del 2027-02-26 deve passare da Bank un altro giro. Senza doppioni fra le misure, l'elenco unico di `tools/elenco-giro20.py` (`pokedex-home-completo/data/giro20-elenco.json`) conta %d esemplari per famiglia di giochi più %d per versione del gioco, cioè il giro 20 da produrre secondo ADR-163, che ha scelto il gioco esatto; la stessa regola portata alla singola cartuccia (Rubino distinto da Zaffiro, Diamante da Perla) ne chiederebbe %d, che non stanno nello spazio libero di HOME ed è una decisione aperta del proprietario. Le misure, ciascuna con i suoi doppioni con le altre, sommano %d esemplari: %d varianti d'allenatore dei doni di terza generazione dei Pokémon Center giapponesi e di New York che ADR-118 vuole tutte, %d varianti d'allenatore delle carte dalla quarta alla settima generazione, %d esemplari che chiudono le sfide dell'app di HOME raggiungibili con i giochi del 3DS e %d voci aperte nella tabella degli obblighi qui sotto (%s)." % (len(giro20["per_famiglia"]), len(giro20["in_piu_per_gioco_esatto"]), len(giro20["per_cartuccia"]), lotto + vcar["mancanti"] + aperti_obblighi, len(mancanti3), vcar["mancanti"], esemplari_app, aperti_obblighi, "; ".join("%s: %d" % (x[0], x[2]) for x in righe_obblighi if x[2]) or "statici, doni e uova"))
           if lotto + vcar["mancanti"] + aperti_obblighi else
           ("Prima del 2027-02-26 deve passare da Bank il %s, con %d cromatici che dopo la chiusura non si potranno più catturare né far nascere in un gioco della serie principale: %s. Tutte le altre misure di questo documento sono complete sugli esemplari in HOME." % (
               " e ".join(sorted({CROMATICI_IN_GIRO.get(x[2], "giro ancora da preparare") for x in cromi_mancano})), len(cromi_mancano), ", ".join(x[0] for x in cromi_mancano)))
           if cromi_mancano else
           "Tutte le misure di questo documento sono complete sugli esemplari in HOME: caselle di specie e forma, sfide di Bank, fiocchi e sfere, voci del foglio «Bank Closing», statici, doni e uova, mosse e abilità, cromatici bloccati, Kyogre di blisy, marchio Game Boy, eventi della libreria contati sia per carta sia per allenatore e ID, varianti di terza generazione, Eventdex di Serebii e sfide della scheda Pokémon dell'app. La tabella «Gli obblighi delle decisioni» dice, per ogni decisione che ha chiesto di produrre qualcosa prima di Bank, quale misura la verifica.") +
-         " Restano fuori dalle misure, e sono scritte sotto: le sfide della scheda «Trades» dell'app, registrate il 2026-11-26 e non ancora misurate contro HOME; la ridatazione dei 1964 esemplari di terza e quarta generazione già in HOME con la data del 2026 (ADR-128), che il proprietario ha rimandato il 2026-11-26 alla fine, se avanza tempo (ADR-143), il 2026-12-01 ha lasciato fuori dal giro 19 dubitando di arrivare in tempo (ADR-156), e che dopo la chiusura non si potrà più fare. Una misura vede soltanto ciò per cui è scritta: il 2026-11-25 le varianti di terza generazione erano sfuggite a ogni misura che contava per carta, e il 2026-11-26 si è aggiunta quella per allenatore e ID delle generazioni successive.", "",
+         " Restano fuori dalle misure, e sono scritte sotto: le sfide della scheda «Trades» dell'app, che dal 2026-12-02 si chiudono tutte nel GTS dando una metà e ricevendo l'altra, anche con metà ricevute da altri giocatori (ADR-158), e non chiedono lotti; la ridatazione dei 1964 esemplari di terza e quarta generazione già in HOME con la data del 2026 (ADR-128), che il proprietario ha rimandato il 2026-11-26 alla fine, se avanza tempo (ADR-143), il 2026-12-01 ha lasciato fuori dal giro 19 dubitando di arrivare in tempo (ADR-156), e che dopo la chiusura non si potrà più fare. Una misura vede soltanto ciò per cui è scritta: il 2026-11-25 le varianti di terza generazione erano sfuggite a ogni misura che contava per carta, e il 2026-11-26 si è aggiunta quella per allenatore e ID delle generazioni successive.", "",
          "## Le misure complete", "",
          "| Misura | Esito | Strumento |", "|---|---|---|"]
     for t, righe in misure.items():
@@ -409,7 +499,7 @@ def main():
     altri = [(x, m) for x, m in parz if "Gotta Catch" not in x["evento"] and "Pkmn Centre NY" not in x["evento"]]
     r += ["- %s %s, %s: mancano %s." % (x["numero"], x["specie"], x["evento"], ", ".join("%s %s" % v for v in m)) for x, m in altri]
     r += ["", "## Gli obblighi delle decisioni, e la misura che li verifica", "",
-          "Ogni decisione che ha chiesto di produrre qualcosa prima di Bank, e dove si misura. Ricognizione del 2026-11-26 sulle decisioni da ADR-106 ad ADR-145 (ADR-146).", "",
+          "Ogni decisione che ha chiesto di produrre qualcosa prima di Bank, e dove si misura. Ricognizione del 2026-11-26 sulle decisioni da ADR-106 ad ADR-145 (ADR-146), estesa il 2026-12-02 alle decisioni da ADR-001 ad ADR-105 (ADR-159), dopo che gli incontri condizionati di ADR-050 erano rimasti fuori da ogni misura.", "",
           "| Decisione | Che cosa chiede | Misura |", "|---|---|---|"]
     r += ["| %s | %s | %s |" % t for t in OBBLIGHI]
     if scambi:
