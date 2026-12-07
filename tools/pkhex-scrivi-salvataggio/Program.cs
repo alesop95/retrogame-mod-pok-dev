@@ -402,22 +402,58 @@ if (sostituisci)
     }
 }
 
+// --box-per-gioco (giro 20, ADR-163): ogni lotto e' un gioco d'origine e comincia in un box nuovo, che prende il nome del
+// gioco, cosi' che sulla console e in Bank ogni pedigree abbia un posto riconoscibile. Un gioco con meno di dieci esemplari
+// che sta nel resto del box corrente lo condivide, e quel box prende le sigle dei giochi che contiene. La cartella del
+// lotto si chiama NN-SIGLA-Nome: NN ordina, la sigla va nei box condivisi, il nome nei box di un gioco solo.
+bool boxPerGioco = opzioni.Contains("--box-per-gioco");
+int cursore = 0;
+string? lottoCorrente = null;
+var giochiNelBox = new SortedDictionary<int, List<(string Sigla, string Nome)>>();
+var perLotto = file.GroupBy(f => f.Lotto).ToDictionary(g => g.Key, g => g.Count());
 foreach (var (lotto, percorso) in file.Where(_ => !sostituisci))
 {
     if (indice++ < da) continue;
-    if (scritti.Count >= liberi.Count) { indice--; break; }
+    if (boxPerGioco && lotto != lottoCorrente)
+    {
+        lottoCorrente = lotto;
+        if (cursore < liberi.Count)
+        {
+            int restanti = sav.BoxSlotCount - liberi[cursore] % sav.BoxSlotCount;
+            bool inizioBox = restanti == sav.BoxSlotCount;
+            if (!inizioBox && (perLotto[lotto] >= 10 || perLotto[lotto] > restanti))
+                while (cursore < liberi.Count && liberi[cursore] % sav.BoxSlotCount != 0) cursore++;
+        }
+    }
+    if (cursore >= liberi.Count) { indice--; break; }
     considerati = indice;
     var origine = lotto + "/" + Path.GetFileName(percorso);
     var convertito = Prepara(percorso, origine);
     if (convertito is null)
         continue;
-    var posto = liberi[scritti.Count];
+    var posto = liberi[cursore++];
+    if (boxPerGioco)
+    {
+        var parti = Path.GetFileName(lotto).Split('-', 3);
+        var voce = parti.Length == 3 ? (parti[1], parti[2]) : (lotto, lotto);
+        var nelBox = giochiNelBox.TryGetValue(posto / sav.BoxSlotCount, out var l0) ? l0 : giochiNelBox[posto / sav.BoxSlotCount] = new();
+        if (!nelBox.Contains(voce)) nelBox.Add(voce);
+    }
     sav.SetBoxSlotAtIndex(convertito, posto);
     var letto = sav.GetBoxSlotAtIndex(posto);
     var dati = new byte[letto.SIZE_STORED];
     letto.WriteDecryptedDataStored(dati);
     scritti.Add((posto, letto, dati, origine));
 }
+
+var nomiBox = new JsonObject();
+if (boxPerGioco && sav is IBoxDetailName dettagli)
+    foreach (var (box, giochi) in giochiNelBox)
+    {
+        var nome = giochi.Count == 1 ? giochi[0].Nome : string.Join(" ", giochi.Select(x => x.Sigla));
+        dettagli.SetBoxName(box, nome);
+        nomiBox[(box + 1).ToString()] = nome;
+    }
 
 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(copia))!);
 File.WriteAllBytes(copia, sav.Write().ToArray());
@@ -463,6 +499,7 @@ int prossimo = considerati;
 var rapporto = new JsonObject
 {
     ["fonte"] = "PKHeX.Core tramite tools/pkhex-scrivi-salvataggio (ADR-092)",
+    ["nomi_dei_box"] = nomiBox,
     ["partenza"] = Path.GetFileName(partenza), ["versione"] = sav.Version.ToString(), ["formato"] = formato.Name,
     ["svuotato"] = opzioni.Contains("--svuota"), ["data_poke_transfer"] = opzioni.Contains("--data-poke-transfer") ? dataPokeTransfer : null, ["incluse_mn"] = opzioni.Contains("--includi-mn"), ["epoca_cartucce"] = opzioni.Contains("--epoca-cartucce"),
     ["regione_giappone"] = giappone, ["regione_dal_salvataggio"] = dalSalvataggio, ["regione_del_ricevente"] = delRicevente,

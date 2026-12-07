@@ -66,7 +66,10 @@ def main():
         def filtra(gs):
             # Giratina Origine torna Alterata uscendo dal gioco; lo Scatterbug di Ultrasole e Ultraluna ha la forma casuale
             forma_libera = v["forma_n"] == 0 or v["numero"] in (487, 664)
-            c = [x for x in per.get(v["numero"], []) if x["gioco"] in gs and (forma_libera or x.get("forma_n", 0) == v["forma_n"])]
+            # uno scambio che evolve all'arrivo, come Graveler di Alola o Phantump, arriva in HOME come l'evoluzione, che ha il
+            # numero seguente; l'etichetta di scambio e il livello dell'incontro, filtrati sotto, lo tengono legato allo scambio
+            specie = per.get(v["numero"], []) + (per.get(v["numero"] + 1, []) if scambio and not v["uovo"] else [])
+            c = [x for x in specie if x["gioco"] in gs and (forma_libera or x.get("forma_n", 0) == v["forma_n"])]
             ev = lambda x: x.get("evento") or ""
             if "RanchGifts" in v["tabella"]:
                 # i doni del Ranch di Hayley arrivano come uova o come scambi: decide l'ID 1000 dell'allenatore

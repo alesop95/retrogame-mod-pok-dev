@@ -178,15 +178,7 @@
    "soprannome": "CHIKUCHIKU",
    "allenatore_id": "TRAINER/random ID",
    "categoria": "In-game trade",
-   "numero": 15,
-   "stato": "mancante",
-   "cartucce_mancanti": [
-    "BU",
-    "GN",
-    "RD"
-   ],
-   "coperta_in_famiglia": false,
-   "in_home_stesso_gioco": []
+   "stato": "scambio mai usato dal gioco"
   },
   {
    "scheda": "Pre-Switch era",
@@ -587,13 +579,11 @@
    "allenatore_id": "TRAINERトレーナ /random ID",
    "categoria": "In-game trade",
    "numero": 93,
-   "stato": "mancante",
+   "stato": "coperta",
    "cartucce_mancanti": [
     "BU",
-    "GN",
-    "RD"
+    "GN"
    ],
-   "coperta_in_famiglia": false,
    "in_home_stesso_gioco": []
   },
   {
@@ -621,13 +611,11 @@
    "allenatore_id": "TRAINERトレーナ /random ID",
    "categoria": "In-game trade",
    "numero": 75,
-   "stato": "mancante",
+   "stato": "coperta",
    "cartucce_mancanti": [
     "BU",
-    "GN",
-    "RD"
+    "GN"
    ],
-   "coperta_in_famiglia": false,
    "in_home_stesso_gioco": []
   },
   {
@@ -671,15 +659,7 @@
    "soprannome": "チクチク",
    "allenatore_id": "TRAINER トレーナ /random ID",
    "categoria": "In-game trade",
-   "numero": 15,
-   "stato": "mancante",
-   "cartucce_mancanti": [
-    "BU",
-    "GN",
-    "RD"
-   ],
-   "coperta_in_famiglia": false,
-   "in_home_stesso_gioco": []
+   "stato": "scambio mai usato dal gioco"
   },
   {
    "scheda": "Pre-Switch era",
@@ -997,7 +977,7 @@
    "cartucce_mancanti": [
     "YW"
    ],
-   "coperta_in_famiglia": false,
+   "coperta_in_famiglia": true,
    "in_home_stesso_gioco": []
   },
   {
@@ -1082,13 +1062,7 @@
    "soprannome": "STINGER",
    "allenatore_id": "TRAINER/random ID",
    "categoria": "In-game trade",
-   "numero": 15,
-   "stato": "mancante",
-   "cartucce_mancanti": [
-    "YW"
-   ],
-   "coperta_in_famiglia": false,
-   "in_home_stesso_gioco": []
+   "stato": "scambio mai usato dal gioco"
   },
   {
    "scheda": "Pre-Switch era",
@@ -1097,13 +1071,7 @@
    "soprannome": "MARTY",
    "allenatore_id": "TRAINER/random ID",
    "categoria": "In-game trade",
-   "numero": 18,
-   "stato": "mancante",
-   "cartucce_mancanti": [
-    "YW"
-   ],
-   "coperta_in_famiglia": false,
-   "in_home_stesso_gioco": []
+   "stato": "scambio mai usato dal gioco"
   },
   {
    "scheda": "Pre-Switch era",
@@ -1112,13 +1080,7 @@
    "soprannome": "BART",
    "allenatore_id": "TRAINER/random ID",
    "categoria": "In-game trade",
-   "numero": 151,
-   "stato": "mancante",
-   "cartucce_mancanti": [
-    "YW"
-   ],
-   "coperta_in_famiglia": false,
-   "in_home_stesso_gioco": []
+   "stato": "scambio mai usato dal gioco"
   },
   {
    "scheda": "Pre-Switch era",
@@ -3453,9 +3415,7 @@
    "categoria": "In-game trade",
    "numero": 66,
    "stato": "coperta",
-   "cartucce_mancanti": [
-    "HG"
-   ],
+   "cartucce_mancanti": [],
    "in_home_stesso_gioco": [
     "HG Pokéwalker Encounter (RuggedRo",
     "HG Pokéwalker Encounter (ScaryCav",
@@ -3471,9 +3431,7 @@
    "categoria": "In-game trade",
    "numero": 100,
    "stato": "coperta",
-   "cartucce_mancanti": [
-    "HG"
-   ],
+   "cartucce_mancanti": [],
    "in_home_stesso_gioco": [
     "HG Pokéwalker Encounter (TownOuts",
     "SS In-game Trade"
@@ -3557,9 +3515,7 @@
    "categoria": "In-game trade",
    "numero": 374,
    "stato": "coperta",
-   "cartucce_mancanti": [
-    "HG"
-   ],
+   "cartucce_mancanti": [],
    "in_home_stesso_gioco": [
     "HG Pokéwalker Encounter (WinnersP",
     "HG Wild Encounter (HG) Safari Gra",
@@ -3575,9 +3531,7 @@
    "categoria": "In-game trade",
    "numero": 111,
    "stato": "coperta",
-   "cartucce_mancanti": [
-    "HG"
-   ],
+   "cartucce_mancanti": [],
    "in_home_stesso_gioco": [
     "HG Pokéwalker Encounter (VolcanoP",
     "SS In-game Trade"
@@ -6554,12 +6508,10 @@
    "allenatore_id": "Sill/610602",
    "categoria": "In-game trade",
    "numero": 75,
-   "stato": "mancante",
+   "stato": "coperta",
    "cartucce_mancanti": [
-    "MN",
-    "SN"
+    "MN"
    ],
-   "coperta_in_famiglia": false,
    "in_home_stesso_gioco": []
   },
   {
@@ -6867,12 +6819,10 @@
    "allenatore_id": "Sill/610602",
    "categoria": "In-game trade",
    "numero": 708,
-   "stato": "mancante",
+   "stato": "coperta",
    "cartucce_mancanti": [
-    "UM",
-    "US"
+    "UM"
    ],
-   "coperta_in_famiglia": false,
    "in_home_stesso_gioco": [
     "UM Wild Encounter (UM) Standard",
     "US Egg"

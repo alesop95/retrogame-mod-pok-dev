@@ -14778,6 +14778,60 @@
    ]
   },
   {
+   "voce": "Registeel, S (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "379",
+    "0",
+    "S",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Voltorb, R (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "100",
+    "0",
+    "R",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Regirock, S (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "377",
+    "0",
+    "S",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Castform, R (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "351",
+    "0",
+    "R",
+    "dono o fisso"
+   ]
+  },
+  {
    "voce": "Beldum, R (fisso o dono)",
    "fonti": [
     "decompilazioni",
@@ -14800,61 +14854,6 @@
    "chiave": [
     "evento",
     "374",
-    "0",
-    "S",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Voltorb, R (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "100",
-    "0",
-    "R",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Registeel, S (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "379",
-    "0",
-    "S",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Lileep, R (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "345",
-    "0",
-    "R",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Lileep, S (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "345",
     "0",
     "S",
     "dono o fisso"
@@ -14889,29 +14888,30 @@
    ]
   },
   {
-   "voce": "Regirock, S (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "377",
-    "0",
-    "S",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Castform, R (fisso o dono)",
+   "voce": "Lileep, R (fisso o dono)",
    "fonti": [
     "decompilazioni",
     "foglio di greenpangolin17"
    ],
    "chiave": [
     "evento",
-    "351",
+    "345",
     "0",
     "R",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Lileep, S (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "345",
+    "0",
+    "S",
     "dono o fisso"
    ]
   },
@@ -14943,20 +14943,6 @@
    ]
   },
   {
-   "voce": "Lileep, E (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "345",
-    "0",
-    "E",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Anorith, E (fisso o dono)",
    "fonti": [
     "decompilazioni",
@@ -14971,29 +14957,16 @@
    ]
   },
   {
-   "voce": "Moltres, FR (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "146",
-    "0",
-    "FR",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Eevee, LG (fisso o dono)",
+   "voce": "Lileep, E (fisso o dono)",
    "fonti": [
     "decompilazioni",
     "foglio di greenpangolin17"
    ],
    "chiave": [
     "evento",
-    "133",
+    "345",
     "0",
-    "LG",
+    "E",
     "dono o fisso"
    ]
   },
@@ -15012,28 +14985,16 @@
    ]
   },
   {
-   "voce": "Mewtwo, FR (fisso o dono)",
+   "voce": "Eevee, LG (fisso o dono)",
    "fonti": [
-    "decompilazioni"
+    "decompilazioni",
+    "foglio di greenpangolin17"
    ],
    "chiave": [
     "evento",
-    "150",
+    "133",
     "0",
-    "FR",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Articuno, FR (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "144",
-    "0",
-    "FR",
+    "LG",
     "dono o fisso"
    ]
   },
@@ -15066,6 +15027,45 @@
    ]
   },
   {
+   "voce": "Articuno, FR (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "144",
+    "0",
+    "FR",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Moltres, FR (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "146",
+    "0",
+    "FR",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Mewtwo, FR (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "150",
+    "0",
+    "FR",
+    "dono o fisso"
+   ]
+  },
+  {
    "voce": "Togepi, LG (uovo)",
    "fonti": [
     "decompilazioni",
@@ -15077,62 +15077,6 @@
     "0",
     "LG",
     "uovo"
-   ]
-  },
-  {
-   "voce": "Kabuto, Pt (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "tabelle della libreria"
-   ],
-   "chiave": [
-    "evento",
-    "140",
-    "0",
-    "Pt",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Azelf, Pt (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "tabelle della libreria"
-   ],
-   "chiave": [
-    "evento",
-    "482",
-    "0",
-    "Pt",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Lileep, Pt (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "tabelle della libreria"
-   ],
-   "chiave": [
-    "evento",
-    "345",
-    "0",
-    "Pt",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Omanyte, Pt (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "tabelle della libreria"
-   ],
-   "chiave": [
-    "evento",
-    "138",
-    "0",
-    "Pt",
-    "dono o fisso"
    ]
   },
   {
@@ -15164,28 +15108,28 @@
    ]
   },
   {
-   "voce": "Aerodactyl, Pt (fisso o dono)",
+   "voce": "Azelf, Pt (fisso o dono)",
    "fonti": [
     "decompilazioni",
     "tabelle della libreria"
    ],
    "chiave": [
     "evento",
-    "142",
+    "482",
     "0",
     "Pt",
     "dono o fisso"
    ]
   },
   {
-   "voce": "Anorith, Pt (fisso o dono)",
+   "voce": "Omanyte, Pt (fisso o dono)",
    "fonti": [
     "decompilazioni",
     "tabelle della libreria"
    ],
    "chiave": [
     "evento",
-    "347",
+    "138",
     "0",
     "Pt",
     "dono o fisso"
@@ -15207,6 +15151,62 @@
    ]
   },
   {
+   "voce": "Kabuto, Pt (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "tabelle della libreria"
+   ],
+   "chiave": [
+    "evento",
+    "140",
+    "0",
+    "Pt",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Anorith, Pt (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "tabelle della libreria"
+   ],
+   "chiave": [
+    "evento",
+    "347",
+    "0",
+    "Pt",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Aerodactyl, Pt (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "tabelle della libreria"
+   ],
+   "chiave": [
+    "evento",
+    "142",
+    "0",
+    "Pt",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Lileep, Pt (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "tabelle della libreria"
+   ],
+   "chiave": [
+    "evento",
+    "345",
+    "0",
+    "Pt",
+    "dono o fisso"
+   ]
+  },
+  {
    "voce": "Riolu, Pt (uovo)",
    "fonti": [
     "decompilazioni",
@@ -15222,26 +15222,14 @@
    ]
   },
   {
-   "voce": "Totodile, SS (fisso o dono)",
+   "voce": "Bulbasaur, SS (fisso o dono)",
    "fonti": [
-    "decompilazioni"
+    "decompilazioni",
+    "foglio di greenpangolin17"
    ],
    "chiave": [
     "evento",
-    "158",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Kabuto, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "140",
+    "1",
     "0",
     "SS",
     "dono o fisso"
@@ -15262,54 +15250,13 @@
    ]
   },
   {
-   "voce": "Lileep, SS (fisso o dono)",
+   "voce": "Cyndaquil, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "345",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Bulbasaur, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "1",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Omanyte, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "138",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Tyrogue, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "236",
+    "155",
     "0",
     "SS",
     "dono o fisso"
@@ -15343,94 +15290,52 @@
    ]
   },
   {
-   "voce": "Gyarados, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "130",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Cranidos, SS (fisso o dono)",
+   "voce": "Geodude, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "408",
+    "74",
     "0",
     "SS",
     "dono o fisso"
    ]
   },
   {
-   "voce": "Mewtwo, SS (fisso o dono)",
+   "voce": "Groudon, HG (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "150",
+    "383",
     "0",
-    "SS",
+    "HG",
     "dono o fisso"
    ]
   },
   {
-   "voce": "Charmander, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "4",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Electrode, SS (fisso o dono)",
+   "voce": "Omanyte, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "101",
+    "138",
     "0",
     "SS",
     "dono o fisso"
    ]
   },
   {
-   "voce": "Chikorita, SS (fisso o dono)",
+   "voce": "Moltres, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "152",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Torchic, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "255",
+    "146",
     "0",
     "SS",
     "dono o fisso"
@@ -15451,27 +15356,13 @@
    ]
   },
   {
-   "voce": "Giratina, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "487",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Zapdos, SS (fisso o dono)",
+   "voce": "Koffing, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "145",
+    "109",
     "0",
     "SS",
     "dono o fisso"
@@ -15492,108 +15383,27 @@
    ]
   },
   {
-   "voce": "Palkia, SS (fisso o dono)",
+   "voce": "Tyrogue, SS (fisso o dono)",
    "fonti": [
     "decompilazioni",
     "foglio di greenpangolin17"
    ],
    "chiave": [
     "evento",
-    "484",
+    "236",
     "0",
     "SS",
     "dono o fisso"
    ]
   },
   {
-   "voce": "Moltres, SS (fisso o dono)",
+   "voce": "Kabuto, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "146",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Dialga, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "483",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Groudon, HG (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "383",
-    "0",
-    "HG",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Mudkip, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "258",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Rayquaza, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "384",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Squirtle, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "7",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Articuno, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "144",
+    "140",
     "0",
     "SS",
     "dono o fisso"
@@ -15614,39 +15424,161 @@
    ]
   },
   {
-   "voce": "Cyndaquil, SS (fisso o dono)",
+   "voce": "Charmander, SS (fisso o dono)",
    "fonti": [
-    "decompilazioni"
+    "decompilazioni",
+    "foglio di greenpangolin17"
    ],
    "chiave": [
     "evento",
-    "155",
+    "4",
     "0",
     "SS",
     "dono o fisso"
    ]
   },
   {
-   "voce": "Geodude, SS (fisso o dono)",
+   "voce": "Articuno, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "74",
+    "144",
     "0",
     "SS",
     "dono o fisso"
    ]
   },
   {
-   "voce": "Koffing, SS (fisso o dono)",
+   "voce": "Rayquaza, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "109",
+    "384",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Lileep, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "345",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Shieldon, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "410",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Cranidos, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "408",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Torchic, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "255",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Dialga, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "483",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Mudkip, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "258",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Kyogre, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "382",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Mewtwo, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "150",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Giratina, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "487",
     "0",
     "SS",
     "dono o fisso"
@@ -15667,39 +15599,68 @@
    ]
   },
   {
-   "voce": "Kyogre, SS (fisso o dono)",
+   "voce": "Electrode, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "382",
+    "101",
     "0",
     "SS",
     "dono o fisso"
    ]
   },
   {
-   "voce": "Shieldon, SS (fisso o dono)",
+   "voce": "Palkia, SS (fisso o dono)",
    "fonti": [
-    "decompilazioni"
+    "decompilazioni",
+    "foglio di greenpangolin17"
    ],
    "chiave": [
     "evento",
-    "410",
+    "484",
     "0",
     "SS",
     "dono o fisso"
    ]
   },
   {
-   "voce": "Aerodactyl, SS (fisso o dono)",
+   "voce": "Squirtle, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "7",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Zapdos, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "142",
+    "145",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Gyarados, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "130",
     "0",
     "SS",
     "dono o fisso"
@@ -15720,6 +15681,19 @@
    ]
   },
   {
+   "voce": "Totodile, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "158",
+    "0",
+    "SS",
+    "dono o fisso"
+   ]
+  },
+  {
    "voce": "Anorith, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
@@ -15733,17 +15707,29 @@
    ]
   },
   {
-   "voce": "Mareep, SS (uovo)",
+   "voce": "Aerodactyl, SS (fisso o dono)",
    "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
+    "decompilazioni"
    ],
    "chiave": [
     "evento",
-    "179",
+    "142",
     "0",
     "SS",
-    "uovo"
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Chikorita, SS (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "152",
+    "0",
+    "SS",
+    "dono o fisso"
    ]
   },
   {
@@ -15769,6 +15755,20 @@
    "chiave": [
     "evento",
     "194",
+    "0",
+    "SS",
+    "uovo"
+   ]
+  },
+  {
+   "voce": "Mareep, SS (uovo)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "179",
     "0",
     "SS",
     "uovo"
@@ -27505,19 +27505,6 @@
    ]
   },
   {
-   "voce": "Graveler forma 1, SN, livello 32, Scambio in link (NPC) (scambio)",
-   "fonti": [
-    "tabelle della libreria",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "75",
-    "SN",
-    ""
-   ]
-  },
-  {
    "voce": "Steenee forma 0, MN, livello 43, Scambio in link (NPC) (scambio)",
    "fonti": [
     "tabelle della libreria",
@@ -29341,19 +29328,6 @@
    ]
   },
   {
-   "voce": "Phantump forma 0, US, livello 33, Scambio in link (NPC) (scambio)",
-   "fonti": [
-    "tabelle della libreria",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "708",
-    "US",
-    ""
-   ]
-  },
-  {
    "voce": "Shellos forma 0, UM, livello 44, Scambio in link (NPC) (scambio)",
    "fonti": [
     "tabelle della libreria",
@@ -29616,42 +29590,6 @@
     "scambio",
     "114",
     "GN",
-    ""
-   ]
-  },
-  {
-   "voce": "Beedrill, BU (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "15",
-    "BU",
-    ""
-   ]
-  },
-  {
-   "voce": "Beedrill, GN (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "15",
-    "GN",
-    ""
-   ]
-  },
-  {
-   "voce": "Beedrill, RD (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "15",
-    "RD",
     ""
    ]
   },
@@ -30246,18 +30184,6 @@
    ]
   },
   {
-   "voce": "Haunter→Gengar, RD (In-game trade, TRAINERトレーナ /random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "93",
-    "RD",
-    ""
-   ]
-  },
-  {
    "voce": "Graveler→Golem, BU (In-game trade, TRAINERトレーナ /random ID)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -30278,18 +30204,6 @@
     "scambio",
     "75",
     "GN",
-    ""
-   ]
-  },
-  {
-   "voce": "Graveler→Golem, RD (In-game trade, TRAINERトレーナ /random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "75",
-    "RD",
     ""
    ]
   },
@@ -30525,42 +30439,6 @@
    "chiave": [
     "scambio",
     "89",
-    "YW",
-    ""
-   ]
-  },
-  {
-   "voce": "Beedrill, YW (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "15",
-    "YW",
-    ""
-   ]
-  },
-  {
-   "voce": "Pidgeot, YW (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "18",
-    "YW",
-    ""
-   ]
-  },
-  {
-   "voce": "Mew, YW (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "151",
     "YW",
     ""
    ]
@@ -31531,30 +31409,6 @@
    ]
   },
   {
-   "voce": "Machop, HG (In-game trade, Jose/37460)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "66",
-    "HG",
-    "37460"
-   ]
-  },
-  {
-   "voce": "Voltorb, HG (In-game trade, Richard/29189)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "100",
-    "HG",
-    "29189"
-   ]
-  },
-  {
    "voce": "Dodrio, HG (In-game trade, Ayana/00283)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -31600,30 +31454,6 @@
     "25",
     "HG",
     "33038"
-   ]
-  },
-  {
-   "voce": "Beldum, HG (In-game trade, Steven/23478)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "374",
-    "HG",
-    "23478"
-   ]
-  },
-  {
-   "voce": "Rhyhorn, HG (In-game trade, Brock/06845)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "111",
-    "HG",
-    "6845"
    ]
   },
   {
@@ -34102,33 +33932,32 @@
   "AS": 67,
   "B": 59,
   "B2": 227,
-  "BU": 41,
+  "BU": 40,
   "C": 1,
   "CXD": 4,
   "D": 10,
   "E": 14,
   "FR": 19,
   "GD": 25,
-  "GN": 41,
-  "HG": 92,
+  "GN": 40,
+  "HG": 88,
   "LG": 19,
   "MN": 104,
   "OR": 6,
   "P": 62,
   "Pt": 45,
   "R": 11,
-  "RD": 3,
   "S": 19,
   "SI": 8,
-  "SN": 41,
+  "SN": 40,
   "SS": 142,
   "UM": 127,
-  "US": 70,
+  "US": 69,
   "W": 291,
   "W2": 360,
   "X": 211,
   "Y": 250,
-  "YW": 30,
+  "YW": 27,
   "senza gioco": 89
  },
  "per_famiglia": [
@@ -40167,20 +39996,6 @@
    ]
   },
   {
-   "voce": "Lileep, Rubino e Zaffiro (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "345",
-    "0",
-    "RS",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Anorith, Rubino e Zaffiro (fisso o dono)",
    "fonti": [
     "decompilazioni",
@@ -40189,6 +40004,20 @@
    "chiave": [
     "evento",
     "347",
+    "0",
+    "RS",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Lileep, Rubino e Zaffiro (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "345",
     "0",
     "RS",
     "dono o fisso"
@@ -40222,20 +40051,6 @@
    ]
   },
   {
-   "voce": "Lileep, Smeraldo (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "345",
-    "0",
-    "E",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Anorith, Smeraldo (fisso o dono)",
    "fonti": [
     "decompilazioni",
@@ -40244,6 +40059,20 @@
    "chiave": [
     "evento",
     "347",
+    "0",
+    "E",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Lileep, Smeraldo (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "evento",
+    "345",
     "0",
     "E",
     "dono o fisso"
@@ -40494,104 +40323,6 @@
     "422",
     "B2W2",
     "54118"
-   ]
-  },
-  {
-   "voce": "Graveler forma 1, SM, livello 32, Scambio in link (NPC) (scambio)",
-   "fonti": [
-    "tabelle della libreria",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "75",
-    "SMUSUM",
-    ""
-   ]
-  },
-  {
-   "voce": "Phantump forma 0, USUM, livello 33, Scambio in link (NPC) (scambio)",
-   "fonti": [
-    "tabelle della libreria",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "708",
-    "SMUSUM",
-    ""
-   ]
-  },
-  {
-   "voce": "Beedrill, Red/Blue (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "15",
-    "RBY",
-    ""
-   ]
-  },
-  {
-   "voce": "Haunter→Gengar, Pocket Monsters Blue (JPN) (In-game trade, TRAINERトレーナ /random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "93",
-    "RBY",
-    ""
-   ]
-  },
-  {
-   "voce": "Graveler→Golem, Pocket Monsters Blue (JPN) (In-game trade, TRAINERトレーナ /random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "75",
-    "RBY",
-    ""
-   ]
-  },
-  {
-   "voce": "Machoke → Machamp, Yellow (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "67",
-    "RBY",
-    ""
-   ]
-  },
-  {
-   "voce": "Pidgeot, Yellow (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "18",
-    "RBY",
-    ""
-   ]
-  },
-  {
-   "voce": "Mew, Yellow (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "151",
-    "RBY",
-    ""
    ]
   },
   {
@@ -41598,61 +41329,6 @@
  ],
  "in_piu_per_gioco_esatto": [
   {
-   "voce": "Kabuto, Platino (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "tabelle della libreria"
-   ],
-   "chiave": [
-    "evento",
-    "140",
-    "0",
-    "DPPt",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Azelf, Platino (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "482",
-    "0",
-    "DPPt",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Lileep, Platino (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "tabelle della libreria"
-   ],
-   "chiave": [
-    "evento",
-    "345",
-    "0",
-    "DPPt",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Omanyte, Platino (fisso o dono)",
-   "fonti": [
-    "decompilazioni",
-    "tabelle della libreria"
-   ],
-   "chiave": [
-    "evento",
-    "138",
-    "0",
-    "DPPt",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Shieldon, Platino (fisso o dono)",
    "fonti": [
     "decompilazioni",
@@ -41681,14 +41357,54 @@
    ]
   },
   {
-   "voce": "Aerodactyl, Platino (fisso o dono)",
+   "voce": "Azelf, Platino (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "482",
+    "0",
+    "DPPt",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Omanyte, Platino (fisso o dono)",
    "fonti": [
     "decompilazioni",
     "tabelle della libreria"
    ],
    "chiave": [
     "evento",
-    "142",
+    "138",
+    "0",
+    "DPPt",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Spiritomb, Platino (fisso o dono)",
+   "fonti": [
+    "decompilazioni"
+   ],
+   "chiave": [
+    "evento",
+    "442",
+    "0",
+    "DPPt",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Kabuto, Platino (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "tabelle della libreria"
+   ],
+   "chiave": [
+    "evento",
+    "140",
     "0",
     "DPPt",
     "dono o fisso"
@@ -41709,13 +41425,28 @@
    ]
   },
   {
-   "voce": "Spiritomb, Platino (fisso o dono)",
+   "voce": "Aerodactyl, Platino (fisso o dono)",
    "fonti": [
-    "decompilazioni"
+    "decompilazioni",
+    "tabelle della libreria"
    ],
    "chiave": [
     "evento",
-    "442",
+    "142",
+    "0",
+    "DPPt",
+    "dono o fisso"
+   ]
+  },
+  {
+   "voce": "Lileep, Platino (fisso o dono)",
+   "fonti": [
+    "decompilazioni",
+    "tabelle della libreria"
+   ],
+   "chiave": [
+    "evento",
+    "345",
     "0",
     "DPPt",
     "dono o fisso"
@@ -42039,6 +41770,18 @@
    "chiave": [
     "scambio",
     "122",
+    "RBY",
+    ""
+   ]
+  },
+  {
+   "voce": "Machoke → Machamp, Yellow (In-game trade, TRAINER/random ID)",
+   "fonti": [
+    "foglio di greenpangolin17"
+   ],
+   "chiave": [
+    "scambio",
+    "67",
     "RBY",
     ""
    ]

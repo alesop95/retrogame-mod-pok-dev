@@ -551,15 +551,47 @@ Se il giro 19 si fa prima della liberazione, il totale finale dell'elenco da lib
 
 Stato al 2026-12-01, pomeriggio: punti 3 e 4 fatti. Le 69 partite di `/3ds/Checkpoint/saves/` copiate in `_notes/salvataggi/console/sd-checkpoint-20261201/` e in `J:/backup-sd-3ds/20261201/`, SHA-256 presi sulla SD in `J:/backup-sd-3ds/sd-20261201.sha256` (copia in `_notes/salvataggi/console/sd-20261201.sha256`), verificati con `sha256sum -c` su entrambe le copie senza differenze; cartella `20261201-giro19` sotto `0x01B51 Pokémon Ultra Moon` con `main`, 445440 byte, riletta dalla SD con SHA-256 `b7dd4a6b…`, uguale alla copia. Su richiesta del proprietario i punti 5-15 si fanno mentre la Scatola Magica della prova degli scambi lavora, e il punto 16 aspetta l'esito della prova: se la sfida chiede altro dal 3DS, lo si aggiunge alla copia prima del passaggio a Bank. Esito arrivato il 2026-12-02 (sezione del giro 18, «La prova in un colpo solo»): la sfida non si chiude con le due metà mandate via separatamente, e l'altra lettura non chiede niente di nuovo dal 3DS per le 19 coppie che hanno ancora entrambe le metà in HOME. Il giro 19 non si cambia e il punto 16 si può fare; un Cranidos o uno Shieldon nuovo, se serve, va in un giro successivo, che la chiusura del 2027-02-26 lascia il tempo di fare. Punti 15-17 fatti dal proprietario il 2026-12-02: HOME a 8649, cioè 8647 + 2. Punto 18 fatto dall'agente lo stesso giorno: giudizio `dopo-20261202-giro19.json` (le 20 copie di prima identiche più GIRO19, 2 conformi), GIRO19 «in HOME» in `tools/stampa-collezione.py`, `GIUDIZIO_CORRENTE` di `tools/in_home.py` e il percorso predefinito di `tools/pkhex-cromatici-solo-3ds` portati al nuovo giudizio; pedigree `GIRO19.md` di 2 righe, catalogo `HOME-COLLECTION.pdf` a 7529 esemplari (da 7527), esemplari in HOME per il controllo prima di Bank 8525 (da 8523); `CONTROLLO-PRIMA-DI-BANK.md` rigenerato dice cromatici mancanti 0 e tutte le misure complete; rigenerati anche `DATE-INCONTRO.md` e `SFIDE-BANK.md`, mentre `COPERTURA-LOTTI.md`, `SFERE-PRIMA-DI-BANK.md` e `FIOCCHI-PRIMA-DI-BANK.md` sono usciti identici; `elenco-da-liberare.py --check` resta a 996, che liberate portano HOME a 7653. Punti 5-12 fatti dal proprietario lo stesso giorno. Punto 13: `20261201-rilett19/main` ha SHA-256 `b7dd4a6b…`, uguale alla copia. Punto 14: `pkhex-elenco-copie` sulla SD (`_notes/lavoro/giudizi-copie/rilettura-passo2-giro19.json`) dà per `rilett19` 2 esemplari, 2 conformi, Rattata livello 1 e Raticate livello 20 cromatici, con posto, PID, specie, allenatore, sfera, livello e impronta uguali a `giro19-20261201.json`; `prima19` (SHA-256 `6b6e8b4c…`) ha i box vuoti; le due cartelle sono in entrambe le riserve e `J:/backup-sd-3ds/sd-20261201.sha256` ne ha 71 righe, verificate su E: e su J:.
 
-## Giro 20, in preparazione
+## Giro 20, pronto il 2026-12-07
 
-CORREZIONE del 2026-12-02 sera (ADR-159, ADR-160): il giro 20 serve comunque, perché mancano in HOME 313 incontri condizionati dalla quarta alla settima generazione (`tools/condizionati-in-home.py`), e con ADR-162 e ADR-163 porterà 629 Pokémon, quelli dell'elenco unico `pokedex-home-completo/data/giro20-elenco.json`, cioè 562 per famiglia di giochi più 67 per versione del gioco, ciascuno con il suo gioco d'origine e i box del giro chiamati con il nome del gioco: prima va fatta la liberazione delle 996 voci, perché 8649 più 629 supererebbe i 9000 posti; la copia descritta qui sotto, con i soli Cranidos e Shieldon, verrà rifatta con anche quelli, e i passi restano questi. Prima, ADR-158 lo diceva una riserva: le sfide di scambio si chiudono tutte nel GTS, e il giro si fa solo se la prova di Cranidos e Shieldon con una metà ricevuta da un altro giocatore non completa la sfida. Scritto il 2026-12-02 per direttiva del proprietario dello stesso giorno (ADR-157): il lotto finale porta tutti i Pokémon delle sfide di HOME che devono passare da Bank. La misura di ADR-157 dice che oggi sono soltanto Cranidos e Shieldon, perché le due metà del giro 18 sono andate nella Scatola Magica e una coppia si chiude dando una metà e ricevendo l'altra. Si portano entrambi, così che nel GTS si possa dare l'uno o l'altro. Elenco `_notes/lotti/lotto-giro20/elenco-giro20.json`, prodotto da `pkhex-produci-elenco` nel lotto `_notes/lotti/lotto-giro20/`, 2 su 2. La copia è `_notes/salvataggi/prove/per-home/ultraluna-giro-20/main`, sulla copia del giro 19 svuotata, con `--svuota --regione-dal-salvataggio --data-poke-transfer`: 2 Pokémon, 445440 byte, SHA-256 `3cccd1c51074367ed52ae8535b7e71ee2dfd175d99e36c88465bad6aeab3baca`, scritti senza differenze alla rilettura e giudicati 2 conformi (`_notes/lavoro/giudizi-copie/giro20-20261202.json`).
+Scritto il 2026-12-07 per ADR-161, ADR-162 e ADR-163: i Pokémon che mancano in HOME secondo l'elenco unico `pokedex-home-completo/data/giro20-elenco.json`, 629 in tutto alla prima misura, 623 dopo la verifica dei rimasti fuori e del controllo prima di Bank (sotto). Le richieste di produzione le scrive `tools/giro20-richieste.py` dalle misure d'origine di ciascuna voce (casella, luogo, sfera, allenatore dello scambio, livello), e le produce `tools/pkhex-produci-elenco` con la libreria di PKHeX 26.12.02: 620 conformi, lotto `_notes/lotti/lotto-giro20/esemplari/` con il rapporto, e le stesse copie divise per gioco d'origine in `_notes/lotti/lotto-giro20/per-gioco/`. Nove erano rimasti fuori alla prima corsa e sono stati verificati lo stesso giorno. Beedrill di Rosso e Blu, Pidgeot e Mew di Giallo non si possono ottenere: sono scambi che stanno nella tabella del gioco ma che nessun personaggio offre, segnati «unused» in `data/events/trades.asm` dei disassemblati pokered e pokeyellow e assenti dagli scambi della libreria (`Encounters1.cs`); `tools/confronta-foglio-greenpangolin.py` li segna ora «scambio mai usato dal gioco». Gengar e Golem della Blu giapponese, Golem di Alola dello scambio di Hepa e Trevenant dello scambio di Hepa erano già in HOME (GIAPPONE2 e HOME5): sono scambi che evolvono all'arrivo, e le due misure cercavano la specie di partenza invece dell'evoluzione; `confronta-foglio-greenpangolin.py` e `tools/statici-per-gioco.py` accettano ora l'evoluzione, e lo stesso difetto in `pkhex-produci-elenco` riportava l'esemplare alla specie di partenza staccandolo dallo scambio. Restano da aggiungere Machamp di Giallo, prodotto conforme dopo la correzione, e il Minccino di Nero 2: la libreria non ha il Minccino interagibile, e quello prodotto è un Minccino selvatico di Nero 2, che in HOME vale come un Minccino di Nero 2 non nato da un uovo, cioè ciò che la misura chiede. L'elenco rigenerato conta 554 per famiglia più 68 per gioco esatto, 622: i 620 di prima più questi due. Il controllo prima di Bank rifatto con PKHeX 26.12.02 ha poi un residuo di uno negli incontri fissi: lo Scizor della Foresta Ingresso di Nero e Bianco, livello 10, che la libreria nuova attribuisce a Nero e Bianco e che in HOME non c'è (ci sono lo Scyther di Nero e lo Scizor di Nero 2 della stessa foresta). Lo produce `pkhex-produci-elenco --statici` dentro il controllo, ed entra nel giro: 623.
 
-Come stanno nei box: box 1 posto 1 Cranidos femmina livello 1, natura Ardente; box 1 posto 2 Shieldon maschio livello 1. Tutto il resto è vuoto. In HOME si riconoscono dagli altri Cranidos e Shieldon perché sono di livello 1 con ID 878221.
+La copia è `_notes/salvataggi/prove/per-home/ultraluna-giro-20-623/main`, 623 Pokémon, 445440 byte, SHA-256 `3583a91d15880ae8214b67e82d3d72bd55fec65ec2d3f80978e591e3b6ebc176`, scritta da `tools/pkhex-scrivi-salvataggio` sulla copia del giro 19 svuotata, con `--svuota --includi-mn --regione-dal-salvataggio --data-poke-transfer --box-per-gioco`: 623 scritti, nessun escluso, riletti identici; giudicata 623 conformi su 623 nel contesto di Ultraluna (`_notes/lavoro/giudizi-copie/giro20-623-20261207.json`). Sostituisce le copie da 620 e da 622, `ultraluna-giro-20-completo` e `ultraluna-giro-20-finale`, che non si usano più. Gli esemplari di terza e quarta generazione portano un giorno di Poké Transfer fra il 2011 e il 2013 (ADR-128); quelli di Game Boy sono convertiti con il gioco della Console Virtuale della voce, come fa Poké Transporter. L'unico cromatico è il Pikachu con il berretto Compagno. La copia precedente da 2, `ultraluna-giro-20`, con i soli Cranidos e Shieldon, non serve più: i due sono nel box 25 di questa.
 
-Prima del giro c'è una via che non passa dal 3DS, proposta il 2026-12-02 dopo l'obiezione del proprietario: nel GTS si riceve un Cranidos dando un Pokémon qualsiasi in più, poi si dà quel Cranidos a chi offre uno Shieldon (o lo stesso con Shieldon e Cranidos invertiti). Il secondo scambio dà una metà e riceve l'altra, che è ciò che ha chiuso Electivire e Magmortar; che un Pokémon ricevuto da un altro giocatore conti come uno dei propri non è provato. Se la sfida si completa così, il giro 20 non serve; se non si completa, o se nessuno offre un Cranidos o uno Shieldon, il giro 20 resta pronto fino al 2027-02-26.
+Ogni gioco d'origine comincia in un box nuovo che porta il suo nome; i giochi con pochi Pokémon dividono un box, che porta le loro sigle. Come stanno nei box, con il primo e l'ultimo Pokémon di ciascuno:
 
-I nomi delle cartelle e delle riserve portano la data del giorno in cui si fa il giro, scritta come nei giri precedenti, per esempio `20261203`; qui sotto è `GIORNO`.
+| Box | Nome | Pokémon | Primo | Ultimo |
+|---|---|---|---|---|
+| 1 | Giallo | 27 | Mr. Mime | Machamp |
+| 2 | Oro Cr Ru Sm RF | 18 | Onix | Magcargo |
+| 3 | Platino | 15 | Aipom | Riolu |
+| 4 | HeartGold | 30 | Ekans | Slakoth |
+| 5 | HeartGold | 30 | Vigoroth | Spheal |
+| 6 | HeartGold | 26 | Sealeo | Unown |
+| 7 | SoulSilver | 5 | Caterpie | Sandslash |
+| 8 | Nero | 30 | Mankey | Scizor |
+| 9 | Ne Bi | 17 | Tyranitar | Poochyena |
+| 10 | Nero 2 | 30 | Fearow | Doduo |
+| 11 | Nero 2 | 30 | Hypno | Bagon |
+| 12 | Nero 2 | 22 | Shelgon | Minccino |
+| 13 | Bianco 2 | 10 | Mr. Mime | Illumise |
+| 14 | X | 30 | Ivysaur | Magneton |
+| 15 | X | 30 | Farfetch'd | Hoppip |
+| 16 | X | 30 | Aipom | Cascoon |
+| 17 | X | 30 | Nuzleaf | Tropius |
+| 18 | X | 30 | Absol | Boldore |
+| 19 | X | 30 | Woobat | Druddigon |
+| 20 | X | 29 | Golurk | Noibat |
+| 21 | Y RO ZA So | 17 | Larvitar | Garbodor |
+| 22 | Ultrasole | 30 | Persian | Ledyba |
+| 23 | Ultrasole | 30 | Ledyba | Clamperl |
+| 24 | Ultrasole | 30 | Clamperl | Anorith |
+| 25 | US UL | 17 | Cranidos | Cosmog |
+
+Le sigle dei box condivisi: Oro, Cr Cristallo, Ru Rubino, Sm Smeraldo, RF Rosso Fuoco, Ne Nero, Bi Bianco, Y, RO Rubino Omega, ZA Zaffiro Alpha, So Sole, US Ultrasole, UL Ultraluna. Dal box 26 al 32 è tutto vuoto.
+
+PRIMA DEL GIRO, la liberazione delle 996 voci con il foglio sul Desktop: HOME è a 8649, e 8649 più 623 farebbe 9272, oltre i 9000 posti. Dopo la liberazione HOME scende a 7653 e con il giro arriva a 8276. In Bank i box sono 100 da 30, quindi i 25 box del giro ci stanno insieme a ciò che c'è già solo se Bank è vuota: se non lo è, il proprietario lo dice prima del punto 16.
+
+I nomi delle cartelle e delle riserve portano la data del giorno in cui si fa il giro, scritta come nei giri precedenti, per esempio `20261210`; qui sotto è `GIORNO`.
 
 1. Proprietario: spegni il 3DS del tutto.
 2. Proprietario: SD nel PC, e dimmi la lettera.
@@ -569,19 +601,19 @@ I nomi delle cartelle e delle riserve portano la data del giorno in cui si fa il
 6. Proprietario: avvia Checkpoint.
 7. Proprietario: scegli Pokémon Ultra Moon, Backup, nome `GIORNO-prima20`. È la partita com'è adesso. Non si rifà e non si cancella.
 8. Proprietario: seleziona `GIORNO-giro20`, Restore, conferma.
-9. Proprietario: avvia Ultraluna senza salvare e controlla: box 1 posto 1 Cranidos livello 1; box 1 posto 2 Shieldon livello 1; nient'altro nei box.
+9. Proprietario: avvia Ultraluna senza salvare e controlla tre box: il box 1 si chiama «Giallo» e comincia con Mr. Mime; il box 14 si chiama «X» e comincia con Ivysaur; il box 25 si chiama «US UL» e comincia con Cranidos; il box 26 è vuoto.
 10. Proprietario: esci senza salvare.
 11. Proprietario: Checkpoint, Pokémon Ultra Moon, Backup, nome `GIORNO-rilett20`.
 12. Proprietario: spegni, SD nel PC, e dimmelo.
 13. Agente: SHA-256 di `GIORNO-rilett20/main` uguale a quello della copia.
-14. Agente: giudizio della rilettura, 2 conformi negli stessi posti; `prima20` giudicata; `prima20` e `rilett20` nelle due riserve.
+14. Agente: giudizio della rilettura, 623 conformi negli stessi posti; `prima20` giudicata; `prima20` e `rilett20` nelle due riserve.
 15. Proprietario: SD nel 3DS.
-16. Proprietario: il passaggio alla banca e a HOME. Se qualcuno resta nei box, lascialo lì e dimmi box e posto.
-17. Proprietario: foto del totale di HOME, che è quello di prima più 2.
+16. Proprietario: il passaggio alla banca e a HOME, box per box nell'ordine dei numeri. Se qualcuno resta nei box, lascialo lì e dimmi box e posto.
+17. Proprietario: foto del totale di HOME, che è quello di prima più 623.
 18. Agente: GIRO20 «in HOME» in `tools/stampa-collezione.py`, giudizio nuovo, documenti rigenerati come al giro 19.
-19. Proprietario: nel GTS dai uno dei due, Cranidos o Shieldon, a chi offre l'altro, come nel foglio `coppie-gts`, e guarda «Trade Cranidos and Shieldon!».
+19. Proprietario: nel GTS dai il Cranidos o lo Shieldon del box 25 a chi offre l'altro, come nel foglio `coppie-gts`, e guarda «Trade Cranidos and Shieldon!».
 
-Se il giro 20 si fa prima della liberazione, il totale finale dell'elenco da liberare cresce di 2: da 7653 a 7655.
+Storia: la versione precedente di questa sezione, del 2026-12-02, descriveva la copia da 2 con i soli Cranidos e Shieldon; resta nella storia di git.
 
 ## Dopo il giro 4
 

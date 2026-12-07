@@ -9,7 +9,7 @@
     25,
     50
    ],
-   "stato": "36/50 nella foto del proprietario del 2026-12-02 sera (34 dopo Gardevoir, Glalie e Hitmonlee, 36 dopo Latias e Meowstic); mancano 14"
+   "stato": "37/50 nella foto del proprietario del 2026-12-07, dopo Lunatone dato per Solrock (36/50 il 2026-12-02 sera: 34 dopo Gardevoir, Glalie e Hitmonlee, 36 dopo Latias e Meowstic); mancano 13"
   },
   {
    "sfida": "Trade using the Wonder Box!",
@@ -178,7 +178,7 @@
   "Roaring Moon e Iron Valiant",
   "Slither Wing e Iron Moth"
  ],
- "stato_coppie": "al 2026-12-02 sera completate 7 coppie, tutte nel GTS: Electivire e Magmortar, lo stesso Pokémon, Gardevoir e Gallade, Glalie e Froslass, Hitmonlee e Hitmonchan, Latias e Latios, Meowstic maschio e femmina; depositato Lunatone che chiede Solrock; da fare le altre 12 coppie del 3DS e Cranidos e Shieldon",
+ "stato_coppie": "al 2026-12-07 completate 8 coppie: le 7 del 2026-12-02 e Lunatone e Solrock (Lunatone dato, Solrock giapponese di GO ricevuto); restano 11 coppie del 3DS e Cranidos e Shieldon. Storia: al 2026-12-02 sera completate 7 coppie, tutte nel GTS: Electivire e Magmortar, lo stesso Pokémon, Gardevoir e Gallade, Glalie e Froslass, Hitmonlee e Hitmonchan, Latias e Latios, Meowstic maschio e femmina; depositato Lunatone che chiede Solrock; da fare le altre 12 coppie del 3DS e Cranidos e Shieldon",
  "giro_18": {
   "stima": "91 esemplari conformi dei giochi del 3DS, solo per essere scambiati: 40 per le 20 coppie con entrambe le metà sul 3DS (compreso «lo stesso Pokémon due volte»), 24 metà del 3DS delle coppie con l'altra metà su Switch, e altri 27 perché gli scambi arrivino a 21 nel GTS, 20 nella Scatola Magica e 50 negli scambi in stanza; ogni scambio di coppia conta anche nel contatore del suo canale. «Host Room Trades» e la stanza da 20 persone chiedono altre persone.",
   "data": "2026-11-26",
@@ -211,5 +211,13 @@
   ],
   "deposito_attivo": "Lunatone livello 1, ID 878221, chiede Solrock",
   "scatola_magica": "i 10 rimessi il 2026-12-02 scambiati: ricevuti Dhelmise, Impidimp, Oddish, Munna, Bellsprout, Porygon, Kricketune, Bagon, Rattata, Bellsprout cinese"
+ },
+ "gts_20261207": {
+  "fonte": "foto del proprietario, privato, `_notes/fonti/consegne/2026-12-07-telegram-gts/` con la trascrizione",
+  "scambi": [
+   "Lunatone livello 1 (ID 878221) dato, Solrock giapponese livello 9 di GO ricevuto"
+  ],
+  "esito": "«Trade Lunatone and Solrock!» completata; GTS 37/50",
+  "prossimi": "Nidoqueen femmina livello 60 per Nidoking, Nidorino maschio livello 60 per Gengar, Pikachu femmina livello 60 per Mimikyu: le tre righe seguenti del foglio, tre depositi alla volta"
  }
 }

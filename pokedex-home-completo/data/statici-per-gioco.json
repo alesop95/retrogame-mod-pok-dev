@@ -14358,11 +14358,10 @@
    "uovo": false,
    "id": "20778",
    "cromatico": "Never",
-   "coperta": false,
-   "coperta_in_famiglia": false,
+   "coperta": true,
+   "coperta_in_famiglia": true,
    "cartucce_mancanti": [
-    "MN",
-    "SN"
+    "MN"
    ]
   },
   {
@@ -17438,11 +17437,10 @@
    "uovo": false,
    "id": "20778",
    "cromatico": "Never",
-   "coperta": false,
-   "coperta_in_famiglia": false,
+   "coperta": true,
+   "coperta_in_famiglia": true,
    "cartucce_mancanti": [
-    "UM",
-    "US"
+    "UM"
    ]
   },
   {

@@ -124,6 +124,14 @@ SimpleTrainerInfo Allenatore(GameVersion v)
     return t;
 }
 
+// le voci giapponesi di prima generazione, come gli scambi della Blu giapponese, chiedono un allenatore giapponese: con un
+// allenatore italiano la libreria scrive l'allenatore dello scambio con caratteri che il gioco giapponese non ha
+SimpleTrainerInfo AllenatoreGiapponese(GameVersion v)
+{
+    var b = Allenatore(v);
+    return new SimpleTrainerInfo(b.Version) { OT = "アレッシオ", TID16 = b.TID16, SID16 = b.SID16, Gender = 0, Language = (int)LanguageID.Japanese };
+}
+
 var esiti = new JsonArray();
 int riuscite = 0, n = 0;
 var personalita = new HashSet<uint>();
@@ -140,6 +148,17 @@ else
         {
             esito["esito"] = "da estrarre"; esito["motivo"] = "esemplare della cartuccia: si estrae con --cartuccia, non si genera";
             esiti.Add(esito); continue;
+        }
+        // giro 20 (ADR-162): le voci della pagina Bank-Exclusive Entities nominano specie e sfera in inglese
+        if (e["specie_en"] is { } spEn)
+        {
+            var iSp = Array.IndexOf(inglese.specieslist, (string)spEn!);
+            if (iSp > 0) e["numero"] = iSp;
+        }
+        if (e["sfera_en"] is { } sfEn)
+        {
+            var iSf = Array.IndexOf(inglese.balllist, (string)sfEn!);
+            if (iSf > 0) e["sfera"] = testi.balllist[iSf];
         }
         if (e["numero"] is null && cat != "Fiocco Maestro")
         {
@@ -170,6 +189,30 @@ else
                 if (!laEc.Valid) { motivo = "costante multipla di " + m + " non conforme: " + laEc.Report(); pk = null; }
             }
         }
+        // giro 20 (ADR-163): un esemplare di Game Boy porta in HOME il gioco che Poke Transporter gli scrive, cioe' quello della
+        // Console Virtuale da cui parte; la voce lo nomina, quindi lo si converte qui con quel gioco e lo si rigiudica.
+        if (pk is not null && pk.Format <= 2 && e["giochi"] is JsonArray gv && gv.Count > 0
+            && Enum.Parse<GameVersion>((string)gv[0]!) is var vVC && vVC is GameVersion.RD or GameVersion.GN or GameVersion.BU or GameVersion.YW or GameVersion.GD or GameVersion.SI or GameVersion.C)
+        {
+            bool jp = voceGiapponese(e);
+            int lang = jp ? (int)LanguageID.Japanese : (int)LanguageID.Italian;
+            // si provano i giochi della voce nell'ordine; in seconda generazione anche Cristallo, l'unico in cui un allenatore
+            // dello scambio puo' essere femmina (Kim dell'Aerodactyl), che resta nella stessa famiglia di giochi
+            var prove = gv.Select(x => Enum.Parse<GameVersion>((string)x!)).ToList();
+            if (pk.Format == 2 && !prove.Contains(GameVersion.C)) prove.Add(GameVersion.C);
+            PK7 q = null!; LegalityAnalysis laVC = null!;
+            foreach (var vv in prove)
+            {
+                vVC = vv;
+                q = pk is PK1 p1 ? p1.ConvertToPK7(vVC, lang) : ((PK2)pk).ConvertToPK7(vVC, lang);
+                (q.ConsoleRegion, q.Country, q.Region) = jp ? ((byte)0, (byte)1, (byte)2) : ((byte)2, (byte)83, (byte)13);
+                q.RefreshChecksum();
+                laVC = new LegalityAnalysis(q);
+                if (laVC.Valid) break;
+            }
+            if (laVC.Valid) { pk = q; voce += " via Poke Transporter da " + vVC; }
+            else { motivo = "non conforme dopo Poke Transporter da " + vVC + ": " + string.Join(" | ", laVC.Report().Split((char)10).Where(x => x.Contains("Invalid")).Take(2)); pk = null; }
+        }
         if (pk is not null)
         {
             Scrivi(pk, $"{n:0000}-{testi.specieslist[pk.Species]}", esito);
@@ -194,7 +237,9 @@ return 0;
     var conForma = e["forma_n"] is not null;
     var giochi = e["giochi"] is JsonArray g ? g.Select(x => Enum.Parse<GameVersion>((string)x!)).ToHashSet() : null;
     // un gruppo di giochi della libreria, come RBY per la Console Virtuale di prima generazione, si passa cosi' com'e'
-    var versioni = giochi is not null && giochi.Contains(GameVersion.RBY) ? [GameVersion.RBY]
+    // Anche un gioco singolo di prima generazione si cerca nel gruppo: la libreria non distingue i doni di Giallo da quelli
+    // di Rosso e Blu, perche' nel formato della cartuccia sono identici; il gioco lo scrive Poke Transporter (giro 20).
+    var versioni = giochi is not null && (giochi.Contains(GameVersion.RBY) || giochi.All(x => x is GameVersion.RD or GameVersion.GN or GameVersion.BU or GameVersion.YW)) ? [GameVersion.RBY]
         : ordine.Where(v => giochi is null || giochi.Contains(v)).ToArray();
     var sfera = e["sfera"] is { } sf ? Array.IndexOf(testi.balllist, (string)sf!) : -1;
     var cromatico = (bool?)e["cromatico"];
@@ -202,6 +247,12 @@ return 0;
     var abilita = (string?)e["abilita"];
     var classe = (string?)e["classe"];
     var livelloMax = e["livello_max"] is { } lm ? (int)lm : 100;
+    // giro 20 (ADR-162, ADR-163): tipo di casella, luoghi, allenatore dello scambio e livello dell'incontro, dalla misura
+    // d'origine di ciascuna voce (tools/giro20-richieste.py)
+    var tipoCasella = (string?)e["tipo_casella"];
+    var luoghi = e["luoghi"] is JsonArray lu ? lu.Select(x => (string)x!).ToHashSet() : null;
+    int? idAllenatore = e["id_allenatore"] is { } ia ? (int)ia : null;
+    int? livelloEsatto = e["livello"] is { } le ? (int)le : null;
     // Le specie di un solo sesso, come Gallade e Froslass, e Meowstic, la cui forma e' il sesso, chiedono il sesso giusto
     // gia' alla costruzione, perche' l'evoluzione lo eredita.
     var pi = PersonalTable.SM.GetFormEntry(specie, forma);
@@ -218,7 +269,7 @@ return 0;
     string motivo = "nessun incontro della libreria nei giochi ammessi";
     foreach (var v in versioni)
     {
-        var tr = Allenatore(v);
+        var tr = voceGiapponese(e) && v is GameVersion.RBY or GameVersion.RD or GameVersion.GN or GameVersion.BU ? AllenatoreGiapponese(v) : Allenatore(v);
         // Il modello e' nel formato della settima generazione, che contiene tutte le specie fino a 809: un modello di
         // formato piu' vecchio tronca la specie, e un modello vuoto non dichiara la propria generazione.
         var modello = EntityBlank.GetBlank(7);
@@ -232,7 +283,9 @@ return 0;
         // nessun incontro
         if (sesso == "F") modello.Gender = 1;
         IEnumerable<IEncounterable> incontri;
-        try { incontri = EncounterMovesetGenerator.GenerateEncounters(modello, tr, ReadOnlyMemory<ushort>.Empty, v).ToList(); }
+        // prima gli incontri della specie stessa: un'evoluzione si costruisce al livello massimo, quindi una pre-evoluzione fatta
+        // evolvere si usa solo se la specie non ha un incontro suo (giro 20: Electrode di Giallo, Scizor del Bosco Intramondo)
+        try { incontri = EncounterMovesetGenerator.GenerateEncounters(modello, tr, ReadOnlyMemory<ushort>.Empty, v).OrderBy(x => x.Species == specie ? 0 : 1).ToList(); }
         catch (Exception ex) { motivo = "la libreria non enumera gli incontri in " + v + ": " + ex.Message; continue; }
         foreach (var enc in incontri)
         {
@@ -249,11 +302,21 @@ return 0;
             // gli «altri esemplari unici» del foglio sono incontri precisi, doni, premi o selvatici rari, mai un uovo
             if (classe == "non-uovo" && (tipo.Contains("Egg") || enc is MysteryGift)) continue;
             if (classe == "fisso" && !(tipo.Contains("Static") || tipo.Contains("Gift") || allenatoreFisso)) continue;
+            // la traccia unica e' quella della specie nella casella: una pre-evoluzione presa li' e fatta evolvere non la porta
+            if (classe == "selvatico" && (!tipo.Contains("Slot") || enc.Species != specie)) continue;
+            if (classe == "uovo" && !tipo.Contains("Egg")) continue;
+            if (tipoCasella is not null && TipoCasella(enc) != tipoCasella) continue;
+            if (luoghi is not null && !luoghi.Contains(testi.GetLocationName(false, enc.Location, enc.Generation, enc.Generation, enc.Version))) continue;
+            if (idAllenatore is not null && Membro(enc, "TID16") is { } tidEnc && Convert.ToInt32(tidEnc) != idAllenatore) continue;
+            if (livelloEsatto is not null && (enc.LevelMin > livelloEsatto || enc.LevelMax < livelloEsatto)) continue;
             // Il Flauto Bianco di Rubino Omega e Zaffiro Alpha abbassa il livello dei selvatici fino a 4 (EncounterSlot6AO,
             // IEncounterDownlevel): i livelli minimi della guida degli esemplari sottolivellati vengono da li' (ADR-116)
             byte minimo = enc is IEncounterDownlevel dl ? dl.GetDownleveledMin() : enc.LevelMin;
             if (minimo > livelloMax) continue;
             bool flauto = enc is IEncounterDownlevel && enc.LevelMin > livelloMax;
+            // Uno scambio che evolve all'arrivo, come Machoke di Giallo o Graveler di Alola, consegna l'evoluzione: la libreria
+            // lo costruisce gia' evoluto, e riportarlo alla specie di partenza lo staccherebbe dallo scambio (giro 20, 2026-12-07)
+            ushort obiettivo = Membro(enc, "EvolveOnTrade") is true && enc.Species == specie ? (ushort)(specie + 1) : specie;
             for (int tentativo = 0; tentativo < 4; tentativo++)
             {
                 PKM pk;
@@ -267,7 +330,7 @@ return 0;
                 if (flauto) { pk.MetLevel = (byte)livelloMax; pk.CurrentLevel = (byte)livelloMax; }
                 // anche una forma regionale che nasce con l'evoluzione, come Raichu di Alola, si ottiene solo evolvendo nei
                 // giochi di Alola: l'esemplare passa prima nel formato della settima generazione
-                if (pk.Species != specie && (specie > pk.MaxSpeciesID || (conForma && forma > 0 && pk.Format < 7)))
+                if (pk.Species != obiettivo && (obiettivo > pk.MaxSpeciesID || (conForma && forma > 0 && pk.Format < 7)))
                 {
                     // un'evoluzione nata dopo il gioco d'origine, come Weavile da Oro e Argento: si porta l'esemplare nel
                     // formato della settima generazione, dove la specie esiste, e lo si fa evolvere li'
@@ -275,17 +338,17 @@ return 0;
                     if (conv is null) { motivo = "conversione per l'evoluzione non riuscita: " + rc; break; }
                     pk = conv;
                 }
-                if (pk.Species != specie) // un'evoluzione: la si porta alla specie richiesta al livello piu' basso utile
+                if (pk.Species != obiettivo) // un'evoluzione: la si porta alla specie richiesta al livello piu' basso utile
                 {
                     var indiceAbilita = pk.AbilityNumber >> 1;
-                    pk.Species = specie;
+                    pk.Species = obiettivo;
                     pk.CurrentLevel = Math.Max(pk.CurrentLevel, (byte)Math.Min(100, livelloMax));
                     // il soprannome di uno scambio resta dopo l'evoluzione, come nel gioco; il nome di specie si aggiorna
                     if (!pk.IsNicknamed)
                     {
                         // la prima e la seconda generazione internazionali hanno i nomi inglesi, che il gioco italiano usa
-                        var nome = SpeciesName.GetSpeciesNameGeneration(specie, pk.Language, pk.Format);
-                        pk.Nickname = nome.Length > 0 ? nome : SpeciesName.GetSpeciesNameGeneration(specie, (int)LanguageID.English, pk.Format);
+                        var nome = SpeciesName.GetSpeciesNameGeneration(obiettivo, pk.Language, pk.Format);
+                        pk.Nickname = nome.Length > 0 ? nome : SpeciesName.GetSpeciesNameGeneration(obiettivo, (int)LanguageID.English, pk.Format);
                     }
                     if (conForma) pk.Form = forma; // la forma prima dell'abilita', che ne dipende
                     if (pk.Format >= 3)
@@ -361,6 +424,22 @@ return 0;
         }
     }
     return (null, "", motivo);
+}
+
+// Il tipo di casella di un incontro selvatico, come lo nomina la libreria (Rock_Smash, Horde, FriendSafari, SOS...): sta
+// nell'incontro o nell'area che lo contiene, secondo la generazione; e' lo stesso campo letto da tools/pkhex-condizionati.
+static string? TipoCasella(IEncounterable enc)
+{
+    if (Membro(enc, "Type") is { } t) return t.ToString();
+    return Membro(enc, "Parent") is { } area ? Membro(area, "Type")?.ToString() : null;
+}
+
+static object? Membro(object o, string nome)
+{
+    const System.Reflection.BindingFlags f = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+    var t = o.GetType();
+    if (t.GetProperty(nome, f) is { } p) return p.GetValue(o);
+    return t.GetField(nome, f)?.GetValue(o);
 }
 
 static (byte, byte, byte) Paese(byte forma)

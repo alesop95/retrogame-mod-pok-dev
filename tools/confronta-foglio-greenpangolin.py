@@ -53,6 +53,10 @@ FORME = {"red-striped basculin": ("Basculin", 0), "blue-striped basculin": ("Bas
 # che non lasciano il loro gioco (Pikachu Cosplay di Rubino Omega e Zaffiro Alpha, Pichu dalle orecchie a punta) o che
 # la riga descrive come categoria e non come Pokémon (gli altri della grotta nascosta, misurati da tools/pkhex-condizionati)
 NON_TRASFERIBILI = ("cosplay pikachu", "spiky eared pichu", "other hidden grotto", "any pokémon")
+# scambi che stanno nella tabella del gioco ma che nessun personaggio offre: i disassemblati li segnano «unused»
+# (_notes/fonti/cloni/pokered e pokeyellow, data/events/trades.asm) e la libreria del verificatore non li ha fra gli
+# scambi di Rosso, Blu e Giallo (Encounters1.cs); verificato il 2026-12-07, non si possono ottenere
+SCAMBI_MAI_USATI = {"CHIKUCHIKU", "チクチク", "STINGER", "MARTY", "BART"}
 ALLENATORE_GENERICO = {"trainer", "トレーナー", "allenatore", "dresseur", "entrenador"}
 
 
@@ -105,6 +109,10 @@ def main():
                 voce["stato"] = "non trasferibile o già misurata altrove"
                 esito.append(voce)
                 continue
+            if cat == "in-game trade" and voce["soprannome"].strip() in SCAMBI_MAI_USATI and k in ("Red/Blue", "Pocket Monsters Blue (JPN)", "Yellow"):
+                voce["stato"] = "scambio mai usato dal gioco"
+                esito.append(voce)
+                continue
             cromatico = low.startswith("shiny ")
             low = re.sub(r"^shiny\s+", "", low)
             forma = 1 if low.startswith("alolan ") else None
@@ -146,10 +154,22 @@ def main():
                     esito.append(figlia)
                 continue
             n = numeri_riga[0]
+            # «Machoke → Machamp»: lo scambio consegna la specie che si evolve all'arrivo, e in HOME arriva l'evoluzione
+            catena = {n}
+            if "→" in low:
+                for s in low.split("→")[1:]:
+                    pulito = re.sub(r"[^a-z0-9]", "", s)
+                    if pulito in nomi:
+                        catena.add(nomi.index(pulito))
+            if cat == "in-game trade" and "/" in ot and "player" not in ot.lower() and k not in ("Red/Blue", "Pocket Monsters Blue (JPN)", "Yellow"):
+                # con allenatore e ID propri lo scambio si riconosce anche evoluto: Graveler di Alola di Hepa (ID 610602)
+                # evolve all'arrivo e in HOME c'è come Golem di Alola. In prima generazione l'allenatore è generico e il
+                # numero seguente sarebbe un altro scambio (Nidoran femmina e Nidorina), quindi lì vale solo la freccia
+                catena.add(n + 1)
             ev = lambda x: x.get("evento") or ""
 
             def filtra(giochi):
-                c = [x for x in es if x["numero"] == n and x["gioco"] in giochi and (forma is None or x.get("forma_n", 0) == forma)
+                c = [x for x in es if x["numero"] in catena and x["gioco"] in giochi and (forma is None or x.get("forma_n", 0) == forma)
                      and (not cromatico or x["cromatico"])]
                 if k == "My Pokémon Ranch":
                     # gli scambi di Hayley sono a volte uova: qui decide solo l'allenatore (nome tradotto o ID 1000)
