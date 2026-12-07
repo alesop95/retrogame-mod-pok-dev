@@ -4,8 +4,8 @@ generated-from-branch: main
 generated-date: 2026-09-01
 covers-paths:
   - cart-battery-restoration/
-last-verified-commit: 89a13f7
-stato: runbook scritto; diagnosi conclusa il 2026-09-01, i due salvataggi sono perduti e l'operazione diventa di rischio basso
+last-verified-commit: 7d96648
+stato: runbook scritto (dal 2026-11-30 è lo Studio 01 dentro la pagina della cartella); diagnosi conclusa il 2026-09-01, i due salvataggi sono perduti e l'operazione diventa di rischio basso
 ---
 
 # Sottoprogetto: conservazione del supporto e sostituzione della batteria
@@ -16,19 +16,23 @@ Obiettivo: sostituire la batteria tampone delle cartucce di prima e seconda gene
 
 ## Dove siamo
 
-Il track nasce il 2026-09-01. Il runbook è in `cart-battery-restoration/cart-battery-restoration.md` ed è completo in dieci sezioni: come muore un salvataggio, la differenza fra le due generazioni, il segnale d'allarme della seconda, le due prove di diagnosi, il trabocchetto di tensione, l'estrazione, la sostituzione, il ripristino con il seguito sull'orologio, ciò che resta aperto, e la diagnosi su Rosso e Argento che chiude una parte del track lo stesso giorno in cui è nato.
+Il track nasce il 2026-09-01. Il runbook è lo «Studio 01» in `cart-battery-restoration/cart-battery-restoration.md`, e dal 2026-11-30 (ADR-153) la cartella ha un solo file, perché il README e il file separato dello studio sono stati fusi nella pagina; è completo in dieci sezioni: come muore un salvataggio, la differenza fra le due generazioni, il segnale d'allarme della seconda, le due prove di diagnosi, il trabocchetto di tensione, l'estrazione, la sostituzione, il ripristino con il seguito sull'orologio, ciò che resta aperto, e la diagnosi su Rosso e Argento che chiude una parte del track lo stesso giorno in cui è nato.
 
 La risposta alla domanda che ha aperto il track è no, e non è negoziabile: un salvataggio perduto per esaurimento della pila non si recupera, perché la memoria è volatile e i bit non sono danneggiati ma assenti. Tutto ciò che si può fare va fatto prima, e la finestra si chiude senza preavviso. Su queste due cartucce si è chiusa, e la risposta è passata da avvertimento a constatazione.
 
 Il risultato più importante della giornata è però un altro, e riguarda il rischio invece della procedura. Il lettore impiegato da questo progetto, nella revisione in cui la tensione è controllata dal software, parte in modalità a tre virgola tre volt, e una testimonianza del canale del produttore riferisce che inserire una cartuccia di seconda generazione in quella condizione cancella il salvataggio, anche senza premere il pulsante di connessione. È un modo di perdere il dato prima di avere fatto alcun backup, il rimedio è una sequenza documentata, e va conosciuto prima di collegare qualunque cosa.
 
-Il 2026-09-15 la domanda sulla tensione è stata chiusa, e il dettaglio sta nella sezione del trabocchetto di `STUDIO-01`. Sul sorgente di FlashGBX, metodo `SetMode` di `LK_Device.py`, scegliere la modalità Game Boy Advance fa scrivere al dispositivo `SET_VOLTAGE_3_3V` e scegliere Game Boy fa scrivere `SET_VOLTAGE_5V`. Un esperimento del proprietario a lettore vuoto ha mostrato che il LED «Mode» accanto al connettore è blu a 3,3 V e rosso a 5 V, quindi la modalità si legge a vista prima di inserire la cartuccia. Il rischio resta quello asimmetrico descritto sopra, cioè una cartuccia di seconda generazione a 3,3 V. Lo stesso giorno il lettore è stato collegato e validato su una cartuccia di prova.
+Il 2026-09-15 la domanda sulla tensione è stata chiusa, e il dettaglio sta nella sezione 5, il trabocchetto di tensione, dello Studio 01 della pagina della cartella. Sul sorgente di FlashGBX, metodo `SetMode` di `LK_Device.py`, scegliere la modalità Game Boy Advance fa scrivere al dispositivo `SET_VOLTAGE_3_3V` e scegliere Game Boy fa scrivere `SET_VOLTAGE_5V`. Un esperimento del proprietario a lettore vuoto ha mostrato che il LED «Mode» accanto al connettore è blu a 3,3 V e rosso a 5 V, quindi la modalità si legge a vista prima di inserire la cartuccia. Il rischio resta quello asimmetrico descritto sopra, cioè una cartuccia di seconda generazione a 3,3 V. Lo stesso giorno il lettore è stato collegato e validato su una cartuccia di prova.
 
 ## La diagnosi, arrivata il 2026-09-01
 
 L'utente riferisce che entrambe le cartucce, all'accensione, offrono soltanto la voce per una partita nuova e non conservano il salvataggio che si crea. È la firma completa della pila esaurita: l'assenza della voce di continuazione dice che il gioco non trova un salvataggio valido, e la mancata sopravvivenza di un salvataggio nuovo è la prova di ritenzione già eseguita con esito negativo. I due salvataggi non esistono più e non sono recuperabili.
 
 La diagnosi chiude due delle domande aperte del track e sposta la priorità. Su queste cartucce non c'è nulla da estrarre, quindi l'ordine che imponeva l'estrazione prima della saldatura non si applica e l'operazione passa da rischio alto a rischio basso: resta il solo rischio meccanico della saldatura, che non è irreversibile sul dato perché il dato non c'è. Per la cartuccia di seconda generazione il seguito sull'orologio si riduce al primo dei tre passi, perché una partita nuova fissa da sé lo scostamento dell'ora.
+
+## Stato al 2026-12-07
+
+I registri (`index.md`, `pending.md`, `progress.md`) non riportano nessuna operazione del track dopo il 2026-09-29: né la sostituzione della pila né l'acquisto del porta-pila, e il lavoro dopo l'ancora precedente è solo documentale (fusione di README e studio in un file). Il lettore, validato il 2026-09-15, è lo stesso che il track Smeraldo ha usato fino al 2026-11-25 per Smeraldo, Rubino, Verde Foglia e Zaffiro; il difetto della linea dati D12 del 2026-11-23 era intermittente, si è risolto soffiando sui contatti e non riguarda la tensione né la pila (`sub-smeraldo-save-fix.md`). Rimane vero che le cartucce di seconda generazione si inseriscono solo con il LED «Mode» rosso. La sostituzione della pila, con il lotto Game Boy da iniettare dopo (10 di prima e 107 di seconda generazione, più 121 eventi, e le decorazioni di Argento), è in `pending.md` nel gruppo H, «Dopo il 2027-02-26», con la banca chiusa; l'agente non esegue la saldatura. La pila esaurita di Smeraldo, che tiene fuori l'orologio interno, appartiene allo stesso lavoro. Il seguito sotto resta valido.
 
 ## Prossimo passo concreto
 

@@ -4,8 +4,8 @@ generated-from-branch: main
 generated-date: 2026-11-17
 covers-paths:
   - switch-modding/
-last-verified-commit: 2d5f940
-stato: attivo, il proprietario cerca una Switch del primo modello usata
+last-verified-commit: 7d96648
+stato: attivo, il proprietario cerca una Switch del primo modello usata; lista degli Alfa di Z-A pronta il 2026-12-07
 ---
 
 # Sottoprogetto: una Switch modificata per la fase Switch
@@ -16,19 +16,19 @@ Obiettivo: una Switch su cui gestire salvataggi propri e produrre gli esemplari 
 
 ## Dove siamo
 
-Studio scritto il 2026-11-17 in `switch-modding/switch-modding.md`, su fonti lette (NH Switch Guide, ismyswitchpatched): senza saldare si modificano solo le Switch del primo modello con numero di serie anteriore alla correzione; V2, Lite e OLED chiedono un modchip saldato. Nessun acquisto fatto. Guida di riferimento, scelta dal proprietario il 2026-11-17: NH Switch Guide, https://switch.hacks.guide/user_guide/getting_started, letta e salvata in `_notes/fonti/raccolte/switch-modding-2026-11-17/`.
+Studio scritto il 2026-11-17 in `switch-modding/switch-modding.md`, su fonti lette (NH Switch Guide, ismyswitchpatched): senza saldare si modificano solo le Switch del primo modello con numero di serie anteriore alla correzione; V2, Lite e OLED chiedono un modchip saldato. Nessun acquisto fatto, verificato al 2026-12-07 sul registro delle pendenze (gruppo G, voce 21). Dal 2026-11-30 la pagina del track è `switch-modding/switch-modding.md` (nota di cartella, ADR-153). Guida di riferimento, scelta dal proprietario il 2026-11-17: NH Switch Guide, https://switch.hacks.guide/user_guide/getting_started, letta e salvata in `_notes/fonti/raccolte/switch-modding-2026-11-17/`.
 
 ## Che cosa entra in questa fase, oltre ai lotti
 
-Segnato il 2026-12-03 su richiesta del proprietario (ADR-162, ADR-163). Le taglie sono tutte di questa fase: Alfa XL, XXL, XXS, marchi Jumbo e Mini. Un esemplare che passa da Bank non ha un dato di taglia, perché il campo esiste solo da Let's Go in poi, e HOME gliene assegna una a caso all'arrivo; quindi nessun lotto da Bank può portare una taglia scelta. Il proprietario ha Leggende Pokémon Z-A con il DLC e vi ha già preso molti Alfa giocando: l'agente prepara la lista completa delle specie Alfa di Z-A e del DLC con la taglia XL, dalle tabelle della libreria, da confrontare con i suoi. I giochi per Switch il proprietario li compra originali anche sulla console modificata, perché interessano i dati e i salvataggi.
+Segnato il 2026-12-03 su richiesta del proprietario (ADR-162, ADR-163). Le taglie sono tutte di questa fase: Alfa XL, XXL, XXS, marchi Jumbo e Mini. Un esemplare che passa da Bank non ha un dato di taglia, perché il campo esiste solo da Let's Go in poi, e HOME gliene assegna una a caso all'arrivo; quindi nessun lotto da Bank può portare una taglia scelta. Il proprietario ha Leggende Pokémon Z-A con il DLC e vi ha già preso molti Alfa giocando: la lista è pronta dal 2026-12-07 in `pokedex-home-completo/ALFA-ZA.md`, generata dalla libreria con `tools/pkhex-alfa-za` e `tools/alfa-za-documento.py`: 996 incontri Alfa, 379 specie e forme, 174 solo nell'Iperspazio del DLC, tutti con la taglia XL (scala 255). Resta al proprietario spuntare quelli già presi giocando. I giochi per Switch il proprietario li compra originali anche sulla console modificata, perché interessano i dati e i salvataggi.
 
 ## Prossimo passo concreto
 
-Il proprietario cerca gli annunci con le parole, i link e il messaggio della sezione «Come si cercano gli annunci» dello studio, e manda all'agente il numero di serie del candidato, che l'agente confronta con la tabella prima dell'acquisto. Il proprietario non ha una Switch del primo modello (2026-11-17).
+Il proprietario cerca gli annunci con le parole, i link e il messaggio della sezione «Come si cercano gli annunci» dello studio, e manda all'agente il numero di serie del candidato, che l'agente confronta con la tabella prima dell'acquisto. Il proprietario non ha una Switch del primo modello (2026-11-17, ancora vero al 2026-12-07).
 
 ## Decisioni aperte
 
-Se la console nuova avrà un account Nintendo diverso o lo stesso, con la regola della console principale; quali giochi per Switch servono alle 19 voci di `ELENCO-PRODUZIONE.md` che si completano su Switch.
+Se la console nuova avrà un account Nintendo diverso o lo stesso, con la regola della console principale; quali giochi per Switch servono alle 19 voci di `ELENCO-PRODUZIONE.md` che si completano su Switch. Le sfide di HOME che non dipendono da Bank si faranno da questa console (ADR-159); quelle di scambio restano nel GTS (ADR-158).
 
 ## Evidenze e materiale locale
 

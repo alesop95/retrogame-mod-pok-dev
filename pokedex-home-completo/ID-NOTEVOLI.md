@@ -2,11 +2,11 @@
 
 > Documento generato da `tools/censimento-id-notevoli.py` dalla pagina di Bulbapedia salvata in `_notes/fonti/`. Non si modifica a mano: si rigenera. La fonte è di secondo livello e serve a misurare la nostra copertura, non a decidere: dove una riga contraddice le tabelle del verificatore, ha ragione il verificatore.
 
-La fonte porta 896 righe utili. Di queste, 473 trovano corrispondenza nelle nostre liste sulla coppia fra allenatore e identificativo, 301 sul solo identificativo, 3 sono dichiarate dalla fonte stessa come non appartenenti a un esemplare da collezione, e 119 restano non coperte: quest'ultimo numero è la nostra cecità e va guardato riga per riga.
+La fonte porta 896 righe utili. Di queste, 475 trovano corrispondenza nelle nostre liste sulla coppia fra allenatore e identificativo, 304 sul solo identificativo, 3 sono dichiarate dalla fonte stessa come non appartenenti a un esemplare da collezione, e 114 restano non coperte: quest'ultimo numero è la nostra cecità e va guardato riga per riga.
 
 Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonna a parte, perché due eventi diversi possono condividere un numero e perché la fonte scrive gli identificativi con un numero di cifre variabile: cinque cifre sono la parte visibile, sei l'identificativo completo.
 
-## Non coperta: 119 righe
+## Non coperta: 114 righe
 
 | Identificativo | Cifre | Allenatore | Evento |
 |---|---|---|---|
@@ -37,7 +37,6 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 05053 | 5 | aT센터 | Multiple |
 | 05142 | 5 | 삼로스섬 | Multiple |
 | 05458 | 5 | ジュン | Jun Psyduck |
-| 05720 | 5 | ショウスケ Cotton | Cottonee (Pokémon) |
 | 06069 | 5 | 배틀시리즈 | Battle Series 2009 Arcanine |
 | 06092 | 5 | 선발전12 | Korean Nationals 2012 Volcarona |
 | 06209 | 5 | 한국닌텐도 | Nintendo of Korea Regigigas |
@@ -71,7 +70,6 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 10226 | 5 | 코리안리그 | Korean League Eevee |
 | 10244 | 5 | XY | XY Gengar |
 | 10300 | 5 | 크라운시티 | Shinsegae Entei |
-| 10303 | 5 | ルリ Yancy | Multiple |
 | 11031 | 5 | 잔타 | Juanita's Golurk |
 | 11031 | 5 | 카리타 | Carlita's Hydreigon |
 | 113018 | 6 | Akala | Akala Island Shiny Tapu Lele |
@@ -85,7 +83,6 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 12230 | 5 | 영화관 | Cinema Celebi |
 | 12249 | 5 | 영화관 | Cinema Arceus |
 | 170505 | 6 | WCSK17 | 2017 Korean World Championship Series Mew |
-| 17074 | 5 | ハツネ Diana | Multiple |
 | 170812 | 6 | 키아웨 | South Korean Kiawe's Turtonator |
 | 171007 | 6 | 포켓몬스토어 | Autumn Korean League Mimikyu |
 | 171014 | 6 | 에테르 | Aether Silvally |
@@ -105,7 +102,6 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 24974 | 5 | Tom | Tom Heracross |
 | 250932 | 6 | Terri | Stunfisk (Pokémon) |
 | 27471 | 5 | さおり | Saori Bidoof |
-| 27658 | 5 | ツルマル Slick | Tangrowth (Pokémon) |
 | 30821 | 5 | スタンプ | Multiple |
 | 30994 | 5 | るいるい | Ruirui Shinx |
 | 37030 | 5 | ナナ | Nana Ralts |
@@ -118,7 +114,6 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 500031 | 6 | ポケタイムス | Poké Times Trade Meeting Campaign #3 Bidoof BD SP |
 | 50039 | 5 | Christy | Christy Heracross |
 | 53437 | 5 | しげしげ | ShigeShige Psyduck |
-| 54118 | 5 | テツ Curtis | Multiple |
 | 54193 | 5 | かけれる | Kakereru Ralts |
 | 58125 | 5 | ケイイチ | Keiichi Shinx |
 | 607213 | 6 | ポケタイムス | Poké Times Trade Meeting Campaign #3 Bidoof LA |
@@ -130,7 +125,7 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 776706 | 6 | デデンクス | V Jump Christmas Trade Party Dedenne |
 | 912562 | 6 | Korrina | Lucario (Pokémon) |
 
-## Coperta sul solo identificativo: 301 righe
+## Coperta sul solo identificativo: 304 righe
 
 | Identificativo | Cifre | Allenatore | Evento |
 |---|---|---|---|
@@ -204,6 +199,7 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 05293 | 5 | ＰＣＴ | Pokémon Center 15th Anniversary Pikachu |
 | 05318 | 5 | 한국닌텐도 | Nintendo of Korea Rayquaza |
 | 053277 | 6 | マイスター Meister | Meister 's ID BD SP |
+| 05720 | 5 | ショウスケ Cotton | Cottonee (Pokémon) |
 | 06011 | 5 | SMR2011 ÉTÉ2011 EST2011 VER2011 | Summer 2011 Zoroark |
 | 06011 | 5 | SMR2011 ÉTÉ2011 EST2011 VER2011 | Summer 2011 Karrablast |
 | 06011 | 5 | SMR2011 ÉTÉ2011 EST2011 VER2011 | Summer 2011 Shelmet |
@@ -311,6 +307,7 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 170714 | 6 | Melemele Mele-Mele Mele Mele | International Melemele Island Shiny Tapu Koko |
 | 170715 | 6 | サトシ Ash Sacha 지우 Satoshi | Partner Cap Pikachu |
 | 170715 | 6 | サクジ | Multiple |
+| 17074 | 5 | ハツネ Diana | Multiple |
 | 180713 | 6 | 여름 | Summer Manaphy |
 | 181130 | 6 | アーカラ Akala 아칼라 | Akala Island Shiny Tapu Lele |
 | 184745 | 6 | スグリ Kieran | Applin (Pokémon) |
@@ -357,6 +354,7 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 270222 | 6 | Teresa Roca | Teresa Roca's Hisuian Growlithe |
 | 275703 | 6 | ライム Ryme | Greavard (Pokémon) |
 | 27646 | 5 | ナオキ 청수 Aldo Bertín Chester Devon Kyle | Basculin (Pokémon) |
+| 27658 | 5 | ツルマル Slick | Tangrowth (Pokémon) |
 | 29189 | 5 | ジン Richard | Voltorb (Pokémon) |
 | 29294 | 5 | ヘレン Elena | Eevee (Pokémon) |
 | 30317 | 5 | RUBY SAPHIRE | Ruby and Sapphire Zigzagoon |
@@ -436,7 +434,7 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 980975 | 6 | タイム Tyme | Rockruff (Pokémon) |
 | 993663 | 6 | カエデ Katy | Combee (Pokémon) |
 
-## Coperta con allenatore: 473 righe
+## Coperta con allenatore: 475 righe
 
 | Identificativo | Cifre | Allenatore | Evento |
 |---|---|---|---|
@@ -703,6 +701,7 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 10235 | 5 | Harry | Harry Hoopa |
 | 102618 | 6 | PGL | Ultra Spooky Cup Shiny Mimikyu |
 | 10278 | 5 | Nzone | Nintendo Zone Pikachu |
+| 10303 | 5 | ルリ Yancy | Multiple |
 | 10308 | 5 | ALAMOS | Target Darkrai |
 | 11016 | 5 | GF | 20th Anniversary Genesect |
 | 11036 | 5 | Nebel | Southeast Asian Nebel Volcanion |
@@ -906,6 +905,7 @@ Il confronto sul solo identificativo è dichiarato debole e tenuto in una colonn
 | 50707 | 5 | タナバタ | 2005 Tanabata Jirachi |
 | 50716 | 5 | ハドウ | Hadō Mew |
 | 50901 | 5 | ハドウ | Multiple |
+| 54118 | 5 | テツ Curtis | Multiple |
 | 5656 | 4 | コロコロ | Multiple |
 | 565640 | 6 | コロコロ | CoroCoro Charizard |
 | 60707 | 5 | タナバタ | 2006 Tanabata Jirachi |

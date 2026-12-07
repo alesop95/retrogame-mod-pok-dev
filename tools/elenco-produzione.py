@@ -148,8 +148,12 @@ def raccogli():
     sfi = modulo("sfide-bank")
     fes = modulo("fiocchi-e-sfere-prima-di-bank")
     attese = json.load(open(cop.ATTESE, encoding="utf-8"))
-    copie = [x for c in json.load(open(cop.COPIE, encoding="utf-8"))["copie"] if c["gruppo"].startswith("HOME")
-             for x in c["esemplari"]]
+    # Dal 2026-12-07 gli esemplari in HOME sono quelli di `tools/in_home.py`, non i gruppi il cui nome comincia per HOME:
+    # quel filtro lasciava fuori RIDATA1 e RIDATA2, che portano i sostituti delle 996 voci da liberare, e dopo la
+    # liberazione avrebbe dato 35 voci «da produrre» che invece sono in HOME (misurato con HOME_SIMULA_LIBERATI).
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import in_home
+    copie = [x for _, x in in_home.esemplari_in_home(json.load(open(cop.COPIE, encoding="utf-8"))["copie"])]
     nomi = {v["numero"]: v["specie"] for v in attese if v["forma_n"] == 0}
     nomi_forma = {(v["numero"], v["forma_n"]): v["forma"] for v in attese}
     home = {(x["numero"], x["forma_n"]) for x in copie}

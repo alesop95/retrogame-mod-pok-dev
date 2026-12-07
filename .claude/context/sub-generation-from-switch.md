@@ -4,7 +4,7 @@ generated-from-branch: main
 generated-date: 2026-08-31
 covers-paths:
   - generation-from-switch/
-last-verified-commit: 89a13f7
+last-verified-commit: 7d96648
 stato: debito di lettura chiuso il 2026-09-01, entrambe le fonti lette; bloccato sulla decisione di perimetro, non sulla conoscenza
 ---
 
@@ -16,7 +16,7 @@ Obiettivo: studiare le vie con cui un esemplare entra nella collezione passando 
 
 ## Dove siamo
 
-Il track nasce il 2026-08-31 e il 2026-09-01 ha smesso di essere il meno sviluppato: una delle due fonti è stata letta e lo studio è stato riscritto di conseguenza. La lettura ha reso molto più di quanto il track chiedesse.
+Il track nasce il 2026-08-31 e il 2026-09-01 ha smesso di essere il meno sviluppato: una delle due fonti è stata letta e lo studio è stato riscritto di conseguenza (la seconda, il canale della comunità, è stata letta lo stesso giorno su consegna dell'utente, come dice la sezione sulle quattro domande). Dal 2026-11-30 lo studio è lo Studio 01 della pagina `generation-from-switch/generation-from-switch.md`, che ha preso il posto del `README.md` e del file `STUDIO-01` separato (ADR-153). La lettura ha reso molto più di quanto il track chiedesse.
 
 Il meccanismo di consegna è noto e non richiede alcuna modifica della propria console: chi ospita il servizio genera l'esemplare e lo consegna per scambio ordinario, e i servizi si trovano fra le trasmissioni più seguite della pagina dedicata a un titolo. Il servizio che il track aveva registrato è identificato, insieme alla sua limitazione dichiarata, cioè che il nome dell'allenatore di provenienza non si può scegliere e resta il proprio: ne segue che ogni esemplare così ottenuto è riconoscibile come costruito.
 

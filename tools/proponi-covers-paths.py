@@ -189,7 +189,11 @@ def autotest():
     queste asserisce esattamente cio' che prima della correzione era falso, o cio' che deve restare
     vero perche' la correzione non ha allargato la fiducia dello strumento.
     """
-    global NOMI
+    global NOMI, RADICI, ESTENSIONI
+    # Le prove usano i percorsi del modello del template (src/, .ts): qui le radici e le estensioni
+    # sono quelle di questo progetto, quindi le prove girano con i valori del modello (2026-12-07).
+    RADICI = ("src/", "functions/", "public/", "scripts/", "tools/", "email-templates/")
+    ESTENSIONI = (".ts", ".tsx", ".js", ".json", ".rules", ".py", ".mjml", ".css", ".html")
     NOMI = {"soloQui.ts": ["src/soloQui.ts"], "duplicato.ts": ["src/a/duplicato.ts", "src/b/duplicato.ts"]}
 
     # 1. Il percorso nominato SOLO nel commento di intestazione di un blocco viene estratto.

@@ -100,6 +100,9 @@ def nostri():
     """Le coppie fra allenatore e identificativo che il progetto ha già enumerato."""
     coppie = set()
     valori = set()
+    # Nomi degli allenatori degli scambi la cui tabella non porta un numero ma un segnaposto
+    # del tipo "YancyTID" (il TID e' composto a runtime): la copertura si riconosce dal nome.
+    nomi = set()
     if os.path.exists(NOSTRI_EVENTI):
         with io.open(NOSTRI_EVENTI, encoding="utf-8") as f:
             for r in csv.DictReader(f):
@@ -115,13 +118,26 @@ def nostri():
                 ident = (r.get("identificativo") or "").strip()
                 if re.fullmatch(r"[0-9]{1,6}", ident):
                     valori.add(int(ident))
-    return coppie, valori
+                    # Fino alla quinta generazione la tabella dei scambi porta il TID a 32 bit
+                    # (SID nei 16 bit alti), mentre la fonte mostra l'ID a 16 bit, cioe' i 16 bit
+                    # bassi (esempio: 82610 - 65536 = 17074). Si confronta quindi anche la parte
+                    # bassa. Dalla sesta generazione la fonte scrive il valore completo a sei cifre
+                    # e il confronto resta sul numero intero, per non creare collisioni.
+                    if (r.get("generazione") or "").strip() in ("1", "2", "3", "4", "5") and int(ident) > 0xFFFF:
+                        valori.add(int(ident) & 0xFFFF)
+                else:
+                    m = re.fullmatch(r"([A-Za-z]+)TID", ident)
+                    if m:
+                        nomi.add(m.group(1).lower())
+    return coppie, valori, nomi
 
 
-def classifica(riga, coppie, valori):
+def classifica(riga, coppie, valori, nomi=frozenset()):
     """Come una riga della fonte si colloca rispetto alle nostre liste."""
     chiave = (riga["allenatore"].lower(), riga["valore"])
     if chiave in coppie:
+        return "coperta con allenatore"
+    if any(re.search(r"\b%s\b" % re.escape(n), riga["allenatore"].lower()) for n in nomi):
         return "coperta con allenatore"
     if riga["valore"] in valori:
         return "coperta sul solo identificativo"
@@ -210,6 +226,17 @@ def self_test():
     prova("mentre una riga ordinaria non coperta lo è", "non coperta",
           classifica(riga, coppie, valori))
 
+    # Difetto 2026-10-05: ID a 16 bit della fonte contro TID a 32 bit degli scambi di quinta
+    # generazione. Prima della correzione la riga 17074 risultava non coperta.
+    riga = {"id": "17074", "valore": 17074, "cifre": 5, "allenatore": "ハツネ Diana",
+            "evento": "Multiple", "nota": ""}
+    prova("il TID a 32 bit copre l'ID a 16 bit", "coperta sul solo identificativo",
+          classifica(riga, set(), {82610, 82610 & 0xFFFF}, frozenset()))
+    prova("senza la parte bassa la riga resta non coperta", "non coperta",
+          classifica(riga, set(), {82610}, frozenset()))
+    prova("il segnaposto TID copre per nome", "coperta con allenatore",
+          classifica({"id": "10303", "valore": 10303, "cifre": 5, "allenatore": "ルリ Yancy",
+                      "evento": "Multiple", "nota": ""}, set(), set(), frozenset({"yancy"})))
     print("self-test: %d controlli falliti" % falliti)
     return 1 if falliti else 0
 
@@ -232,12 +259,12 @@ def main(argv=None):
     if sez is None:
         print("rifiutato: la pagina non porta le intestazioni che delimitano l'elenco")
         return 1
-    coppie, valori = nostri()
+    coppie, valori, nomi = nostri()
     dati = []
     conti = {"totale": 0, "coperta con allenatore": 0, "coperta sul solo identificativo": 0,
              "non collezionabile": 0, "non coperta": 0}
     for riga in righe(sez):
-        riga["stato"] = classifica(riga, coppie, valori)
+        riga["stato"] = classifica(riga, coppie, valori, nomi)
         dati.append(riga)
         conti["totale"] += 1
         conti[riga["stato"]] += 1

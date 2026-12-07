@@ -352,7 +352,7 @@ La sindrome è il risultato del calcolo di verifica compiuto dal destinatario, o
 
 La nozione esiste perché separa ciò che il destinatario osserva da ciò che è accaduto. Il destinatario non vede l'errore: vede la sindrome, e da essa deduce. In un codice rilevatore la deduzione si ferma alla presenza dell'errore; in un codice correttore la sindrome individua anche la posizione, ed è per questo che nella teoria dei codici la sindrome è l'oggetto centrale e non un dettaglio di implementazione.
 
-L'esempio svolto mostra perché una sindrome non nulla non dice quale errore sia avvenuto. Su un checksum additivo a 16 bit, una sindrome pari a `+1` è compatibile con l'incremento di una parola qualunque fra quelle sommate, e le parole sono migliaia: la sindrome individua una classe di alterazioni di dimensione grande, non un colpevole. È la ragione per cui la diagnosi di `tools/emerald_bag_decode.py` non si limita al checksum ma cerca la coerenza fra gli identificativi e le tasche che li contengono: il checksum dice che qualcosa non torna, l'analisi di dominio dice che cosa.
+L'esempio svolto mostra perché una sindrome non nulla non dice quale errore sia avvenuto. Su un checksum additivo a 16 bit, una sindrome pari a `+1` è compatibile con l'incremento di una parola qualunque fra quelle sommate, e le parole sono migliaia: la sindrome individua una classe di alterazioni di dimensione grande, non un colpevole. È la ragione per cui la diagnosi di `gba-save-extraction-smeraldo/tools/emerald_bag_decode.py` non si limita al checksum ma cerca la coerenza fra gli identificativi e le tasche che li contengono: il checksum dice che qualcosa non torna, l'analisi di dominio dice che cosa.
 
 Si impiega in [[03-integrita-checksum]] e in [[22-strumenti]].
 

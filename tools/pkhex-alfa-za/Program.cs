@@ -77,7 +77,7 @@ var doc = new JsonObject
     ["elenco"] = new JsonArray(perSpecie.ToArray()),
     ["voci"] = new JsonArray(voci.ToArray()),
 };
-File.WriteAllText(uscita, doc.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n");
+File.WriteAllText(uscita, doc.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }).ReplaceLineEndings("\r\n") + "\r\n"); // CRLF esplicito come il file tracciato: la riga finale in LF lo rendeva misto (check-eol, 2026-12-07)
 Console.WriteLine($"incontri Alfa {voci.Count}, specie e forme {perSpecie.Count}, solo nel DLC {perSpecie.Count(x => (bool)x["solo_dlc"]!)}");
 foreach (var gr in voci.GroupBy(v => ((string)v["fonte"]!, (string)v["tipo"]!)))
     Console.WriteLine($"  {gr.Key.Item1}, {gr.Key.Item2}: {gr.Count()}");

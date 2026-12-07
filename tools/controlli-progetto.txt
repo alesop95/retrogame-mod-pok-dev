@@ -28,3 +28,21 @@ brain.py --check
 # Gli obblighi delle decisioni, dal 2026-12-02 (ADR-161, L-022): ogni ADR deve avere la sua misura nella tabella
 # del controllo prima di Bank, oppure stare fra quelle che non chiedono di portare esemplari; si ferma su una nuova.
 controllo-prima-di-bank.py --check-obblighi
+# La guardia di pubblicazione, adottata il 2026-12-07 nella prima tornata del gate dei pacchetti: le cartelle
+# private (_notes, tesi, brain, il vault) restano ignorate e senza file tracciati, e nessun documento
+# impaginato è tracciato. Il repository è pubblico; l'autotest prova che la guardia ferma davvero.
+guardia-pubblicazione.py --autotest
+guardia-pubblicazione.py
+# Documenti generati che restavano indietro senza che nessuno se ne accorgesse, aggiunti il 2026-12-07 dopo
+# l'inventario dei controlli: ciascuno era disallineato e nessun controllo di chiudi lo guardava. I tre che leggono
+# un clone sotto _notes/ si fermano in un clone del repository, come le righe sopra.
+censimento-fonti-codice.py --check
+confronta-foglio-livingdex.py --check
+confronta-livingdex-pokepc.py --dataset _notes/fonti/cloni/pokepc-dataset --check
+catalogo-eventi-gen3.py --pkhex _notes/fonti/cloni/pkhex --check
+censimento-id-notevoli.py --check
+censimento-id-notevoli.py --self-test
+proponi-covers-paths.py --autotest
+# Le schede dei repository di codice citati dalle fonti, completate il 2026-12-07 (120): il documento resta allineato
+# al censimento, e una fonte di codice nuova senza scheda ferma la chiusura invece di restare scoperta.
+schede-fonti-codice.py --check

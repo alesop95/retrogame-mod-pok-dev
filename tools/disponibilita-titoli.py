@@ -180,6 +180,16 @@ def voci_del_titolo(pkhex, nome, size, off_fsi, off_fc, modo, maxsp):
             fuori.add((sp, 0))
         fc = base[off_fc]
         fsi = struct.unpack_from("<H", base, off_fsi)[0]
+        if modo is not None and fsi <= 0:
+            # Senza un indice di partenza la specie non ha record di forma propri, e la libreria lo dice
+            # in `PersonalInfo.HasForm` ("FormStatsIndex <= 0: no forms present"). Il conteggio delle
+            # forme di quella riga non è allora un dato: nelle tabelle di Leggende Z-A le specie che quel
+            # titolo non contiene (da Dipplin a Pecharunt) portano un conteggio di riempimento, e senza
+            # questa guardia l'indice `fsi + f - 1` cadeva sui record delle prime specie, che sono
+            # presenti, facendo apparire forme inesistenti. Vale solo dove la presenza si legge dal
+            # record: nelle tabelle di settima generazione (`modo` nullo) l'indice nullo con più forme
+            # è lo stato normale delle forme senza statistiche proprie.
+            continue
         for f in range(1, max(fc, 1)):
             idx = fsi + f - 1
             if idx <= 0 or (idx + 1) * size > len(d):

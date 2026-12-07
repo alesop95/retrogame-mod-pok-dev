@@ -2,7 +2,7 @@
 
 > Documento generato da `tools/schede-fonti-codice.py` dalle schede scritte leggendo README e metadati di ciascun repository, raccolti da `tools/raccogli-fonti-codice.py`. Non si modifica a mano: si correggono le schede e si rigenera. Il censimento con i dati di uso è `docs/censimento-fonti-codice.md`, il giudizio su che cosa ciascuna fonte può aggiungere agli strumenti è `docs/potenziamento-dalle-fonti.md`.
 
-Repository descritti: 109, raggruppati per il primo track del progetto che li cita; quelli che il registro non associa a un track stanno in fondo. La riga dei metadati dice linguaggio, licenza, data dell'ultimo aggiornamento e stato, letti dall'API di GitHub il giorno della raccolta. Una scheda dice su che cosa poggia, e ciò che non ha potuto accertare è scritto, non taciuto.
+Repository descritti: 120, raggruppati per il primo track del progetto che li cita; quelli che il registro non associa a un track stanno in fondo. La riga dei metadati dice linguaggio, licenza, data dell'ultimo aggiornamento e stato, letti dall'API di GitHub il giorno della raccolta. Una scheda dice su che cosa poggia, e ciò che non ha potuto accertare è scritto, non taciuto.
 
 ## Pokédex completo in HOME (PKD)
 
@@ -18,6 +18,30 @@ Relazione con il progetto. Riferimento per i track EVT e PKD su generazione e gi
 
 Da verificare. L'ultimo push dichiarato nei metadati risale al 2024-05-08: lo stato di manutenzione rispetto alle versioni recenti di PKHeX non è accertato.
 
+### `ctrl-cheeb-del/pokeheartgold`
+
+https://github.com/ctrl-cheeb-del/pokeheartgold · C · licenza - · aggiornato 2026-11-12 · attivo · track EVT, PKD · usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Decompilazione completa di Pokémon HeartGold e SoulSilver in C, dichiarata dal README come fork del repository di pret, non affiliato a pret e costruito con agenti a modello linguistico. Nei metadati non ha licenza.
+
+Come funziona. Il README dice che tutto è C e C++ e che le due ROM americane si ricostruiscono byte per byte, con le stesse impronte SHA-1 della decompilazione di pret (`4fcded0e…` per HeartGold, `f8dc38ea…` per SoulSilver). Rimanda a `INSTALL.md` per l'ambiente e a una mappa dei progressi per lingua sorgente. Avverte che pret non accetta codice generato e che nulla va inviato a monte.
+
+Relazione con il progetto. Il registro delle fonti lo cita per PKD ed EVT: il proprietario lo ha indicato il 2026-11-03, il progetto ne ha fatto un clone superficiale al commit `8cbb4a1` e ha confrontato gli script con le liste di regali, uova, incontri fissi e scambi di HeartGold e SoulSilver, con il risultato in `_notes/fonti/cloni/confronto-hgss-decomp-2026-11-03.md`. Uno strumento del progetto, `tools/verifica-decompilati.py`, lo nomina fra i repository letti.
+
+Da verificare. Il sorgente è completo per dichiarazione del README, ma è prodotto da agenti e non c'è licenza: l'affidabilità di ogni voce va incrociata con la decompilazione di pret, e il riuso di quel codice non è autorizzato da una licenza. Il confronto con il clone è descritto nel registro e non è stato ripetuto per questa scheda.
+
+### `google/fonts`
+
+https://github.com/google/fonts · HTML · licenza - · aggiornato 2026-12-07 · attivo · track PKD · usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Repository dei file dei caratteri serviti da Google Fonts, in prevalenza binari `.ttf` ordinati per licenza e per famiglia, con un file `METADATA.pb` e una descrizione per ogni famiglia, più cartelle di catalogo, registro degli assi e dati sulle lingue. Nei metadati la licenza del repository non è indicata; ogni famiglia porta la propria. Molto grande e attivo (ultimo push del 2026-12-07).
+
+Come funziona. Le cartelle di primo livello indicano la licenza di tutto ciò che contengono e le sottocartelle prendono il nome della famiglia. Il README spiega che catalogo e dati sulle lingue sono sottoalberi mantenuti altrove e non si modificano qui. È una raccolta di dati da scaricare, senza programma.
+
+Relazione con il progetto. SOURCES.md lo registra per PKD: `tools/design-system.py caratteri` scarica da qui, a un commit fissato, i file di M PLUS Rounded 1c, Zen Old Mincho, DotGothic16 e IBM Plex Mono, con licenza SIL OFL 1.1 e impronta registrata in `pokedex-home-completo/design-system/tokens.json`. Altri strumenti di stampa e di figure del progetto usano i caratteri così ottenuti.
+
+Da verificare. Il progetto usa quattro famiglie, non l'intero repository: la licenza delle altre non è stata considerata. Il commit `2fe1e8c` viene dal registro delle fonti e non è stato riverificato.
+
 ### `itsjavi/supereffective`
 
 https://github.com/itsjavi/supereffective · TypeScript · licenza MIT · aggiornato 2026-09-22 · attivo · track PKD · usato dal codice del progetto · scheda da README e metadati
@@ -29,6 +53,18 @@ Come funziona. Applicazione in TypeScript con Next.js 14 e React 18, gestita con
 Relazione con il progetto. Fonte primaria per PKD sui dati di specie e forme del Living Dex e sull'organizzazione dei box; il progetto la usa già (`nel_codice` vero).
 
 Da verificare. Il README non descrive il formato dei dati in `src/lib/data-client`.
+
+### `jjaldridge2009/Gen-3-Seed-Assistant`
+
+https://github.com/jjaldridge2009/Gen-3-Seed-Assistant · C++ · licenza GPL-3.0 · aggiornato 2021-09-20 · fork · track ACE, PKD · non usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Programma in C++ con licenza GPL-3.0, derivato per fork da PokéFinder, che il suo autore descrive come una versione ridotta che fa una cosa sola: la ricerca del seme per FireRed e LeafGreen, rilasciata come programma autonomo. Ultimo push del 2021-09-20.
+
+Come funziona. Il README è di due righe: un trovatore di semi per FireRed e LeafGreen pubblicato a parte, in attesa che l'autore impari a inserirlo in PokéFinder. Non dice come si usa né come calcola.
+
+Relazione con il progetto. SOURCES.md lo registra per ACE e PKD come strumento elencato nelle descrizioni dei video di blisy sulla manipolazione dell'RNG, con la nota che non era stato letto il 2026-11-04. Questa raccolta ha letto README e metadati. Nessuno strumento del progetto lo usa.
+
+Da verificare. La sola lettura è il README di due righe e i metadati: funzione, interfaccia e correttezza non sono accertate, e il codice non è stato letto. Il fatto che sia un fork di PokéFinder viene dai metadati.
 
 ### `kristopheles/monarium`
 
@@ -76,6 +112,30 @@ Relazione con il progetto. Track PKD, già usato nel codice del progetto (nel_co
 
 Da verificare. Il README non dice come siano stati ottenuti i dati: accuratezza non accertata.
 
+### `pret/pokeheartgold`
+
+https://github.com/pret/pokeheartgold · Assembly · licenza - · aggiornato 2026-11-27 · attivo · track EVT, PKD · usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Disassemblato e decompilazione in corso di Pokémon HeartGold e SoulSilver, del gruppo pret. Linguaggio prevalente Assembly, nessuna licenza nei metadati, ultimo push del 2026-11-27.
+
+Come funziona. Il README dichiara un lavoro non ancora completo e instabile: i nomi dei simboli e la struttura cambiano senza preavviso, e modifiche alla dimensione di funzioni o dati possono far fallire il gioco. Costruisce le ROM americane di HeartGold e SoulSilver con le impronte SHA-1 `4fcded0e…` e `f8dc38ea…` e rimanda a `INSTALL.md` per l'ambiente.
+
+Relazione con il progetto. Il registro delle fonti lo cita per PKD ed EVT come disassemblato di riferimento, letto con `gh` il 2026-11-03 sul README, e di nuovo clonato il 2026-12-02 al commit `1bb969b` in `_notes/fonti/cloni/`. Lo usa `tools/verifica-decompilati.py`, che legge gli script dei giochi (`files/fielddata/script/scr_seq/*.s`) per verificare doni, incontri fissi, uova e scambi in gioco di HeartGold e SoulSilver contro le liste del progetto.
+
+Da verificare. Il README non descrive la struttura dei sorgenti. Il contenuto degli script è stato letto dallo strumento del progetto e non da questa scheda: la completezza delle voci estratte non è accertata qui.
+
+### `pret/pokeplatinum`
+
+https://github.com/pret/pokeplatinum · C · licenza - · aggiornato 2026-11-29 · attivo · track PKD · usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Decompilazione in corso di Pokémon Platino, del gruppo pret, in C, senza licenza nei metadati, con ultimo push del 2026-11-29.
+
+Come funziona. Il README la dichiara un lavoro in corso, rimanda a `INSTALL.md` e a `CONTRIBUTING.md` e costruisce le ROM americane di Platino nelle due revisioni, Rev 0 e Rev 1, con le relative impronte SHA-1. Nulla sul funzionamento interno.
+
+Relazione con il progetto. Il registro delle fonti la cita per PKD: ricerca del 2026-11-03 sulle decompilazioni di quarta generazione e clone del 2026-12-02 al commit `79f40c44` in `_notes/fonti/cloni/`. Lo strumento `tools/verifica-decompilati.py` ne legge gli script delle mappe (`res/field/maps`) e gli scambi con personaggi (`res/npc_trades`) per verificare doni, incontri fissi, uova e scambi in gioco di Platino.
+
+Da verificare. Il README non descrive la struttura dei sorgenti. La lettura degli script è dello strumento del progetto e non di questa scheda; la completezza della decompilazione, dichiarata in corso, non è accertata.
+
 ### `pret/pokeruby`
 
 https://github.com/pret/pokeruby · C · licenza - · aggiornato 2026-09-29 · attivo · track BRI, PKD, SME · usato dal codice del progetto · scheda da README e metadati
@@ -87,6 +147,30 @@ Come funziona. Il repository ricostruisce il codice sorgente dei giochi e compil
 Relazione con il progetto. Fonte primaria di strutture dati e layout della generazione 3 per i track BRI, PKD e SME, ed è già usata da uno strumento del progetto (nel_codice).
 
 Da verificare. Il README è molto breve e rimanda a `INSTALL.md`: i formati trattati vanno cercati nel sorgente, non sono descritti qui.
+
+### `projectpokemon/EventsGallery`
+
+https://github.com/projectpokemon/EventsGallery · - · licenza - · aggiornato 2026-09-06 · attivo · track EVT, GEN, PKD · usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Galleria di eventi Pokémon raccolta dalla comunità di Project Pokémon: carte regalo e file di Pokémon di distribuzione.
+
+Come funziona. È un archivio di file senza linguaggio di programmazione, da estrarre in una cartella `mgdb` accanto a `PKHeX.exe` o `SysBot.exe` per il controllo di legalità. Contiene wondercard e file di Pokémon, anche di Gen 3 e Gen 4 (con PGT convertiti in wondercard con dati segnaposto), e dati BCAT di Switch per Gen 8 e 9 come eventi raid e focolai di massa.
+
+Relazione con il progetto. Fonte primaria per il track EVT sul catalogo degli eventi e per i dati di legalità di PKHeX, già usata dagli strumenti del progetto (nel_codice vero).
+
+Da verificare. Licenza assente dai metadati. Il README non dice quanti eventi siano coperti né quali manchino, a parte il rimando a un elenco esterno per i wondercard di Gen 4.
+
+### `SlyAceZeta/Ribbons.Guide`
+
+https://github.com/SlyAceZeta/Ribbons.Guide · JavaScript · licenza GPL-3.0 · aggiornato 2026-10-26 · attivo · track PKD · usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Applicazione web progressiva libera, con licenza GPL-3.0, per tenere traccia dei propri Pokémon e dei loro fiocchi. Linguaggio prevalente JavaScript, pubblicata su ribbons.guide, ultimo push del 2026-10-26.
+
+Come funziona. Gira nel browser e salva i dati nella memoria locale del browser, con copia e ripristino dalle impostazioni. Si può installare come applicazione o eseguire in locale da un archivio, servita da un server web locale. Il README la presenta come omaggio alla comunità r/PokémonRibbons e usa GitHub Pages.
+
+Relazione con il progetto. SOURCES.md la registra per PKD: i dati della cartella `data/`, letti il 2026-11-04 da un agente, danno fiocchi ed emblemi con i giochi in cui si ottengono e le specie per gioco. Li usano `tools/fiocchi-e-sfere-prima-di-bank.py`, `tools/censimento-fonti-reddit.py` e `tools/controlla-fonti-vive.py`, che ne sorveglia il commit. Il registro nota che l'app non calcola il Fiocco Maestro né il massimo e che dà National ed Earth anche per XD su Switch, cosa che nessuna fonte collega a HOME.
+
+Da verificare. Il codice dell'app non è stato letto da questa scheda: i dati sono quelli descritti nel registro delle fonti. L'esattezza dei dati sui fiocchi non è stata ricontrollata.
 
 ### `sofianeelhor/PKForge`
 
@@ -125,18 +209,6 @@ Come funziona. Contiene 10 patch da applicare con Flips a una ROM non modificata
 Relazione con il progetto. Fonte primaria per EVT sulla ricreazione delle distribuzioni di eventi della generazione 3; il progetto la usa già (`nel_codice` vero).
 
 Da verificare. Metadati senza descrizione, linguaggio e licenza. Il README non spiega il formato delle ROM né i dati degli eventi.
-
-### `projectpokemon/EventsGallery`
-
-https://github.com/projectpokemon/EventsGallery · - · licenza - · aggiornato 2026-09-06 · attivo · track EVT · usato dal codice del progetto · scheda da README e metadati
-
-Che cosa è. Galleria di eventi Pokémon raccolta dalla comunità di Project Pokémon: carte regalo e file di Pokémon di distribuzione.
-
-Come funziona. È un archivio di file senza linguaggio di programmazione, da estrarre in una cartella `mgdb` accanto a `PKHeX.exe` o `SysBot.exe` per il controllo di legalità. Contiene wondercard e file di Pokémon, anche di Gen 3 e Gen 4 (con PGT convertiti in wondercard con dati segnaposto), e dati BCAT di Switch per Gen 8 e 9 come eventi raid e focolai di massa.
-
-Relazione con il progetto. Fonte primaria per il track EVT sul catalogo degli eventi e per i dati di legalità di PKHeX, già usata dagli strumenti del progetto (nel_codice vero).
-
-Da verificare. Licenza assente dai metadati. Il README non dice quanti eventi siano coperti né quali manchino, a parte il rimando a un elenco esterno per i wondercard di Gen 4.
 
 ### `superguideguy/gen-iii-event-patcher`
 
@@ -332,7 +404,7 @@ Da verificare. Mancano README e metadati (cartella di raccolta vuota): scopo, pi
 
 ### `Admiral-Fish/RNGReporter`
 
-https://github.com/Admiral-Fish/RNGReporter · C# · licenza GPL-2.0 · aggiornato 2018-09-23 · archiviato · track BRI · non usato dal codice del progetto · scheda da README e metadati
+https://github.com/Admiral-Fish/RNGReporter · C# · licenza GPL-2.0 · aggiornato 2018-09-23 · archiviato · track ACE, BRI · non usato dal codice del progetto · scheda da README e metadati
 
 Che cosa è. Strumento per Windows sull'RNG dei giochi Pokémon, archiviato, derivato da RNGReporter di mingot, Slashmolder e OmegaDonut.
 
@@ -375,6 +447,18 @@ Come funziona. Il solo dato disponibile è il linguaggio principale, C. README, 
 Relazione con il progetto. Citata per il track BRI e non usata nel codice del progetto: possibile dipendenza o riferimento per codice GBA, da confermare, senza relazione diretta accertata.
 
 Da verificare. README assente e descrizione vuota: scopo, piattaforma di destinazione e licenza non accertati.
+
+### `EstebanFuentealba/Arduino-Spoofing-Gameboy-Pokemon-Trades`
+
+https://github.com/EstebanFuentealba/Arduino-Spoofing-Gameboy-Pokemon-Trades · PHP · licenza Apache-2.0 · aggiornato 2014-05-12 · attivo · track BRI · non usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Progetto del 2014, con licenza Apache-2.0, che simula con un Arduino uno scambio di Pokémon di prima generazione (Giallo, Blu, Rosso) per ottenere un esemplare senza un secondo Game Boy. I metadati indicano PHP come linguaggio prevalente; l'ultimo push è del 2014-05-12.
+
+Come funziona. Il README riporta soltanto lo schema dei sei contatti della presa a 8 bit del cavo link, con i nomi dei segnali e i colori dei fili, e un elenco di riferimenti: la struttura dei dati di prima generazione su Bulbapedia, `gameboy-spoof`, `gameboy-arduino` e la scheda tecnica del cavo. Cita come idea originale un articolo di Adan Scotney. Il clone locale contiene le cartelle `arduino` e `pokemon-maker`.
+
+Relazione con il progetto. SOURCES.md lo registra per il track BRI, letto il 2026-11-04 dal clone al commit `c91b562`, come esempio di scambio di prima generazione simulato da un Arduino sul cavo link, con il pinout e il generatore dei dati dell'esemplare. Il clone sta in `_notes/fonti/cloni/`. Nessuno strumento del progetto lo usa.
+
+Da verificare. Il README non descrive il protocollo né il codice dello sketch: queste schede non hanno letto i sorgenti del clone. Che il programma funzioni, e su quali versioni del gioco, non è accertato.
 
 ### `FIX94/gba-link-cable-rom-sender`
 
@@ -662,7 +746,7 @@ Relazione con il progetto. Fonte per il track BRI sul protocollo seriale del cav
 
 ### `BernardoGiordano/Checkpoint`
 
-https://github.com/BernardoGiordano/Checkpoint · C++ · licenza GPL-3.0 · aggiornato 2026-08-30 · attivo · track 3DS · non usato dal codice del progetto · scheda da README e metadati
+https://github.com/BernardoGiordano/Checkpoint · C++ · licenza GPL-3.0 · aggiornato 2026-08-30 · attivo · track 3DS · usato dal codice del progetto · scheda da README e metadati
 
 Che cosa è. Programma homebrew in C++ per salvare e ripristinare i salvataggi su 3DS e Switch.
 
@@ -789,6 +873,56 @@ Come funziona. I metadati indicano solo il linguaggio C e la licenza. Il nome su
 Relazione con il progetto. Il track LDN lo cita e un nostro strumento lo usa già (nel_codice), verosimilmente per lo scambio via rete locale fra GBA e Switch.
 
 Da verificare. README assente e descrizione vuota: funzione, piattaforma e formati non sono accertati; l'interpretazione del nome è un'inferenza da verificare sul sorgente.
+
+## Esecuzione di codice (ACE)
+
+### `Admiral-Fish/PokeFinder`
+
+https://github.com/Admiral-Fish/PokeFinder · C++ · licenza GPL-3.0 · aggiornato 2026-12-07 · attivo · track ACE · non usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Strumento di manipolazione del generatore di numeri casuali (RNG) per i giochi Pokémon principali dalla terza all'ottava generazione, scritto in C++ con Qt, multipiattaforma, con licenza GPL-3.0 e sviluppo attivo (ultimo push del 2026-12-07 nei metadati).
+
+Come funziona. Il README elenca, per ogni generazione, le ricerche che supporta: per la terza uova, GameCube, identificativi, statici e selvatici; per la quarta uova, eventi, identificativi, statici e selvatici; per la quinta e l'ottava un insieme più ampio, con raid e sotterranei per l'ottava. Dice i sistemi supportati (Windows, macOS, Linux con Qt 6) e come si installa e si compila. Il README non spiega l'algoritmo di ricerca dei semi.
+
+Relazione con il progetto. SOURCES.md lo registra per il track ACE come strumento RNG di generazione 3-8, letto il 2026-11-04 da un agente su README e release (v4.4.2 del 2026-10-18), con il codice non letto. Nessuno strumento del progetto lo usa.
+
+Da verificare. Il codice sorgente non è stato letto: come calcola i semi e quanto sia affidabile per la terza generazione non è accertato qui. Il numero di versione e la data dell'ultima release vengono dal registro delle fonti, non da questa raccolta.
+
+### `DasAmpharos/EonTimer`
+
+https://github.com/DasAmpharos/EonTimer · TypeScript · licenza - · aggiornato 2026-12-07 · attivo · track ACE · non usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Temporizzatore di precisione per la manipolazione dell'RNG dei giochi Pokémon, riscrittura per il web (React 19, TypeScript, Vite) dell'EonTimer originale di ToastPlusOne. Nei metadati non ha licenza.
+
+Come funziona. Il README elenca le modalità: per la quinta generazione standard, C-Gear, Entralink ed Entralink potenziato; per la quarta la calibrazione di ritardo e secondi; per la terza standard e a bersaglio variabile; più timer personalizzati a più fasi. Dice che il ciclo del timer gira in un Web Worker, che i suoni sono sintetizzati con la Web Audio API e che l'app funziona offline come applicazione web progressiva.
+
+Relazione con il progetto. SOURCES.md lo registra per il track ACE come sostituto leggibile del timer originale, letto il 2026-11-04 da un agente su README e release (3.0.0-rc.8). Nessuno strumento del progetto lo usa.
+
+Da verificare. Il codice non è stato letto e il timer non è stato provato: la precisione effettiva non è accertata. La licenza non risulta dai metadati. Il numero di versione viene dal registro delle fonti.
+
+### `stringflow/FlowTimer-Java`
+
+https://github.com/stringflow/FlowTimer-Java · Java · licenza - · aggiornato 2020-02-26 · attivo · track ACE · non usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Temporizzatore multipiattaforma in Java per la manipolazione dell'RNG, descritto nei metadati come un clone di EonTimer più accurato e con funzioni per lo speedrunning. Nei metadati non ha licenza; ultimo push del 2020-02-26.
+
+Come funziona. Il README contiene soltanto il collegamento a un video tutorial su YouTube: non descrive funzioni, modalità né installazione. Il video non è stato aperto.
+
+Relazione con il progetto. SOURCES.md lo registra per ACE come strumento elencato fra quelli della manipolazione dell'RNG, letto il 2026-11-04 da un agente su README e release (versione 1.8 del 2019-10-04, binario non scaricato). Nessuno strumento del progetto lo usa.
+
+Da verificare. Del funzionamento si sa solo ciò che dicono i metadati: il README è un rimando a un video non guardato e il codice non è stato letto. Il numero di versione viene dal registro delle fonti.
+
+### `wwwwwwzx/3DSRNGTool`
+
+https://github.com/wwwwwwzx/3DSRNGTool · C# · licenza MIT · aggiornato 2025-09-09 · attivo · track ACE · non usato dal codice del progetto · scheda da README e metadati
+
+Che cosa è. Strumento RNG in C# con licenza MIT per i giochi Pokémon di 3DS, riscrittura di un precedente strumento dello stesso autore; ultimo push del 2025-09-09.
+
+Come funziona. Il README elenca per la sesta generazione Pokémon statici, doni del Mystery Gift, selvatici (al 75 per cento), uova e identificativi; il Transporter RNG per i Pokémon della Virtual Console trasferiti; per la settima statici, doni, selvatici, uova e identificativi. Una parte può lavorare con PokeCalcNTR su console con NTR-CFW. Rimanda a guide per le temporizzazioni TinyMT e per la calibrazione della settima generazione e a una lista di dialoghi che segnano il passo giusto per ciascun incontro.
+
+Relazione con il progetto. SOURCES.md lo registra per ACE, letto il 2026-11-04 da un agente su README parziale e release (v1.0.6 del 2024-04-08). Nel corpus compare anche nei registri di pedigree, dove i cromatici di Sole e di Ultraluna sono annotati come manipolati con 3DSRNGTool, con il collegamento al video che lo mostra. Nessuno strumento del progetto lo usa.
+
+Da verificare. Il codice non è stato letto e lo strumento non è stato provato. Che i singoli esemplari dei registri siano stati ottenuti con questo strumento è quanto dicono le note di pedigree, non una verifica di questa scheda.
 
 ## Senza track dichiarato nel registro
 
@@ -1242,7 +1376,7 @@ Da verificare. Perché la fonte sia citata nel registro non emerge da README e m
 
 ### `YANBForwarder/assets`
 
-https://github.com/YANBForwarder/assets · Python · licenza CC0-1.0 · aggiornato 2025-09-21 · attivo · track - · non usato dal codice del progetto · scheda da README e metadati
+https://github.com/YANBForwarder/assets · Python · licenza CC0-1.0 · aggiornato 2025-09-21 · attivo · track - · usato dal codice del progetto · scheda da README e metadati
 
 Che cosa è. Archivio comunitario di banner e suoni personalizzati per i forwarder YANBF.
 

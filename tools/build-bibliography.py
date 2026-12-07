@@ -133,7 +133,7 @@ def genera(fonti, teorici):
     righe.append(r"\raggedright")
     # Solo i parametri che hanno effetto dentro una lista già iniziata: labelsep e
     # itemsep vengono riletti a ogni voce, mentre leftmargin e itemindent sono fissati
-    # dal egin e cambiarli qui non farebbe nulla. Il rientro vero lo determina
+    # dal \begin e cambiarli qui non farebbe nulla. Il rientro vero lo determina
     # l'argomento passato sopra.
     righe.append(r"\setlength{\labelsep}{0.5em}")
     righe.append(r"\setlength{\itemsep}{0.8ex}")

@@ -4,13 +4,13 @@ generated-from-branch: main
 generated-date: 2026-08-24
 covers-paths:
   - gba-switch-pokemon-trading/
-last-verified-commit: 89a13f7
+last-verified-commit: 7d96648
 stato: in ricerca, nessun ambiente allestito
 ---
 
 # Sottoprogetto: trading wireless locale fra PC e Nintendo Switch
 
-Lo stato canonico di questo track è questo file, insieme alla riga che lo riguarda in `memory/index.md`. La sezione 14 dell'handoff propone un prompt di ripartenza scritto per una chat: resta come storico, la precedenza è qui.
+Lo stato canonico di questo track è questo file, insieme alla riga che lo riguarda in `memory/index.md`. La sezione 14 dell'handoff, che dal 2026-11-23 sta in `archivio/handoff/gba-switch-pokemon-trading/` (ADR-137), propone un prompt di ripartenza scritto per una chat: resta come storico, la precedenza è qui. La cartella `gba-switch-pokemon-trading/` contiene ora soltanto la pagina `gba-switch-pokemon-trading.md`, dal 2026-11-30 al posto del `README.md` (ADR-153).
 
 Obiettivo: far comunicare un PC con una Nintendo Switch tramite LDN, il protocollo wireless locale proprietario di Nintendo, per eseguire uno scambio di Pokemon con una copia di FireRed o LeafGreen in esecuzione sulla console. Il PC simula la seconda console. È un proof of concept dimostrativo, non un tool finito.
 
@@ -64,11 +64,11 @@ La domanda sulla disponibilità di Rosso Fuoco e Verde Foglia su Switch è risol
 
 ## Decisioni aperte
 
-Serve Linux, e l'handoff propone una chiavetta avviabile con Linux Mint. Questo mette il track in tensione con quello dello Smeraldo, che richiede Windows 11 per PKHeX: va deciso se convivono sulla stessa macchina in dual boot o live USB, o se si separano. La decisione non è ancora presa e non è urgente finché il track resta in ricerca.
+Superato da ADR-015 e dalla sezione sulla via Windows qui sopra: la riga seguente, scritta prima, dava come aperta una decisione che non lo è più. Serve Linux, e l'handoff propone una chiavetta avviabile con Linux Mint. Questo mette il track in tensione con quello dello Smeraldo, che richiede Windows 11 per PKHeX: va deciso se convivono sulla stessa macchina in dual boot o live USB, o se si separano. La tensione è decaduta, perché il demone `ldnd` porta lo stack su Windows con un adattatore USB; resta aperta soltanto la scelta dell'adattatore.
 
-Restano da chiarire le discrepanze registrate nella sezione 13 dell'handoff: quale versione di Python sia realmente richiesta, quale scheda Wi-Fi sia quella usata nella dimostrazione, e soprattutto in che forma giri FireRed sulla console, dato che il materiale non chiarisce se sia emulazione, port ufficiale o altro. Quest'ultimo punto condiziona la spiegazione del meccanismo di scambio.
+Restano da chiarire le discrepanze registrate nella sezione 13 dell'handoff. Due sono state superate dalle letture successive: la versione di Python richiesta è la 3.12 o successiva per entrambe le fonti lette (sezione «Materiale ora letto»), e FireRed gira sulla console come port per Switch, con il Wireless Adapter riprodotto in emulazione (sezione «Da verificare prima di pianificare» e sezione sul ponte verso il Game Boy Advance). Resta aperta la scheda Wi-Fi usata nella dimostrazione.
 
-Il rapporto con il GBxCart RW non è spiegato dal materiale: l'apparecchio compare fra i requisiti ma non è detto in quale fase entri. È lo stesso lettore del track Smeraldo, quindi una sovrapposizione hardware esiste, ma non è documentata.
+Il rapporto con il GBxCart RW non era spiegato dal materiale dell'handoff: l'apparecchio compare fra i requisiti ma non è detto in quale fase entri. Il punto è stato chiuso dopo (sezione sul ponte verso il Game Boy Advance): serve alla preparazione dei dati, cioè ai salvataggi da cartuccia fisica da cui ricavare i `.pk3`, ed è lo stesso lettore del track Smeraldo.
 
 ## Perimetro
 

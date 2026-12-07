@@ -4,7 +4,7 @@ generated-from-branch: main
 generated-date: 2026-08-26
 covers-paths:
   - poke-automation-study/
-last-verified-commit: 89a13f7
+last-verified-commit: 7d96648
 stato: studio cominciato, scopo del track da decidere
 ---
 
@@ -18,11 +18,11 @@ Obiettivo dichiarato allo stato attuale: studiare il progetto Pokemon Automation
 
 Lo studio è cominciato il 2026-08-26 su richiesta dell'utente, per curiosità e senza impegno di costruzione, e la prima nota è `poke-automation-study/poke-automation-study.md`. Documenta i tre strati della macchina, cioè attuazione, percezione e decisione, i costi e le difficoltà dichiarate di ogni combinazione di controller, il perimetro che il progetto si dà, e le due sovrapposizioni reali con gli altri track. Ne è uscita una correzione a questa scheda: la sovrapposizione con il track LDN non è solo la piattaforma, perché quel progetto automatizza anche Rosso Fuoco e Verde Foglia nella versione Switch, che è esattamente il gioco al centro di quel track.
 
-La cartella `poke-automation-study/` contiene un collegamento a `https://pokemonautomation.github.io/`, letto il 2026-08-26. Il progetto copre Spada e Scudo, Diamante Lucente e Perla Splendente, Leggende Arceus, Scarlatto e Violetto, Leggende Z-A e Pokemon Casa, con oltre cento programmi di automazione. L'hardware richiesto è un computer con scheda di acquisizione video più un controller costruito su microcontrollore, con ESP32, ESP32-S3 o Raspberry Pi Pico W, collegato via Bluetooth o USB. La documentazione ha sezioni su allestimento, programmi, controller, integrazione Discord e sviluppo, quest'ultima con guide su visione artificiale, riconoscimento dei colori e riconoscimento ottico dei caratteri.
+La cartella `poke-automation-study/` contiene soltanto la pagina `poke-automation-study.md`, che dal 2026-11-23 riunisce la presentazione del track e lo Studio 01 e riporta l'indirizzo `https://pokemonautomation.github.io/`, letto il 2026-08-26; il file di collegamento `.url` e il `README.md` della cartella non esistono più (rimossi il 2026-11-20 e il 2026-11-23, ADR-153). Il progetto copre Spada e Scudo, Diamante Lucente e Perla Splendente, Leggende Arceus, Scarlatto e Violetto, Leggende Z-A e Pokemon Casa, con oltre cento programmi di automazione. L'hardware richiesto è un computer con scheda di acquisizione video più un controller costruito su microcontrollore, con ESP32, ESP32-S3 o Raspberry Pi Pico W, collegato via Bluetooth o USB. La documentazione ha sezioni su allestimento, programmi, controller, integrazione Discord e sviluppo, quest'ultima con guide su visione artificiale, riconoscimento dei colori e riconoscimento ottico dei caratteri.
 
 ## Prossimo passo concreto
 
-Decidere che cosa questo track deve essere, perché oggi è un collegamento e non un obiettivo. Le tre letture possibili sono molto diverse. La prima è studio puro, cioè capire come si pilota una console e si legge uno schermo, e fermarsi là. La seconda è riuso della parte di controllo su microcontrollore, che ha una sovrapposizione reale con l'opzione D del ponte fra generazioni, dove serve comunque un microcontrollore che parli con una console. La terza è automazione vera su Switch, che è un obiettivo indipendente dagli altri quattro track e va dichiarato come tale.
+Decidere che cosa questo track deve essere, perché oggi è una pagina di studio e non un obiettivo. Le tre letture possibili sono molto diverse. La prima è studio puro, cioè capire come si pilota una console e si legge uno schermo, e fermarsi là. La seconda è riuso della parte di controllo su microcontrollore, che ha una sovrapposizione reale con l'opzione D del ponte fra generazioni, dove serve comunque un microcontrollore che parli con una console. La terza è automazione vera su Switch, che è un obiettivo indipendente dagli altri quattro track e va dichiarato come tale.
 
 ## Che cosa si sa già delle sovrapposizioni
 

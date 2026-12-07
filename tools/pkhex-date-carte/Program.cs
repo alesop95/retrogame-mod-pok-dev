@@ -46,6 +46,6 @@ void Aggiungi(int gen, MysteryGift c, DateOnly? data)
 foreach (var c in EncounterEvent.MGDB_G5) Aggiungi(5, c, c.Date);
 foreach (var c in EncounterEvent.MGDB_G6) Aggiungi(6, c, c.Date);
 foreach (var c in EncounterEvent.MGDB_G7) Aggiungi(7, c, c.Date);
-File.WriteAllText(args[0], carte.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n");
+File.WriteAllText(args[0], carte.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }).ReplaceLineEndings("\r\n") + "\r\n"); // CRLF esplicito come il file tracciato: la riga finale in LF lo rendeva misto (check-eol, 2026-12-07)
 Console.WriteLine($"{carte.Count} carte, {conData} con una data di ricezione, {complete} complete senza data; scritto {args[0]}");
 return 0;

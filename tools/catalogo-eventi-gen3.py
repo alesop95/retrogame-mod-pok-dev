@@ -50,6 +50,8 @@ FILE_RICHIESTI = {
     "eventi": os.path.join("PKHeX.Core", "Legality", "Encounters", "Data", "Gen3",
                            "EncountersWC3.cs"),
     "metodi": os.path.join("PKHeX.Core", "Legality", "RNG", "PIDType.cs"),
+    "classe": os.path.join("PKHeX.Core", "Legality", "Encounters", "Templates", "Gen3",
+                           "Gifts", "EncounterGift3.cs"),
 }
 
 # I quattro insiemi in cui la fonte divide le voci, con la ragione della divisione resa in
@@ -91,6 +93,36 @@ def leggi(percorso_pkhex, chiave):
                  "aggiungerlo con git sparse-checkout")
     with open(p, "rb") as f:
         return f.read().decode("utf-8")
+
+
+def luogo_incontro(testo_classe):
+    """Il luogo d'incontro dichiarato dalla classe EncounterGift3, uguale per ogni voce.
+
+    La fonte non lo porta nelle singole voci della tabella: la classe lo fissa con
+    `public ushort Location => 255;` (commento della fonte: evento). Si legge da lì invece
+    di scriverlo qui, e se la dichiarazione cambia forma lo strumento si ferma.
+    """
+    m = re.search(r"public\s+ushort\s+Location\s*=>\s*(\d+)\s*;", testo_classe)
+    if not m:
+        sys.exit("EncounterGift3.cs non dichiara più Location come costante: rivedere lo strumento")
+    return m.group(1)
+
+
+def livello_incontro(v):
+    """Il livello d'incontro (MetLevel) di una voce, secondo i costruttori della classe.
+
+    Con tre argomenti, `new(specie, livello, versione)`, il livello d'incontro è uguale al
+    livello. Con la forma a cinque posti l'argomento `met` vale 0 se omesso. Il Jirachi del
+    canale televisivo lo dichiara esplicitamente a 0 (`met: 0`).
+    """
+    testa = v["testa_args"]
+    for a in testa[3:]:
+        m = re.match(r"^met\s*:\s*(\d+)$", a)
+        if m:
+            return m.group(1)
+    if len(testa) >= 4:
+        return "0"
+    return v["livello"].lstrip("0") or "0"
 
 
 def metodi_documentati(testo):
@@ -193,6 +225,7 @@ def voci(testo):
             "insieme": insieme,
             "blocco": blocco,
             "specie_num": testa[0] if testa else "",
+            "testa_args": testa,
             "livello": testa[1] if len(testa) > 1 else "",
             "versione": testa[2] if len(testa) > 2 else "",
             "campi": campi,
@@ -215,7 +248,7 @@ def etichetta_specie(v):
     return c
 
 
-def righe_tabella(v, metodi):
+def righe_tabella(v, metodi, luogo):
     campi = v["campi"]
     ident = campi.get("ID32") or campi.get("TID16") or ""
     sesso = campi.get("OriginalTrainerGender", "")
@@ -229,6 +262,8 @@ def righe_tabella(v, metodi):
     return {
         "specie": etichetta_specie(v),
         "livello": v["livello"],
+        "luogo": luogo,
+        "liv_inc": livello_incontro(v),
         "ot": campi.get("OriginalTrainerName", ""),
         "lingua": campi.get("Language", ""),
         "ident": ident,
@@ -243,6 +278,7 @@ def genera(percorso_pkhex):
     testo_eventi = leggi(percorso_pkhex, "eventi")
     testo_metodi = leggi(percorso_pkhex, "metodi")
     doc_metodi = metodi_documentati(testo_metodi)
+    luogo = luogo_incontro(leggi(percorso_pkhex, "classe"))
     elenco = voci(testo_eventi)
     if not elenco:
         sys.exit("nessuna voce riconosciuta: la forma della tabella a monte è cambiata")
@@ -260,7 +296,7 @@ def genera(percorso_pkhex):
     out.append("")
     out.append("Il catalogo serve a una domanda operativa del sottoprogetto: quali eventi sono esistiti e con quale metodo di generazione, perché è il metodo e non il campo visibile a distinguere una ricreazione fedele da un dato costruito a mano. Chi ha bisogno del ragionamento, e non dell'elenco, legga `STUDIO-02-metodi-di-generazione.md`.")
     out.append("")
-    out.append("Due avvertenze sul contenuto. La prima è che le date degli eventi non compaiono, perché la fonte le porta soltanto in alcuni commenti di blocco e indovinare le altre sarebbe peggio che ometterle: dove il blocco le dichiara, il titolo del blocco le riporta. La seconda è che il nome della specie viene dal commento di riga della fonte, e dove il commento manca resta il numero interno, che è comunque il dato con cui si cerca.")
+    out.append("Le ultime due colonne, «Luogo» e «Liv. incontro», sono il luogo d'incontro e il livello d'incontro registrati nell'esemplare. Il luogo non è un parametro della singola voce: la classe `EncounterGift3` lo fissa a una costante, e qui è letta da `PKHeX.Core/Legality/Encounters/Templates/Gen3/Gifts/EncounterGift3.cs`. Ciò che distingue una voce dall'altra è il livello d'incontro, che la fonte pone uguale al livello nella forma a tre argomenti, a 0 nella forma con l'argomento uovo se `met` è omesso, e al valore di `met:` se dichiarato. Due avvertenze sul contenuto. La prima è che le date degli eventi non compaiono, perché la fonte le porta soltanto in alcuni commenti di blocco e indovinare le altre sarebbe peggio che ometterle: dove il blocco le dichiara, il titolo del blocco le riporta. La seconda è che il nome della specie viene dal commento di riga della fonte, e dove il commento manca resta il numero interno, che è comunque il dato con cui si cerca.")
     out.append("")
     out.append("## Che cosa contiene, in numeri")
     out.append("")
@@ -316,15 +352,15 @@ def genera(percorso_pkhex):
                 out.append("")
                 out.append("Blocco: " + (blocco_corrente or "senza intestazione nella fonte"))
                 out.append("")
-                out.append("| Specie | Liv. | Allenatore | Lingua | Identificativo | Metodo | Lucentezza | Sesso OT | Marche |")
-                out.append("|---|---|---|---|---|---|---|---|---|")
-            r = righe_tabella(v, doc_metodi)
+                out.append("| Specie | Liv. | Allenatore | Lingua | Identificativo | Metodo | Lucentezza | Sesso OT | Marche | Luogo | Liv. incontro |")
+                out.append("|---|---|---|---|---|---|---|---|---|---|---|")
+            r = righe_tabella(v, doc_metodi, luogo)
             out.append("| " + " | ".join([
                 r["specie"], r["livello"], "`" + r["ot"] + "`" if r["ot"] else "",
                 r["lingua"], r["ident"],
                 "`" + r["metodo"] + "`" if r["metodo"] else "",
                 r["lucentezza"], "`" + r["sesso"] + "`" if r["sesso"] else "",
-                r["marche"],
+                r["marche"], r["luogo"], r["liv_inc"],
             ]) + " |")
         out.append("")
     return "\n".join(out).rstrip("\n") + "\n"

@@ -4,19 +4,21 @@ generated-from-branch: main
 generated-date: 2026-08-24
 covers-paths:
   - 3ds-related/
-last-verified-commit: 90adea9
-stato: attivo
+last-verified-commit: 7d96648
+stato: attivo, console ponte verso HOME (Checkpoint, Bank, Transporter) fino alla chiusura della banca del 2027-02-26; dump DS chiuso per decisione del proprietario
 ---
 
 # Sottoprogetto: modding 3DS e dump delle cartucce
 
-Lo stato canonico di questo track è questo file, insieme alla riga che lo riguarda in `memory/index.md`. La sezione "Prossimi passi" dell'handoff resta come testimonianza del punto in cui la sessione precedente si era fermata, ma quando le due divergono vale questa scheda.
+Lo stato canonico di questo track è questo file, insieme alla riga che lo riguarda in `memory/index.md`. L'handoff, con la sua sezione «Prossimi passi», è in `archivio/handoff/3ds-related/` dal 2026-11-23 (ADR-137) e non è più una fonte di stato; la pagina della cartella è `3ds-related/3ds-related.md`.
 
 Obiettivo: portare un Old 3DS XL su custom firmware e dumpare le cartucce possedute, per giocarle dai backup e valutare un eventuale ponte verso Pokemon Home.
 
 ## Dove siamo
 
-Lo step 02, installazione del custom firmware boot9strap più Luma3DS v13.4 tramite MSET9 partendo dal firmware 11.17.0-50E, è completato e verificato. Lo step 03, il dump delle cartucce con GodMode9, è a metà: tre titoli 3DS sono stati dumpati con successo, Omega Ruby, Y e Moon, tutti e tre soggetti alla seed encryption introdotta dopo il 2014 e quindi risolti generando `seeddb.bin` con SEEDconv. Restano cinque cartucce Nintendo DS, che non hanno cifratura e si dumpano in modo diretto. Al 2026-11-30 di Diamante è estratto il salvataggio con Checkpoint, il 2026-11-17 (ADR-129, giro 14 in HOME); il dump della cartuccia in sé non risulta fatto, e lo stato di Perla, Platino, Nera 2 e SoulSilver si chiede al proprietario.
+Al 2026-12-07 il ruolo del 3DS è cresciuto oltre il modding e questo paragrafo prevale su ciò che segue dove lo contraddice. La console è il passaggio obbligato dei giri verso HOME: con Checkpoint si ripristina la copia prodotta dal progetto nel salvataggio di Pokémon Rubino Omega o Ultraluna, poi Pokémon Bank e Pokémon Transporter portano gli esemplari in HOME. Il limite di assistenza su Bank e Transporter è tolto dal 2026-11-17 (ADR-132, l'errore incontrato era 006-0112), e da allora i giri sono passati uno dopo l'altro: il giro 19 è in HOME dal 2026-12-02 (HOME a 8649) e il giro 20, pronto il 2026-12-07 con 625 esemplari conformi, è il prossimo da passare, dopo la liberazione delle 996 voci. La banca chiude il 2027-02-26, ed è la scadenza che regola l'uso della console. Lo stato dei giri sta in `sub-pokedex-home-completo.md` e in `memory/index.md`, non qui. Il resto di questa sezione descrive il modding e i dump, e dove dice «restano cinque cartucce DS» è superato dalla decisione del 2026-11-30 sotto.
+
+Lo step 02, installazione del custom firmware boot9strap più Luma3DS v13.4 tramite MSET9 partendo dal firmware 11.17.0-50E, è completato e verificato. Lo step 03, il dump delle cartucce con GodMode9, è a metà: tre titoli 3DS sono stati dumpati con successo, Omega Ruby, Y e Moon, tutti e tre soggetti alla seed encryption introdotta dopo il 2014 e quindi risolti generando `seeddb.bin` con SEEDconv. Restavano cinque cartucce Nintendo DS, che non hanno cifratura e si dumpano in modo diretto (SUPERATO il 2026-11-30: non si dumpano più). Al 2026-11-30 di Diamante è estratto il salvataggio con Checkpoint, il 2026-11-17 (ADR-129, giro 14 in HOME); il dump della cartuccia in sé non risulta fatto, e lo stato di Perla, Platino, Nera 2 e SoulSilver si chiede al proprietario.
 
 ## Prossimo passo concreto
 
@@ -42,7 +44,7 @@ GodMode9 installa i `.cia` senza FBI. Il dump sorgente va copiato sul PC prima d
 
 ## Perimetro
 
-L'handoff dichiara alla sezione 2 e ribadisce alla 5.8 che l'assistenza tecnica non copre installazione e uso di Pokemon Bank e Transporter su questa console. Il limite vale anche per le sessioni future e non va riaperto implicitamente; la motivazione sta in `_notes/lavoro/riservato/perimetro-bank-transporter.md`, fuori dal version control. Limite tolto dal proprietario il 2026-11-17, ADR-132.
+STORICO, SUPERATO DA ADR-132: l'handoff dichiarava alla sezione 2 e ribadiva alla 5.8 che l'assistenza tecnica non copriva installazione e uso di Pokemon Bank e Transporter su questa console. Il limite non vale più dal 2026-11-17 e oggi l'agente assiste su Bank e Transporter con le regole di `rules/hardware-and-perimeter.md`; resta valido il perimetro dell'hardware posseduto. La motivazione di allora sta in `_notes/lavoro/riservato/perimetro-bank-transporter.md`, fuori dal version control. Limite tolto dal proprietario il 2026-11-17, ADR-132, che prevale.
 
 ## Evidenze e materiale locale
 

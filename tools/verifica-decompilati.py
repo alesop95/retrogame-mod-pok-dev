@@ -111,6 +111,8 @@ def main():
                       "in_home_dello_stesso_gioco": dict(altri),
                       # ADR-163: un esemplare per cartuccia (Rubino e Zaffiro sono due pedigree)
                       "cartucce_mancanti": sorted(g for g in giochi if not any(x["gioco"] == g for x in ok))})
+    # ordine fisso (2026-12-07): le voci arrivano da insiemi, e senza ordinarle il file cambiava a ogni corsa solo nell'ordine
+    esito.sort(key=lambda e: (e["gioco"], e["numero"], e["classe"], e["specie"]))
     manc = [e for e in esito if not e["coperta"]]
     print("decompilazioni di terza e quarta generazione: %d voci, senza un esemplare dello stesso gioco e dello stesso tipo in HOME %d" % (len(esito), len(manc)))
     for e in manc:

@@ -1,6 +1,6 @@
 # Confronto fra la nostra enumerazione e quella di PokePC Classic
 
-> I dati vengono dal deposito `pokepc/dataset`, che dal 2026-09-22 alimenta il servizio dopo la chiusura del tracciatore classico, al commit 3933759 2026-10-13, disposizione `modern/home/fully-sorted`.
+> I dati vengono dal deposito `pokepc/dataset`, che dal 2026-09-22 alimenta il servizio dopo la chiusura del tracciatore classico, al commit f2cd072 2026-11-19, disposizione `modern/home/fully-sorted`.
 
 > Documento generato da `tools/confronta-livingdex-pokepc.py`. Non si modifica a mano: si rigenera. Non fonde le due enumerazioni e non decide chi abbia ragione; le mette una accanto all'altra e classifica le divergenze per contrassegno.
 
@@ -12,12 +12,12 @@ Ciò che si confronta non è una lista di specie ma una disposizione in scatole,
 
 | Misura | PokePC | Nostra |
 |---|---|---|
-| voci totali da possedere | 1387 | 1395 |
+| voci totali da possedere | 1387 | 1345 |
 | numeri di catalogo distinti | 1025 | 1025 |
-| voci oltre la specie base | 362 | 370 |
-| specie su cui le due concordano | 896 | 896 |
+| voci oltre la specie base | 362 | 320 |
+| specie su cui le due concordano | 904 | 904 |
 
-Lo scarto complessivo è di 8 voci, e come nel confronto con il foglio va letto nelle due direzioni separatamente, perché sono scarti di natura diversa che si compensano in parte. PokePC conta più di noi su 97 specie, per 151 voci in eccesso; noi contiamo più di PokePC su 32 specie, per 159 voci.
+Lo scarto complessivo è di 42 voci, e come nel confronto con il foglio va letto nelle due direzioni separatamente, perché sono scarti di natura diversa che si compensano in parte. PokePC conta più di noi su 97 specie, per 151 voci in eccesso; noi contiamo più di PokePC su 24 specie, per 109 voci.
 
 ## Che cosa PokePC colloca in una casella, per classe
 
@@ -153,7 +153,7 @@ Sono 97 specie. La classe prevalente dice la natura della nostra cecità: ciò c
 
 ## Dove contiamo più di PokePC
 
-Sono 32 specie. Qui la lettura si rovescia: la nostra enumerazione legge le posizioni di forma dalla tabella del gioco, e quel numero comprende posizioni che non sono oggetti distinti da possedere.
+Sono 24 specie. Qui la lettura si rovescia: la nostra enumerazione legge le posizioni di forma dalla tabella del gioco, e quel numero comprende posizioni che non sono oggetti distinti da possedere.
 
 | Dex | Specie | PokePC | Nostra | Perché |
 |---|---|---|---|---|
@@ -180,13 +180,5 @@ Sono 32 specie. Qui la lettura si rovescia: la nostra enumerazione legge le posi
 | 900 | kleavor | 1 | 2 | la nostra lista conta 1 posizioni di forma che PokePC non colloca in una casella |
 | 1007 | koraidon | 1 | 5 | la nostra lista conta 4 posizioni di forma che PokePC non colloca in una casella |
 | 1008 | miraidon | 1 | 5 | la nostra lista conta 4 posizioni di forma che PokePC non colloca in una casella |
-| 1012 | poltchageist | 2 | 3 | la nostra lista conta 2 posizioni di forma che PokePC non colloca in una casella |
-| 1013 | sinistcha | 2 | 3 | la nostra lista conta 2 posizioni di forma che PokePC non colloca in una casella |
 | 1017 | ogerpon | 1 | 4 | la nostra lista scarta 4 posizioni con la dicitura: forma di sola battaglia: non può stare in una scatola |
-| 1019 | hydrapple | 1 | 9 | la nostra lista conta 8 posizioni di forma che PokePC non colloca in una casella |
-| 1020 | gougingfire | 1 | 9 | la nostra lista conta 8 posizioni di forma che PokePC non colloca in una casella |
-| 1021 | ragingbolt | 1 | 9 | la nostra lista conta 8 posizioni di forma che PokePC non colloca in una casella |
-| 1022 | ironboulder | 1 | 9 | la nostra lista conta 8 posizioni di forma che PokePC non colloca in una casella |
-| 1023 | ironcrown | 1 | 9 | la nostra lista conta 8 posizioni di forma che PokePC non colloca in una casella |
-| 1025 | pecharunt | 1 | 9 | la nostra lista conta 8 posizioni di forma che PokePC non colloca in una casella |
 

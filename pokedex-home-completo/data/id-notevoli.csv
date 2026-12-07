@@ -211,7 +211,7 @@ identificativo,cifre,allenatore,evento,stato,nota
 05318,5,한국닌텐도,Nintendo of Korea Rayquaza,coperta sul solo identificativo,None
 053277,6,マイスター Meister,Meister 's ID BD SP,coperta sul solo identificativo,None
 05458,5,ジュン,Jun Psyduck,non coperta,None
-05720,5,ショウスケ Cotton,Cottonee (Pokémon),non coperta,The ID of Trainer wanting to trade on Route 4 W2
+05720,5,ショウスケ Cotton,Cottonee (Pokémon),coperta sul solo identificativo,The ID of Trainer wanting to trade on Route 4 W2
 06011,5,SMR2011 ÉTÉ2011 EST2011 VER2011,Summer 2011 Zoroark,coperta sul solo identificativo,None
 06011,5,SMR2011 ÉTÉ2011 EST2011 VER2011,Summer 2011 Karrablast,coperta sul solo identificativo,None
 06011,5,SMR2011 ÉTÉ2011 EST2011 VER2011,Summer 2011 Shelmet,coperta sul solo identificativo,None
@@ -463,7 +463,7 @@ identificativo,cifre,allenatore,evento,stato,nota
 10286,5,コンサート,Concert Chatot,coperta sul solo identificativo,None
 10295,5,ＸＹ＆Ｚ,XY&Z Xerneas,coperta sul solo identificativo,Shiny ; Used in Japanese regions
 10300,5,크라운시티,Shinsegae Entei,non coperta,Shiny ; activates a battle with a wild Zoroark in Black and White via Relocator
-10303,5,ルリ Yancy,Multiple,non coperta,Used for the Pokémon traded by Yancy
+10303,5,ルリ Yancy,Multiple,coperta con allenatore,Used for the Pokémon traded by Yancy
 10308,5,ALAMOS,Target Darkrai,coperta con allenatore,None
 105971,6,ペパー Arven,Skwovet (Pokémon),coperta sul solo identificativo,Arven 's ID
 109591,6,タカラコ Holly,Togepi (Pokémon),coperta sul solo identificativo,The ID of the Trainer in Hammerlocke who wants to trade
@@ -597,7 +597,7 @@ identificativo,cifre,allenatore,evento,stato,nota
 170715,6,ソウジ,Pokémon Rally 2017 Sorrel's Lucario,coperta con allenatore,Later distributed locally at Japanese Pokémon Centers
 170715,6,テンセイざん,Multiple,coperta con allenatore,Used for the Japanese local distribution of Mount Tensei Marshadow and the Japanese serial code distribution of Mount Tensei Ho-Oh
 170715,6,マコト,Pokémon Rally 2017 Verity's Piplup,coperta con allenatore,Later distributed locally at Japanese Pokémon Centers
-17074,5,ハツネ Diana,Multiple,non coperta,"The ID of Trainer wanting to trade in Accumula Town , will trade Ambipom for Excadrill , and then Alakazam for Hippowdon"
+17074,5,ハツネ Diana,Multiple,coperta sul solo identificativo,"The ID of Trainer wanting to trade in Accumula Town , will trade Ambipom for Excadrill , and then Alakazam for Hippowdon"
 170806,6,たなばた,2017 Tanabata Jirachi,coperta con allenatore,None
 170809,6,カーニバル,Carnival Pikachu,coperta con allenatore,None
 170812,6,키아웨,South Korean Kiawe's Turtonator,non coperta,None
@@ -774,7 +774,7 @@ identificativo,cifre,allenatore,evento,stato,nota
 27471,5,さおり,Saori Bidoof,non coperta,None
 275703,6,ライム Ryme,Greavard (Pokémon),coperta sul solo identificativo,Ryme 's ID
 27646,5,ナオキ 청수 Aldo Bertín Chester Devon Kyle,Basculin (Pokémon),coperta sul solo identificativo,"The ID of the Trainer in Driftveil City who wants to trade Red-Striped Form with Reckless in Black, Blue-Striped Form with Rock Head in White"
-27658,5,ツルマル Slick,Tangrowth (Pokémon),non coperta,The ID of the Trainer in Humilau City who wants to trade
+27658,5,ツルマル Slick,Tangrowth (Pokémon),coperta sul solo identificativo,The ID of the Trainer in Humilau City who wants to trade
 28606,5,DOEL,Doel Deoxys,coperta con allenatore,None
 29189,5,ジン Richard,Voltorb (Pokémon),coperta sul solo identificativo,The ID of the Trainer in Olivine City who wants to trade HG SS
 29294,5,ヘレン Elena,Eevee (Pokémon),coperta sul solo identificativo,The ID of the Trainer staying in one of the hotels of Kalos who wants to trade X Y
@@ -835,7 +835,7 @@ identificativo,cifre,allenatore,evento,stato,nota
 520159,6,レディダグ Diggette,Diglett (Pokémon),coperta sul solo identificativo,The ID of the Trainer in Lavender Town who wants to trade
 53277,5,マイスター Meister,Magikarp (Pokémon),coperta sul solo identificativo,Meister 's ID D P Pt
 53437,5,しげしげ,ShigeShige Psyduck,non coperta,None
-54118,5,テツ Curtis,Multiple,non coperta,Used for the Pokémon traded by Curtis
+54118,5,テツ Curtis,Multiple,coperta con allenatore,Used for the Pokémon traded by Curtis
 54193,5,かけれる,Kakereru Ralts,non coperta,None
 54673,5,ユイ 유이 Liesel Lillian Lilo Luna Juno,Rotom (Pokémon),coperta sul solo identificativo,The ID of the Trainer on Route 15 who wants to trade
 551873,6,コツブ Higeo,Geodude (Pokémon),coperta sul solo identificativo,The ID of the Trainer in Vermilion City who wants to trade

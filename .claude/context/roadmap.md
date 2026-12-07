@@ -14,7 +14,7 @@ covers-paths:
   - cart-battery-restoration/
   - pokedex-home-completo/
   - switch-modding/
-last-verified-commit: 90adea9
+last-verified-commit: 7d96648
 ---
 
 # Direzione
@@ -106,3 +106,27 @@ Sul ponte fra generazioni esiste ora un ordine di lavoro che non dipende dall'ha
 Due decisioni erano rimandate a quando il ponte avesse prodotto codice, e quella condizione si è verificata il 2026-08-25, quindi vanno riaperte invece di restare al futuro. Il server MCP code-context andava riproposto al primo modulo scaffoldato: i moduli sono cinque più sei file di prove, quindi ora c'è del codice da cui estrarre e la proposta va rifatta, ferma restando la facoltà di rimandarla ancora. Un `CLAUDE.md` annidato nella cartella del ponte andava scritto quando ci fossero stati comandi di build, lint e test da dichiarare: il comando di test esiste, cioè `python tests/run_tests.py`, e conterrà solo quel genere di cosa, mai stato, che resta nella scheda. Entrambe le condizioni sono ora registrate in `pending.md`, perché una condizione verificata scritta solo qui è una condizione che nessuno ricorda.
 
 L'architettura a schede verticali regge comodamente fino a una dozzina di sottoprogetti. Oltre, la tabella di `memory/index.md` smette di leggersi a occhio e diventa sensata una skill di roll-up dello stato, che oggi sarebbe prematura.
+
+## Aggiornamento del 2026-12-07, e le affermazioni diventate false
+
+Come le correzioni precedenti, questa si scrive qui invece di riscrivere sopra. La scheda era ferma al 2026-09-29, e di quanto dice sopra è superato quanto segue.
+
+La scadenza di Bank non è più il vincolo da cui il track del Pokedex è lontano: è il vincolo che ne ordina il lavoro. Pokemon Bank chiude il 2027-02-26 e il progetto ha dichiarato di chiudere i lotti prima, non a giri successivi (ADR-155). Lo stato al 2026-12-07 è che il giro 19 è in HOME (HOME a 8649), il giro 20 è pronto dopo il controllo definitivo (625 Pokémon conformi con PKHeX 26.12.02, copia `ultraluna-giro-20-v6`, un giro solo con 25 box che portano il nome del gioco d'origine, ADR-163) e la simulazione di HOME dopo il giro non lascia mancanze in nessuna misura di `pokedex-home-completo/CONTROLLO-PRIMA-DI-BANK.md`, salvo ciò che HOME non può rappresentare (quattro voci del Safari di HeartGold e SoulSilver e un Unown di quarta generazione). Il giro 20 sblocca la chiusura della catena: prima del suo passaggio il proprietario libera le 996 voci, perché HOME ha un tetto di posti. Restano al proprietario i tre salvataggi con J: (Verde Foglia al 100%, Smeraldo e Rubino con lo scambio della Grotta Mutevole, ADR-149, ADR-150, ADR-151, non ancora scritti), le sfide di scambio nel GTS (ADR-158: 37 su 50, 8 coppie chiuse, 11 rimaste più Cranidos e Shieldon) e le catture da Pokémon GO. La decisione sulla misura per singola cartuccia, 2488 esemplari contro i 9000 posti di HOME, è aperta (ADR-163). La ridatazione dei 1964 è rimandata (ADR-156).
+
+La seconda affermazione superata è che le cinque cartucce DS rimanenti siano da dumpare perché sono gli anelli intermedi della catena. Il proprietario ha deciso il 2026-11-30 che le cartucce DS oltre a Diamante non contengono niente e si ignorano; di Diamante è estratto il salvataggio con Checkpoint (ADR-129, ADR-130, ADR-131). Il track 3DS non ha più azioni aperte.
+
+La terza è la dipendenza dal limite di assistenza su Bank e Transporter, che la sezione sul sesto track dava come blocco normativo: tolto il 2026-11-17 (ADR-132). Il blocco delle vie di iniezione per materiale di terzi resta una decisione di perimetro, con l'eccezione di ADR-124.
+
+La quarta è lo stato di Smeraldo e delle cartucce: Smeraldo, Rubino e Zaffiro sono estratti e la collezione di terza generazione è chiusa (ADR-134, ADR-135); il track non è bloccato da nulla di fisico. Restano le scritture con J: e il controllo in gioco.
+
+La quinta riguarda i due track nati il 2026-08-31 e la via di Discord: il track dell'esecuzione di codice resta studio in attesa di una decisione del proprietario, e Discord è fuori perimetro (ADR-093, ADR-094). La porta di ottobre 2026 per la terza generazione risulta aperta dalla notizia di HOME del 2026-10-07, e non è stata provata su materiale sacrificabile.
+
+Il track nato il 2026-11-17, `switch-modding/` (ADR-133), non è bloccato da nulla di tecnico e lo blocca un dato del proprietario, il numero di serie della Switch del primo modello da comprare; i suoi esemplari si sommano alla collezione, e dalla fase Switch dipendono le taglie (Alfa XL, XXL, XXS, marchi Jumbo e Mini), che un Pokémon passato da Bank non ha (ADR-162, ADR-163). La lista degli Alfa di Leggende Z-A è in `pokedex-home-completo/ALFA-ZA.md`. Il track delle distribuzioni ha la produzione per HOME chiusa e legge le revisioni nuove delle fonti vive a ogni apertura.
+
+## Come si aggiunge un sottoprogetto
+
+Spostata qui da `CLAUDE.md` il 2026-12-07 per riportarlo sotto il tetto di 15000 byte di `tools/misura-istruzioni.py`; il testo è quello di prima.
+
+Si crea la cartella con un nome in ASCII puro e la sua pagina `<cartella>/<cartella>.md`, collegata da `brain/INIZIO.md`, si istanzia una scheda da `.claude/templates/context/sub-subproject.md` con il `covers-paths` sulla nuova cartella, e si aggiunge una riga in tre posti: la tabella di verifica e il blocco del punto di ripresa in `memory/index.md`, e la tabella dei track in `current-work.md`.
+
+C'è un quarto passo che non va dimenticato, e va detto perché dimenticarlo non produce alcun errore visibile: il `covers-paths` delle schede trasversali che parlano del nuovo track va esteso alla sua cartella. Una scheda che descrive un'area senza dichiararla fra i percorsi coperti è un punto cieco permanente, perché `sync-context` non segnalerà mai un drift su un'area che nessuno dichiara di coprire, e la scheda resta indefinitamente verde mentre invecchia. È esattamente ciò che era accaduto a `dev-testing.md`, che ha dichiarato per un giorno l'assenza di test automatici mentre 63 prove passavano.

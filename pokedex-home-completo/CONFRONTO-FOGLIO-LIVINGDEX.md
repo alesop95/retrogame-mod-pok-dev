@@ -8,36 +8,32 @@ Il foglio è mantenuto dalla comunità, deriva a sua volta da un foglio più ant
 
 | Misura | Foglio | Nostra |
 |---|---|---|
-| voci totali da possedere | 1389 | 1367 |
+| voci totali da possedere | 1389 | 1345 |
 | numeri di catalogo distinti | 1025 | 1025 |
-| voci oltre la specie base | 364 | 342 |
-| specie su cui le due concordano | 892 | 892 |
+| voci oltre la specie base | 364 | 320 |
+| specie su cui le due concordano | 904 | 904 |
 
-Le due somme differiscono di 22 voci, ma quel numero da solo inganna, perché è la differenza fra due scarti che vanno in versi opposti e si compensano in parte: il foglio conta più voci di noi su 107 specie, per un totale di 171 voci, e noi ne contiamo più del foglio su 26 specie, per un totale di 149 voci.
+Le due somme differiscono di 44 voci, ma quel numero da solo inganna, perché è la differenza fra due scarti che vanno in versi opposti e si compensano in parte: il foglio conta più voci di noi su 98 specie, per un totale di 152 voci, e noi ne contiamo più del foglio su 23 specie, per un totale di 108 voci.
 
 ## Dove il foglio conta più di noi, cioè dove siamo ciechi
 
-Sono 107 specie. La causa prevalente è che il foglio enumera categorie che il campo della forma non separa: le differenze di sesso, che nei dati non sono una forma, e le varianti puramente cromatiche, che il gioco tiene in campi diversi da quello della forma.
+Sono 98 specie. La causa prevalente è che il foglio enumera categorie che il campo della forma non separa: le differenze di sesso, che nei dati non sono una forma, e le varianti puramente cromatiche, che il gioco tiene in campi diversi da quello della forma.
 
 | Dex | Specie | Foglio | Nostra | Indizio |
 |---|---|---|---|---|
 | 869 | Alcremie | 63 | 9 | il foglio nomina 63 forme: Caramel Swirl Berry Alcremie, Caramel Swirl Clover Alcremie, Caramel Swirl Flower Alcremie, Caramel Swirl Love Alcremie, Caramel Swirl Ribbon Alcremie, Caramel  |
-| 774 | Minior | 7 | 1 | il foglio nomina 7 forme: Blue Core, Green Core, Indigo Core, Orange Core, Red Core, Violet Core, Yellow Core |
-| 670 | Floette | 5 | 1 | il foglio nomina 5 forme: Blue Flower, Orange Flower, Red Flower, White Flower, Yellow Flower |
-| 26 | Raichu | 3 | 1 | il foglio distingue i due sessi, che il campo della forma non separa; il foglio nomina 1 forme: Alolan Form |
 | 215 | Sneasel | 4 | 2 | il foglio distingue i due sessi, che il campo della forma non separa; il foglio nomina 1 forme: Hisuian Form |
-| 978 | Tatsugiri | 3 | 1 | il foglio nomina 3 forme: Curly Form, Droopy Form, Stretchy Form |
 | 3 | Venusaur | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 12 | Butterfree | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 19 | Rattata | 3 | 2 | il foglio distingue i due sessi, che il campo della forma non separa; il foglio nomina 1 forme: Alolan Form |
 | 20 | Raticate | 3 | 2 | il foglio distingue i due sessi, che il campo della forma non separa; il foglio nomina 1 forme: Alolan Form |
+| 26 | Raichu | 3 | 2 | il foglio distingue i due sessi, che il campo della forma non separa; il foglio nomina 1 forme: Alolan Form |
 | 41 | Zubat | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 42 | Golbat | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 44 | Gloom | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 45 | Vileplume | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 64 | Kadabra | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 65 | Alakazam | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
-| 80 | Slowbro | 2 | 1 | il foglio nomina 1 forme: Galarian Form |
 | 84 | Doduo | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 85 | Dodrio | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 97 | Hypno | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
@@ -119,19 +115,14 @@ Sono 107 specie. La causa prevalente è che il foglio enumera categorie che il c
 | 465 | Tangrowth | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 473 | Mamoswine | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 521 | Unfezant | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
-| 555 | Darmanitan | 2 | 1 | il foglio nomina 1 forme: Galarian Form |
 | 592 | Frillish | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
 | 593 | Jellicent | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
-| 658 | Greninja | 2 | 1 | il foglio nomina 1 forme: Battle Bond Special Ability |
 | 668 | Pyroar | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
-| 678 | Meowstic | 2 | 1 | il foglio distingue i due sessi, che il campo della forma non separa |
-| 718 | Zygarde | 2 | 1 | il foglio nomina 2 forme: 10% Forme with Power Construct Ability, 50% Forme with Power Construct Ability |
-| 801 | Magearna | 2 | 1 | il foglio nomina 1 forme: Original Color Magearna |
 | 809 | Melmetal | 2 | 1 | nessun indizio leggibile dal foglio |
 
 ## Dove contiamo più del foglio, cioè dove abbiamo rumore
 
-Sono 26 specie. La causa prevalente è che leggiamo il numero di forme dalla tabella del gioco, e quel numero comprende posizioni che non sono oggetti distinti da possedere: forme che cambiano con un oggetto tenuto, posizioni di riempimento, e forme che una pre-evoluzione porta nei dati senza esibirle. Una divergenza in questa direzione non è però automaticamente un nostro errore, e almeno un caso va guardato in senso contrario, cioè le forme originarie di Dialga e Palkia, che sono oggetti distinti e conservabili.
+Sono 23 specie. La causa prevalente è che leggiamo il numero di forme dalla tabella del gioco, e quel numero comprende posizioni che non sono oggetti distinti da possedere: forme che cambiano con un oggetto tenuto, posizioni di riempimento, e forme che una pre-evoluzione porta nei dati senza esibirle. Una divergenza in questa direzione non è però automaticamente un nostro errore, e almeno un caso va guardato in senso contrario, cioè le forme originarie di Dialga e Palkia, che sono oggetti distinti e conservabili.
 
 | Dex | Specie | Nostra | Foglio | Indizio |
 |---|---|---|---|---|
@@ -139,17 +130,14 @@ Sono 26 specie. La causa prevalente è che leggiamo il numero di forme dalla tab
 | 665 | Spewpa | 20 | 1 | la nostra lista conta 19 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 | 493 | Arceus | 19 | 1 | la nostra lista conta 18 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 | 773 | Silvally | 18 | 1 | la nostra lista conta 17 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
-| 1019 | Hydrapple | 9 | 1 | la nostra lista conta 8 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
-| 1020 | Gouging Fire | 9 | 1 | la nostra lista conta 8 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
-| 1021 | Raging Bolt | 9 | 1 | la nostra lista conta 8 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
-| 1022 | Iron Boulder | 9 | 1 | la nostra lista conta 8 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
-| 1023 | Iron Crown | 9 | 1 | la nostra lista conta 8 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
-| 1025 | Pecharunt | 9 | 1 | la nostra lista conta 8 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 | 649 | Genesect | 5 | 1 | la nostra lista conta 4 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 | 1007 | Koraidon | 5 | 1 | la nostra lista conta 4 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 | 1008 | Miraidon | 5 | 1 | la nostra lista conta 4 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
+| 1017 | Ogerpon | 4 | 1 | la nostra lista scarta 4 posizioni con la dicitura: forma di sola battaglia: non può stare in una scatola |
 | 414 | Mothim | 3 | 1 | la nostra lista conta 2 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 | 646 | Kyurem | 3 | 1 | la nostra lista conta 2 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
+| 718 | Zygarde | 4 | 2 | la nostra lista scarta 2 posizioni con la dicitura: forma di sola battaglia: non può stare in una scatola |
+| 800 | Necrozma | 3 | 1 | la nostra lista scarta 1 posizioni con la dicitura: forma di sola battaglia: non può stare in una scatola |
 | 898 | Calyrex | 3 | 1 | la nostra lista conta 2 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 | 59 | Arcanine | 3 | 2 | la nostra lista conta 2 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 | 101 | Electrode | 3 | 2 | la nostra lista conta 2 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
@@ -157,10 +145,10 @@ Sono 26 specie. La causa prevalente è che leggiamo il numero di forme dalla tab
 | 484 | Palkia | 2 | 1 | la nostra lista conta 1 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 | 487 | Giratina | 2 | 1 | la nostra lista conta 1 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 | 549 | Lilligant | 3 | 2 | la nostra lista conta 2 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
+| 670 | Floette | 6 | 5 | la nostra lista scarta 1 posizioni con la dicitura: forma di sola battaglia: non può stare in una scatola |
 | 713 | Avalugg | 3 | 2 | la nostra lista conta 2 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
+| 774 | Minior | 8 | 7 | la nostra lista scarta 6 posizioni con la dicitura: forma di sola battaglia: non può stare in una scatola |
 | 900 | Kleavor | 2 | 1 | la nostra lista conta 1 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
-| 1012 | Poltchageist | 3 | 2 | la nostra lista conta 2 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
-| 1013 | Sinistcha | 3 | 2 | la nostra lista conta 2 posizioni di forma nella tabella del gioco che il foglio non riconosce come oggetti distinti |
 
 ## Le voci del foglio che portano una nota sull'ottenimento
 
