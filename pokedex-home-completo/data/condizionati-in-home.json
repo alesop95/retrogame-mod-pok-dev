@@ -4282,12 +4282,9 @@
    "luoghi": [
     "Zona Safari"
    ],
-   "stato": "mancante",
+   "stato": "non rappresentabile",
    "coperta": false,
-   "cartucce_mancanti": [
-    "HG",
-    "SS"
-   ],
+   "cartucce_mancanti": [],
    "esemplare": null
   },
   {
@@ -4914,12 +4911,9 @@
    "luoghi": [
     "Zona Safari"
    ],
-   "stato": "mancante",
+   "stato": "non rappresentabile",
    "coperta": false,
-   "cartucce_mancanti": [
-    "HG",
-    "SS"
-   ],
+   "cartucce_mancanti": [],
    "esemplare": null
   },
   {
@@ -5571,12 +5565,9 @@
    "luoghi": [
     "Zona Safari"
    ],
-   "stato": "mancante",
+   "stato": "non rappresentabile",
    "coperta": false,
-   "cartucce_mancanti": [
-    "HG",
-    "SS"
-   ],
+   "cartucce_mancanti": [],
    "esemplare": null
   },
   {
@@ -5659,12 +5650,9 @@
    "luoghi": [
     "Zona Safari"
    ],
-   "stato": "mancante",
+   "stato": "non rappresentabile",
    "coperta": false,
-   "cartucce_mancanti": [
-    "HG",
-    "SS"
-   ],
+   "cartucce_mancanti": [],
    "esemplare": null
   },
   {

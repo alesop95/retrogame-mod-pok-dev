@@ -1472,12 +1472,8 @@
    "allenatore_id": "KIM/26491",
    "categoria": "In-game trade",
    "numero": 142,
-   "stato": "mancante",
-   "cartucce_mancanti": [
-    "GD",
-    "SI"
-   ],
-   "coperta_in_famiglia": true,
+   "stato": "coperta",
+   "cartucce_mancanti": [],
    "in_home_stesso_gioco": []
   },
   {
@@ -8452,44 +8448,11 @@
   {
    "scheda": "Spin-offs",
    "gioco": "Omega Ruby and Alpha Sapphire Demo",
-   "pokemon": "Grovyle",
+   "pokemon": "Evolved Hoenn starters",
    "soprannome": "-",
    "allenatore_id": "Orlando/Random ID",
    "categoria": "Gift Pokémon",
-   "numero": 253,
-   "stato": "mancante",
-   "cartucce_mancanti": [
-    "AS",
-    "OR"
-   ]
-  },
-  {
-   "scheda": "Spin-offs",
-   "gioco": "Omega Ruby and Alpha Sapphire Demo",
-   "pokemon": "Combusken",
-   "soprannome": "-",
-   "allenatore_id": "Orlando/Random ID",
-   "categoria": "Gift Pokémon",
-   "numero": 256,
-   "stato": "mancante",
-   "cartucce_mancanti": [
-    "AS",
-    "OR"
-   ]
-  },
-  {
-   "scheda": "Spin-offs",
-   "gioco": "Omega Ruby and Alpha Sapphire Demo",
-   "pokemon": "Marshtomp",
-   "soprannome": "-",
-   "allenatore_id": "Orlando/Random ID",
-   "categoria": "Gift Pokémon",
-   "numero": 259,
-   "stato": "mancante",
-   "cartucce_mancanti": [
-    "AS",
-    "OR"
-   ]
+   "stato": "non trasferibile o già misurata altrove"
   },
   {
    "scheda": "Spin-offs",

@@ -109,6 +109,12 @@ def main():
                 voce["stato"] = "non trasferibile o già misurata altrove"
                 esito.append(voce)
                 continue
+            if k == "Omega Ruby and Alpha Sapphire Demo" and cat == "gift pokémon":
+                # Grovyle, Combusken e Marshtomp si usano solo dentro la demo: verso il gioco completo passano soltanto Glalie e
+                # Steelix, le sole due carte della demo nella libreria del verificatore (WC6 «Simulated ORAS Demo»)
+                voce["stato"] = "non trasferibile o già misurata altrove"
+                esito.append(voce)
+                continue
             if cat == "in-game trade" and voce["soprannome"].strip() in SCAMBI_MAI_USATI and k in ("Red/Blue", "Pocket Monsters Blue (JPN)", "Yellow"):
                 voce["stato"] = "scambio mai usato dal gioco"
                 esito.append(voce)
@@ -191,11 +197,17 @@ def main():
                          or (ident and str(x.get("id")) == ident.lstrip("0"))]
                 return c
 
-            cand = filtra(GIOCHI[k])
+            giochi_riga = GIOCHI[k]
+            if k == "Gold/Silver" and n == 142:
+                # Aerodactyl di Kim: un allenatore femmina non esiste in Oro e Argento della Console Virtuale («OT from Virtual
+                # Console games other than Crystal cannot be female», PKHeX 26.12.02, prova del 2026-12-07): lo scambio arriva
+                # in HOME soltanto da Cristallo
+                giochi_riga = {"C"}
+            cand = filtra(giochi_riga)
             voce["numero"] = n
             voce["stato"] = "coperta" if cand else "mancante"
             # ADR-163: un esemplare per cartuccia (Rosso e Blu, Oro e Argento... sono pedigree distinti)
-            voce["cartucce_mancanti"] = sorted(g for g in GIOCHI[k] if not any(x["gioco"] == g for x in cand))
+            voce["cartucce_mancanti"] = sorted(g for g in giochi_riga if not any(x["gioco"] == g for x in cand))
             if not cand:
                 fam = set().union(*(f for f in FAMIGLIE if f & GIOCHI[k])) or GIOCHI[k]
                 voce["coperta_in_famiglia"] = bool(filtra(fam))

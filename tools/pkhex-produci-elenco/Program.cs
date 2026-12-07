@@ -317,12 +317,25 @@ return 0;
             // Uno scambio che evolve all'arrivo, come Machoke di Giallo o Graveler di Alola, consegna l'evoluzione: la libreria
             // lo costruisce gia' evoluto, e riportarlo alla specie di partenza lo staccherebbe dallo scambio (giro 20, 2026-12-07)
             ushort obiettivo = Membro(enc, "EvolveOnTrade") is true && enc.Species == specie ? (ushort)(specie + 1) : specie;
-            for (int tentativo = 0; tentativo < 4; tentativo++)
+            // Una voce di traccia vale solo se la libreria, rileggendo l'esemplare, lo riconosce con quel tipo di casella e in
+            // quel luogo: un esemplare legale anche per un'altra casella (spaccaroccia ed erba, richiamo d'aiuto e incontro
+            // ordinario) non porta la traccia, e il giro 20 ne aveva 13 cosi' (simulazione del 2026-12-07). Si provano allora
+            // tutti i livelli della casella, con l'abilita' qualsiasi e con quella nascosta, finche' il riconoscimento torna.
+            bool traccia = tipoCasella is not null || classe == "selvatico";
+            int tentativi = traccia ? Math.Max(8, (enc.LevelMax - minimo + 1) * 6) : 4;
+            for (int tentativo = 0; tentativo < tentativi; tentativo++)
             {
                 PKM pk;
                 try
                 {
-                    pk = enc.ConvertToPKM(tr, tentativo == 0 ? criteri : criteri with { Nature = (Nature)Random.Shared.Next(25) });
+                    var crit = tentativo == 0 ? criteri : criteri with { Nature = (Nature)Random.Shared.Next(25) };
+                    if (traccia && tentativo > 0)
+                    {
+                        byte lv = (byte)(minimo + (tentativo / 2) % (enc.LevelMax - minimo + 1));
+                        crit = crit with { LevelMin = lv, LevelMax = lv, Ability = tentativo % 2 == 1 && enc.Generation >= 5 ? AbilityPermission.OnlyHidden : AbilityPermission.Any12H };
+                        // (l'abilita' nascosta non esiste prima della quinta generazione: chiederla fa cercare la generazione all'infinito)
+                    }
+                    pk = enc.ConvertToPKM(tr, crit);
                 }
                 catch (Exception ex) { motivo = "costruzione non riuscita: " + ex.Message; break; }
                 if (pk is CK3 ck) pk = ck.ConvertToPK3();
@@ -417,6 +430,20 @@ return 0;
                 // copia di console giapponese (--regione-giappone di tools/pkhex-scrivi-salvataggio).
                 bool giapponese = voceGiapponese(e);
                 if (la.Valid && pk.Format <= 2 && !ProvaTransporter(pk, giapponese)) { motivo = $"{tipo} ({v}): non conforme dopo Poke Transporter verso una console " + (giapponese ? "giapponese" : "europea"); continue; }
+                if (la.Valid && traccia)
+                {
+                    var m = la.EncounterMatch;
+                    bool stessa = m.GetType().Name.Contains("Slot") && m.Species == enc.Species
+                        && (tipoCasella is null || TipoCasella(m) == tipoCasella)
+                        && (luoghi is null || luoghi.Contains(testi.GetLocationName(false, m.Location, m.Generation, m.Generation, m.Version)));
+                    if (!stessa) { motivo = $"{tipo} ({v}): la libreria lo riconosce come {m.GetType().Name} {TipoCasella(m)} {m.LongName}"; continue; }
+                    // la stessa domanda sulla forma che l'esemplare avra' in HOME: portato in settima generazione e con un detentore,
+                    // come lo lascia la scrittura nella copia (AdaptToSaveFile). Uno scambio rende possibili le evoluzioni per
+                    // scambio e il trasferimento toglie il luogo: la libreria puo' allora scegliere un'altra casella.
+                    var m7 = RiconosciutoInHome(pk);
+                    bool stessa7 = m7 is not null && m7.GetType().Name.Contains("Slot") && (tipoCasella is null || TipoCasella(m7) == tipoCasella);
+                    if (!stessa7) { motivo = $"{tipo} ({v}): in HOME la libreria lo riconosce come {m7?.GetType().Name} {(m7 is null ? "" : TipoCasella(m7))} {m7?.LongName}"; continue; }
+                }
                 if (la.Valid && (cromatico is null || pk.IsShiny == cromatico) && personalita.Add(Impronta(pk)))
                     return (pk, $"{tipo} {enc.LongName} ({v})", "");
                 motivo = $"{tipo} ({v}): " + string.Join(" | ", la.Report().Replace("\r", "").Split('\n').Where(x => x.Contains("Invalid")).Take(2));
@@ -432,6 +459,22 @@ static string? TipoCasella(IEncounterable enc)
 {
     if (Membro(enc, "Type") is { } t) return t.ToString();
     return Membro(enc, "Parent") is { } area ? Membro(area, "Type")?.ToString() : null;
+}
+
+// L'esemplare come sara' in HOME: in settima generazione e passato per un altro allenatore. Restituisce l'incontro che la
+// libreria riconosce in quella forma, o null se la conversione non riesce.
+static IEncounterable? RiconosciutoInHome(PKM pk)
+{
+    var c = pk.Clone();
+    if (c.Format < 7)
+    {
+        var conv = EntityConverter.ConvertToType(c, typeof(PK7), out _);
+        if (conv is null) return null;
+        c = conv;
+    }
+    c.HandlingTrainerName = "Marta"; c.HandlingTrainerGender = 1; c.CurrentHandler = 1;
+    c.RefreshChecksum();
+    return new LegalityAnalysis(c).EncounterMatch;
 }
 
 static object? Membro(object o, string nome)

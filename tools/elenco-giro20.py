@@ -72,6 +72,18 @@ def main():
             aggiungi(voci, ("traccia", x["numero"], x["forma_n"], x["generazione"], x["chiave"], tuple(x["luoghi"][:1])),
                      "%s, generazione %d, %s (%s)" % (x["specie"], x["generazione"], x["criterio"], x["chiave"] if x["criterio"] == "casella" else ", ".join(x["luoghi"][:2])),
                      "incontri con traccia unica")
+    # Il controllo incrociato sul censimento in CSV (quarta e quinta generazione) vede anche le aree con una specie sola,
+    # che la misura della libreria non elenca: in quinta generazione il luogo resta nell'esemplare e in HOME, quindi una
+    # voce di luogo scoperta è un esemplare da portare (Litwick della Torre Cielo e Golett della Torre Dragospira, trovati
+    # il 2026-12-07). In quarta il trasferimento riscrive il luogo e la voce di luogo non è rappresentabile.
+    # Le voci di casella del censimento e quelle di luogo già elencate dalla misura della libreria (stessa specie e stesso
+    # luogo) sono lo stesso esemplare con un'altra chiave: si aggiungono solo le altre, per non contarle due volte.
+    QUINTA = {"Nero", "Bianco", "Nero 2", "Bianco 2"}
+    gia = {(x["numero"], l) for x in carica("condizionati-in-home.json")["voci"] if x["stato"] == "mancante" for l in x["luoghi"]}
+    for x in carica("condizionati-in-home.json").get("controllo_incrociato_csv_quarta_quinta", []):
+        if not x["coperta"] and x["tipo"] == "luogo" and set(x["titoli"]) <= QUINTA and not any((x["numero"], l) in gia for l in x["richiesta"]):
+            aggiungi(voci, ("traccia", x["numero"], 0, 5 if set(x["titoli"]) <= QUINTA else 4, x["tipo"], tuple(x["richiesta"][:1])),
+                     "%s, %s (%s)" % (x["specie"], ", ".join(x["titoli"]), ", ".join(x["richiesta"][:2])), "censimento CSV, controllo incrociato")
     for x in carica("verifica-decompilati.json")["voci"]:
         if not x["coperta"] and x["specie"] != "Arceus":
             k = ("evento", x["numero"], 0, NOMI_FAMIGLIA[x["gioco"]], tipo(x["classe"]))

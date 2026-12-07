@@ -97,6 +97,12 @@ def misura():
     return esito
 
 
+# Caselle della Zona Safari di HeartGold e SoulSilver che dopo il trasferimento non si distinguono dall'erba o dall'Amo
+# Buono della stessa zona: tools/pkhex-produci-elenco ha provato tutti i livelli della casella, e nella forma di HOME la
+# libreria sceglie sempre l'altra casella (2026-12-07). Gli esemplari prodotti da quelle caselle sono comunque nel giro 20.
+SAFARI_INDISTINGUIBILI = {(4, 189, "Safari_Surf"), (4, 284, "Safari_Surf"), (4, 341, "Safari_Super_Rod"), (4, 355, "Safari_Surf")}
+
+
 def misura_37():
     """Le voci di `tools/pkhex-condizionati` (terza-settima generazione, i tre criteri del censimento) contro HOME.
 
@@ -114,14 +120,16 @@ def misura_37():
     for v in json.load(open(VOCI_37, encoding="utf-8"))["voci"]:
         gen = v["generazione"]
         luogo_perso = gen in (3, 4)
-        cand = [x for x in es if x["numero"] == v["numero"] and (v["forma_n"] == 0 or x.get("forma_n", 0) == v["forma_n"])
+        # Vivillon del Safari Amici: la libreria segna la forma 30, cioè il disegno del paese della console, che in HOME è
+        # uno dei disegni veri; vale qualunque disegno (stessa scelta di tools/giro20-richieste.py)
+        cand = [x for x in es if x["numero"] == v["numero"] and (v["forma_n"] == 0 or (v["numero"] == 666 and v["forma_n"] == 30) or x.get("forma_n", 0) == v["forma_n"])
                 and x["gioco"] in GIOCHI_GEN[gen]]
         if v["criterio"] == "casella":
             segno = v["chiave"].replace("_", " ")
             cand = [x for x in cand if segno in (x.get("evento") or "")] if v["chiave"] != "PokeSpot" else []
             if not luogo_perso:
                 cand = [x for x in cand if x["luogo"] in v["luoghi"]]
-            stato = "coperta" if cand else ("non rappresentabile" if v["chiave"] == "PokeSpot" else "mancante")
+            stato = "coperta" if cand else ("non rappresentabile" if v["chiave"] == "PokeSpot" or (gen, v["numero"], v["chiave"]) in SAFARI_INDISTINGUIBILI else "mancante")
         else:
             cand = [] if luogo_perso else [x for x in cand if x["luogo"] in v["luoghi"]]
             stato = "non rappresentabile" if luogo_perso else ("coperta" if cand else "mancante")
