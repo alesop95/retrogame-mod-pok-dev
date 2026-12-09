@@ -36,7 +36,7 @@ Richiesta del proprietario del 2026-12-09 («non ho capito quando possiamo ferma
 
 ## Commit sospesi finché la storia riscritta non è pubblicata, dal 2026-12-09
 
-Istruzione arrivata il 2026-12-09 dalla sessione di un altro progetto del proprietario, che lui ha riportato qui: dopo la chiusura del 2026-12-09 non si committa in questo repository finché il proprietario non conferma che la storia riscritta è pubblicata. L'agente può modificare file ma non propone `chiudi`. Dopo la pubblicazione gli hash cambiano: rileggere `git log` prima di citarne uno; gli hash citati nei file di memoria prima di quella data si riferiscono alla storia vecchia.
+Istruzione arrivata il 2026-12-09 dalla sessione di un altro progetto del proprietario, che lui ha riportato qui: dopo la chiusura del 2026-12-09 non si committa in questo repository finché il proprietario non conferma che la storia riscritta è pubblicata. L'agente può modificare file ma non propone `chiudi`. Dopo la pubblicazione gli hash cambiano: rileggere `git log` prima di citarne uno; gli hash citati nei file di memoria prima di quella data si riferiscono alla storia vecchia. STATO del 2026-12-09 pomeriggio: la storia riscritta è su `origin/main` (il ramo locale è allineato, i commit hanno hash nuovi: per esempio il blocco del parcheggio è ora `a400fe0`); il proprietario ha fatto dopo la riscrittura altri tre commit. L'agente propone di nuovo `chiudi` e lascia al proprietario la conferma.
 
 ## Ridatazione dei 1964, da ricordare a ogni giro fino al 2027-02-26 (ADR-156)
 

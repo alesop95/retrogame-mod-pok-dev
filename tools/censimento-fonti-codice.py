@@ -68,7 +68,10 @@ def track(riga):
 
 
 def testi_del_progetto():
-    file = subprocess.run(["git", "-C", RADICE, "ls-files"], capture_output=True, text=True,
+    # anche i file nuovi non ancora in stage (non ignorati): chi controlla prima del commit deve
+    # vedere lo stesso esito di chi controlla dopo (caso del 2026-12-09, verde prima e rosso dopo)
+    file = subprocess.run(["git", "-C", RADICE, "ls-files", "--cached", "--others", "--exclude-standard"],
+                          capture_output=True, text=True,
                           encoding="utf-8").stdout.splitlines()
     for f in file:
         if f == "SOURCES.md" or f.startswith(".claude/memory/") or f.startswith(".claude/templates/"):

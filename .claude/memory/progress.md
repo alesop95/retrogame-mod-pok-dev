@@ -4,6 +4,14 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-09, pomeriggio. Il controllo del censimento era verde prima del commit e rosso dopo
+
+`chiudi` del proprietario si è fermato su `censimento-fonti-codice.py --check` con l'albero pulito, mentre `chiudi -SoloControlli` del giro precedente era verde. Causa: lo strumento contava i file con `git ls-files`, cioè solo quelli tracciati; i tre file nuovi del blocco del parcheggio (`PARCHEGGIO-SWITCH.md`, `tools/pkhex-qr-pokedex`, `tools/pkhex-parcheggio-switch`) nominano PKHeX e sono diventati tracciati solo con il commit, quindi i documenti che nominano PKHeX sono passati da 231 a 234 dopo. Correzione: lo strumento conta anche i file nuovi non ignorati (`--cached --others --exclude-standard`), così il controllo prima del commit dà l'esito di quello dopo; documento rigenerato, una riga. Storia riscritta e pubblicata su `origin/main`, hash nuovi; voce dei commit sospesi aggiornata.
+
+**Didattica:** nessuna
+
+**Template:** nessuna
+
 ## 2026-12-09, pomeriggio. Perimetro della generazione chiuso, commit sospesi
 
 Il proprietario ha fatto `chiudi` e ha detto di non sentirsi al sicuro perché le stime cambiano a ogni giro e non sa quando la generazione finisce. Riletti registro, `PARCHEGGIO-SWITCH.md` e verdetto di `CONTROLLO-PRIMA-DI-BANK.md`. Scritta in `pending.md` la condizione d'arresto: perimetro chiuso (giro 20, giro 21, i 2523 di ADR-164, le cinque voci QR), fine quando il verdetto unico dice zero su ogni riga, e solo due decisioni aperte che possono aggiungere esemplari (lingue delle carte, fino a 847; ridatazione dei 1964). Spiegati i numeri: 2464 per cartuccia comprendeva le 619 voci del giro 20 e 1845 è il resto; 844 simboli su HOME prima del giro 20 e 679 dopo; 722 posti dopo il giro 20 e 705 dopo il 21; errore vero solo la stima di 162 doppioni. Registrata l'istruzione riportata dal proprietario: niente commit in questo repository finché non conferma la pubblicazione della storia riscritta, e gli hash vanno riletti dopo.
