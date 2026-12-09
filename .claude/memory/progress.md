@@ -4,6 +4,18 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-09, sera. Codici QR disegnati, fonti sul collegamento con HOME, giro 22 pronto
+
+Il proprietario ha dato il via libera a QRCoder («9. sì puoi») e ha chiesto i punti 7 e 8 in parallelo. Punto 9: NuGet non aveva nessuna fonte configurata, QRCoder 1.9.0 aggiunto a `tools/pkhex-qr-pokedex` con nuget.org indicato nel comando; lo strumento scrive un `.png` per codice e controlla che la chiamata di PKHeX con la stringa dia la stessa matrice dei byte grezzi (vero nei cinque casi, 101 moduli). Correzione nello stesso giro: avevo creduto, rileggendo con OpenCV, che la stringa finisse nel codice in UTF-8 (556 byte invece di 418); era OpenCV a convertire in UTF-8 la modalità a byte, e il confronto delle matrici lo ha mostrato. Rilettura con `QRCodeDetectorAruco`: 418 byte uguali al `.bin` nei cinque; il decodificatore classico ne legge uno su cinque. Scansione nel punto 15 del giro 20 di `RUNBOOK-PASSO-2.md`, controllo nel punto 17.
+
+Punto 7, un subagent con le pagine aperte: Nintendo 48802, 48803, 60278, la notizia della versione 3.0.0 di HOME e Serebii «Transfer», registrate in `SOURCES.md`; Bulbapedia 403. Nessuna fonte dice da quale punto della partita i giochi ricevono da HOME; Serebii dice che Diamante Lucente e Perla Splendente riportano le mosse a quelle della specie nel gioco, quindi nel parcheggio vanno esemplari che non valgono per le mosse. Sintesi in `PARCHEGGIO-SWITCH.md`.
+
+Punto 8: nuovo `tools/giri-adr164-richieste.py`, 2523 richieste dalla misura dopo il giro 20 (1845 per cartuccia, ogni chiave con la sua misura d'origine; 678 simboli). `pkhex-produci-elenco`: 2417 conformi su 2523, 106 no (90 senza incontro nella cartuccia della voce, da classificare). Giro 22: i primi 650, copia `ultraluna-giro-22/main` sulla copia del giro 21 svuotata, `--box-per-gioco`, 650 scritti e riletti, 650 conformi nel contesto di Ultraluna (`pkhex-elenco-copie`, `giro22-20261209.json`). Simulazione di HOME dopo i giri 20, 21 e 22 con i liberati (`HOME_SIMULA_GIRO` su un giudizio che unisce le tre copie): voci per cartuccia da 1845 a 1192, 653 in meno; simboli invariati; file ripristinati con `git checkout` e copie della simulazione in `_notes/lavoro/giri-adr164/sim-dopo-giro22/`. HOME da 8295 a 8945, 55 posti liberi. Sezione «Giro 22» di `RUNBOOK-PASSO-2.md`.
+
+**Didattica:** nessuna
+
+**Template:** nessuna
+
 ## 2026-12-09, pomeriggio. Il controllo del censimento era verde prima del commit e rosso dopo
 
 `chiudi` del proprietario si è fermato su `censimento-fonti-codice.py --check` con l'albero pulito, mentre `chiudi -SoloControlli` del giro precedente era verde. Causa: lo strumento contava i file con `git ls-files`, cioè solo quelli tracciati; i tre file nuovi del blocco del parcheggio (`PARCHEGGIO-SWITCH.md`, `tools/pkhex-qr-pokedex`, `tools/pkhex-parcheggio-switch`) nominano PKHeX e sono diventati tracciati solo con il commit, quindi i documenti che nominano PKHeX sono passati da 231 a 234 dopo. Correzione: lo strumento conta anche i file nuovi non ignorati (`--cached --others --exclude-standard`), così il controllo prima del commit dà l'esito di quello dopo; documento rigenerato, una riga. Storia riscritta e pubblicata su `origin/main`, hash nuovi; voce dei commit sospesi aggiornata.

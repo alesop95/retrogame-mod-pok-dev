@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Codici QR dello scanner di Sole, Luna, Ultrasole e Ultraluna per le voci cromatiche del Pokédex di HOME
        (ADR-164), con il formato QR7 della libreria del verificatore. Scrive il contenuto del codice (.bin) e
-       l'esemplare (.pk7); l'immagine si ottiene con il codificatore di PKHeX (QRCoder, ECC Q), non installato qui. -->
+       l'esemplare (.pk7); e l'immagine (.png) con QRCoder 1.9.0, ECC Q, come PKHeX. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -13,5 +13,8 @@
     <Reference Include="PKHeX.Core">
       <HintPath>..\..\_notes\fonti\cloni\pkhex\PKHeX.Core\bin\Release\net10.0\PKHeX.Core.dll</HintPath>
     </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.9.0" />
   </ItemGroup>
 </Project>
