@@ -1,9 +1,9 @@
 ---
-generated-from-commit: 8cc1798
+generated-from-commit: 26909c4
 generated-from-branch: main
 generated-date: 2026-08-24
 covers-paths: []
-last-verified-commit: 8cc1798
+last-verified-commit: 26909c4
 ---
 
 # Deploy

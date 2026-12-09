@@ -1,10 +1,10 @@
 ---
-generated-from-commit: b828595
+generated-from-commit: 59ede5a
 generated-from-branch: main
 generated-date: 2026-08-28
 covers-paths:
   - recreate-pokemon-distributions-events/
-last-verified-commit: 7d96648
+last-verified-commit: 82afbe1
 stato: attivo; dal 2026-09-25 la libreria PKHeX.Core produce e giudica i lotti (ADR-081), 2010 conformi su 2010 al 2026-09-25 (oggi 3681 su 3681, vedi la sezione del 2026-09-25), il Parco Amici di quarta e' rigenerato con la libreria (ADR-082); la produzione che resta, le 40 voci da periferiche, si governa dalla coda del primo tempo, ADR-040 è chiusa (al 2026-11-30 27 delle 28 voci coreane sono già nelle copie per HOME, e la ventottesima, Rayquaza `EVT-4-0235`, ha la decisione finale)
 ---
 

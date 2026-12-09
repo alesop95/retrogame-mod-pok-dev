@@ -1,10 +1,10 @@
 ---
-generated-from-commit: ec47d9b
+generated-from-commit: dd43a3f
 generated-from-branch: main
 generated-date: 2026-08-31
 covers-paths:
   - generation-from-switch/
-last-verified-commit: 7d96648
+last-verified-commit: 82afbe1
 stato: debito di lettura chiuso il 2026-09-01, entrambe le fonti lette; bloccato sulla decisione di perimetro, non sulla conoscenza
 ---
 

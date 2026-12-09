@@ -1,10 +1,10 @@
 ---
-generated-from-commit: 7ab335d9b2ae3dc8eefd9c9bd8a64a7ed0a911ef
+generated-from-commit: 90a9f1537200bbf1f2cf2c616f53d07ffc399fb6
 generated-from-branch: main
 generated-date: 2026-09-02
 covers-paths:
   - pokedex-home-completo/
-last-verified-commit: 7d96648
+last-verified-commit: 82afbe1
 stato: attivo ed è il fuoco corrente; AL 2026-12-07 giri 1-19 in HOME (HOME a 8649), giro 20 PRONTO con 625 Pokémon conformi nella copia `ultraluna-giro-20-v6` e simulazione di HOME dopo il giro a zero in tutte le misure del controllo prima di Bank (`CONTROLLO-PRIMA-DI-BANK.md`), da portare dopo la liberazione delle 996 voci (HOME da 8649 a 7653, poi a 8278); restano le decisioni del proprietario sulla singola cartuccia, i simboli d'origine, i cromatici con lo scanner QR e la ridatazione dei 1964 (ADR-156), le sfide nel GTS (ADR-158), Verde Foglia, Smeraldo e Rubino con J:; Bank chiude il 2027-02-26 e rientra nell'assistenza dal 2026-11-17 (ADR-132); STORICO: AL 2026-12-03 giro 20 a 629 (ADR-163), AL 2026-11-30 giro 18 in HOME, AL 2026-11-09 tutte le copie dei giri dall'1 all'11 pronte e conformi (ADR-119, ADR-120)
 ---
 

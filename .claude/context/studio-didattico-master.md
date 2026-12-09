@@ -1,6 +1,6 @@
 ---
 covers-paths: []
-last-verified-commit: d770a37
+last-verified-commit: 0193ae4
 ---
 
 # Studio didattico master - come e perché retrogame-mod-pok-dev è stato costruito

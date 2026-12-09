@@ -1,5 +1,5 @@
 ---
-generated-from-commit: 8cc1798
+generated-from-commit: 26909c4
 generated-from-branch: main
 generated-date: 2026-08-24
 covers-paths:
@@ -16,7 +16,7 @@ covers-paths:
   - poke-automation-study/
   - tools/
   - scripts/
-last-verified-commit: 7d96648
+last-verified-commit: 82afbe1
 ---
 
 # Sviluppo e verifica

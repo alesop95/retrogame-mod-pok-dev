@@ -1,10 +1,10 @@
 ---
-generated-from-commit: ae9c20f
+generated-from-commit: 75e3a09
 generated-from-branch: main
 generated-date: 2026-08-26
 covers-paths:
   - poke-automation-study/
-last-verified-commit: 7d96648
+last-verified-commit: 82afbe1
 stato: studio cominciato, scopo del track da decidere
 ---
 
