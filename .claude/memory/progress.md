@@ -4,6 +4,16 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-09, notte. Stampabile dei codici QR, i 106 non prodotti classificati, misura per cartuccia corretta
+
+Il proprietario, allibito dal Jirachi di Wishmaker «che non sappiamo generare», ha chiesto di capire. Il Jirachi di Wishmaker è in HOME quattro volte (HOME1, HOME6 due, RIDATA2, tutti di Rubino, conformi): la voce rifiutata chiedeva lo stesso dono in Colosseum, Smeraldo, Rosso Fuoco e Verde Foglia, che non è mai esistito. Correzione di misura: la misura per singola cartuccia divideva una famiglia di giochi in tutte le cartucce anche per incontri esclusivi di una versione; 90 coppie inesistenti (88 dal foglio di greenpangolin17, 2 dalle decompilazioni: Kyogre di SoulSilver e Groudon di HeartGold, che `Encounters4HGSS.cs` righe 113 e 123 danno nell'altra versione). Nuovo `tools/cartucce-senza-incontro.py`, che le scrive in `pokedex-home-completo/data/cartucce-senza-incontro.json` dal rapporto della produzione; `tools/elenco-giro20.py` le toglie e le conta (2464 diventa 2374 su HOME dopo il giro 19); verdetto di `controllo-prima-di-bank.py` aggiornato ad ADR-164. Generatore: Shedinja nato da Nincada teneva il sesso, ora valore 2 per le specie senza sesso; tre scambi di Perla rifiutati per caso riusciti alla seconda corsa. Restano 11 da verificare. Simulazione dopo i giri 20-22 con la misura corretta: 1103 per cartuccia, 679 simboli; file ripristinati rigenerandoli sullo stato reale (diff identico a prima).
+
+Stampabile richiesto dal proprietario: `_notes/stampa/codici-qr/CODICI-QR.tex` con lo stile della collezione, LuaLaTeX, due pagine, codici da 82 mm; reso a 200 dpi e riletto con OpenCV: i cinque codici uguali ai `.bin`. Copia sul Desktop, confrontata byte per byte. Clone `pret/pokeemerald` da `acea1ac` a `6794a61` (fetch e avanzamento): un commit «GFLib improvements» su `bg.c`, `malloc.c`, `sprite.c`, `string_util.c`, `text.c`, `window.c`, riordino di una decompilazione che deve restare identica alla ROM, niente per i lotti.
+
+**Didattica:** nessuna
+
+**Template:** nessuna
+
 ## 2026-12-09, sera. Codici QR disegnati, fonti sul collegamento con HOME, giro 22 pronto
 
 Il proprietario ha dato il via libera a QRCoder («9. sì puoi») e ha chiesto i punti 7 e 8 in parallelo. Punto 9: NuGet non aveva nessuna fonte configurata, QRCoder 1.9.0 aggiunto a `tools/pkhex-qr-pokedex` con nuget.org indicato nel comando; lo strumento scrive un `.png` per codice e controlla che la chiamata di PKHeX con la stringa dia la stessa matrice dei byte grezzi (vero nei cinque casi, 101 moduli). Correzione nello stesso giro: avevo creduto, rileggendo con OpenCV, che la stringa finisse nel codice in UTF-8 (556 byte invece di 418); era OpenCV a convertire in UTF-8 la modalità a byte, e il confronto delle matrici lo ha mostrato. Rilettura con `QRCodeDetectorAruco`: 418 byte uguali al `.bin` nei cinque; il decodificatore classico ne legge uno su cinque. Scansione nel punto 15 del giro 20 di `RUNBOOK-PASSO-2.md`, controllo nel punto 17.

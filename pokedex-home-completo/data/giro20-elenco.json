@@ -15104,32 +15104,6 @@
    ]
   },
   {
-   "voce": "Kyogre, SS (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "382",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Groudon, HG (fisso o dono)",
-   "fonti": [
-    "decompilazioni"
-   ],
-   "chiave": [
-    "evento",
-    "383",
-    "0",
-    "HG",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Rayquaza, SS (fisso o dono)",
    "fonti": [
     "decompilazioni"
@@ -31026,54 +31000,6 @@
    ]
   },
   {
-   "voce": "Nidoran♂, FR (In-game trade, SAIGE/63184)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "32",
-    "FR",
-    "63184"
-   ]
-  },
-  {
-   "voce": "Nidoran♀, LG (In-game trade, SAIGE/63184)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "29",
-    "LG",
-    "63184"
-   ]
-  },
-  {
-   "voce": "Nidorino, FR (In-game trade, TURNER/13637)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "33",
-    "FR",
-    "13637"
-   ]
-  },
-  {
-   "voce": "Nidorina, LG (In-game trade, TURNER/13637)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "30",
-    "LG",
-    "13637"
-   ]
-  },
-  {
    "voce": "Seel, LG (In-game trade, GARETT/09853)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -31136,32 +31062,6 @@
    ]
   },
   {
-   "voce": "Scyther, LG (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "123",
-    "0",
-    "LG",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Pinsir, FR (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "127",
-    "0",
-    "FR",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Porygon, FR (Game Corner Prize, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -31171,32 +31071,6 @@
     "137",
     "0",
     "FR",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Porygon, D (Gift Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "137",
-    "0",
-    "D",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Porygon, P (Gift Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "137",
-    "0",
-    "P",
     "dono o fisso"
    ]
   },
@@ -31377,32 +31251,6 @@
    ]
   },
   {
-   "voce": "Ekans, SS (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "23",
-    "0",
-    "SS",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Sandshrew, HG (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "27",
-    "0",
-    "HG",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Mr. Mime, SS (Game Corner Prize, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -31426,42 +31274,6 @@
     "0",
     "SS",
     "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Petilil, W (In-game trade, Dye/39922)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "548",
-    "W",
-    "39922"
-   ]
-  },
-  {
-   "voce": "Cottonee, B (In-game trade, Dye/39922)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "546",
-    "B",
-    "39922"
-   ]
-  },
-  {
-   "voce": "Red-Striped Basculin, W (In-game trade, Kyle/27646)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "550",
-    "W",
-    "27646"
    ]
   },
   {
@@ -31508,45 +31320,6 @@
    "chiave": [
     "evento",
     "572",
-    "0",
-    "B2",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Minccino, W2 (Interactable Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "572",
-    "0",
-    "W2",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Mandibuzz, W2 (Interactable Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "630",
-    "0",
-    "W2",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Braviary, B2 (Interactable Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "628",
     "0",
     "B2",
     "dono o fisso"
@@ -31637,71 +31410,6 @@
    ]
   },
   {
-   "voce": "Alolan Exeggutor, SN (Interactable Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "103",
-    "0",
-    "SN",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Marowak, UM (Other, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "105",
-    "0",
-    "UM",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Lurantis, UM (Other, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "754",
-    "0",
-    "UM",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Kommo-o, US (Other, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "784",
-    "0",
-    "US",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Sandygast, US (Interactable Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "769",
-    "0",
-    "US",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Plusle, FR (Gift Pokémon, DUKING/37149)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -31711,71 +31419,6 @@
     "311",
     "0",
     "FR",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Wishmaker Jirachi, CXD (Gift Pokémon, WISHMKR/20043)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "385",
-    "0",
-    "CXD",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Wishmaker Jirachi, E (Gift Pokémon, WISHMKR/20043)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "385",
-    "0",
-    "E",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Wishmaker Jirachi, FR (Gift Pokémon, WISHMKR/20043)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "385",
-    "0",
-    "FR",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Wishmaker Jirachi, LG (Gift Pokémon, WISHMKR/20043)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "385",
-    "0",
-    "LG",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Ageto Celebi, CXD (Gift Pokémon, アゲト/31121)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "251",
-    "0",
-    "CXD",
     "dono o fisso"
    ]
   },
@@ -31832,19 +31475,6 @@
    ]
   },
   {
-   "voce": "Pikachu, CXD (Gift Pokémon, コロシアム/31121)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "25",
-    "0",
-    "CXD",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Pikachu, FR (Gift Pokémon, コロシアム/31121)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -31884,32 +31514,6 @@
    ]
   },
   {
-   "voce": "Ho-oh, CXD (Gift Pokémon, MATTLE/10048)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "250",
-    "0",
-    "CXD",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Togepi, E (Other, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "175",
-    "0",
-    "E",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Togepi, LG (Other, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -31919,45 +31523,6 @@
     "175",
     "0",
     "LG",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Togepi, R (Other, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "175",
-    "0",
-    "R",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Togepi, S (Other, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "175",
-    "0",
-    "S",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Mareep, FR (Other, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "179",
-    "0",
-    "FR",
     "dono o fisso"
    ]
   },
@@ -31975,32 +31540,6 @@
    ]
   },
   {
-   "voce": "Scizor, E (Other, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "212",
-    "0",
-    "E",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Scizor, LG (Other, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "212",
-    "0",
-    "LG",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Scizor, R (Other, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -32010,71 +31549,6 @@
     "212",
     "0",
     "R",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Scizor, S (Other, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "212",
-    "0",
-    "S",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Pikachu, P (Gift Pokémon, PKTOPIA/44870)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "25",
-    "0",
-    "P",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Pikachu, Pt (Gift Pokémon, PKTOPIA/44870)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "25",
-    "0",
-    "Pt",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Electivire, P (Gift Pokémon, PKTOPIA/06257)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "466",
-    "0",
-    "P",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Electivire, Pt (Gift Pokémon, PKTOPIA/06257)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "466",
-    "0",
-    "Pt",
     "dono o fisso"
    ]
   },
@@ -32092,32 +31566,6 @@
    ]
   },
   {
-   "voce": "Magmortar, P (Gift Pokémon, PKTOPIA/06257)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "467",
-    "0",
-    "P",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Magmortar, Pt (Gift Pokémon, PKTOPIA/06257)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "467",
-    "0",
-    "Pt",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Magmortar, SS (Gift Pokémon, PKTOPIA/06257)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -32128,45 +31576,6 @@
     "0",
     "SS",
     "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Manaphy, P (Egg, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "490",
-    "0",
-    "P",
-    "uovo"
-   ]
-  },
-  {
-   "voce": "Manaphy, Pt (Egg, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "490",
-    "0",
-    "Pt",
-    "uovo"
-   ]
-  },
-  {
-   "voce": "Manaphy, SS (Egg, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "490",
-    "0",
-    "SS",
-    "uovo"
    ]
   },
   {
@@ -32362,534 +31771,6 @@
     "0",
     "S",
     "uovo"
-   ]
-  },
-  {
-   "voce": "Pikachu, P (In-game trade, Hayley/01000)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "25",
-    "P",
-    "1000"
-   ]
-  },
-  {
-   "voce": "Pikachu, Pt (In-game trade, Hayley/01000)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "25",
-    "Pt",
-    "1000"
-   ]
-  },
-  {
-   "voce": "Eevee, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "133",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Eevee, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "133",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "East Sea Shellos, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "422",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "East Sea Shellos, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "422",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Croagunk, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "453",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Croagunk, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "453",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Finneon, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "456",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Finneon, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "456",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Wynaut, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "360",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Wynaut, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "360",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Pachirisu, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "417",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Pachirisu, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "417",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Aerodactyl, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "142",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Aerodactyl, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "142",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Lickitung, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "108",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Lickitung, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "108",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Wailmer, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "320",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Wailmer, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "320",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Combee ♀, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "415",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Combee ♀, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "415",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Staravia, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "397",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Staravia, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "397",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Yanma, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "193",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Yanma, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "193",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Snover, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "459",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Snover, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "459",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Shroomish, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "285",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Shroomish, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "285",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Ponyta, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "77",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Ponyta, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "77",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Buneary, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "427",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Buneary, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "427",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Miltank, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "241",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Miltank, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "241",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Tangela, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "114",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Tangela, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "114",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Vulpix, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "37",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Vulpix, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "37",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Phione, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "489",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Phione, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "489",
-    "Pt",
-    ""
-   ]
-  },
-  {
-   "voce": "Mew, P (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "151",
-    "P",
-    ""
-   ]
-  },
-  {
-   "voce": "Mew, Pt (In-game trade, )",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "151",
-    "Pt",
-    ""
    ]
   },
   {
@@ -33786,36 +32667,36 @@
  ],
  "per_cartuccia_per_gioco": {
   "AS": 67,
-  "B": 59,
-  "B2": 227,
+  "B": 58,
+  "B2": 226,
   "BU": 40,
   "C": 1,
-  "CXD": 4,
-  "D": 10,
-  "E": 14,
-  "FR": 19,
+  "D": 9,
+  "E": 11,
+  "FR": 14,
   "GD": 24,
   "GN": 40,
-  "HG": 84,
-  "LG": 19,
+  "HG": 82,
+  "LG": 14,
   "MN": 104,
   "OR": 6,
-  "P": 62,
-  "Pt": 45,
-  "R": 11,
-  "S": 19,
+  "P": 35,
+  "Pt": 19,
+  "R": 10,
+  "S": 17,
   "SI": 7,
-  "SN": 40,
-  "SS": 138,
-  "UM": 127,
-  "US": 69,
-  "W": 291,
-  "W2": 360,
+  "SN": 39,
+  "SS": 135,
+  "UM": 125,
+  "US": 67,
+  "W": 289,
+  "W2": 358,
   "X": 211,
   "Y": 250,
   "YW": 27,
   "senza gioco": 89
  },
+ "per_cartuccia_senza_incontro": 90,
  "per_famiglia": [
   {
    "voce": "Magcargo, generazione 3, casella (Rock_Smash)",

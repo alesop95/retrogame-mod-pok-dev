@@ -378,6 +378,9 @@ return 0;
                     if (conForma) pk.Form = forma; // la forma prima dell'abilita', che ne dipende
                     if (pk.Format >= 3)
                         pk.RefreshAbility(indiceAbilita);
+                    // Shedinja nasce dall'evoluzione di Nincada, che ha un sesso: la specie senza sesso vuole il valore 2
+                    // (i due Shedinja dei simboli d'origine del 2026-12-09 erano rifiutati per questo)
+                    if (pk.PersonalInfo.Genderless) pk.Gender = 2;
                 }
                 if (conForma) pk.Form = forma;
                 // Il disegno di Vivillon viene dal paese della console su cui l'uovo o lo Scatterbug nasce: si sceglie il

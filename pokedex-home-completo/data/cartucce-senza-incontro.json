@@ -1,0 +1,1124 @@
+{
+ "nota": "Generato da tools/cartucce-senza-incontro.py: coppie voce-cartuccia senza nessun incontro della libreria in quel gioco, tolte dalla misura per cartuccia (2026-12-09).",
+ "voci": [
+  {
+   "chiave": [
+    "evento",
+    "103",
+    "0",
+    "SN",
+    "dono o fisso"
+   ],
+   "voce": "Alolan Exeggutor, SN (Interactable Pokémon, Player's)",
+   "giochi": [
+    "SN"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "105",
+    "0",
+    "UM",
+    "dono o fisso"
+   ],
+   "voce": "Marowak, UM (Other, Player's)",
+   "giochi": [
+    "UM"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "123",
+    "0",
+    "LG",
+    "dono o fisso"
+   ],
+   "voce": "Scyther, LG (Game Corner Prize, Player's)",
+   "giochi": [
+    "LG"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "127",
+    "0",
+    "FR",
+    "dono o fisso"
+   ],
+   "voce": "Pinsir, FR (Game Corner Prize, Player's)",
+   "giochi": [
+    "FR"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "137",
+    "0",
+    "D",
+    "dono o fisso"
+   ],
+   "voce": "Porygon, D (Gift Pokémon, Player's)",
+   "giochi": [
+    "D"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "137",
+    "0",
+    "P",
+    "dono o fisso"
+   ],
+   "voce": "Porygon, P (Gift Pokémon, Player's)",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "175",
+    "0",
+    "E",
+    "dono o fisso"
+   ],
+   "voce": "Togepi, E (Other, Player's)",
+   "giochi": [
+    "E"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "175",
+    "0",
+    "R",
+    "dono o fisso"
+   ],
+   "voce": "Togepi, R (Other, Player's)",
+   "giochi": [
+    "R"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "175",
+    "0",
+    "S",
+    "dono o fisso"
+   ],
+   "voce": "Togepi, S (Other, Player's)",
+   "giochi": [
+    "S"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "179",
+    "0",
+    "FR",
+    "dono o fisso"
+   ],
+   "voce": "Mareep, FR (Other, Player's)",
+   "giochi": [
+    "FR"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "212",
+    "0",
+    "E",
+    "dono o fisso"
+   ],
+   "voce": "Scizor, E (Other, Player's)",
+   "giochi": [
+    "E"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "212",
+    "0",
+    "LG",
+    "dono o fisso"
+   ],
+   "voce": "Scizor, LG (Other, Player's)",
+   "giochi": [
+    "LG"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "212",
+    "0",
+    "S",
+    "dono o fisso"
+   ],
+   "voce": "Scizor, S (Other, Player's)",
+   "giochi": [
+    "S"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "23",
+    "0",
+    "SS",
+    "dono o fisso"
+   ],
+   "voce": "Ekans, SS (Game Corner Prize, Player's)",
+   "giochi": [
+    "SS"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "25",
+    "0",
+    "CXD",
+    "dono o fisso"
+   ],
+   "voce": "Pikachu, CXD (Gift Pokémon, コロシアム/31121)",
+   "giochi": [
+    "CXD"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "25",
+    "0",
+    "P",
+    "dono o fisso"
+   ],
+   "voce": "Pikachu, P (Gift Pokémon, PKTOPIA/44870)",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "25",
+    "0",
+    "Pt",
+    "dono o fisso"
+   ],
+   "voce": "Pikachu, Pt (Gift Pokémon, PKTOPIA/44870)",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "250",
+    "0",
+    "CXD",
+    "dono o fisso"
+   ],
+   "voce": "Ho-oh, CXD (Gift Pokémon, MATTLE/10048)",
+   "giochi": [
+    "CXD"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "251",
+    "0",
+    "CXD",
+    "dono o fisso"
+   ],
+   "voce": "Ageto Celebi, CXD (Gift Pokémon, アゲト/31121)",
+   "giochi": [
+    "CXD"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "27",
+    "0",
+    "HG",
+    "dono o fisso"
+   ],
+   "voce": "Sandshrew, HG (Game Corner Prize, Player's)",
+   "giochi": [
+    "HG"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "382",
+    "0",
+    "SS",
+    "dono o fisso"
+   ],
+   "voce": "Kyogre, SS (fisso o dono)",
+   "giochi": [
+    "SS"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "383",
+    "0",
+    "HG",
+    "dono o fisso"
+   ],
+   "voce": "Groudon, HG (fisso o dono)",
+   "giochi": [
+    "HG"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "385",
+    "0",
+    "CXD",
+    "dono o fisso"
+   ],
+   "voce": "Wishmaker Jirachi, CXD (Gift Pokémon, WISHMKR/20043)",
+   "giochi": [
+    "CXD"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "385",
+    "0",
+    "E",
+    "dono o fisso"
+   ],
+   "voce": "Wishmaker Jirachi, E (Gift Pokémon, WISHMKR/20043)",
+   "giochi": [
+    "E"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "385",
+    "0",
+    "FR",
+    "dono o fisso"
+   ],
+   "voce": "Wishmaker Jirachi, FR (Gift Pokémon, WISHMKR/20043)",
+   "giochi": [
+    "FR"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "385",
+    "0",
+    "LG",
+    "dono o fisso"
+   ],
+   "voce": "Wishmaker Jirachi, LG (Gift Pokémon, WISHMKR/20043)",
+   "giochi": [
+    "LG"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "466",
+    "0",
+    "P",
+    "dono o fisso"
+   ],
+   "voce": "Electivire, P (Gift Pokémon, PKTOPIA/06257)",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "466",
+    "0",
+    "Pt",
+    "dono o fisso"
+   ],
+   "voce": "Electivire, Pt (Gift Pokémon, PKTOPIA/06257)",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "467",
+    "0",
+    "P",
+    "dono o fisso"
+   ],
+   "voce": "Magmortar, P (Gift Pokémon, PKTOPIA/06257)",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "467",
+    "0",
+    "Pt",
+    "dono o fisso"
+   ],
+   "voce": "Magmortar, Pt (Gift Pokémon, PKTOPIA/06257)",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "490",
+    "0",
+    "P",
+    "uovo"
+   ],
+   "voce": "Manaphy, P (Egg, Player's)",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "490",
+    "0",
+    "Pt",
+    "uovo"
+   ],
+   "voce": "Manaphy, Pt (Egg, Player's)",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "490",
+    "0",
+    "SS",
+    "uovo"
+   ],
+   "voce": "Manaphy, SS (Egg, Player's)",
+   "giochi": [
+    "SS"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "572",
+    "0",
+    "W2",
+    "dono o fisso"
+   ],
+   "voce": "Minccino, W2 (Interactable Pokémon, Player's)",
+   "giochi": [
+    "W2"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "628",
+    "0",
+    "B2",
+    "dono o fisso"
+   ],
+   "voce": "Braviary, B2 (Interactable Pokémon, Player's)",
+   "giochi": [
+    "B2"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "630",
+    "0",
+    "W2",
+    "dono o fisso"
+   ],
+   "voce": "Mandibuzz, W2 (Interactable Pokémon, Player's)",
+   "giochi": [
+    "W2"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "754",
+    "0",
+    "UM",
+    "dono o fisso"
+   ],
+   "voce": "Lurantis, UM (Other, Player's)",
+   "giochi": [
+    "UM"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "769",
+    "0",
+    "US",
+    "dono o fisso"
+   ],
+   "voce": "Sandygast, US (Interactable Pokémon, Player's)",
+   "giochi": [
+    "US"
+   ]
+  },
+  {
+   "chiave": [
+    "evento",
+    "784",
+    "0",
+    "US",
+    "dono o fisso"
+   ],
+   "voce": "Kommo-o, US (Other, Player's)",
+   "giochi": [
+    "US"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "108",
+    "P",
+    ""
+   ],
+   "voce": "Lickitung, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "108",
+    "Pt",
+    ""
+   ],
+   "voce": "Lickitung, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "114",
+    "P",
+    ""
+   ],
+   "voce": "Tangela, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "114",
+    "Pt",
+    ""
+   ],
+   "voce": "Tangela, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "133",
+    "P",
+    ""
+   ],
+   "voce": "Eevee, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "133",
+    "Pt",
+    ""
+   ],
+   "voce": "Eevee, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "142",
+    "P",
+    ""
+   ],
+   "voce": "Aerodactyl, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "142",
+    "Pt",
+    ""
+   ],
+   "voce": "Aerodactyl, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "151",
+    "P",
+    ""
+   ],
+   "voce": "Mew, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "151",
+    "Pt",
+    ""
+   ],
+   "voce": "Mew, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "193",
+    "P",
+    ""
+   ],
+   "voce": "Yanma, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "193",
+    "Pt",
+    ""
+   ],
+   "voce": "Yanma, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "241",
+    "P",
+    ""
+   ],
+   "voce": "Miltank, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "241",
+    "Pt",
+    ""
+   ],
+   "voce": "Miltank, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "25",
+    "P",
+    "1000"
+   ],
+   "voce": "Pikachu, P (In-game trade, Hayley/01000)",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "25",
+    "Pt",
+    "1000"
+   ],
+   "voce": "Pikachu, Pt (In-game trade, Hayley/01000)",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "285",
+    "P",
+    ""
+   ],
+   "voce": "Shroomish, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "285",
+    "Pt",
+    ""
+   ],
+   "voce": "Shroomish, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "29",
+    "LG",
+    "63184"
+   ],
+   "voce": "Nidoran♀, LG (In-game trade, SAIGE/63184)",
+   "giochi": [
+    "LG"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "30",
+    "LG",
+    "13637"
+   ],
+   "voce": "Nidorina, LG (In-game trade, TURNER/13637)",
+   "giochi": [
+    "LG"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "32",
+    "FR",
+    "63184"
+   ],
+   "voce": "Nidoran♂, FR (In-game trade, SAIGE/63184)",
+   "giochi": [
+    "FR"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "320",
+    "P",
+    ""
+   ],
+   "voce": "Wailmer, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "320",
+    "Pt",
+    ""
+   ],
+   "voce": "Wailmer, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "33",
+    "FR",
+    "13637"
+   ],
+   "voce": "Nidorino, FR (In-game trade, TURNER/13637)",
+   "giochi": [
+    "FR"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "360",
+    "P",
+    ""
+   ],
+   "voce": "Wynaut, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "360",
+    "Pt",
+    ""
+   ],
+   "voce": "Wynaut, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "37",
+    "P",
+    ""
+   ],
+   "voce": "Vulpix, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "37",
+    "Pt",
+    ""
+   ],
+   "voce": "Vulpix, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "397",
+    "P",
+    ""
+   ],
+   "voce": "Staravia, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "397",
+    "Pt",
+    ""
+   ],
+   "voce": "Staravia, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "415",
+    "P",
+    ""
+   ],
+   "voce": "Combee ♀, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "415",
+    "Pt",
+    ""
+   ],
+   "voce": "Combee ♀, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "417",
+    "P",
+    ""
+   ],
+   "voce": "Pachirisu, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "417",
+    "Pt",
+    ""
+   ],
+   "voce": "Pachirisu, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "422",
+    "P",
+    ""
+   ],
+   "voce": "East Sea Shellos, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "422",
+    "Pt",
+    ""
+   ],
+   "voce": "East Sea Shellos, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "427",
+    "P",
+    ""
+   ],
+   "voce": "Buneary, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "427",
+    "Pt",
+    ""
+   ],
+   "voce": "Buneary, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "453",
+    "P",
+    ""
+   ],
+   "voce": "Croagunk, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "453",
+    "Pt",
+    ""
+   ],
+   "voce": "Croagunk, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "456",
+    "P",
+    ""
+   ],
+   "voce": "Finneon, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "456",
+    "Pt",
+    ""
+   ],
+   "voce": "Finneon, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "459",
+    "P",
+    ""
+   ],
+   "voce": "Snover, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "459",
+    "Pt",
+    ""
+   ],
+   "voce": "Snover, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "489",
+    "P",
+    ""
+   ],
+   "voce": "Phione, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "489",
+    "Pt",
+    ""
+   ],
+   "voce": "Phione, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "546",
+    "B",
+    "39922"
+   ],
+   "voce": "Cottonee, B (In-game trade, Dye/39922)",
+   "giochi": [
+    "B"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "548",
+    "W",
+    "39922"
+   ],
+   "voce": "Petilil, W (In-game trade, Dye/39922)",
+   "giochi": [
+    "W"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "550",
+    "W",
+    "27646"
+   ],
+   "voce": "Red-Striped Basculin, W (In-game trade, Kyle/27646)",
+   "giochi": [
+    "W"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "77",
+    "P",
+    ""
+   ],
+   "voce": "Ponyta, P (In-game trade, )",
+   "giochi": [
+    "P"
+   ]
+  },
+  {
+   "chiave": [
+    "scambio",
+    "77",
+    "Pt",
+    ""
+   ],
+   "voce": "Ponyta, Pt (In-game trade, )",
+   "giochi": [
+    "Pt"
+   ]
+  }
+ ]
+}

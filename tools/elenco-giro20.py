@@ -153,6 +153,14 @@ def main():
             aggiungi(cart, k, v["voce"], v["fonti"][0])
             for f in v["fonti"][1:]:
                 aggiungi(cart, k, v["voce"], f)
+    # 2026-12-09: le coppie voce-cartuccia per cui la libreria non ha l'incontro in quel gioco non sono pedigree mancanti
+    # ma pedigree inesistenti (Kyogre di SoulSilver, il Jirachi di Wishmaker fuori da Rubino e Zaffiro): si tolgono e si
+    # contano a parte; l'elenco lo scrive tools/cartucce-senza-incontro.py dal rapporto della produzione
+    f_inesistenti = os.path.join(DATI, "cartucce-senza-incontro.json")
+    via = {tuple(v["chiave"]) for v in carica("cartucce-senza-incontro.json")["voci"]} if os.path.isfile(f_inesistenti) else set()
+    inesistenti = [k for k in cart if tuple(str(c) for c in k) in via]
+    for k in inesistenti:
+        del cart[k]
     per_gioco = collections.Counter(k[3] if k[0] == "evento" else (k[6] if k[0] == "traccia" else (k[2] if k[0] == "scambio" else "senza gioco")) for k in cart)
     # gli scambi di Nero 2 e Bianco 2 con l'allenatore Curtis: tabelle della libreria e foglio li chiamano in due modi
     print("ELENCO DEL GIRO 20, regola per famiglia di giochi: %d esemplari" % len(voci))
@@ -160,13 +168,14 @@ def main():
         print("  da %s: %d" % (" + ".join(f), n))
     print("in più se si vuole il gioco esatto: %d" % len([k for k in esatto if k not in voci]))
     print("GIRO 20 da produrre, per versione del gioco (ADR-163): %d esemplari" % (len(voci) + len([k for k in esatto if k not in voci])))
-    print("misura per singola cartuccia, decisione aperta: %d esemplari" % len(cart))
+    print("misura per singola cartuccia (ADR-164): %d esemplari; tolte %d coppie senza incontro nella cartuccia" % (len(cart), len(inesistenti)))
     print("  per gioco: " + ", ".join("%s %d" % kv for kv in sorted(per_gioco.items())))
     if a.scrivi:
         json.dump({"nota": "Generato da tools/elenco-giro20.py --scrivi, 2026-12-02, ADR-162. Regola per versione del gioco (ADR-163): si producono per_famiglia e in_piu_per_gioco_esatto; per_cartuccia misura la regola portata alla singola cartuccia, decisione aperta.",
                    "regola": "per versione del gioco (ADR-163): da produrre per_famiglia più in_piu_per_gioco_esatto; per_cartuccia è la misura della decisione aperta",
                    "per_cartuccia": [dict(v, chiave=[str(c) for c in k]) for k, v in cart.items()],
                    "per_cartuccia_per_gioco": dict(sorted(per_gioco.items())),
+                   "per_cartuccia_senza_incontro": len(inesistenti),
                    "per_famiglia": [dict(v, chiave=[str(c) for c in k]) for k, v in voci.items()],
                    "in_piu_per_gioco_esatto": [dict(v, chiave=[str(c) for c in k]) for k, v in esatto.items() if k not in voci]},
                   open(USCITA, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
