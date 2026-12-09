@@ -1,0 +1,45 @@
+# Cartucce, simboli d'origine e voci QR: dove farli vivere
+
+Documento del 2026-12-09, per ADR-164. Il proprietario ha detto sì a tre cose che i posti di HOME non contengono: un esemplare per ogni singola cartuccia, un esemplare per ogni simbolo d'origine mancante di ogni specie, le voci cromatiche del Pokédex di HOME che solo lo scanner QR di Sole, Luna, Ultrasole e Ultraluna registra. Ha scelto la via del parcheggio: prima del 2027-02-26 conta il passaggio da Bank, non la permanenza in HOME, quindi dopo l'arrivo una parte degli esemplari si sposta nei box di giochi per Switch comprati originali e torna in HOME quando serve.
+
+## Quanti sono, senza doppioni
+
+Misura del 2026-12-09 su HOME come sarà dopo il giro 20, con la simulazione di `tools/in_home.py` (`HOME_SIMULA_GIRO` sul giudizio della copia `ultraluna-giro-20-v6` e `HOME_SIMULA_LIBERATI=1`): le sette misure che `tools/controllo-prima-di-bank.py --scrivi` rilancia sono state rieseguite in simulazione, i loro file letti e poi ripristinati identici. Ingressi e risultati intermedi stanno in `_notes/lavoro/campagna-20261207/parcheggio/`.
+
+| Voce | Esemplari |
+|---|---|
+| Un esemplare per ogni singola cartuccia, oltre il giro 20 (`per_cartuccia` di `tools/elenco-giro20.py`, tolte le due riserve di Cranidos e Shieldon) | 1845 |
+| Simboli d'origine mancanti dopo il giro 20 (`tools/confronta-bank-exclusives.py`): 5 senza simbolo, 324 di Kalos, 273 di Alola, 77 Game Boy | 679 |
+| Coperti due volte, cioè una voce per cartuccia che porta già il simbolo mancante | 1 |
+| Unione senza doppioni | 2523 |
+
+Il confronto fra le due misure è per specie: una voce per cartuccia di Rosso, Blu, Giallo, Oro, Argento o Cristallo della Virtual Console porta il simbolo Game Boy, una di X, Y, Rubino Omega o Zaffiro Alpha quello di Kalos, una di Sole, Luna, Ultrasole o Ultraluna quello di Alola, una dalla terza alla quinta generazione nessun simbolo. Le specie senza un esemplare privo di simbolo sono Grotle, Monferno, Prinplup, Gabite e Porygon-Z; Luxio è coperto dal giro 20. Due voci di Porygon2 non hanno trovato il numero di specie nel confronto dei nomi e restano fuori dal conto dei giochi che le accettano, non dall'unione. Una stima del 2026-12-09 mattina dava 162 specie di Kalos già coperte dalle voci per cartuccia: era sbagliata, perché leggeva il gioco nell'ultima posizione della chiave anche per doni e scambi, dove sta altrove.
+
+Dopo i giri 20 e 21 HOME ha 8295 esemplari su 9000, quindi 705 posti. Servono altri 1818 posti, cioè 2523 meno 705.
+
+## In quali giochi si parcheggia
+
+Misura di `tools/pkhex-parcheggio-switch`, con la tabella personale della libreria (`PersonalTable.<gioco>.IsPresentInGame`) sugli 8171 esemplari dei giri giudicati in HOME dopo i giri 20 e 21 e sui 2523 nuovi. I posti sono i box delle costanti `BoxLayout` della libreria per 30 posti ciascuno, per un salvataggio.
+
+| Gioco | Posti per salvataggio | Esemplari di HOME che accetta | Nuovi che accetta |
+|---|---|---|---|
+| Scarlatto o Violetto | 960 | 5861 | 1704 |
+| Diamante Lucente o Perla Splendente | 1200 | 6377 | 1997 |
+| Leggende Pokémon: Arceus | 960 | 2741 | 872 |
+| Leggende Pokémon Z-A | 960 | 3525 | 926 |
+
+Gli esemplari da parcheggiare non devono essere per forza i nuovi: va bene qualunque esemplare che il gioco accetta, e quelli che il gioco accetta sono migliaia. Diamante Lucente e Perla Splendente, che sono due salvataggi distinti, danno 2400 posti, più dei 1818 necessari; uno dei due insieme a Scarlatto o a Violetto ne dà 2160. Leggende Pokémon Z-A ha già i box del proprietario per gli Alfa e non entra nel conto.
+
+Spada e Scudo sono esclusi. Nel modello dei dati di HOME della libreria, un esemplare nato in un gioco fino al 3DS tiene i dati d'origine che non stanno nel nucleo, cioè mosse, sfera, luogo d'incontro e luogo dell'uovo, nel lato del formato di Spada e Scudo (`PKH.OriginalGameData`, ramo «Gen7 and below» che restituisce `DataPK8`), e Spada e Scudo scrivono proprio quel lato. Gli altri giochi scrivono un lato proprio (`DataPB8`, `DataPK9`, `DataPA8`, `DataPA9`) e lasciano intatto quello d'origine. È il modello della libreria, ricostruito dai formati e non documentato da Nintendo; nel nucleo, che ogni gioco aggiorna, stanno fiocchi, ricordi e allenatore che ha in custodia l'esemplare.
+
+## Le voci cromatiche con lo scanner QR
+
+Fonte: la pagina «Bank-Exclusive Entities» di altissimo1, sezione «Shiny HOME Pokédex Entries», copia del 2026-12-02 in `_notes/fonti/raccolte/reddit-1ya8lld-fonti-2026-12-02/`. Lo scanner QR di Sole, Luna, Ultrasole e Ultraluna registra voci del Pokédex del gioco, e la voce passa a HOME quando il gioco si collega a HOME; non dà l'esemplare. Le voci che solo questa via porta sono cinque: Victini, Greninja di Ash, Floette Fiore Eterno, Hoopa vincolato e Hoopa libero, tutti cromatici. Per i Pikachu con il berretto, Magearna, Cosmog, Cosmoem e Marshadow la chiave di cifratura dei codici non è nota.
+
+Il contenuto dei cinque codici lo scrive `tools/pkhex-qr-pokedex`, con il formato QR7 della libreria (`Saves/Substructures/Gen7/QR7.cs`), lo stesso che PKHeX mostra come codice QR per Sole e Luna. Per ciascuno lo strumento verifica firma, lunghezza di 418 byte, specie, forma, indicatore di cromatico e somma di controllo, e rilegge il contenuto con il decodificatore della libreria. I file stanno in `_notes/lavoro/qr-pokedex/`, uno `.bin` con il contenuto e uno `.pk7` con l'esemplare. L'immagine del codice non è ancora fatta: PKHeX la disegna con la libreria QRCoder, correzione d'errore Q, che su questa macchina non è installata, e lo scaricamento è una decisione del proprietario.
+
+Procedura proposta, da confermare quando l'immagine c'è. Con il salvataggio di Ultraluna del giro successivo già ripristinato, si apre lo scanner QR, si leggono i cinque codici dallo schermo del computer, si salva, poi si fa il giro con Bank come sempre. Dopo il passaggio a HOME si guarda nel Pokédex di HOME se le cinque voci cromatiche ci sono. Se non ci sono, si riprova al giro seguente, purché prima del 2027-02-26. Se il passaggio della voce richieda Bank o un collegamento diretto con HOME, la fonte non lo dice: lo dirà la prova.
+
+## Da verificare prima di spostare
+
+A quale punto della partita Diamante Lucente, Perla Splendente, Scarlatto e Violetto permettono di ricevere da HOME non è misurato qui e va letto su una fonte prima di comprare. Lo stesso per il ritorno: la libreria dice che cosa resta nei dati, non se HOME impedisca qualche spostamento.

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Dove si possono parcheggiare esemplari di HOME nei giochi per Switch (ADR-164): per ogni coppia specie e forma,
+       quali giochi la accettano, con la tabella personale della libreria. Box per gioco dalle costanti di BoxLayout. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>preview</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PKHeX.Core">
+      <HintPath>..\..\_notes\fonti\cloni\pkhex\PKHeX.Core\bin\Release\net10.0\PKHeX.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

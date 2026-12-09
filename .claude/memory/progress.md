@@ -4,6 +4,22 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-09, mattina. Parcheggio nei giochi per Switch, unione senza doppioni, contenuto dei codici QR
+
+Il proprietario ha scelto la via del parcheggio e chiesto i simboli senza doppioni e le voci QR. Misure in `pokedex-home-completo/PARCHEGGIO-SWITCH.md`: le sette misure del controllo prima di Bank rieseguite con la simulazione del giro 20 e i file ripristinati identici (diff confrontato prima e dopo), unione 2523 (1845 per cartuccia, 679 simboli, un doppione), 1818 posti da trovare. Correzione: la stima di 162 doppioni di Kalos scritta nel giro precedente leggeva il gioco nell'ultima posizione della chiave anche per doni e scambi; ricontato, il doppione è uno. Nuovo `tools/pkhex-parcheggio-switch`: Diamante Lucente o Perla Splendente 1200 posti e 6377 esemplari giudicati accettati, Scarlatto o Violetto 960 e 5861, Arceus 960 e 2741, Z-A 960 e 3525. Letto `PKH.cs` della libreria: per gli esemplari fino al 3DS i dati d'origine stanno nel lato PK8, che Spada e Scudo riscrivono, quindi esclusi. Nuovo `tools/pkhex-qr-pokedex`: contenuto QR7 dei cinque codici verificato (firma, 418 byte, specie, forma, cromatico, somma di controllo, rilettura). Lo scaricamento di QRCoder da nuget.org è stato negato dai permessi della sessione: non aggirato, l'immagine resta da fare.
+
+**Didattica:** nessuna.
+
+**Template:** nessuna.
+
+## 2026-12-09, mattina. Sì alla singola cartuccia, ai simboli d'origine e alle voci QR (ADR-164)
+
+Dopo `chiudi` (commit `46d990a`) il proprietario ha detto sì alle tre decisioni aperte (voci A4, A5 e A6 delle pendenze). Misura presa su `giro20-elenco.json` e `confronto-bank-exclusives.json`: per cartuccia 2464 voci, circa 1845 oltre il giro 20; simboli d'origine 844 voci (6 senza simbolo, 487 Kalos, 274 Alola, 77 Game Boy), di cui 162 di Kalos e una di Alola già coperte dalle voci per cartuccia; in tutto circa 2500 esemplari contro 705 posti dopo il giro 21. Le voci QR non occupano posti. Scritti ADR-164, la riga degli obblighi in `tools/controllo-prima-di-bank.py` e il rapporto rigenerato. Ricerca in rete sul collegamento di Bank a un secondo account HOME: solo estratti di ricerca dalle FAQ di Nintendo, che dicono un account Nintendo per account HOME e niente sul secondo account; non verificato, resta voce (6b).
+
+**Didattica:** nessuna.
+
+**Template:** nessuna.
+
 ## 2026-12-09, 08:50. Resoconto finale della campagna di organizzazione
 
 Al rilancio di `chiudi -SoloControlli` il controllo dei collegamenti si è fermato su 25 indirizzi: il file dei candidati alle curiosità, spostato dallo scratchpad in `_notes/lavoro/campagna-20261207/`, è nel perimetro del controllo e cita pagine che il registro non aveva. Correzione: la riga delle curiosità di `SOURCES.md` ora le elenca, 23 lette, una risposta di forum letta e non verificata, una pagina vista solo come estratto di ricerca. Dopo, controlli verdi. La milestone 1 della campagna risulta già committata come `3b13c69`; la milestone 2 è l'albero di lavoro attuale. Resta dell'agente il verdetto aggregato del controllo prima di Bank.

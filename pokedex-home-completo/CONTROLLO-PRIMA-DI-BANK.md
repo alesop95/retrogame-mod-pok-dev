@@ -144,6 +144,7 @@ Ogni decisione che ha chiesto di produrre qualcosa prima di Bank, e dove si misu
 | ADR-041, ADR-155, ADR-161 | i cromatici come asse misurato, Rattata e Raticate di Alola, i cromatici che solo una carta dono dava | cromatici che Bank toglie; cromatici da carte dono |
 | ADR-096, ADR-146, ADR-147, ADR-148 | scambi in gioco di sesta e settima generazione, copia giapponese, giro 18, Electivire 15 e Magmortar 14 | statici per gioco esatto; foglio di greenpangolin17; voci del foglio |
 | ADR-123, ADR-124, ADR-125, ADR-130, ADR-131, ADR-136, ADR-140 | giri di bonifica e delle cartucce, già eseguiti | giri in HOME della ROADMAP |
+| ADR-164 | un esemplare per ogni singola cartuccia, i simboli d'origine per specie, le voci cromatiche con lo scanner QR | elenco per cartuccia (`per_cartuccia` di giro20-elenco.json); simboli d'origine (Bank-Exclusive Entities); dove metterli e procedura QR da misurare |
 | ADR-105, ADR-157, ADR-158, ADR-159, ADR-160, ADR-161, ADR-162, ADR-163 | prima si chiude tutto ciò che passa da Bank: il giro 20 e la prova con fonti indipendenti | incontri con traccia unica; decompilazioni; statici per gioco esatto; foglio di greenpangolin17; Bank-Exclusive Entities; cromatici da carte dono |
 | ADR-031, ADR-045 | tutti gli esemplari da distribuzione, un esemplare per ogni allenatore dichiarato | eventi della libreria; varianti delle carte; Eventdex di Serebii |
 | ADR-035, ADR-047 | le forme ottenibili e conservabili, le quattro forme di Deoxys | caselle di specie e forma |
