@@ -1002,7 +1002,7 @@ def stampa(nome, esito, interno_verso_nazionale):
             print("      deposito: sezioni mancanti, non censito")
         else:
             distinte = len(d["specie"])
-            if "cromatici" in X:
+            if "cromatici" in d:
                 print("      deposito: %d posizioni occupate, %d specie distinte, %d cromatici, "
                       "%d uova, %d strutture rifiutate"
                       % (d["occupate"], distinte, d["cromatici"], d["uova"], d["difettosi"]))
@@ -1013,7 +1013,7 @@ def stampa(nome, esito, interno_verso_nazionale):
                 # riga dice quindi cio' che il censimento stabilisce davvero.
                 print("      deposito: %d posizioni occupate, %d specie distinte, gia' in "
                       "numerazione nazionale" % (d["occupate"], distinte))
-            if interno_verso_nazionale and "nazionali" not in X:
+            if interno_verso_nazionale and "nazionali" not in d:
                 nazionali = sorted({interno_verso_nazionale[i] for i in d["specie"]
                                     if i in interno_verso_nazionale})
                 senza = [i for i in d["specie"] if i not in interno_verso_nazionale]
