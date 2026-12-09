@@ -30,6 +30,14 @@ Hook di apertura del 2026-12-07: FATTO lo stesso giorno. PKHeX portato a 26.12.0
 
 Tolte il 2026-12-02: la campagna Champions e GO; le foto dei 34 di prima del giro 1; `git rm --cached` (fatto); la Scatola Magica (completata).
 
+## Quando la generazione è finita: perimetro chiuso dal 2026-12-09, da ricordare a ogni giro
+
+Richiesta del proprietario del 2026-12-09 («non ho capito quando possiamo fermarci con la generazione completa, non mi sento al sicuro»). Il perimetro è CHIUSO: l'agente non aggiunge assi nuovi di sua iniziativa, e un asse nuovo entra solo con una decisione del proprietario scritta come ADR. Da generare restano soltanto: il giro 20 (625, pronto), il giro 21 (17, pronto), i 2523 di ADR-164 (1845 per singola cartuccia e 679 simboli d'origine, un doppione) e le cinque voci QR, che non occupano posti. La generazione è finita quando, con tutto in HOME, il verdetto unico del controllo prima di Bank (da scrivere dall'agente, codice d'uscita 0) dice zero su ogni riga, comprese per cartuccia e simboli. Solo due decisioni aperte del proprietario possono ancora aggiungere esemplari: la lingua delle carte evento (fino a 847) e la ridatazione dei 1964 (per ora no). Perché i numeri sono sembrati cambiare: per cartuccia 2464 contava anche le 619 voci del giro 20, 1845 è ciò che resta dopo il giro (2464 meno 619); simboli 844 su HOME prima del giro 20, 679 dopo; posti 722 dopo il giro 20, 705 dopo il giro 21. Il solo errore vero è la stima di 162 doppioni, corretta a 1. Ogni numero si scrive d'ora in poi con lo stato di HOME su cui è misurato.
+
+## Commit sospesi finché la storia riscritta non è pubblicata, dal 2026-12-09
+
+Istruzione arrivata il 2026-12-09 dalla sessione di un altro progetto del proprietario, che lui ha riportato qui: dopo la chiusura del 2026-12-09 non si committa in questo repository finché il proprietario non conferma che la storia riscritta è pubblicata. L'agente può modificare file ma non propone `chiudi`. Dopo la pubblicazione gli hash cambiano: rileggere `git log` prima di citarne uno; gli hash citati nei file di memoria prima di quella data si riferiscono alla storia vecchia.
+
 ## Ridatazione dei 1964, da ricordare a ogni giro fino al 2027-02-26 (ADR-156)
 
 DA DECIDERE dal proprietario, che il 2026-12-01 ha risposto «per ora no, e non credo di poter fare in tempo prima che Bank chiuda, ricordamelo». I 1964 esemplari di terza e quarta generazione già in HOME portano la data del 2026 invece di quella di un trasferimento con Poké Transfer fra il 2011 e il 2013 (ADR-128, rimandata con ADR-143). Dopo il 2027-02-26 non si può più fare. Se diventa un sì: due o tre copie di Ultraluna, scaglioni sotto i 9000 posti di HOME, poi la liberazione dei vecchi; l'agente prepara i lotti e rifà il conto dei posti. Non entra nel giro 19.

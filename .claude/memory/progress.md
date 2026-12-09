@@ -4,6 +4,14 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-09, pomeriggio. Perimetro della generazione chiuso, commit sospesi
+
+Il proprietario ha fatto `chiudi` e ha detto di non sentirsi al sicuro perché le stime cambiano a ogni giro e non sa quando la generazione finisce. Riletti registro, `PARCHEGGIO-SWITCH.md` e verdetto di `CONTROLLO-PRIMA-DI-BANK.md`. Scritta in `pending.md` la condizione d'arresto: perimetro chiuso (giro 20, giro 21, i 2523 di ADR-164, le cinque voci QR), fine quando il verdetto unico dice zero su ogni riga, e solo due decisioni aperte che possono aggiungere esemplari (lingue delle carte, fino a 847; ridatazione dei 1964). Spiegati i numeri: 2464 per cartuccia comprendeva le 619 voci del giro 20 e 1845 è il resto; 844 simboli su HOME prima del giro 20 e 679 dopo; 722 posti dopo il giro 20 e 705 dopo il 21; errore vero solo la stima di 162 doppioni. Registrata l'istruzione riportata dal proprietario: niente commit in questo repository finché non conferma la pubblicazione della storia riscritta, e gli hash vanno riletti dopo.
+
+**Didattica:** nessuna
+
+**Template:** nessuna
+
 ## 2026-12-09, mattina. Parcheggio nei giochi per Switch, unione senza doppioni, contenuto dei codici QR
 
 Il proprietario ha scelto la via del parcheggio e chiesto i simboli senza doppioni e le voci QR. Misure in `pokedex-home-completo/PARCHEGGIO-SWITCH.md`: le sette misure del controllo prima di Bank rieseguite con la simulazione del giro 20 e i file ripristinati identici (diff confrontato prima e dopo), unione 2523 (1845 per cartuccia, 679 simboli, un doppione), 1818 posti da trovare. Correzione: la stima di 162 doppioni di Kalos scritta nel giro precedente leggeva il gioco nell'ultima posizione della chiave anche per doni e scambi; ricontato, il doppione è uno. Nuovo `tools/pkhex-parcheggio-switch`: Diamante Lucente o Perla Splendente 1200 posti e 6377 esemplari giudicati accettati, Scarlatto o Violetto 960 e 5861, Arceus 960 e 2741, Z-A 960 e 3525. Letto `PKH.cs` della libreria: per gli esemplari fino al 3DS i dati d'origine stanno nel lato PK8, che Spada e Scudo riscrivono, quindi esclusi. Nuovo `tools/pkhex-qr-pokedex`: contenuto QR7 dei cinque codici verificato (firma, 418 byte, specie, forma, cromatico, somma di controllo, rilettura). Lo scaricamento di QRCoder da nuget.org è stato negato dai permessi della sessione: non aggirato, l'immagine resta da fare.
