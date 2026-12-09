@@ -4,6 +4,44 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-09, 08:50. Resoconto finale della campagna di organizzazione
+
+Al rilancio di `chiudi -SoloControlli` il controllo dei collegamenti si è fermato su 25 indirizzi: il file dei candidati alle curiosità, spostato dallo scratchpad in `_notes/lavoro/campagna-20261207/`, è nel perimetro del controllo e cita pagine che il registro non aveva. Correzione: la riga delle curiosità di `SOURCES.md` ora le elenca, 23 lette, una risposta di forum letta e non verificata, una pagina vista solo come estratto di ricerca. Dopo, controlli verdi. La milestone 1 della campagna risulta già committata come `3b13c69`; la milestone 2 è l'albero di lavoro attuale. Resta dell'agente il verdetto aggregato del controllo prima di Bank.
+
+**Didattica:** nessuna.
+
+**Template:** nessuna.
+
+## 2026-12-07, sera. Giro 21, le curiosità: 17 esemplari conformi
+
+La ricerca in rete del subagent ha dato 32 candidati in `candidati.md` dello scratchpad, con fonte e confidenza; Bulbapedia ha risposto 403 a ogni richiesta, una pagina della Cutting Room Floor conteneva istruzioni rivolte a un agente ed è stata trattata come non letta. I 21 più concreti sono stati provati con `pkhex-produci-elenco` al livello estremo che la fonte dà e confrontati con HOME e con il giro 20 per specie, giochi e livello d'incontro. Sette erano già in HOME a quel livello, perché l'asse dei livelli minimi li aveva presi: Gyarados 1 di Nero 2, Salamence 9 da SOS, Staravia e Bibarel 4 di Diamante, Altaria 60 di Rubino, Ditto 67 di Verde Foglia. Tre sono scartati: Wynaut 50 dell'Isola Miraggio e Kadabra 67 della Grotta Celeste, che in HOME la libreria riconoscerebbe come incontri fissi, e Feebas 35, che non ha un incontro. Aggiunti a `curiosita.json` i 15 mancanti più i due Magikarp di Platino, cioè 17, con la fonte che ciascuno ha letto (Serebii, Pokémon Database, Dragonfly Cave).
+
+Difetto trovato e corretto nello stesso giro. La prima copia del giro 21 aveva il Magikarp e il Gyarados «di livello 100» di Nero 2 al livello 1, con esito «ok» del generatore: in quinta generazione la casella costruisce al livello minimo e ignora quello dei criteri, che in quarta funzionava. Ora `pkhex-produci-elenco` scrive il livello dopo la costruzione e rifiuta un'uscita il cui livello non è quello chiesto; il lotto rifatto dà 17 su 17 ai livelli giusti. La copia sbagliata è stata cancellata e riscritta: `ultraluna-giro-21-curiosita/main`, SHA-256 `03b503e4…`, 17 scritti e riletti identici, giudicata 17 conformi (`giro21-curiosita-20261207.json`). La simulazione di HOME con il giro 21 non cambia nessuna misura del controllo prima di Bank e non scrive file tracciati. Sezione «Giro 21, curiosità» nel RUNBOOK.
+
+**Didattica:** nessuna.
+
+**Template:** L-027.
+
+## 2026-12-07, sera. La lingua delle carte evento misurata (voce 7b delle pendenze)
+
+La decisione 7b, cioè se gli esemplari delle carte evento dalla quarta alla settima generazione debbano avere anche la lingua della carta, aspettava numeri esatti. `pkhex-produci-elenco --varianti-carte` ora scrive per ogni variante le carte con la lingua che dichiarano, per riflessione perché `MysteryGift` non espone la proprietà, e le lingue degli esemplari in HOME. Il nuovo `tools/lingue-carte.py` deduce la lingua dei titoli, che la libreria dichiara solo per 43 carte su 2135, dalla scrittura (kana, hangul, ideogrammi), da parole tipiche delle cinque lingue latine e dai nomi delle specie che esistono in una lingua sola, letti dalle tabelle di testo della libreria (Dracaufeu, Glurak, Majaspic). Ha un autotest di 14 titoli. Misura sul giudizio corrente, 1528 varianti: 651 hanno almeno una lingua della carta che nessun esemplare in HOME ha, per 847 esemplari, cioè giapponese 272, inglese 142, coreano 124, francese 115, spagnolo 101, tedesco 92 e italiano 1; per generazione: sesta 498, settima 342, quarta 7. Restano 83 titoli di cui non si decide la lingua, elencati e non contati; il primo giro ne lasciava 383, ridotti guardando a campione il residuo. Un campione di 22 righe letto a mano conferma il fenomeno: carte solo giapponesi o coreane hanno l'esemplare in italiano. È una questione di fedeltà e non di legalità, perché sul 3DS la lingua si sceglie e la libreria accetta l'italiano. 847 è più dei 722 posti liberi dopo il giro 20. Documento `pokedex-home-completo/LINGUE-CARTE.md` e dati `data/lingue-carte.json`; `--check` e `--autotest` aggiunti a `tools/controlli-progetto.txt`. `controllo-prima-di-bank.py --scrivi` rilanciato con il generatore nuovo: `CONTROLLO-PRIMA-DI-BANK.md` identico.
+
+**Didattica:** nessuna.
+
+**Template:** nessuna.
+
+## 2026-12-07, sera. Curiosità: il Magikarp di livello 100 dell'Area Svago, e la rilettura del post del salvataggio delle sfide
+
+Richiesta del proprietario: aggiungere alla collezione il Magikarp fino al livello 100 del laghetto dell'Area Svago di Platino, cercare in rete altri Pokémon particolari, e ricontrollare la completezza sul post di r/PokemonHome `1y8p8al`.
+
+Il Magikarp è vero: nella decompilazione `pokeplatinum`, `res/field/maps/resort_area/encounters.json`, il Super Amo ha cinque caselle di Magikarp con livelli 40-60, 30-70, 20-80, 10-90 e 1-100. In HOME, letto dal giudizio corrente con `tools/in_home.py`, il Magikarp selvatico più alto è di livello 48; il 99 è un dono evento. `tools/pkhex-produci-elenco` aveva il filtro `livello`, che sceglie l'incontro che ammette quel livello ma lascia la libreria libera di costruire l'esemplare a un livello qualsiasi della casella: la prima prova è uscita di livello 1. Aggiunta l'opzione `livello_fisso`, che costruisce l'esemplare a quel livello e implica il filtro; con essa il Magikarp esce conforme, EncounterSlot4 Super Rod (Pt), luogo Area Svago, livello 100, in `_notes/lotti/lotto-curiosita/`. L'elenco delle curiosità è il file tracciato nuovo `pokedex-home-completo/data/curiosita.json`, nel formato delle richieste del generatore con fonte e verifica per voce. La scansione di tutte le tabelle selvatiche della decompilazione di Platino (erba, surf e tre canne) dice che quella casella è l'unica che arriva al livello 100 o al livello 1 (il massimo successivo è 55); dalla stessa casella si è aggiunto il Magikarp selvatico di livello 1, conforme anche lui: 2 su 2 nel lotto. Si porterà in HOME con una copia piccola a parte, il giro 21, così il giro 20 già pronto non si rifà.
+
+Il post `1y8p8al`, riletto con `tools/fetch-reddit.py` (Arctic Shift), ha 73 commenti contro i 12 del 2026-11-30, e il corpo è identico. Le voci nuove sono già coperte o non riguardano la collezione: Victini con V-create e Greninja con Morphing sono in HOME, le sfide dei 30 Pikachu, Ditto e fossili non dipendono da Bank, e le forme di Scatterbug e Spewpa il Pokédex di HOME non le distingue. Escluso l'Arceus della Sala dell'Origine: le tabelle della libreria per Diamante, Perla e Platino non hanno quell'incontro, perché il Flauto Cielo non è mai stato distribuito. Ricerca delle curiosità in rete affidata a un subagent, in corso.
+
+**Didattica:** nessuna.
+
+**Template:** nessuna.
+
 ## 2026-12-07, notte. Campagna di organizzazione, seconda parte: controlli, documenti generati, audit del perimetro
 
 Inventario dei controlli (subagent, rapporto privato `inventario-controlli.md`): 97 comandi in sola verifica, 81 verdi; suite del ponte 206 verdi; 17 prove su 154 della copia dei test del template cadono nel progetto (test_chiudi_linux, test_gate_dovuto, test_session_alignment), sono del template e non si correggono qui. Rossi veri corretti: cinque documenti generati rimasti indietro senza che nessun controllo lo vedesse. `docs/censimento-fonti-codice.md` rigenerato (ingresso cambiato: `SOURCES.md` e tre repository nuovi nominati da `tools/verifica-decompilati.py`); `docs/fonti-codice-schede.md` completato con le 11 schede che mancavano (120 in tutto, scritte da README e metadati, ciò che non si è potuto leggere è dichiarato nel campo «Da verificare»); `CONFRONTO-LIVINGDEX-POKEPC.md` rigenerato sul clone aggiornato (nostre voci 1345); le due schede ignorate da git rigenerate. `tools/proponi-covers-paths.py --autotest` falliva perché le prove usavano le costanti del modello del template e il progetto le ha cambiate: l'autotest ora le imposta da sé. Agganciati in `tools/controlli-progetto.txt` otto controlli nuovi (censimento e schede delle fonti di codice, i due confronti col living dex, il catalogo degli eventi di terza generazione, il censimento degli identificativi con il suo self-test, l'autotest dei covers-paths), più la guardia di pubblicazione; `chiudi -SoloControlli` verde con tutti.

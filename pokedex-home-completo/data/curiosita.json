@@ -1,0 +1,315 @@
+{
+  "nota": "Curiosità da aggiungere alla collezione: esemplari legittimi e insoliti che i censimenti per specie e per tipo d'incontro non vedono. Ogni voce ha il formato delle richieste di tools/pkhex-produci-elenco (classe, giochi, tipo_casella, luoghi, livello_fisso) più la fonte che la dimostra e la verifica fatta. Si producono con: dotnet run -c Release --project tools/pkhex-produci-elenco -- pokedex-home-completo/data/curiosita.json recreate-pokemon-distributions-events/allenatore.json _notes/lotti/lotto-curiosita Le voci della ricerca in rete del 2026-12-07 non filtrano il luogo: la libreria sceglie un incontro che ammette quel livello, e il luogo di quarta generazione si riscrive comunque al trasferimento. Scartate dalla stessa ricerca: Wynaut di livello 50 dell'Isola Miraggio e Kadabra di livello 67 della Grotta Celeste (in HOME la libreria li riconoscerebbe come incontri fissi), Feebas di livello 35 (nessun incontro), e sette già in HOME a quel livello (Gyarados 1 di Nero 2, Salamence 9 da SOS, Staravia e Bibarel 4 di Diamante, Altaria 60 di Rubino, Ditto 67 di Verde Foglia).",
+  "esemplari": [
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Magikarp di livello 100 pescato con il Super Amo nel laghetto dell'Area Svago di Platino"
+      ],
+      "numero": 129,
+      "forma_n": 0,
+      "giochi": [
+        "Pt"
+      ],
+      "classe": "selvatico",
+      "tipo_casella": "Super_Rod",
+      "luoghi": [
+        "Area Svago"
+      ],
+      "livello_fisso": 100,
+      "cromatico": false,
+      "richiesta": "proprietario, 2026-12-07",
+      "fonte": "decompilazione pokeplatinum, res/field/maps/resort_area/encounters.json: quinta casella del Super Amo, Magikarp livello 1-100 (le altre 40-60, 30-70, 20-80, 10-90)",
+      "verifica": "2026-12-07: la libreria (tools/pkhex-produci-elenco) lo costruisce conforme come EncounterSlot4 Super Rod (Pt) nell'Area Svago al livello 100; in HOME il luogo d'incontro di quarta generazione diventa quello di Poké Transfer, restano gioco Platino e livello d'incontro 100. In HOME prima di questo nessun Magikarp selvatico oltre il livello 48 (il 99 è il dono きんのコイキング)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Magikarp di livello 1 pescato con il Super Amo nel laghetto dell'Area Svago di Platino"
+      ],
+      "numero": 129,
+      "forma_n": 0,
+      "giochi": [
+        "Pt"
+      ],
+      "classe": "selvatico",
+      "tipo_casella": "Super_Rod",
+      "luoghi": [
+        "Area Svago"
+      ],
+      "livello_fisso": 1,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, dalla stessa casella del Magikarp di livello 100",
+      "fonte": "decompilazione pokeplatinum, res/field/maps/resort_area/encounters.json: quinta casella del Super Amo, Magikarp livello 1-100 (le altre 40-60, 30-70, 20-80, 10-90)",
+      "verifica": "2026-12-07: scansione di tutte le tabelle selvatiche della decompilazione pokeplatinum (erba, surf, tre canne): l'unica casella che arriva al livello 1 o al 100 è questa; in Platino un selvatico di livello 1 si prende solo qui (Diamante, Perla, HeartGold e SoulSilver non scansionati)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Magikarp di livello 100 pescato nella Riserva Naturale di Nero 2 e Bianco 2 (casella 1-100)"
+      ],
+      "numero": 129,
+      "forma_n": 0,
+      "giochi": [
+        "B2",
+        "W2"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 100,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/unova/naturepreserve.shtml; https://pokemondb.net/location/unova-nature-preserve",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Magikarp di livello 1 pescato nella Riserva Naturale di Nero 2 e Bianco 2"
+      ],
+      "numero": 129,
+      "forma_n": 0,
+      "giochi": [
+        "B2",
+        "W2"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 1,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/unova/naturepreserve.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Gyarados di livello 100 pescato nella Riserva Naturale di Nero 2 e Bianco 2 (il livello 1 della stessa casella è già in HOME)"
+      ],
+      "numero": 130,
+      "forma_n": 0,
+      "giochi": [
+        "B2",
+        "W2"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 100,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/unova/naturepreserve.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Kirlia selvatico di livello 6 col Poké Radar di Diamante e Perla (Percorsi 203 e 204)"
+      ],
+      "numero": 281,
+      "forma_n": 0,
+      "giochi": [
+        "D",
+        "P"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 6,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokedex-dp/location/281.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Skiploom selvatico di livello 12 col Poké Radar di Diamante (Percorso 205 nord), sotto il livello d'evoluzione 18"
+      ],
+      "numero": 188,
+      "forma_n": 0,
+      "giochi": [
+        "D"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 12,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokedex-dp/location/188.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Bronzor selvatico di livello 64 della Grotta Ritorno di Diamante e Perla"
+      ],
+      "numero": 436,
+      "forma_n": 0,
+      "giochi": [
+        "D",
+        "P"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 64,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/sinnoh/4th/turnbackcave.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Haunter selvatico di livello 66 della Grotta Ritorno di Diamante e Perla"
+      ],
+      "numero": 93,
+      "forma_n": 0,
+      "giochi": [
+        "D",
+        "P"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 66,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/sinnoh/4th/turnbackcave.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Smeargle selvatico di livello 50 della Grotta Artigiana di Smeraldo"
+      ],
+      "numero": 235,
+      "forma_n": 0,
+      "giochi": [
+        "E"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 50,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/hoenn/3rd/artisancave.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Pichu selvatico di livello 22 del Giardino Trofeo di Platino"
+      ],
+      "numero": 172,
+      "forma_n": 0,
+      "giochi": [
+        "Pt"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 22,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/sinnoh/4th/trophygarden.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Munchlax di livello 15 da un albero di miele di Diamante, Perla e Platino"
+      ],
+      "numero": 446,
+      "forma_n": 0,
+      "giochi": [
+        "D",
+        "P",
+        "Pt"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 15,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://www.dragonflycave.com/sinnoh/honey-trees/",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Larvitar selvatico di livello 20 del Monte Argento di HeartGold e SoulSilver"
+      ],
+      "numero": 246,
+      "forma_n": 0,
+      "giochi": [
+        "HG",
+        "SS"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 20,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/johto/mt.silver.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Gyarados di livello 40 pescato col Super Amo nel Monte Argento di HeartGold e SoulSilver"
+      ],
+      "numero": 130,
+      "forma_n": 0,
+      "giochi": [
+        "HG",
+        "SS"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 40,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/johto/mt.silver.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Whismur selvatico di livello 42 del Monte Argento con la radio (Suono di Hoenn) di HeartGold e SoulSilver"
+      ],
+      "numero": 293,
+      "forma_n": 0,
+      "giochi": [
+        "HG",
+        "SS"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 42,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/johto/mt.silver.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Buizel selvatico di livello 42 del Monte Argento con la radio (Suono di Sinnoh) di HeartGold e SoulSilver"
+      ],
+      "numero": 418,
+      "forma_n": 0,
+      "giochi": [
+        "HG",
+        "SS"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 42,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/johto/mt.silver.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    },
+    {
+      "categoria": "curiosità",
+      "voci": [
+        "Bidoof selvatico di livello 42 del Monte Argento con la radio (Suono di Sinnoh) di HeartGold e SoulSilver"
+      ],
+      "numero": 399,
+      "forma_n": 0,
+      "giochi": [
+        "HG",
+        "SS"
+      ],
+      "classe": "selvatico",
+      "livello_fisso": 42,
+      "cromatico": false,
+      "richiesta": "agente, 2026-12-07, ricerca in rete chiesta dal proprietario",
+      "fonte": "https://serebii.net/pokearth/johto/mt.silver.shtml",
+      "verifica": "2026-12-07: conforme per la libreria (tools/pkhex-produci-elenco, livello_fisso) e assente in HOME e nel giro 20 a quel livello d'incontro per la specie e i giochi della voce (confronto sul giudizio corrente e su giro20-v6)."
+    }
+  ]
+}

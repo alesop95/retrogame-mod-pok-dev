@@ -1,0 +1,758 @@
+{
+  "versione": 1,
+  "pacchetti": {
+    "anonymization": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso: lo strumento è in tools/, la norma vive nella skill anonimizzazione invece che in .claude/rules/",
+      "file": [
+        {
+          "origine": ".claude/templates/anonymization/tools/Test-Anonymization.py",
+          "destinazione": "tools/Test-Anonymization.py"
+        }
+      ]
+    },
+    "anti-slop": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso",
+      "file": [
+        {
+          "origine": ".claude/templates/anti-slop/tools/lint-prosa.py",
+          "destinazione": "tools/lint-prosa.py"
+        }
+      ]
+    },
+    "community-sources": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso",
+      "file": [
+        {
+          "origine": ".claude/templates/community-sources/tools/fetch-reddit.py",
+          "destinazione": "tools/fetch-reddit.py"
+        },
+        {
+          "origine": ".claude/templates/community-sources/tools/fetch-discord.py",
+          "destinazione": "tools/fetch-discord.py"
+        },
+        {
+          "origine": ".claude/templates/community-sources/tools/export-discord.py",
+          "destinazione": "tools/export-discord.py"
+        },
+        {
+          "origine": ".claude/templates/community-sources/tools/read-chat-export.py",
+          "destinazione": "tools/read-chat-export.py"
+        },
+        {
+          "origine": ".claude/templates/community-sources/tools/vtt-to-text.py",
+          "destinazione": "tools/vtt-to-text.py"
+        }
+      ]
+    },
+    "documentazione-didattica": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso",
+      "file": [
+        {
+          "origine": ".claude/templates/documentazione-didattica/tools/lint-didattica.py",
+          "destinazione": "tools/lint-didattica.py"
+        },
+        {
+          "origine": ".claude/templates/documentazione-didattica/tools/indice-refactor.py",
+          "destinazione": "tools/indice-refactor.py"
+        },
+        {
+          "origine": ".claude/templates/documentazione-didattica/tools/proponi-covers-paths.py",
+          "destinazione": "tools/proponi-covers-paths.py"
+        }
+      ]
+    },
+    "fix-typography": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso",
+      "file": [
+        {
+          "origine": ".claude/templates/fix-typography/tools/fix-accents.py",
+          "destinazione": "tools/fix-accents.py"
+        },
+        {
+          "origine": ".claude/templates/fix-typography/tools/fix-dashes.py",
+          "destinazione": "tools/fix-dashes.py"
+        },
+        {
+          "origine": ".claude/templates/fix-typography/tools/fix-missing-accents.py",
+          "destinazione": "tools/fix-missing-accents.py"
+        },
+        {
+          "origine": ".claude/templates/fix-typography/tools/test-tipografia.py",
+          "destinazione": "tools/test-tipografia.py"
+        }
+      ]
+    },
+    "md-unwrap": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso",
+      "file": [
+        {
+          "origine": ".claude/templates/md-unwrap/tools/md-unwrap.py",
+          "destinazione": "tools/md-unwrap.py"
+        }
+      ]
+    },
+    "memoria-di-progetto": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso",
+      "file": [
+        {
+          "origine": ".claude/templates/memoria-di-progetto/tools/lint-memoria.py",
+          "destinazione": "tools/lint-memoria.py"
+        }
+      ]
+    },
+    "vault-di-progetto": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso",
+      "file": [
+        {
+          "origine": ".claude/templates/vault-di-progetto/tools/vault-progetto.py",
+          "destinazione": "tools/vault-progetto.py"
+        }
+      ]
+    },
+    "verifica-link": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso",
+      "file": [
+        {
+          "origine": ".claude/templates/verifica-link/tools/verifica-link-progetto.py",
+          "destinazione": "tools/verifica-link-progetto.py"
+        }
+      ]
+    },
+    "latex": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso",
+      "file": [
+        {
+          "origine": ".claude/templates/latex/tex-packages.txt",
+          "destinazione": "tex-packages.txt"
+        },
+        {
+          "origine": ".claude/templates/latex/scripts/build.ps1",
+          "destinazione": "scripts/build.ps1"
+        },
+        {
+          "origine": ".claude/templates/latex/skills/latex-build/SKILL.md",
+          "destinazione": ".claude/skills/latex-build/SKILL.md"
+        }
+      ]
+    },
+    "craft-apps": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso: skill di sistema, nessun file da copiare"
+    },
+    "guardia-pubblicazione": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "repository pubblico con dump, salvataggi, chiavi console e tesi locale da tenere ignorati; agganciata in tools/controlli-progetto.txt con l'autotest, configurazione in .guardia-pubblicazione.json",
+      "file": [
+        {
+          "origine": ".claude/templates/guardia-pubblicazione/tools/guardia-pubblicazione.py",
+          "destinazione": "tools/guardia-pubblicazione.py"
+        }
+      ]
+    },
+    "operations-log": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "il lavoro operativo su hardware e gia nel work log progress.md e nei runbook dei track; un terzo registro duplicherebbe (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "gancio-globale": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "e una scelta di macchina (core.hooksPath globale), non di progetto, e i commit passano gia da chiudi (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "readme-sync": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "il progetto ha il proprio tools/aggiorna-readme.py con --check gia in uso: due generatori dello stesso README si pesterebbero (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "alignment": {
+      "stato": "rimandato",
+      "data": "2026-12-07",
+      "motivo": "il 2027-02-26 di chiusura Bank e una scadenza vera, ma e gia in pending.md; si riconsidera se compaiono altri fatti esterni che invecchiano (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "hooks-starter": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "il progetto ha gia hook propri in settings.json; gli hook starter (blocco comandi, ripresa) duplicano il permesso deny e /riprendi (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "automation-starter": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun task ricorrente da lanciare in headless o in cloud; i controlli girano dentro chiudi (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "stack-profiles": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "il profilo python/generico non aggiunge nulla a 125 strumenti con convenzioni gia stabilite; il C# di PKHeX non ha profilo (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "claude-code-handoff": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "riferimento generico delle opzioni di Claude Code, consultabile dalla documentazione ufficiale senza pesare sul repo (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "timeline-progetto": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "progress.md e il registro delle decisioni gia danno la storia cronologica; una timeline a microstep la triplicherebbe (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "roadmap": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "la roadmap del fuoco corrente vive in pokedex-home-completo/ e in pending.md, rigenerarla da altro stato la farebbe divergere (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "subagent-template": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "gli agenti di esempio (review, audit, debug) servono a sviluppo software; qui i subagent sono usati per lavoro meccanico di censimento (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "micro-passi": {
+      "stato": "rimandato",
+      "data": "2026-12-07",
+      "motivo": "utile nei runbook con 3DS o cartuccia in mano (un passo, esito, passo), ma le schede dei track ne hanno gia la forma: da rivalutare alla prima sessione hardware lunga (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "comandi-ragionamento": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "non costa contesto ma il progetto ha gia un modo di lavorare codificato in regole; sedici comandi in piu non servono (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "veeam-linux": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna macchina da ripristinare: il progetto e su un PC Windows personale (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "vps-baseline": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun server noleggiato (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "grc-skills": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna conformita da documentare (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "cyber-lab": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "obiettivo non e imparare sicurezza offensiva; il lavoro su console e hardware posseduto (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "security-audit": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "non e un prodotto da rilasciare con superficie attaccabile; la sicurezza qui sono i segreti console, gia coperti da regola e anonymization (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "diagrams": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "zero file .mmd tracciati; render-diagrams.mjs resta nel magazzino e basta alla regola browser-senza-finestra (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "docx-to-docs": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun .docx da trasformare in albero di docs (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "knowledge-wiki": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "una wiki mai popolata e stata archiviata il 2026-11-20 in archivio/; docs/ e il vault coprono il bisogno (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "discord-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "serve a un agente residente; i canali Discord si leggono con gli export di community-sources, senza server MCP sempre acceso (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "doc-ingest": {
+      "stato": "rimandato",
+      "data": "2026-12-07",
+      "motivo": "esistono tools/spoglio-corpus.py e leggi-immagini-corpus.py propri; si valuta solo se si vuole la cache standard al posto dei propri strumenti (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "book-to-skill": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun libro tecnico di riferimento da digerire (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "book-bib-extract": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna bibliografia da libri fisici senza DOI (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "notebooklm-bridge": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "corpus piccolo e gia indicizzato da indice-fonti-unico.py; oltre venti documenti dell utente si rivaluta (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "academic-researcher": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "dominio non scientifico: fonti community e disassemblati, non letteratura; le fonti hanno gia SOURCES.md e mappa-fonti (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "feynman": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "ricerca autonoma con provider e costi, senza paper da confrontare (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "openalex": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna letteratura scientifica da cercare (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "arxiv-cli": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun paper arXiv rilevante (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "grobid": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun PDF scientifico da strutturare (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "paperqa2": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun corpus di paper da interrogare (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "zotero-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna libreria Zotero (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "academix": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna scoperta bibliografica accademica (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "semantic-scholar-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "idem, dipende da academic-researcher non adottato (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "refchecker-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna citazione accademica da verificare; le fonti si verificano con verifica-link (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "voicestudio": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "il progetto ha gia tools/trascrivi-video-cpu.py per le trascrizioni; niente sintesi vocale (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "voicestudio-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "dipende da voicestudio e consumerebbe contesto per un uso inesistente (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "diagram-design": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun diagramma da produrre ora (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "anatomy": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "non servono figure isometriche (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "drawio-skill": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna architettura di rete da disegnare (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "blender-skills": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun 3D (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "scientific-skills": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "dominio non scientifico (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "codebase-learning": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "progetto non finito e dichiarato in evoluzione; la didattica e gia coperta da documentazione-didattica (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "code-context": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "server MCP in piu per navigare codice che ha schede di context e grep (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "serena": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "ricerca per simbolo non serve a script Python di censimento; non gira bene su C# di PKHeX in uso solo come libreria (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "repomix": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "un file unico della codebase pesa troppo (125 strumenti piu dati) e il progetto non lo chiede (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "deepwiki-skill": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "dipende da codebase-learning (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "deepwiki-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "il repo e pubblico ma i Q&A su un indice esterno non servono a un progetto di dati e runbook (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "codebase-memory-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "sotto 50K righe di codice navigabile, strutturale non frequente (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "graphify": {
+      "stato": "rimandato",
+      "data": "2026-12-07",
+      "motivo": "la skill graphify e gia disponibile a livello account: si usa a richiesta senza registrare nulla; da rivalutare per mappare i 11 track (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "rea": {
+      "stato": "rimandato",
+      "data": "2026-12-07",
+      "motivo": "potrebbe servire a poke-ace (esecuzione di codice su formati non documentati) quando si arrivera a leggere binari senza sorgente; oggi si usano i disassemblati (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "dev-skills": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "il progetto ha la propria suite di prove e la skill prove-che-misurano; generatori di test generici non servono (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "pipeline-app": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna applicazione distribuita, nessuna CI (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "matt-pocock-skills": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "mappa di skill di sviluppo TypeScript gia coperte da superpowers e dalle regole di progetto (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "code-simplifier": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "la semplificazione del codice generato non e un rischio ricorrente: gli strumenti sono script di misura (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "andrej-karpathy-skills": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "principi anti over-engineering gia espressi dalle regole di progetto (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "ponytail": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "idem, aggiungerebbe un secondo stile di codice (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "superpowers": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "gia disponibile come plugin a livello account; adottarlo per progetto imporrebbe passi di domande prima di ogni modifica (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "taste-skill": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun frontend (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "impeccable": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna interfaccia web (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "hallmark": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna pagina web da costruire (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "playwright-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun E2E; la regola browser-senza-finestra impone chrome-headless-shell senza MCP (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "context7": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "PKHeX.Core e .NET: la documentazione utile e nei sorgenti clonati, non in framework web in evoluzione (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "github-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "issue e PR non sono usate; i commit sono manuali e gh basta (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "sentry-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun error monitoring (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "figma-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun design Figma (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "vercel-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun deploy (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "linear-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun Linear (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "learning-agent": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "obiettivo e collezione e modding, non tutoraggio guidato (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "knowledge-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "dipende da learning-agent (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "anki-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun ripasso a intervalli (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "ccusage": {
+      "stato": "rimandato",
+      "data": "2026-12-07",
+      "motivo": "misurare il consumo prima di ottimizzare ha senso solo se il costo diventa un problema; per ora non e segnalato (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "instradamento-modelli": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "gia attivo per account (instradamento-modelli.json in modo instrada); nulla da istanziare nel progetto (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "caveman": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "il progetto produce prosa da leggere e il CLAUDE.md lo vieta di fatto; risposte telegrafiche danneggiano i recap (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "rtk": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "compressione di output shell: i test sono pochi e gli output gia brevi; aggiunge un binario esterno (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "context-mode": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun output di tool da decine di migliaia di token (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "headroom": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "proxy locale su tutto il contesto: rischio e complessita ingiustificati (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "claude-code-router": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "il vincolo non e la bolletta API e instradamento-modelli copre gia il caso (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "claude-mem": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "il CLAUDE.md vieta strumenti di memoria globale fuori dal progetto (token-economy) (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "llm-local": {
+      "stato": "rimandato",
+      "data": "2026-12-07",
+      "motivo": "esiste tools/estrai-affermazioni-ollama.py proprio e il lavoro a lotti sul corpus: si valuta se lo si vuole standardizzare (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "agenti-terminale": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "catena multi-account gia presente a livello macchina (hook account2); non e di questo progetto (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "lavoro-a-lotti": {
+      "stato": "rimandato",
+      "data": "2026-12-07",
+      "motivo": "le regole citano lavoro-a-lotti/tools/estratti-lotto.py per i corpus; da valutare quando parte un nuovo lavoro a lotti, oggi i lotti sono script propri (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "agent-catalog": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuno stack che chieda subagent iper-specifici (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "wshobson-agents": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "202 agenti: contesto e superficie senza un uso (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "voltagent-subagents": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "idem (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "multiclaude": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "un solo albero, una milestone alla volta; rischi con commit manuali (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "hermes-agent": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessun presidio residente e nessuna VM (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "nimbalyst": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "una sessione per volta (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "psmux": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "una sessione per volta (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "tmux-claude-hatch": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "non si usa tmux (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "stratega-impresa": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "nessuna impresa (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario di usare il template al massimo; rivedibile)"
+    },
+    "humanizer": {
+      "stato": "adottato",
+      "data": "2026-12-07",
+      "motivo": "già in uso come skill .claude/skills/humanizer"
+    },
+    "mods-claude-code": {
+      "stato": "rifiutato",
+      "data": "2026-12-07",
+      "motivo": "modifiche all'interfaccia di Claude Code: non servono a un progetto di retrogaming e documentazione (tornata del 2026-12-07 condotta dall'agente su mandato del proprietario; rivedibile)"
+    }
+  },
+  "tornate": [
+    {
+      "data": "2026-12-07",
+      "catalogo": [
+        "academic-researcher",
+        "academix",
+        "agent-catalog",
+        "agenti-terminale",
+        "alignment",
+        "anatomy",
+        "andrej-karpathy-skills",
+        "anki-mcp",
+        "anonymization",
+        "anti-slop",
+        "arxiv-cli",
+        "automation-starter",
+        "blender-skills",
+        "book-bib-extract",
+        "book-to-skill",
+        "caveman",
+        "ccusage",
+        "claude-code-handoff",
+        "claude-code-router",
+        "claude-mem",
+        "code-context",
+        "code-simplifier",
+        "codebase-learning",
+        "codebase-memory-mcp",
+        "comandi-ragionamento",
+        "community-sources",
+        "context-mode",
+        "context7",
+        "craft-apps",
+        "cyber-lab",
+        "deepwiki-mcp",
+        "deepwiki-skill",
+        "dev-skills",
+        "diagram-design",
+        "diagrams",
+        "discord-mcp",
+        "doc-ingest",
+        "documentazione-didattica",
+        "docx-to-docs",
+        "drawio-skill",
+        "feynman",
+        "figma-mcp",
+        "fix-typography",
+        "gancio-globale",
+        "github-mcp",
+        "graphify",
+        "grc-skills",
+        "grobid",
+        "guardia-pubblicazione",
+        "hallmark",
+        "headroom",
+        "hermes-agent",
+        "hooks-starter",
+        "humanizer",
+        "impeccable",
+        "instradamento-modelli",
+        "knowledge-mcp",
+        "knowledge-wiki",
+        "latex",
+        "lavoro-a-lotti",
+        "learning-agent",
+        "linear-mcp",
+        "llm-local",
+        "matt-pocock-skills",
+        "md-unwrap",
+        "memoria-di-progetto",
+        "micro-passi",
+        "mods-claude-code",
+        "multiclaude",
+        "nimbalyst",
+        "notebooklm-bridge",
+        "openalex",
+        "operations-log",
+        "paperqa2",
+        "pipeline-app",
+        "playwright-mcp",
+        "ponytail",
+        "psmux",
+        "rea",
+        "readme-sync",
+        "refchecker-mcp",
+        "repomix",
+        "roadmap",
+        "rtk",
+        "scientific-skills",
+        "security-audit",
+        "semantic-scholar-mcp",
+        "sentry-mcp",
+        "serena",
+        "stack-profiles",
+        "stratega-impresa",
+        "subagent-template",
+        "superpowers",
+        "taste-skill",
+        "timeline-progetto",
+        "tmux-claude-hatch",
+        "vault-di-progetto",
+        "veeam-linux",
+        "vercel-mcp",
+        "verifica-link",
+        "voicestudio",
+        "voicestudio-mcp",
+        "voltagent-subagents",
+        "vps-baseline",
+        "wshobson-agents",
+        "zotero-mcp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+## Copie verbatim di terzi che lint-md-tables non guarda (regola markdown-format.md): un percorso per riga, il motivo dopo il cancelletto.
+.claude/templates/grc-skills/  # skill di terzi copiate intere dal template: le tabelle sono quelle della fonte

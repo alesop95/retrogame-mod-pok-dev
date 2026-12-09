@@ -615,6 +615,51 @@ I nomi delle cartelle e delle riserve portano la data del giorno in cui si fa il
 
 Storia: la versione precedente di questa sezione, del 2026-12-02, descriveva la copia da 2 con i soli Cranidos e Shieldon; resta nella storia di git.
 
+## Giro 21, curiosità, pronto il 2026-12-07
+
+Scritto il 2026-12-07 su richiesta del proprietario dello stesso giorno: aggiungere il Magikarp fino al livello 100 dell'Area Svago di Platino e cercare in rete altri Pokémon particolari. Sono esemplari legittimi e insoliti che i censimenti per specie e per tipo d'incontro non vedono, quasi tutti livelli d'incontro estremi: i Magikarp di livello 100 e 1 della casella 1-100 del Super Amo dell'Area Svago (decompilazione pokeplatinum) e della Riserva Naturale di Nero 2 e Bianco 2, il Gyarados di livello 100 della stessa Riserva, e i livelli più alti o più bassi di alcune zone di terza e quarta generazione. Elenco tracciato `pokedex-home-completo/data/curiosita.json`, con fonte e verifica per voce, prodotto da `pkhex-produci-elenco` nel lotto `_notes/lotti/lotto-curiosita/`, 17 su 17 conformi; ciascuno è assente in HOME e nel giro 20 a quel livello d'incontro. La copia è `_notes/salvataggi/prove/per-home/ultraluna-giro-21-curiosita/main`, sulla copia del giro 19 svuotata, con `--svuota --includi-mn --regione-dal-salvataggio --data-poke-transfer --box-per-gioco`: 17 Pokémon, 445440 byte, SHA-256 `03b503e4c40ddafdeee788692ca1fdcc81b0bae8493d1f29e548157a44fa84fe`, riletti senza differenze e giudicati 17 conformi su 17 nel contesto di Ultraluna (`_notes/lavoro/giudizi-copie/giro21-curiosita-20261207.json`). La simulazione di HOME con il giro (`HOME_SIMULA_GIRO=GIRO21=…`) non cambia nessuna misura del controllo prima di Bank.
+
+È un giro a sé, così la copia del giro 20 non si rifà: si fa DOPO il giro 20, anche nella stessa giornata. Tutti nel box 1, che si chiama `lotto-curiosita`; il livello è quello d'incontro ed è anche il livello attuale.
+
+| Posto | Pokémon | Gioco d'origine | Livello |
+|---|---|---|---|
+| 1 | Magikarp | Platino | 100 |
+| 2 | Magikarp | Platino | 1 |
+| 3 | Magikarp | Nero 2 | 100 |
+| 4 | Magikarp | Nero 2 | 1 |
+| 5 | Gyarados | Nero 2 | 100 |
+| 6 | Kirlia | Diamante | 6 |
+| 7 | Skiploom | Diamante | 12 |
+| 8 | Bronzor | Diamante | 64 |
+| 9 | Haunter | Diamante | 66 |
+| 10 | Smeargle | Smeraldo | 50 |
+| 11 | Pichu | Platino | 22 |
+| 12 | Munchlax | Platino | 15 |
+| 13 | Larvitar | HeartGold | 20 |
+| 14 | Gyarados | HeartGold | 40 |
+| 15 | Whismur | HeartGold | 42 |
+| 16 | Buizel | HeartGold | 42 |
+| 17 | Bidoof | HeartGold | 42 |
+
+1. Proprietario: spegni il 3DS del tutto.
+2. Proprietario: SD nel PC, e dimmi la lettera.
+3. Agente: copia di `/3ds/Checkpoint/saves/` nelle due riserve, con lo SHA-256 di ogni file.
+4. Agente: cartella `GIORNO-giro21` di Pokémon Ultra Moon con la copia di nome `main`, riletta dalla SD.
+5. Proprietario: espelli la SD e rimettila nel 3DS.
+6. Proprietario: avvia Checkpoint.
+7. Proprietario: scegli Pokémon Ultra Moon, Backup, nome `GIORNO-prima21`. È la partita com'è adesso. Non si rifà e non si cancella.
+8. Proprietario: seleziona `GIORNO-giro21`, Restore, conferma.
+9. Proprietario: avvia Ultraluna senza salvare e controlla il box 1: posto 1 Magikarp livello 100, posto 17 Bidoof livello 42, 17 Pokémon in tutto; nient'altro nei box.
+10. Proprietario: esci senza salvare.
+11. Proprietario: Checkpoint, Pokémon Ultra Moon, Backup, nome `GIORNO-rilett21`.
+12. Proprietario: spegni, SD nel PC, e dimmelo.
+13. Agente: SHA-256 di `GIORNO-rilett21/main` uguale a quello della copia.
+14. Agente: giudizio della rilettura, 17 conformi negli stessi posti; `prima21` giudicata; `prima21` e `rilett21` nelle due riserve.
+15. Proprietario: SD nel 3DS.
+16. Proprietario: il passaggio alla banca e a HOME. Se qualcuno resta nei box, lascialo lì e dimmi box e posto.
+17. Proprietario: foto del totale di HOME, che è quello di prima più 17 (8295 se prima c'erano gli 8278 del giro 20).
+18. Agente: GIRO21 «in HOME» in `tools/stampa-collezione.py`, `GIUDIZIO_CORRENTE` di `tools/in_home.py` portato al nuovo giudizio, `CONTROLLO-PRIMA-DI-BANK.md` rigenerato.
+
 ## Dopo il giro 4
 
 La partita vera di Rubino Omega, `20260821-backsic`, resta fuori dalla console fino al passo 6. I giri successivi sono nella tabella in testa a `ROADMAP.md`: il 5 (HOME8, `oras-giro-5-carte-mn5`, 256) e il 6 (HOME9, `oras-giro-6-statici-eventi-4`, 695, di cui 689 in HOME e i sei Pikachu Cosplay rimasti in Rubino Omega) sono ancora di Rubino Omega e seguono questa procedura con i nomi del giorno; dal 7 si passa a Luna e Ultraluna, e al giro 8, il primo di Ultraluna, la copia di riserva di Checkpoint crea la cartella del gioco.

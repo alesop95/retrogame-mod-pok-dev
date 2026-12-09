@@ -171,6 +171,9 @@ else
         // ADR-120: una voce puo' chiedere la costante di cifratura multipla di un numero, come Dunsparce, che su Scarlatto e
         // Violetto diventa Dudunsparce a tre segmenti se la costante e' multipla di 100. La costante nasce con il trasferimento
         // verso la settima generazione, quindi l'esemplare passa prima in quel formato; il giudizio si rifa' dopo.
+        // una voce con livello_fisso che esce a un altro livello non si accetta: prima del 2026-12-07 passava come «ok»
+        if (pk is not null && e["livello_fisso"] is { } lfx && pk.CurrentLevel != (int)lfx)
+        { motivo = $"livello {pk.CurrentLevel} invece di {(int)lfx}"; pk = null; }
         if (pk is not null && e["ec_multiplo"] is { } em)
         {
             var m = (uint)(int)em;
@@ -253,6 +256,8 @@ return 0;
     var luoghi = e["luoghi"] is JsonArray lu ? lu.Select(x => (string)x!).ToHashSet() : null;
     int? idAllenatore = e["id_allenatore"] is { } ia ? (int)ia : null;
     int? livelloEsatto = e["livello"] is { } le ? (int)le : null;
+    int? livelloFisso = e["livello_fisso"] is { } lfs ? (int)lfs : null;
+    if (livelloFisso is not null) livelloEsatto ??= livelloFisso;
     // Le specie di un solo sesso, come Gallade e Froslass, e Meowstic, la cui forma e' il sesso, chiedono il sesso giusto
     // gia' alla costruzione, perche' l'evoluzione lo eredita.
     var pi = PersonalTable.SM.GetFormEntry(specie, forma);
@@ -335,12 +340,19 @@ return 0;
                         crit = crit with { LevelMin = lv, LevelMax = lv, Ability = tentativo % 2 == 1 && enc.Generation >= 5 ? AbilityPermission.OnlyHidden : AbilityPermission.Any12H };
                         // (l'abilita' nascosta non esiste prima della quinta generazione: chiederla fa cercare la generazione all'infinito)
                     }
+                    // 2026-12-07: «livello» sceglie l'incontro che lo ammette, «livello_fisso» costruisce l'esemplare a quel
+                    // livello; il Magikarp di livello 100 del Super Amo dell'Area Svago di Platino usciva di livello 1
+                    if (livelloFisso is { } lf) crit = crit with { LevelMin = (byte)lf, LevelMax = (byte)lf };
                     pk = enc.ConvertToPKM(tr, crit);
                 }
                 catch (Exception ex) { motivo = "costruzione non riuscita: " + ex.Message; break; }
                 if (pk is CK3 ck) pk = ck.ConvertToPK3();
                 else if (pk is XK3 xk) pk = xk.ConvertToPK3();
                 if (flauto) { pk.MetLevel = (byte)livelloMax; pk.CurrentLevel = (byte)livelloMax; }
+                // in quinta generazione la casella costruisce l'esemplare al livello minimo e ignora quello dei criteri: la
+                // copia del giro 21 aveva il Magikarp e il Gyarados «di livello 100» di Nero 2 al livello 1 (2026-12-07). Il
+                // livello si scrive qui, e il giudizio che segue dice se l'incontro lo ammette.
+                if (livelloFisso is { } lf2 && pk.MetLevel != lf2) { pk.MetLevel = (byte)lf2; pk.CurrentLevel = (byte)lf2; pk.ResetPartyStats(); pk.RefreshChecksum(); }
                 // anche una forma regionale che nasce con l'evoluzione, come Raichu di Alola, si ottiene solo evolvendo nei
                 // giochi di Alola: l'esemplare passa prima nel formato della settima generazione
                 if (pk.Species != obiettivo && (obiettivo > pk.MaxSpeciesID || (conForma && forma > 0 && pk.Format < 7)))
@@ -1045,6 +1057,8 @@ int VariantiCarte(string uscita, string[] copie)
         l.Add(g);
     }
     var viste = new HashSet<string>();
+    // 2026-12-07 (voce 7b delle pendenze): le lingue degli esemplari di ciascuna variante, per misurare la lingua della carta
+    var lingueViste = new Dictionary<string, SortedSet<int>>();
     int esemplari = 0;
     foreach (var c in copie)
     {
@@ -1055,7 +1069,10 @@ int VariantiCarte(string uscita, string[] copie)
             if (pk.Species == 0) continue;
             if (!new LegalityAnalysis(pk).Valid) continue;
             esemplari++;
-            viste.Add($"{pk.Species}|{pk.Form}|{Norma(pk.OriginalTrainerName)}|{Id(pk.Generation, pk.ID32, pk.TID16)}");
+            var kv = $"{pk.Species}|{pk.Form}|{Norma(pk.OriginalTrainerName)}|{Id(pk.Generation, pk.ID32, pk.TID16)}";
+            viste.Add(kv);
+            if (!lingueViste.TryGetValue(kv, out var ls)) lingueViste[kv] = ls = [];
+            ls.Add(pk.Language);
         }
     }
     var voci = new JsonArray();
@@ -1075,6 +1092,10 @@ int VariantiCarte(string uscita, string[] copie)
             ["specie"] = inglese.specieslist[g.Species], ["numero"] = g.Species, ["forma"] = g.Form,
             ["allenatore"] = g.OriginalTrainerName, ["id"] = Id(g.Generation, g.ID32, g.TID16),
             ["titoli"] = string.Join(" / ", l.Select(x => x.CardTitle).Distinct()),
+            // ogni carta della variante con la lingua che dichiara (0: nessuna, la decide il gioco che la riceve) e le lingue
+            // degli esemplari in HOME; la lingua del titolo la deduce tools/lingue-carte.py
+            ["carte_lingua"] = new JsonArray(l.Select(x => (JsonNode)new JsonObject { ["titolo"] = x.CardTitle, ["lingua"] = Convert.ToInt32(x.GetType().GetProperty("Language")?.GetValue(x) ?? 0) }).ToArray()),
+            ["lingue_in_home"] = new JsonArray((lingueViste.TryGetValue(p, out var lv) ? lv : []).Select(x => (JsonNode)x).ToArray()),
             ["cromatico"] = g.IsShiny, ["varianti_della_carta"] = altre,
             ["esito"] = c ? "in una copia" : "mancante",
         });

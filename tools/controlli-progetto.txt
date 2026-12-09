@@ -46,3 +46,7 @@ proponi-covers-paths.py --autotest
 # Le schede dei repository di codice citati dalle fonti, completate il 2026-12-07 (120): il documento resta allineato
 # al censimento, e una fonte di codice nuova senza scheda ferma la chiusura invece di restare scoperta.
 schede-fonti-codice.py --check
+
+# lingue delle carte evento G4-G7 contro HOME (voce 7b delle pendenze, 2026-12-07): rapporto di controllo-prima-di-bank
+lingue-carte.py --check
+lingue-carte.py --autotest
