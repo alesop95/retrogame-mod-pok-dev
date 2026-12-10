@@ -366,10 +366,57 @@ def serebii(esemplari):
     return conto, trascrizione, parziali
 
 
+SIMBOLO_GIOCHI = {
+    "nessuno": ["R", "S", "E", "FR", "LG", "CXD", "D", "P", "Pt", "HG", "SS", "B", "W", "B2", "W2"],
+    "kalos": ["X", "Y", "OR", "AS"],
+    "alola": ["SN", "MN", "US", "UM"],
+    "gb": ["RD", "GN", "BU", "YW", "GD", "SI", "C"],
+}
+SIMBOLO_VOCE = {"nessuno": "specie senza simbolo d'origine", "kalos": "specie con il simbolo di Kalos", "alola": "specie con il simbolo di Alola", "gb": "specie con il simbolo Game Boy"}
+
+
+def gioco_della_voce(k):
+    return {"traccia": k[-1], "evento": k[3] if len(k) > 3 else None, "scambio": k[2] if len(k) > 2 else None}.get(k[0])
+
+
+def esito_unico(lotto, varianti, obblighi_aperti, cromi_mancano):
+    """L'esito unico prima di Bank (ADR-164): somma senza doppioni tutto ciò che deve ancora passare da Bank e risponde
+    con una riga sola. La misura per singola cartuccia di `tools/elenco-giro20.py` comprende quelle per famiglia e per
+    gioco esatto (ogni voce per famiglia vi compare almeno una volta, sfere, mitici e sfide comprese); i simboli d'origine
+    di `confronto-bank-exclusives.json` si tolgono quando una voce per cartuccia della stessa specie viene da un gioco che
+    dà quel simbolo. Il conto vale sui file come li ha lasciati l'ultimo `--scrivi`, e su HOME com'è nei giudizi, quindi un
+    giro preparato e non ancora fatto conta ancora come mancante. Esce con 0 solo se tutto è a zero."""
+    g = json.load(open(os.path.join(RADICE, "pokedex-home-completo", "data", "giro20-elenco.json"), encoding="utf-8"))
+    bex = json.load(open(os.path.join(RADICE, "pokedex-home-completo", "data", "confronto-bank-exclusives.json"), encoding="utf-8"))["mancanti"]
+    nomi = [re.sub(r"[^a-z0-9]", "", x.lower()) for x in open(os.path.join(RADICE, "_notes", "fonti", "cloni", "pkhex", "PKHeX.Core", "Resources", "text", "other", "en", "text_Species_en.txt"), encoding="utf-8").read().splitlines()]
+    # le riserve della sfida «Trade Cranidos and Shieldon!» sono nel giro 20 e restano voci finché la sfida non è fatta nel
+    # GTS: non sono esemplari da produrre, e si dicono a parte; così le due voci di Bianco che la libreria ammette solo da
+    # una promozione coreana, che aspettano una decisione del proprietario
+    sfida = [v for v in g["per_cartuccia"] if v["chiave"][0] == "sfida"]
+    coreani = [v for v in g["per_cartuccia"] if v["chiave"][:4] in (["evento", "384", "0", "W"], ["evento", "189", "0", "W"])]
+    cart = [v for v in g["per_cartuccia"] if v not in sfida and v not in coreani]
+    simboli = 0
+    for sim, giochi in SIMBOLO_GIOCHI.items():
+        chiave = next(k for k in bex if k.startswith(SIMBOLO_VOCE[sim]))
+        coperte = {int(v["chiave"][1]) for v in cart if v["chiave"][0] in ("traccia", "evento", "scambio") and gioco_della_voce(v["chiave"]) in giochi}
+        simboli += sum(1 for sp in bex[chiave] if sp in nomi and nomi.index(sp) not in coperte)
+    parti = [("per singola cartuccia", len(cart)), ("simboli d'origine", simboli), ("varianti di terza generazione e sfide dell'app", lotto),
+             ("varianti d'allenatore delle carte", varianti), ("obblighi delle decisioni fuori dall'elenco unico", obblighi_aperti), ("cromatici che Bank toglie", len(cromi_mancano))]
+    totale = sum(n for _, n in parti)
+    fuori = "%s%s" % ("; a parte, la sfida di Cranidos e Shieldon da fare nel GTS con le riserve del giro 20 (%d voci)" % len(sfida) if sfida else "",
+                      "; a parte, %d voci di Bianco che la libreria ammette solo con un allenatore coreano, da decidere" % len(coreani) if coreani else "")
+    if totale == 0:
+        print("ESITO: completo. Nessun esemplare deve più passare da Bank%s." % fuori)
+        return 0
+    print("ESITO: mancano %d esemplari prima di Bank (%s)%s." % (totale, ", ".join("%s %d" % p for p in parti if p[1]), fuori))
+    return 1
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scrivi", action="store_true")
     p.add_argument("--check-obblighi", action="store_true")
+    p.add_argument("--esito", action="store_true", help="una riga sola, «completo» o «mancano N», e codice d'uscita 0 solo se completo")
     a = p.parse_args()
     if a.check_obblighi:
         sys.exit(controlla_obblighi())
@@ -427,6 +474,8 @@ def main():
         vcar["varianti"], vcar["carte"], vcar["presenti"], vcar["mancanti"]))
     print("statici, doni e uova (ADR-106, ADR-119): %d gruppi, %d riconosciuti; degli altri %s; residuo %d" % (
         stat["gruppi_coperti"] + stat["gruppi_da_produrre"], stat["gruppi_coperti"], dict(conto_stat), len(residuo_stat)))
+    if residuo_stat:
+        print("  residuo: %s" % "; ".join(str(x)[:160] for x in residuo_stat))
     for t, esito, aperti in righe_obblighi:
         print("%s: %s%s" % (t, esito, "" if not aperti else " -> APERTI %d" % aperti))
     print("Eventdex di Serebii: %s" % dict(conto_s))
@@ -435,6 +484,9 @@ def main():
         len(solo3ds), sum(1 for x in solo3ds if not x[1]), len(deboli), sum(1 for x in deboli if not x[1]),
         ", ".join("%s (%s)" % (x[0], CROMATICI_IN_GIRO.get(x[2], "da produrre")) for x in cromi_mancano) or "nessuno"))
 
+    if a.esito:
+        # le righe degli obblighi di ADR-161 sono gli ingressi dell'elenco unico di elenco-giro20.py, quindi già nella misura per cartuccia
+        sys.exit(esito_unico(len(mancanti3) + esemplari_app, vcar["mancanti"], sum(x[2] for x in righe_obblighi if "ADR-161" not in x[0]) + len(residuo_stat), cromi_mancano))
     if not a.scrivi:
         return
     lotto = len(mancanti3) + esemplari_app

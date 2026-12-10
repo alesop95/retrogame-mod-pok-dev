@@ -138,21 +138,6 @@
    ]
   },
   {
-   "voce": "Skitty, E, casella (SwarmGrass50)",
-   "fonti": [
-    "incontri con traccia unica"
-   ],
-   "chiave": [
-    "traccia",
-    "300",
-    "0",
-    "3",
-    "SwarmGrass50",
-    "('Percorso 116',)",
-    "E"
-   ]
-  },
-  {
    "voce": "Skitty, R, casella (SwarmGrass50)",
    "fonti": [
     "incontri con traccia unica"
@@ -4638,21 +4623,6 @@
    ]
   },
   {
-   "voce": "Vaporeon, W2, casella (HiddenGrotto)",
-   "fonti": [
-    "incontri con traccia unica"
-   ],
-   "chiave": [
-    "traccia",
-    "134",
-    "0",
-    "5",
-    "HiddenGrotto",
-    "('Meandro Nascosto',)",
-    "W2"
-   ]
-  },
-  {
    "voce": "Jolteon, B2, casella (HiddenGrotto)",
    "fonti": [
     "incontri con traccia unica"
@@ -4668,21 +4638,6 @@
    ]
   },
   {
-   "voce": "Jolteon, W2, casella (HiddenGrotto)",
-   "fonti": [
-    "incontri con traccia unica"
-   ],
-   "chiave": [
-    "traccia",
-    "135",
-    "0",
-    "5",
-    "HiddenGrotto",
-    "('Meandro Nascosto',)",
-    "W2"
-   ]
-  },
-  {
    "voce": "Flareon, B2, casella (HiddenGrotto)",
    "fonti": [
     "incontri con traccia unica"
@@ -4695,21 +4650,6 @@
     "HiddenGrotto",
     "('Meandro Nascosto',)",
     "B2"
-   ]
-  },
-  {
-   "voce": "Flareon, W2, casella (HiddenGrotto)",
-   "fonti": [
-    "incontri con traccia unica"
-   ],
-   "chiave": [
-    "traccia",
-    "136",
-    "0",
-    "5",
-    "HiddenGrotto",
-    "('Meandro Nascosto',)",
-    "W2"
    ]
   },
   {
@@ -12900,36 +12840,6 @@
     "SOS",
     "('Giardino di Malie',)",
     "SN"
-   ]
-  },
-  {
-   "voce": "Poliwrath, UM, casella (SOS)",
-   "fonti": [
-    "incontri con traccia unica"
-   ],
-   "chiave": [
-    "traccia",
-    "62",
-    "0",
-    "7",
-    "SOS",
-    "('Giardino di Malie',)",
-    "UM"
-   ]
-  },
-  {
-   "voce": "Poliwrath, US, casella (SOS)",
-   "fonti": [
-    "incontri con traccia unica"
-   ],
-   "chiave": [
-    "traccia",
-    "62",
-    "0",
-    "7",
-    "SOS",
-    "('Giardino di Malie',)",
-    "US"
    ]
   },
   {
@@ -22462,20 +22372,6 @@
    ]
   },
   {
-   "voce": "Dratini forma 0, B2, livello 10, Bosco Intramondo (dono o fisso)",
-   "fonti": [
-    "tabelle della libreria",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "147",
-    "0",
-    "B2",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Dratini forma 0, W, livello 10, Bosco Intramondo (dono o fisso)",
    "fonti": [
     "tabelle della libreria"
@@ -24345,20 +24241,6 @@
     "443",
     "0",
     "W",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Gible forma 0, W2, livello 10, Bosco Intramondo (dono o fisso)",
-   "fonti": [
-    "tabelle della libreria",
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "443",
-    "0",
-    "W2",
     "dono o fisso"
    ]
   },
@@ -29208,18 +29090,6 @@
    ]
   },
   {
-   "voce": "Mr. Mime, BU (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "122",
-    "BU",
-    ""
-   ]
-  },
-  {
    "voce": "Mr. Mime, GN (In-game trade, TRAINER/random ID)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29228,18 +29098,6 @@
     "scambio",
     "122",
     "GN",
-    ""
-   ]
-  },
-  {
-   "voce": "Nidoran♀, BU (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "29",
-    "BU",
     ""
    ]
   },
@@ -29280,18 +29138,6 @@
    ]
   },
   {
-   "voce": "Nidorina, BU (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "30",
-    "BU",
-    ""
-   ]
-  },
-  {
    "voce": "Nidorina, GN (In-game trade, TRAINER/random ID)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29300,18 +29146,6 @@
     "scambio",
     "30",
     "GN",
-    ""
-   ]
-  },
-  {
-   "voce": "Lickitung, BU (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "108",
-    "BU",
     ""
    ]
   },
@@ -29328,18 +29162,6 @@
    ]
   },
   {
-   "voce": "Jynx, BU (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "124",
-    "BU",
-    ""
-   ]
-  },
-  {
    "voce": "Jynx, GN (In-game trade, TRAINER/random ID)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29348,18 +29170,6 @@
     "scambio",
     "124",
     "GN",
-    ""
-   ]
-  },
-  {
-   "voce": "Farfetch'd, BU (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "83",
-    "BU",
     ""
    ]
   },
@@ -29376,18 +29186,6 @@
    ]
   },
   {
-   "voce": "Seel, BU (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "86",
-    "BU",
-    ""
-   ]
-  },
-  {
    "voce": "Seel, GN (In-game trade, TRAINER/random ID)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29396,18 +29194,6 @@
     "scambio",
     "86",
     "GN",
-    ""
-   ]
-  },
-  {
-   "voce": "Electrode, BU (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "101",
-    "BU",
     ""
    ]
   },
@@ -29424,18 +29210,6 @@
    ]
   },
   {
-   "voce": "Tangela, BU (In-game trade, TRAINER/random ID)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "114",
-    "BU",
-    ""
-   ]
-  },
-  {
    "voce": "Tangela, GN (In-game trade, TRAINER/random ID)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29448,19 +29222,6 @@
    ]
   },
   {
-   "voce": "Hitmonlee, BU (Gift Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "106",
-    "0",
-    "BU",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Hitmonlee, GN (Gift Pokémon, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29470,19 +29231,6 @@
     "106",
     "0",
     "GN",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Hitmonchan, BU (Gift Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "107",
-    "0",
-    "BU",
     "dono o fisso"
    ]
   },
@@ -29500,19 +29248,6 @@
    ]
   },
   {
-   "voce": "Lapras, BU (Gift Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "131",
-    "0",
-    "BU",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Lapras, GN (Gift Pokémon, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29522,19 +29257,6 @@
     "131",
     "0",
     "GN",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Eevee, BU (Gift Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "133",
-    "0",
-    "BU",
     "dono o fisso"
    ]
   },
@@ -29552,19 +29274,6 @@
    ]
   },
   {
-   "voce": "Magikarp, BU (Gift Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "129",
-    "0",
-    "BU",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Magikarp, GN (Gift Pokémon, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29574,19 +29283,6 @@
     "129",
     "0",
     "GN",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Omanyte, BU (Fossil, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "138",
-    "0",
-    "BU",
     "dono o fisso"
    ]
   },
@@ -29604,19 +29300,6 @@
    ]
   },
   {
-   "voce": "Kabuto, BU (Fossil, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "140",
-    "0",
-    "BU",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Kabuto, GN (Fossil, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29626,19 +29309,6 @@
     "140",
     "0",
     "GN",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Aerodactyl, BU (Fossil, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "142",
-    "0",
-    "BU",
     "dono o fisso"
    ]
   },
@@ -29656,19 +29326,6 @@
    ]
   },
   {
-   "voce": "Snorlax, BU (Interactable Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "143",
-    "0",
-    "BU",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Snorlax, GN (Interactable Pokémon, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29678,19 +29335,6 @@
     "143",
     "0",
     "GN",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Voltorb, BU (Interactable Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "100",
-    "0",
-    "BU",
     "dono o fisso"
    ]
   },
@@ -29708,19 +29352,6 @@
    ]
   },
   {
-   "voce": "Electrode, BU (Interactable Pokémon, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "101",
-    "0",
-    "BU",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Electrode, GN (Interactable Pokémon, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29730,19 +29361,6 @@
     "101",
     "0",
     "GN",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Abra, BU (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "63",
-    "0",
-    "BU",
     "dono o fisso"
    ]
   },
@@ -29760,19 +29378,6 @@
    ]
   },
   {
-   "voce": "Clefairy, BU (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "35",
-    "0",
-    "BU",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Clefairy, GN (Game Corner Prize, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29782,19 +29387,6 @@
     "35",
     "0",
     "GN",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Nidorina, BU (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "30",
-    "0",
-    "BU",
     "dono o fisso"
    ]
   },
@@ -29812,19 +29404,6 @@
    ]
   },
   {
-   "voce": "Nidorino, BU (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "33",
-    "0",
-    "BU",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Nidorino, GN (Game Corner Prize, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29834,19 +29413,6 @@
     "33",
     "0",
     "GN",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Scyther, BU (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "123",
-    "0",
-    "BU",
     "dono o fisso"
    ]
   },
@@ -29864,19 +29430,6 @@
    ]
   },
   {
-   "voce": "Porygon, BU (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "137",
-    "0",
-    "BU",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Porygon, GN (Game Corner Prize, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29890,19 +29443,6 @@
    ]
   },
   {
-   "voce": "Pinsir, BU (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "127",
-    "0",
-    "BU",
-    "dono o fisso"
-   ]
-  },
-  {
    "voce": "Pinsir, GN (Game Corner Prize, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -29912,19 +29452,6 @@
     "127",
     "0",
     "GN",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Dratini, BU (Game Corner Prize, Player's)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "147",
-    "0",
-    "BU",
     "dono o fisso"
    ]
   },
@@ -31277,42 +30804,6 @@
    ]
   },
   {
-   "voce": "Blue-Striped Basculin, B (In-game trade, Kyle/27646)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "550",
-    "B",
-    "27646"
-   ]
-  },
-  {
-   "voce": "Petilil, W2 (In-game trade, Calla/65217)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "548",
-    "W2",
-    "65217"
-   ]
-  },
-  {
-   "voce": "Cottonee, B2 (In-game trade, Cotton/05720)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "scambio",
-    "546",
-    "B2",
-    "5720"
-   ]
-  },
-  {
    "voce": "Minccino, B2 (Interactable Pokémon, Player's)",
    "fonti": [
     "foglio di greenpangolin17"
@@ -31419,97 +30910,6 @@
     "311",
     "0",
     "FR",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Ageto Celebi, E (Gift Pokémon, アゲト/31121)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "251",
-    "0",
-    "E",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Ageto Celebi, FR (Gift Pokémon, アゲト/31121)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "251",
-    "0",
-    "FR",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Ageto Celebi, LG (Gift Pokémon, アゲト/31121)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "251",
-    "0",
-    "LG",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Ageto Celebi, S (Gift Pokémon, アゲト/31121)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "251",
-    "0",
-    "S",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Pikachu, FR (Gift Pokémon, コロシアム/31121)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "25",
-    "0",
-    "FR",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Pikachu, LG (Gift Pokémon, コロシアム/31121)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "25",
-    "0",
-    "LG",
-    "dono o fisso"
-   ]
-  },
-  {
-   "voce": "Pikachu, S (Gift Pokémon, コロシアム/31121)",
-   "fonti": [
-    "foglio di greenpangolin17"
-   ],
-   "chiave": [
-    "evento",
-    "25",
-    "0",
-    "S",
     "dono o fisso"
    ]
   },
@@ -32667,36 +32067,36 @@
  ],
  "per_cartuccia_per_gioco": {
   "AS": 67,
-  "B": 58,
-  "B2": 226,
-  "BU": 40,
+  "B": 57,
+  "B2": 224,
+  "BU": 12,
   "C": 1,
   "D": 9,
-  "E": 11,
-  "FR": 14,
+  "E": 9,
+  "FR": 12,
   "GD": 24,
   "GN": 40,
   "HG": 82,
-  "LG": 14,
+  "LG": 12,
   "MN": 104,
   "OR": 6,
   "P": 35,
   "Pt": 19,
   "R": 10,
-  "S": 17,
+  "S": 15,
   "SI": 7,
   "SN": 39,
   "SS": 135,
-  "UM": 125,
-  "US": 67,
+  "UM": 124,
+  "US": 66,
   "W": 289,
-  "W2": 358,
+  "W2": 353,
   "X": 211,
   "Y": 250,
   "YW": 27,
   "senza gioco": 89
  },
- "per_cartuccia_senza_incontro": 90,
+ "per_cartuccia_senza_incontro": 136,
  "per_famiglia": [
   {
    "voce": "Magcargo, generazione 3, casella (Rock_Smash)",

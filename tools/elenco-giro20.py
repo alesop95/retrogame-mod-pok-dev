@@ -168,7 +168,7 @@ def main():
         print("  da %s: %d" % (" + ".join(f), n))
     print("in più se si vuole il gioco esatto: %d" % len([k for k in esatto if k not in voci]))
     print("GIRO 20 da produrre, per versione del gioco (ADR-163): %d esemplari" % (len(voci) + len([k for k in esatto if k not in voci])))
-    print("misura per singola cartuccia (ADR-164): %d esemplari; tolte %d coppie senza incontro nella cartuccia" % (len(cart), len(inesistenti)))
+    print("misura per singola cartuccia (ADR-164): %d esemplari; tolte %d coppie senza incontro nella cartuccia o indistinguibili" % (len(cart), len(inesistenti)))
     print("  per gioco: " + ", ".join("%s %d" % kv for kv in sorted(per_gioco.items())))
     if a.scrivi:
         json.dump({"nota": "Generato da tools/elenco-giro20.py --scrivi, 2026-12-02, ADR-162. Regola per versione del gioco (ADR-163): si producono per_famiglia e in_piu_per_gioco_esatto; per_cartuccia misura la regola portata alla singola cartuccia, decisione aperta.",

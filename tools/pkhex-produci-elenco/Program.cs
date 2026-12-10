@@ -451,7 +451,7 @@ return 0;
                     bool stessa = m.GetType().Name.Contains("Slot") && m.Species == enc.Species
                         && (tipoCasella is null || TipoCasella(m) == tipoCasella)
                         && (luoghi is null || luoghi.Contains(testi.GetLocationName(false, m.Location, m.Generation, m.Generation, m.Version)));
-                    if (!stessa) { motivo = $"{tipo} ({v}): la libreria lo riconosce come {m.GetType().Name} {TipoCasella(m)} {m.LongName}"; continue; }
+                    if (!stessa) { motivo = $"{tipo} ({v}): la libreria lo riconosce come {m.GetType().Name} {TipoCasella(m)} {m.LongName}, specie {m.Species}, luogo «{testi.GetLocationName(false, m.Location, m.Generation, m.Generation, m.Version)}»"; continue; }
                     // la stessa domanda sulla forma che l'esemplare avra' in HOME: portato in settima generazione e con un detentore,
                     // come lo lascia la scrittura nella copia (AdaptToSaveFile). Uno scambio rende possibili le evoluzioni per
                     // scambio e il trasferimento toglie il luogo: la libreria puo' allora scegliere un'altra casella.

@@ -185,10 +185,16 @@ PKM? Prepara(string percorso, string origine)
     // di oras-giro-5-carte-mn2 con l'allenatore PKHeX. Lo schiude ora l'allenatore del progetto, che e' chi lo riceve.
     bool uovoVecchio = pk.IsEgg && pk.Format < 4;
     if (uovoVecchio)
-        RecentTrainerCache.SetRecentTrainer(new SimpleTrainerInfo(GameVersion.E) { OT = "Alessio", TID16 = 42317, SID16 = 58164, Language = (int)LanguageID.Italian });
+        RecentTrainerCache.SetRecentTrainer(new SimpleTrainerInfo(GameVersion.E) { OT = "Alessio", TID16 = 42317, SID16 = 58164, Language = (int)LanguageID.Italian,
+            // dal 2026-12-09 con le opzioni della regione anche la console di chi lo riceve, come per gli altri convertiti
+            ConsoleRegion = giappone || dalSalvataggio ? ((IRegionOrigin)sav).ConsoleRegion : (byte)1, Region = giappone || dalSalvataggio ? ((IRegionOrigin)sav).Region : (byte)7, Country = giappone || dalSalvataggio ? ((IRegionOrigin)sav).Country : (byte)49 });
     var convertito = pk.GetType() == formato ? pk.Clone() : EntityConverter.ConvertToType(pk, formato, out var esitoConversione);
+    // Dal 2026-12-09: dopo l'uovo la cache torna com'era prima, cioè all'allenatore del salvataggio quando una delle due
+    // opzioni della regione lo aveva messo lì (`Contesto`). Prima tornava all'allenatore di riserva, americano, e ogni
+    // esemplare convertito dopo il primo uovo di terza generazione del lotto prendeva quella regione ed era contestato
+    // («Country is not in 3DS region»): nel giro 23 il Plusle di Rosso Fuoco faceva escludere i 680 che lo seguivano.
     if (uovoVecchio)
-        RecentTrainerCache.SetRecentTrainer(new SimpleTrainerInfo());
+        RecentTrainerCache.SetRecentTrainer(giappone || dalSalvataggio ? sav : new SimpleTrainerInfo());
     if (convertito is null)
     {
         esclusi.Add(new JsonObject { ["file"] = origine, ["motivo"] = "conversione rifiutata" });

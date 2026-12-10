@@ -1,6 +1,36 @@
 {
- "nota": "Generato da tools/cartucce-senza-incontro.py: coppie voce-cartuccia senza nessun incontro della libreria in quel gioco, tolte dalla misura per cartuccia (2026-12-09).",
+ "nota": "Generato da tools/cartucce-senza-incontro.py: coppie voce-cartuccia senza nessun incontro della libreria in quel gioco, o indistinguibili da un altro incontro in tutte le corse di verifica, tolte dalla misura per cartuccia (2026-12-09).",
  "voci": [
+  {
+   "chiave": [
+    "evento",
+    "100",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Voltorb, BU (Interactable Pokémon, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "101",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Electrode, BU (Interactable Pokémon, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
   {
    "chiave": [
     "evento",
@@ -12,7 +42,8 @@
    "voce": "Alolan Exeggutor, SN (Interactable Pokémon, Player's)",
    "giochi": [
     "SN"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -25,7 +56,53 @@
    "voce": "Marowak, UM (Other, Player's)",
    "giochi": [
     "UM"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "evento",
+    "106",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Hitmonlee, BU (Gift Pokémon, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "107",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Hitmonchan, BU (Gift Pokémon, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "123",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Scyther, BU (Game Corner Prize, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -38,7 +115,23 @@
    "voce": "Scyther, LG (Game Corner Prize, Player's)",
    "giochi": [
     "LG"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "evento",
+    "127",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Pinsir, BU (Game Corner Prize, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -51,7 +144,68 @@
    "voce": "Pinsir, FR (Game Corner Prize, Player's)",
    "giochi": [
     "FR"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "evento",
+    "129",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Magikarp, BU (Gift Pokémon, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "131",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Lapras, BU (Gift Pokémon, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "133",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Eevee, BU (Gift Pokémon, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "137",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Porygon, BU (Game Corner Prize, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -64,7 +218,8 @@
    "voce": "Porygon, D (Gift Pokémon, Player's)",
    "giochi": [
     "D"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -77,7 +232,98 @@
    "voce": "Porygon, P (Gift Pokémon, Player's)",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "evento",
+    "138",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Omanyte, BU (Fossil, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "140",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Kabuto, BU (Fossil, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "142",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Aerodactyl, BU (Fossil, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "143",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Snorlax, BU (Interactable Pokémon, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "147",
+    "0",
+    "B2",
+    "dono o fisso"
+   ],
+   "voce": "Shiny Dratini, B2 (Gift Pokémon, Player's)",
+   "giochi": [
+    "B2"
+   ],
+   "classe": "esclusiva dell'altra versione",
+   "motivo": "esclusiva dell'altra versione nella libreria"
+  },
+  {
+   "chiave": [
+    "evento",
+    "147",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Dratini, BU (Game Corner Prize, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -90,7 +336,8 @@
    "voce": "Togepi, E (Other, Player's)",
    "giochi": [
     "E"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -103,7 +350,8 @@
    "voce": "Togepi, R (Other, Player's)",
    "giochi": [
     "R"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -116,7 +364,8 @@
    "voce": "Togepi, S (Other, Player's)",
    "giochi": [
     "S"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -129,7 +378,8 @@
    "voce": "Mareep, FR (Other, Player's)",
    "giochi": [
     "FR"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -142,7 +392,8 @@
    "voce": "Scizor, E (Other, Player's)",
    "giochi": [
     "E"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -155,7 +406,8 @@
    "voce": "Scizor, LG (Other, Player's)",
    "giochi": [
     "LG"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -168,7 +420,8 @@
    "voce": "Scizor, S (Other, Player's)",
    "giochi": [
     "S"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -181,7 +434,8 @@
    "voce": "Ekans, SS (Game Corner Prize, Player's)",
    "giochi": [
     "SS"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -194,7 +448,38 @@
    "voce": "Pikachu, CXD (Gift Pokémon, コロシアム/31121)",
    "giochi": [
     "CXD"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "evento",
+    "25",
+    "0",
+    "FR",
+    "dono o fisso"
+   ],
+   "voce": "Pikachu, FR (Gift Pokémon, コロシアム/31121)",
+   "giochi": [
+    "FR"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "disco bonus giapponese di Colosseum: sempre Rubino"
+  },
+  {
+   "chiave": [
+    "evento",
+    "25",
+    "0",
+    "LG",
+    "dono o fisso"
+   ],
+   "voce": "Pikachu, LG (Gift Pokémon, コロシアム/31121)",
+   "giochi": [
+    "LG"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "disco bonus giapponese di Colosseum: sempre Rubino"
   },
   {
    "chiave": [
@@ -207,7 +492,8 @@
    "voce": "Pikachu, P (Gift Pokémon, PKTOPIA/44870)",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -220,7 +506,23 @@
    "voce": "Pikachu, Pt (Gift Pokémon, PKTOPIA/44870)",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "evento",
+    "25",
+    "0",
+    "S",
+    "dono o fisso"
+   ],
+   "voce": "Pikachu, S (Gift Pokémon, コロシアム/31121)",
+   "giochi": [
+    "S"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "disco bonus giapponese di Colosseum: sempre Rubino"
   },
   {
    "chiave": [
@@ -233,7 +535,8 @@
    "voce": "Ho-oh, CXD (Gift Pokémon, MATTLE/10048)",
    "giochi": [
     "CXD"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -246,7 +549,68 @@
    "voce": "Ageto Celebi, CXD (Gift Pokémon, アゲト/31121)",
    "giochi": [
     "CXD"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "evento",
+    "251",
+    "0",
+    "E",
+    "dono o fisso"
+   ],
+   "voce": "Ageto Celebi, E (Gift Pokémon, アゲト/31121)",
+   "giochi": [
+    "E"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "disco bonus giapponese di Colosseum: sempre Rubino"
+  },
+  {
+   "chiave": [
+    "evento",
+    "251",
+    "0",
+    "FR",
+    "dono o fisso"
+   ],
+   "voce": "Ageto Celebi, FR (Gift Pokémon, アゲト/31121)",
+   "giochi": [
+    "FR"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "disco bonus giapponese di Colosseum: sempre Rubino"
+  },
+  {
+   "chiave": [
+    "evento",
+    "251",
+    "0",
+    "LG",
+    "dono o fisso"
+   ],
+   "voce": "Ageto Celebi, LG (Gift Pokémon, アゲト/31121)",
+   "giochi": [
+    "LG"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "disco bonus giapponese di Colosseum: sempre Rubino"
+  },
+  {
+   "chiave": [
+    "evento",
+    "251",
+    "0",
+    "S",
+    "dono o fisso"
+   ],
+   "voce": "Ageto Celebi, S (Gift Pokémon, アゲト/31121)",
+   "giochi": [
+    "S"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "disco bonus giapponese di Colosseum: sempre Rubino"
   },
   {
    "chiave": [
@@ -259,7 +623,53 @@
    "voce": "Sandshrew, HG (Game Corner Prize, Player's)",
    "giochi": [
     "HG"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "evento",
+    "30",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Nidorina, BU (Game Corner Prize, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "33",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Nidorino, BU (Game Corner Prize, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "evento",
+    "35",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Clefairy, BU (Game Corner Prize, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -272,7 +682,8 @@
    "voce": "Kyogre, SS (fisso o dono)",
    "giochi": [
     "SS"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -285,7 +696,8 @@
    "voce": "Groudon, HG (fisso o dono)",
    "giochi": [
     "HG"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -298,7 +710,8 @@
    "voce": "Wishmaker Jirachi, CXD (Gift Pokémon, WISHMKR/20043)",
    "giochi": [
     "CXD"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -311,7 +724,8 @@
    "voce": "Wishmaker Jirachi, E (Gift Pokémon, WISHMKR/20043)",
    "giochi": [
     "E"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -324,7 +738,8 @@
    "voce": "Wishmaker Jirachi, FR (Gift Pokémon, WISHMKR/20043)",
    "giochi": [
     "FR"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -337,7 +752,23 @@
    "voce": "Wishmaker Jirachi, LG (Gift Pokémon, WISHMKR/20043)",
    "giochi": [
     "LG"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "evento",
+    "443",
+    "0",
+    "W2",
+    "dono o fisso"
+   ],
+   "voce": "Shiny Gible, W2 (Gift Pokémon, Player's)",
+   "giochi": [
+    "W2"
+   ],
+   "classe": "esclusiva dell'altra versione",
+   "motivo": "esclusiva dell'altra versione nella libreria"
   },
   {
    "chiave": [
@@ -350,7 +781,8 @@
    "voce": "Electivire, P (Gift Pokémon, PKTOPIA/06257)",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -363,7 +795,8 @@
    "voce": "Electivire, Pt (Gift Pokémon, PKTOPIA/06257)",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -376,7 +809,8 @@
    "voce": "Magmortar, P (Gift Pokémon, PKTOPIA/06257)",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -389,7 +823,8 @@
    "voce": "Magmortar, Pt (Gift Pokémon, PKTOPIA/06257)",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -402,7 +837,8 @@
    "voce": "Manaphy, P (Egg, Player's)",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -415,7 +851,8 @@
    "voce": "Manaphy, Pt (Egg, Player's)",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -428,7 +865,8 @@
    "voce": "Manaphy, SS (Egg, Player's)",
    "giochi": [
     "SS"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -441,7 +879,8 @@
    "voce": "Minccino, W2 (Interactable Pokémon, Player's)",
    "giochi": [
     "W2"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -454,7 +893,23 @@
    "voce": "Braviary, B2 (Interactable Pokémon, Player's)",
    "giochi": [
     "B2"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "evento",
+    "63",
+    "0",
+    "BU",
+    "dono o fisso"
+   ],
+   "voce": "Abra, BU (Game Corner Prize, Player's)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -467,7 +922,8 @@
    "voce": "Mandibuzz, W2 (Interactable Pokémon, Player's)",
    "giochi": [
     "W2"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -480,7 +936,8 @@
    "voce": "Lurantis, UM (Other, Player's)",
    "giochi": [
     "UM"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -493,7 +950,8 @@
    "voce": "Sandygast, US (Interactable Pokémon, Player's)",
    "giochi": [
     "US"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -506,7 +964,36 @@
    "voce": "Kommo-o, US (Other, Player's)",
    "giochi": [
     "US"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "101",
+    "BU",
+    ""
+   ],
+   "voce": "Electrode, BU (In-game trade, TRAINER/random ID)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "108",
+    "BU",
+    ""
+   ],
+   "voce": "Lickitung, BU (In-game trade, TRAINER/random ID)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -518,7 +1005,8 @@
    "voce": "Lickitung, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -530,7 +1018,22 @@
    "voce": "Lickitung, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "114",
+    "BU",
+    ""
+   ],
+   "voce": "Tangela, BU (In-game trade, TRAINER/random ID)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -542,7 +1045,8 @@
    "voce": "Tangela, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -554,7 +1058,36 @@
    "voce": "Tangela, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "122",
+    "BU",
+    ""
+   ],
+   "voce": "Mr. Mime, BU (In-game trade, TRAINER/random ID)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "124",
+    "BU",
+    ""
+   ],
+   "voce": "Jynx, BU (In-game trade, TRAINER/random ID)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -566,7 +1099,8 @@
    "voce": "Eevee, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -578,7 +1112,8 @@
    "voce": "Eevee, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -590,7 +1125,8 @@
    "voce": "Aerodactyl, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -602,7 +1138,8 @@
    "voce": "Aerodactyl, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -614,7 +1151,8 @@
    "voce": "Mew, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -626,7 +1164,8 @@
    "voce": "Mew, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -638,7 +1177,8 @@
    "voce": "Yanma, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -650,7 +1190,8 @@
    "voce": "Yanma, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -662,7 +1203,8 @@
    "voce": "Miltank, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -674,7 +1216,8 @@
    "voce": "Miltank, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -686,7 +1229,8 @@
    "voce": "Pikachu, P (In-game trade, Hayley/01000)",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -698,7 +1242,8 @@
    "voce": "Pikachu, Pt (In-game trade, Hayley/01000)",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -710,7 +1255,8 @@
    "voce": "Shroomish, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -722,7 +1268,22 @@
    "voce": "Shroomish, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "29",
+    "BU",
+    ""
+   ],
+   "voce": "Nidoran♀, BU (In-game trade, TRAINER/random ID)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -734,7 +1295,22 @@
    "voce": "Nidoran♀, LG (In-game trade, SAIGE/63184)",
    "giochi": [
     "LG"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "30",
+    "BU",
+    ""
+   ],
+   "voce": "Nidorina, BU (In-game trade, TRAINER/random ID)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
   },
   {
    "chiave": [
@@ -746,7 +1322,8 @@
    "voce": "Nidorina, LG (In-game trade, TURNER/13637)",
    "giochi": [
     "LG"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -758,7 +1335,8 @@
    "voce": "Nidoran♂, FR (In-game trade, SAIGE/63184)",
    "giochi": [
     "FR"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -770,7 +1348,8 @@
    "voce": "Wailmer, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -782,7 +1361,8 @@
    "voce": "Wailmer, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -794,7 +1374,8 @@
    "voce": "Nidorino, FR (In-game trade, TURNER/13637)",
    "giochi": [
     "FR"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -806,7 +1387,8 @@
    "voce": "Wynaut, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -818,7 +1400,8 @@
    "voce": "Wynaut, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -830,7 +1413,8 @@
    "voce": "Vulpix, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -842,7 +1426,8 @@
    "voce": "Vulpix, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -854,7 +1439,8 @@
    "voce": "Staravia, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -866,7 +1452,8 @@
    "voce": "Staravia, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -878,7 +1465,8 @@
    "voce": "Combee ♀, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -890,7 +1478,8 @@
    "voce": "Combee ♀, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -902,7 +1491,8 @@
    "voce": "Pachirisu, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -914,7 +1504,8 @@
    "voce": "Pachirisu, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -926,7 +1517,8 @@
    "voce": "East Sea Shellos, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -938,7 +1530,8 @@
    "voce": "East Sea Shellos, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -950,7 +1543,8 @@
    "voce": "Buneary, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -962,7 +1556,8 @@
    "voce": "Buneary, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -974,7 +1569,8 @@
    "voce": "Croagunk, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -986,7 +1582,8 @@
    "voce": "Croagunk, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -998,7 +1595,8 @@
    "voce": "Finneon, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -1010,7 +1608,8 @@
    "voce": "Finneon, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -1022,7 +1621,8 @@
    "voce": "Snover, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -1034,7 +1634,8 @@
    "voce": "Snover, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -1046,7 +1647,8 @@
    "voce": "Phione, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -1058,7 +1660,8 @@
    "voce": "Phione, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -1070,7 +1673,22 @@
    "voce": "Cottonee, B (In-game trade, Dye/39922)",
    "giochi": [
     "B"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "546",
+    "B2",
+    "5720"
+   ],
+   "voce": "Cottonee, B2 (In-game trade, Cotton/05720)",
+   "giochi": [
+    "B2"
+   ],
+   "classe": "esclusiva dell'altra versione",
+   "motivo": "esclusiva dell'altra versione nella libreria"
   },
   {
    "chiave": [
@@ -1082,7 +1700,36 @@
    "voce": "Petilil, W (In-game trade, Dye/39922)",
    "giochi": [
     "W"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "548",
+    "W2",
+    "65217"
+   ],
+   "voce": "Petilil, W2 (In-game trade, Calla/65217)",
+   "giochi": [
+    "W2"
+   ],
+   "classe": "esclusiva dell'altra versione",
+   "motivo": "esclusiva dell'altra versione nella libreria"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "550",
+    "B",
+    "27646"
+   ],
+   "voce": "Blue-Striped Basculin, B (In-game trade, Kyle/27646)",
+   "giochi": [
+    "B"
+   ],
+   "classe": "esclusiva dell'altra versione",
+   "motivo": "esclusiva dell'altra versione nella libreria"
   },
   {
    "chiave": [
@@ -1094,7 +1741,8 @@
    "voce": "Red-Striped Basculin, W (In-game trade, Kyle/27646)",
    "giochi": [
     "W"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -1106,7 +1754,8 @@
    "voce": "Ponyta, P (In-game trade, )",
    "giochi": [
     "P"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
   },
   {
    "chiave": [
@@ -1118,7 +1767,144 @@
    "voce": "Ponyta, Pt (In-game trade, )",
    "giochi": [
     "Pt"
-   ]
+   ],
+   "classe": "senza incontro nella cartuccia"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "83",
+    "BU",
+    ""
+   ],
+   "voce": "Farfetch'd, BU (In-game trade, TRAINER/random ID)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "scambio",
+    "86",
+    "BU",
+    ""
+   ],
+   "voce": "Seel, BU (In-game trade, TRAINER/random ID)",
+   "giochi": [
+    "BU"
+   ],
+   "classe": "gioco scritto come un altro",
+   "motivo": "Blu non giapponese: Poké Transporter lo scrive come Rosso"
+  },
+  {
+   "chiave": [
+    "traccia",
+    "134",
+    "0",
+    "5",
+    "HiddenGrotto",
+    "('Meandro Nascosto',)",
+    "W2"
+   ],
+   "voce": "Vaporeon, W2, casella (HiddenGrotto)",
+   "giochi": [
+    "W2"
+   ],
+   "classe": "indistinguibile da un altro incontro",
+   "motivo": "EncounterSlot5 (W2): la libreria lo riconosce come EncounterSlot5 HiddenGrotto Wild Encounter (W2) HiddenGrotto, specie 133, luogo «Meandro Nascosto»",
+   "corse": 7
+  },
+  {
+   "chiave": [
+    "traccia",
+    "135",
+    "0",
+    "5",
+    "HiddenGrotto",
+    "('Meandro Nascosto',)",
+    "W2"
+   ],
+   "voce": "Jolteon, W2, casella (HiddenGrotto)",
+   "giochi": [
+    "W2"
+   ],
+   "classe": "indistinguibile da un altro incontro",
+   "motivo": "EncounterSlot5 (W2): la libreria lo riconosce come EncounterSlot5 HiddenGrotto Wild Encounter (W2) HiddenGrotto, specie 133, luogo «Meandro Nascosto»",
+   "corse": 7
+  },
+  {
+   "chiave": [
+    "traccia",
+    "136",
+    "0",
+    "5",
+    "HiddenGrotto",
+    "('Meandro Nascosto',)",
+    "W2"
+   ],
+   "voce": "Flareon, W2, casella (HiddenGrotto)",
+   "giochi": [
+    "W2"
+   ],
+   "classe": "indistinguibile da un altro incontro",
+   "motivo": "EncounterSlot5 (W2): la libreria lo riconosce come EncounterSlot5 HiddenGrotto Wild Encounter (W2) HiddenGrotto, specie 133, luogo «Meandro Nascosto»",
+   "corse": 7
+  },
+  {
+   "chiave": [
+    "traccia",
+    "300",
+    "0",
+    "3",
+    "SwarmGrass50",
+    "('Percorso 116',)",
+    "E"
+   ],
+   "voce": "Skitty, E, casella (SwarmGrass50)",
+   "giochi": [
+    "E"
+   ],
+   "classe": "indistinguibile da un altro incontro",
+   "motivo": "EncounterSlot3Swarm (E): in HOME la libreria lo riconosce come EncounterGift3  Event Gift",
+   "corse": 7
+  },
+  {
+   "chiave": [
+    "traccia",
+    "62",
+    "0",
+    "7",
+    "SOS",
+    "('Giardino di Malie',)",
+    "UM"
+   ],
+   "voce": "Poliwrath, UM, casella (SOS)",
+   "giochi": [
+    "UM"
+   ],
+   "classe": "indistinguibile da un altro incontro",
+   "motivo": "EncounterSlot7 (UM): la libreria lo riconosce come EncounterSlot7 Standard Wild Encounter (UM) Standard, specie 61, luogo «Giardino di Malie»",
+   "corse": 7
+  },
+  {
+   "chiave": [
+    "traccia",
+    "62",
+    "0",
+    "7",
+    "SOS",
+    "('Giardino di Malie',)",
+    "US"
+   ],
+   "voce": "Poliwrath, US, casella (SOS)",
+   "giochi": [
+    "US"
+   ],
+   "classe": "indistinguibile da un altro incontro",
+   "motivo": "EncounterSlot7 (US): la libreria lo riconosce come EncounterSlot7 Standard Wild Encounter (US) Standard, specie 61, luogo «Giardino di Malie»",
+   "corse": 7
   }
  ]
 }

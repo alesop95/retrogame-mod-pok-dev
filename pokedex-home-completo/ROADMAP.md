@@ -8,6 +8,25 @@ Ogni passo dichiara tre cose che di solito restano implicite e che, restando imp
 
 L'ordine non è quello dell'importanza ma quello del rendimento. Un passo che costa poco e che, comunque vada, elimina un'incertezza su cui altri passi poggiano, viene prima di un passo importante e isolato.
 
+## La roadmap al 2026-12-09, che prevale su tutte le sezioni sotto
+
+Scritta il 2026-12-09 notte su richiesta del proprietario («aggiorna la roadmap, io devo fare un sacco di cose»). Elenca i passi del proprietario nell'ordine in cui vanno fatti, con il numero di HOME atteso dopo ciascuno; il perché di ogni voce sta in `.claude/memory/pending.md`, i passi dei giri in `RUNBOOK-PASSO-2.md`, il parcheggio in `PARCHEGGIO-SWITCH.md`. Tutto ciò che passa da Bank va fatto entro giovedì 2027-02-25 alle 19:00 dell'ora del Pacifico, cioè le 04:00 italiane del 26 (pagina di assistenza Nintendo 61543, letta il 2026-12-09): l'ultima sera utile è il 25.
+
+| Ordine | Che cosa | Chi | Sblocca | HOME dopo |
+|---|---|---|---|---|
+| 1 | Liberare le 996 voci del foglio «Da liberare in HOME» | proprietario | il giro 20, che senza spazio non entra | 7653 |
+| 2 | Giro 20, 625 Pokémon, con le cinque scansioni del foglio dei codici QR al punto 15 e il controllo del Pokédex di HOME al punto 17 | proprietario con l'agente | le voci cromatiche del Pokédex; il Cranidos e lo Shieldon per il GTS | 8278 |
+| 3 | GTS: Cranidos o Shieldon del box 24 a chi offre l'altro (punto 19 del giro 20) | proprietario | la sfida «Trade Cranidos and Shieldon!» | uguale, uno dato e uno ricevuto |
+| 4 | Giro 21, 17 curiosità | proprietario con l'agente | nulla, si fa subito dopo | 8295 |
+| 5 | Giro 22, 650 Pokémon per singola cartuccia; se al giro 20 le voci QR non sono comparse, scansioni di nuovo al punto 15 | proprietario con l'agente | lascia 55 posti | 8945 |
+| 6 | Comprare i giochi del parcheggio: Diamante Lucente e Perla Splendente (2400 posti) oppure uno dei due con Scarlatto o Violetto (2160) | proprietario, decisione | i giri 23 e 24 | uguale |
+| 7 | Avviare i giochi nuovi fino al collegamento con HOME (il punto della partita non è scritto da nessuna fonte letta) | proprietario | il parcheggio | uguale |
+| 8 | Parcheggio: spostare da HOME nei giochi per Switch gli esemplari dell'elenco che prepara l'agente, solo esemplari che non valgono per le mosse | proprietario, elenco dell'agente | i posti per i giri 23 e 24 | circa 7170 |
+| 9 | Giri 23 e 24, PRONTI il 2026-12-09 sera: 897, 867, una coda di 4 e 24 nella Luna giapponese, 1792 in tutto (sezione «Giri 23 e 24» di `RUNBOOK-PASSO-2.md`); fra il 23 e il 24 un secondo parcheggio di 895 | proprietario con l'agente | il controllo finale | circa 8945 |
+| 10 | Controllo finale prima di Bank: `python tools/controllo-prima-di-bank.py --esito` deve dire «completo»; simulato dopo i giri 20-24 il 2026-12-09, dice «mancano 0», con a parte la sfida di Cranidos e Shieldon e i due coreani | agente | la fine della generazione | uguale |
+
+In parallelo, quando c'è tempo e senza ordine fra loro: le coppie del GTS (prossime Nidoqueen per Nidoking, Nidorino per Gengar, Pikachu per Mimikyu); PUCCETTO al box 1, posto 1; i Regali misteriosi già ricevuti; Meltan da GO e le catture di GO, che occupano posti di HOME, quindi dopo il giro 22 non più di 55 prima del parcheggio; lo Yveltal cromatico di Leggende Z-A con la parola d'ordine, dal 2026-12-10 al 2027-02-04; lo Xerneas cromatico di Z-A entro il 2027-01-07 e il Vivillon motivo Poké Ball di Z-A entro la sera del 2027-02-25, da riscattare subito e depositare dopo. Le decisioni aperte del proprietario: la lingua delle carte evento (fino a 847), la ridatazione dei 1964 (per ora no), Rayquaza e Jumpluff del Bosco Intramondo di Bianco, che la libreria ammette solo da una promozione coreana (due esemplari con un allenatore coreano o niente), i quattro 10ANNI italiani. Dopo il 2027-02-26: le cartucce delle prime tre generazioni, il lotto Game Boy, la Switch modificata e le sfide che non dipendono da Bank.
+
 ## La roadmap al 2026-11-07, aggiornata al 2026-11-09, che prevale su tutte le sezioni sotto
 
 Aggiornata il 2026-11-13, fine dei giri: il giro 11 è in HOME con tutti i 23 esemplari di GIAPPONE2 e HOME conta 6223, letto dalla foto del proprietario. Tutte le copie per HOME sono passate: 6197 esemplari in undici giri, 6187 arrivati, i dieci rimasti spiegati posto per posto (sei Pikachu Cosplay, quattro totem). Restano, fuori dai giri, i Meltan da GO, che il proprietario porterà tutti insieme, e i passi 5 e 6 qui sotto: la decisione finale e il ripristino delle partite vere.

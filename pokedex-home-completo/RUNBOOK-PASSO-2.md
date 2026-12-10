@@ -703,6 +703,53 @@ Si fa DOPO il giro 21. I Pokémon di GO che il proprietario manda in HOME occupa
 17. Proprietario: foto del totale di HOME, che è quello di prima più 650 (8945 se prima c'erano gli 8295 del giro 21).
 18. Agente: GIRO22 «in HOME» in `tools/stampa-collezione.py`, `GIUDIZIO_CORRENTE` di `tools/in_home.py` portato al nuovo giudizio, `CONTROLLO-PRIMA-DI-BANK.md` rigenerato.
 
+## Giri 23 e 24, il resto di ADR-164, pronti il 2026-12-09
+
+Scritti la notte del 2026-12-09, su richiesta del proprietario («ora puoi fare 10 e 11»): tutto ciò che di ADR-164 resta dopo il giro 22, in quattro copie. Le voci vengono dalla simulazione di HOME dopo i giri 20, 21 e 22 (`tools/controllo-prima-di-bank.py --esito`: 1777 da portare) e dai residui trovati simulando anche questi giri: le voci di incontri fissi con più livelli nello stesso gioco, che la chiave della misura non distingueva (`tools/giri-adr164-residui.py`, 60 esemplari in più, `_notes/lotti/lotto-adr164/residui*`), e il Graveler con il simbolo Game Boy. Tolte invece le voci che non esistono o che in HOME non si distinguono (`tools/cartucce-senza-incontro.py`, quattro classi, 136 voci). Simulazione di HOME dopo i giri 20-24 con i vecchi liberati: l'esito unico dice «mancano 0», con a parte la sfida di Cranidos e Shieldon da fare nel GTS con le riserve del giro 20 e le due voci coreane di Bianco da decidere.
+
+Prima di questi giri serve il PARCHEGGIO: dopo il giro 22 HOME ha 55 posti liberi, e questi giri ne chiedono 1792. Si spostano nei giochi per Switch almeno 842 Pokémon prima del giro 23 e 1737 in tutto (`PARCHEGGIO-SWITCH.md`, elenco preparato dall'agente). Bank chiude il 25 febbraio alle 19:00 dell'ora del Pacifico, cioè le 04:00 italiane del 26: l'ultima sera utile è il 25.
+
+| Copia | Gioco | Pokémon | SHA-256 |
+|---|---|---|---|
+| `ultraluna-giro-23/main` | Ultraluna | 897 | `9afc225015d0a5b53e2b8e390ae32f4ebe4153584a67bf1268e6a236656b1cd5` |
+| `ultraluna-giro-24/main` | Ultraluna | 867 | `49996937c7eb6bb58d6056cc96b0bf54a98daf36fedbe36ad6c0579815630543` |
+| `ultraluna-giro-24-coda/main` | Ultraluna | 4 | `eeb3f8fc42756029ae528f29e6524f8afbc91fed2417ce969987b457528f5385` |
+| `luna-giappone-giro-24/main` | Luna, console giapponese | 24 | `b5a999d2a217cc339e3e70194e70b71605a89ad22cac65dd594ef6fce7fd2751` |
+
+Le tre copie di Ultraluna sono scritte in catena, ciascuna sulla precedente svuotata (la prima sulla copia del giro 22), con `--svuota --includi-mn --regione-dal-salvataggio --data-poke-transfer --box-per-gioco`; la copia giapponese sulla copia di Luna del giro 11 (`luna-giappone-3`) svuotata, con `--regione-giappone`, perché gli scambi e i premi delle versioni giapponesi di Verde e Blu la libreria li ammette solo su una console giapponese. Tutte scritte, rilette identiche e giudicate conformi (`_notes/lavoro/giudizi-copie/giri23-24-20261209.json`). Correzione dello scrittore nello stesso giro: dopo un uovo di terza generazione la cache dell'allenatore tornava a quello di riserva della libreria, e ogni esemplare convertito dopo prendeva la regione americana ed era escluso (680 nella prima prova del giro 23).
+
+Giro 23, `ultraluna-giro-23`:
+
+| Box | Pokémon | Primo | Ultimo | Giochi d'origine |
+|---|---|---|---|---|
+| 1-2 | 47 | Alakazam | Weepinbell | Rosso |
+| 3 | 28 | Mr. Mime | Dratini | Verde |
+| 4 | 30 | Eevee | Jumpluff | Oro |
+| 5 | 25 | Lanturn | Zigzagoon | Oro, Argento, Rubino |
+| 6 | 28 | Makuhita | Happiny | Zaffiro, Smeraldo, Rosso Fuoco, Verde Foglia, Diamante, Perla, Platino |
+| 7 | 15 | Onix | Stunky | HeartGold, SoulSilver, Nero |
+| 8-15 | 235 | Mawile | Anorith | Bianco |
+| 16-20 | 150 | Rattata | Togepi | Nero 2 |
+| 21-30 | 300 | Tympole | Aerodactyl | Bianco 2 |
+| 31 | 9 | Magikarp | Mewtwo | Bianco 2 e X |
+| 32 | 30 | Chespin | Bisharp | Y |
+
+Giro 24, `ultraluna-giro-24`:
+
+| Box | Pokémon | Primo | Ultimo | Giochi d'origine |
+|---|---|---|---|---|
+| 1 | 19 | Froakie | Banette | Y |
+| 2-12 | 321 | Shedinja | Zweilous | Rubino Omega |
+| 13-14 | 60 | Treecko | Corsola | Zaffiro Alpha |
+| 15 | 5 | Landorus | Wobbuffet | Zaffiro Alpha e Sole |
+| 16-18 | 70 | Rowlet | Wishiwashi | Luna |
+| 19-28 | 272 | Gengar | Zweilous | Ultrasole |
+| 29-32 | 120 | Politoed | Zygarde | Ultraluna |
+
+Coda del giro 24, `ultraluna-giro-24-coda`: box 1, quattro Pokémon, da Crabrawler a Graveler (Ultraluna e Rosso). Copia giapponese, `luna-giappone-giro-24`: box 1 Verde e box 2 Blu, 12 ciascuno, da Nidoran♂ a Clefable.
+
+Ogni copia segue i passi del giro 22 qui sopra, con i nomi del giorno (`prima23`, `rilett23`, e così via) e questi controlli al punto 9: giro 23, il box 1 comincia con Alakazam, il box 32 finisce con Bisharp; giro 24, il box 1 comincia con Froakie, il box 32 finisce con Zygarde; coda, il box 1 ha quattro Pokémon; copia giapponese, in Pokémon Moon come al giro 11, il box 1 comincia con Nidoran♂. Il totale di HOME dopo ciascuna è quello di prima più 897, 867, 4 e 24. Ordine: parcheggio, giro 23, altro parcheggio se serve, giro 24, coda, copia giapponese, poi l'agente rigenera il controllo prima di Bank e l'esito unico deve dire «completo».
+
 ## Dopo il giro 4
 
 La partita vera di Rubino Omega, `20260821-backsic`, resta fuori dalla console fino al passo 6. I giri successivi sono nella tabella in testa a `ROADMAP.md`: il 5 (HOME8, `oras-giro-5-carte-mn5`, 256) e il 6 (HOME9, `oras-giro-6-statici-eventi-4`, 695, di cui 689 in HOME e i sei Pikachu Cosplay rimasti in Rubino Omega) sono ancora di Rubino Omega e seguono questa procedura con i nomi del giorno; dal 7 si passa a Luna e Ultraluna, e al giro 8, il primo di Ultraluna, la copia di riserva di Checkpoint crea la cartella del gioco.
