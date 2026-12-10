@@ -50,3 +50,15 @@ schede-fonti-codice.py --check
 # lingue delle carte evento G4-G7 contro HOME (voce 7b delle pendenze, 2026-12-07): rapporto di controllo-prima-di-bank
 lingue-carte.py --check
 lingue-carte.py --autotest
+# censimento delle copie secondarie da parcheggiare in Scarlatto o Violetto (2026-12-10)
+censimento-parcheggio.py --check
+# nessun doppione nei giri pronti e non ancora passati in HOME (2026-12-10)
+doppioni-nei-giri.py --check
+# nessuna richiesta di una cosa già fatta nel registro e nel foglio da stampare (audit delle correzioni, 2026-12-10)
+gia-fatti.py --autotest
+gia-fatti.py --check
+# l'indice della memoria non resta indietro: data dello snapshot e commit di riferimento (audit delle correzioni, 2026-12-10, L-024)
+indice-aggiornato.py --autotest
+indice-aggiornato.py --check
+# le copie dei giri pronti sono quelle giudicate, conformi e scritte nel runbook (audit delle correzioni, 2026-12-10)
+giri-pronti.py --check

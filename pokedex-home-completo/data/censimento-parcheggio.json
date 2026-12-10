@@ -1,0 +1,5314 @@
+{
+ "perimetro": "HOME simulata dopo la liberazione e i giri 20, 21 e 22 (8794 esemplari in HOME); Scarlatto o Violetto secondo PersonalTable.SV di PKHeX.Core",
+ "in_home": 279,
+ "nei_giri": 0,
+ "accettate_sv": 181,
+ "servono": {
+  "prima del giro 23": 531,
+  "prima del giro 24": 895
+ },
+ "totale": 279,
+ "copie": [
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 11,
+   "posto": 27,
+   "impronta": "d7c6af4021745f74f0483820a45099706cfd8c13b59fb0e7315bf07c56aed3ac",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Rapid Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 21
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 11,
+   "posto": 28,
+   "impronta": "d0d5c4fc26d6b76930b60acf167d25b1c1edf3a58d2c6264f3427349058fde6e",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Level Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 22
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 11,
+   "posto": 29,
+   "impronta": "f48303a6c28f61846dbd4ec6de47aa9375f7fed241ad125ec2fcde253a4a181f",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Esca Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 23
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 11,
+   "posto": 30,
+   "impronta": "a30b825ab3b2e357ee25ef3f294e0f7f6e6a5ab7b78f76f50810f8041b6391b5",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Peso Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 24
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 1,
+   "impronta": "aa6e7458ff820161ea2555ba28341b8de27680cfe87161930c0d88815f7f69df",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Love Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 25
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 2,
+   "impronta": "6e09f839ca8a6faa67d12c27cfd19dfe8ac253d3392f4e768f7e75794ea01886",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Luna Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 26
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 3,
+   "impronta": "839234ff88bfd64af0a90b9cd2e6442fa770f5d6b7e2bc44115e49c4848679cc",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Rapid Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 21
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 4,
+   "impronta": "3d721e8745072f3533335ece505218945fcb5c2623dc8e7ead057095484e15e3",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Level Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 22
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 5,
+   "impronta": "f03b9f2abc898e06298ad2f5a3034feb384e49859b2d57dd29241214004d6b81",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Esca Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 23
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 6,
+   "impronta": "b15a963a4ff8a85ec202933131d160bba1c16b4d84af85c06779b542bdd4b79e",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Peso Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 24
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 7,
+   "impronta": "7335bc2fd523b0f1534aa7c1b4292120546280bab6608f5506c093e05821b948",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Love Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 25
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 9,
+   "impronta": "64b2b6866e4471d6ea1e220e4a198a70ff640e654e601d51bad07854787e7bdc",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Luna Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 26
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 10,
+   "impronta": "a29dd5d04265a3dadff89a03122d36e770d8676d1527df302ebc42d83090e1fd",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Rapid Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 21
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 11,
+   "impronta": "92e0112f3784f03d52d9fbaff8f5ded7d9d067ff5c3fecf78606eeaa3130d993",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Level Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 22
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 12,
+   "impronta": "42a5c229f55c36089f89db0cf70b82977fb139ccf06d97c7ad0262c19e0cd8e3",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Esca Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 23
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "GIRO17",
+   "box": 12,
+   "posto": 13,
+   "impronta": "20098f31c0febfda2a0137c326d0e2c1331a2329d9fac8c5752f69305e985689",
+   "specie": "Ditto",
+   "forma": "",
+   "gioco": "UM",
+   "sfera": "Peso Ball",
+   "livello": 27,
+   "data_incontro": "2026-11-26",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "GIRO17",
+    "box": 11,
+    "posto": 24
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 1,
+   "impronta": "4bbb32c8f326024e02954ede9b992ce8b7704649b413a13f7ba85cb12ff31227",
+   "specie": "Bulbasaur",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 21,
+    "posto": 5
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 2,
+   "impronta": "004b61f496412b8e22179182037e1f135daa4ca4652acb69c8f113be2a024f6d",
+   "specie": "Charmander",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 21,
+    "posto": 6
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 3,
+   "impronta": "f309e9ab9c88d3755d0e1f97276fd0a9956948b052cf2e701e8077db338140c3",
+   "specie": "Squirtle",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 21,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 4,
+   "impronta": "941ce2fba28d64dc6ba465442da01228544325975200af194928e88c024fdb62",
+   "specie": "Clefairy",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 8,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 5
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 5,
+   "impronta": "a212ee5193a0699ae44e5125fd53ea858d6e2405e04fafd1610c15bf006ea4f6",
+   "specie": "Vulpix",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 18,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 7,
+   "impronta": "96b45a472b97b687060c17a86d1d42e68ae42acb89bf6b79dae43cd118296c34",
+   "specie": "Scyther",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 25,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 9,
+   "impronta": "f2744670395f332a1d0f522ec655c712c0f4973fa5757c730e6e44401ae8e60c",
+   "specie": "Magikarp",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 2
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 10,
+   "impronta": "e3a4547ad3983464d9f356787e0a09655f863ea133f910a110274cb217abb89e",
+   "specie": "Snorlax",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 30,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 3
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 17,
+   "impronta": "7bfadd3e9a099f8942daa67b5436c523be9b1f43e541c1c1b72e05e6e688f47b",
+   "specie": "Articuno",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 5,
+    "posto": 28
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 18,
+   "impronta": "6285b75066421efdf942f248cb631546fe9bea20b1e227908769cc6fc9d23417",
+   "specie": "Zapdos",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 5,
+    "posto": 29
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 19,
+   "impronta": "6de28329082fd5fe4f9249b95f8e9e9d4f4899a063b5663be2584af8250ecbca",
+   "specie": "Moltres",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 5,
+    "posto": 30
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 20,
+   "impronta": "cc06c7a7116074688e3e9b1aa698b7b22b7ccf786ab70be7aed780d1e6597c00",
+   "specie": "Mewtwo",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 70,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 1
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 21,
+   "impronta": "67ca9dda394daec98a18059a68f5dab720e97ae2ded7c26ee37eea45e21d0b2d",
+   "specie": "Voltorb",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 40,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 18,
+    "posto": 26
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 24,
+   "impronta": "0eae03e5d3ee0aa34e29bec5b58679f3db89a1b55c651cf40b3c53a06cc87bdd",
+   "specie": "Nidorino",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 17,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 6
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 25,
+   "impronta": "36d0bad772ff1ac932a7b5b210c555ef73db28c06073fa5f6b59bc931760c021",
+   "specie": "Abra",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 6,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 4
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 28,
+   "impronta": "57f3e6ecc42a826966e516bdef3353c1283baabc4e3e7bbb7cc436ef3149cf5f",
+   "specie": "Porygon",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 18,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 1,
+   "posto": 30,
+   "impronta": "3027c9bfa4ce3125ffbab5573d849951fa334f540e4e44462eaa2a08ebc8694a",
+   "specie": "Pinsir",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 30,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 2,
+   "posto": 1,
+   "impronta": "8c3825155db07255974608a04d741b0154458d72264e148a08bac27a8c9c43bf",
+   "specie": "Bulbasaur",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 2,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 2,
+   "posto": 2,
+   "impronta": "871879ab0c3a56d2fbe67faeab5b5bc37824947be0fa0db3bb5105edea7635c9",
+   "specie": "Charmander",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 2,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 2,
+   "posto": 3,
+   "impronta": "99ce619792496aecd6a0ad64e1cb11aca18ec0180cd94002fd8ccfefe911fa3d",
+   "specie": "Squirtle",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 2,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 2,
+   "posto": 5,
+   "impronta": "ee25397bd721795e6d8ccbbed102b7d9224ad5c0ef471812beb4134d0c619110",
+   "specie": "Omanyte",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 20,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 2,
+    "posto": 14
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 2,
+   "posto": 6,
+   "impronta": "c72c977bc8763ed35cd8a76d1a5427a35849b59506e9eaa64f3fc1821c635b84",
+   "specie": "Kabuto",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 20,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 2,
+    "posto": 15
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 2,
+   "posto": 10,
+   "impronta": "8bdaa851454b51ad4e0b318fab97f605742567e93175fcb80195113695f5fa9c",
+   "specie": "Togepi",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 14
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 2,
+   "posto": 27,
+   "impronta": "d6439887dd1ab7273b7b38132a278624acfb13e5acb5a4ae7e3634da4925e5bb",
+   "specie": "Eevee",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 15,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 19,
+    "posto": 1
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 2,
+   "posto": 28,
+   "impronta": "6fc1d84e183f14b254f2511bfb1d8f0f5f8ff47b19e40216e24ef7835f72ee6d",
+   "specie": "Mr. Mime",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 15,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 20,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 1,
+   "impronta": "91a4f480485e5b07474adc3b3f45dd463cdf061d2b28199a03ddee5d76f10cde",
+   "specie": "Ekans",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 10,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 15
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 2,
+   "impronta": "c428f79fd060936b2130c2d95e77f6bc2ff2504a25b54ac79ed27ae5d6a7e6e2",
+   "specie": "Sandshrew",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 10,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 16
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 17,
+   "impronta": "7d6dcc81fc133f6f838073525c4588319c8bd1052f7380fe8253e9fa81b0cf0e",
+   "specie": "Abra",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 18,
+    "posto": 29
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 18,
+   "impronta": "cdb15ce5d8a1e4d287a0e4e8a356ff971ca6938db9e82a9a75e49ac24a66e87a",
+   "specie": "Cubone",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 15,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 4,
+    "posto": 17
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 19,
+   "impronta": "89d06ea4e9e79de2de633dfe1d7f6160d24bd6b750b47ff551018926392ebb28",
+   "specie": "Wobbuffet",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 15,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 21,
+    "posto": 3
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 20,
+   "impronta": "cb561f902f965fa2a8d42e96f56179c4b98f96db4be124b8449181850e930dec",
+   "specie": "Pichu",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 19
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 21,
+   "impronta": "2d6698856f3d6d45372bfcc651429f6d5c043bd250208ae84d4f88d87dccb076",
+   "specie": "Cleffa",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 21
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 22,
+   "impronta": "d32f7c336fd6bfb81b77fcc31a2fec72cb7ec615b05ca70bb7c101293f1edf4b",
+   "specie": "Igglybuff",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 23
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 23,
+   "impronta": "d2fcdb3669a852b6088f4d6de6ec23cba5b2d685fa590cc8b7e459ba8a372bf5",
+   "specie": "Tyrogue",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 25
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 24,
+   "impronta": "b4dc6ccc421a024266f42a9845651a45d2cdb50675b489f401c3cab58d2d368c",
+   "specie": "Smoochum",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 27
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 25,
+   "impronta": "e6821e89794e3567c42a840807a82ad15e210cc4b124d15c58edc2e64b16a715",
+   "specie": "Elekid",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 29
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 26,
+   "impronta": "9016aeeba8e5d735e639c75bacd6b74904ada89c38b46d27adc9c2f65bcd25be",
+   "specie": "Magby",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 4,
+    "posto": 1
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 27,
+   "impronta": "54c6a9654908ae5ea631abb2590473bccd934a0b993a913bead1ba34cf3ae342",
+   "specie": "Pichu",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 20
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 28,
+   "impronta": "c815e91e8fa33fefe7d1ca815dc84f4099d6de6546cd044f607bd03b2377d56e",
+   "specie": "Cleffa",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 22
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 29,
+   "impronta": "ba119d3245317753c9230556825d8a80d06947fe4c2cac5f10e7c94167a4fac8",
+   "specie": "Igglybuff",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 24
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 3,
+   "posto": 30,
+   "impronta": "3ebee8c9cd4a524e1e94096c7462ce26fac920f33851b91f0de19555a7a40dbc",
+   "specie": "Tyrogue",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 26
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 4,
+   "posto": 1,
+   "impronta": "6608cab0c4d8a8d3be70a66e81e0eaec1b019c8d28ebe8d6a8316d41415adc13",
+   "specie": "Smoochum",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 28
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 4,
+   "posto": 2,
+   "impronta": "c11958b0e6f7cce7074e5b1e422fab1ea61dc70a6ceda0c51a7977083e365e11",
+   "specie": "Elekid",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 30
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 4,
+   "posto": 3,
+   "impronta": "055054f269a56e5baf0acb8d61f8b36e157e386077c968fbf790073da2608795",
+   "specie": "Magby",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 4,
+    "posto": 2
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 9,
+   "posto": 29,
+   "impronta": "9e8f4004f3f7fc9566f991464008494694fb9c79f61093d738a2f0d60e5b55d0",
+   "specie": "Nidoran♀",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 9,
+    "posto": 28
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 1,
+   "impronta": "79d3fe50ee4abb0b82ddef143258d1eabb5a2ff048e3f87b7e37b2de3e5c3e21",
+   "specie": "Nidoran♂",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 9,
+    "posto": 30
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 3,
+   "impronta": "f3e84b210865e1f1bbf5c2b3e8ae749b58cb79ecce956a4824a8bbb6d99e040f",
+   "specie": "Bellsprout",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 2
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 8,
+   "impronta": "2b5d1f0aa7ca30078675e3d2d334e42e35f090a48922cbbcb1f4898822820aec",
+   "specie": "Pichu",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 12,
+   "impronta": "3e6b73fcf8379ab21e3e634c483b0fa3fbabaf98fc601f25b00b8332c3d07d37",
+   "specie": "Elekid",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 14,
+   "impronta": "ebc60acc5e27676a1475bdeb14393328307ae68f379a301c9ec734fc475ddb6c",
+   "specie": "Chikorita",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 9,
+    "posto": 26
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 15,
+   "impronta": "db00727c2f1982aa4c13e7d8cbbec1b516e98dc9ed0c6597b9ab044484e2351e",
+   "specie": "Pichu",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 16,
+   "impronta": "24cef64f908e924aa852a395a8029cf8551835c37dc1c08fa6ae572c9a16bb47",
+   "specie": "Cleffa",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 17,
+   "impronta": "790348b81e7916505886e60010d7a7ef7bfafafe3a66ad998d2db7a01bddc012",
+   "specie": "Igglybuff",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 18,
+   "impronta": "9552b6ebe7600cd8d6f36dec0f8805240e95433c8c72434afd961c7f776f7fa9",
+   "specie": "Smoochum",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 24,
+   "impronta": "c96bf71ec8049b0792c483e19f32bff16044b35d5aa5dcd93a5d147fd901db81",
+   "specie": "Psyduck",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 13
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 28,
+   "impronta": "70022c6e4b58757c6203cc710044c53fb16c8ed53234f66c9f2b457932df6ae1",
+   "specie": "Remoraid",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 10,
+   "posto": 30,
+   "impronta": "d6a93ac756ac74893614eda5bf1b64037a9621f98965d3de61ab3b71c272997d",
+   "specie": "Nidoran♀",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 9,
+    "posto": 28
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 11,
+   "posto": 1,
+   "impronta": "eeb6383416efa060fe75801a2b658c32cb68886d4b75c0b0ab7b0c8ee82725d7",
+   "specie": "Nidoran♂",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 9,
+    "posto": 30
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 11,
+   "posto": 13,
+   "impronta": "ee55954689bfc99e3d3eefeece8f5ad271c48c4be72c428e3f100e765203638c",
+   "specie": "Cleffa",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 11,
+   "posto": 14,
+   "impronta": "cf124dc3bbb1888b4d9ccaa3e2ce32d33dfadb7a4814032a5ecd42f795029563",
+   "specie": "Igglybuff",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 11,
+   "posto": 15,
+   "impronta": "27576a413ff990cdde40bec752b3a7aa30e74415daa2447681203e0ada5981e2",
+   "specie": "Marill",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 11,
+   "posto": 16,
+   "impronta": "4281df03d61cbb781d5fdbb73f5444daa45463986f8c5bcecfc3e8c4db323e11",
+   "specie": "Pichu",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 11,
+   "posto": 17,
+   "impronta": "40172bcaef51f077b192520eee691059e05d0a13643c21be7711faaf11edf75d",
+   "specie": "Wooper",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 19
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 12,
+   "posto": 1,
+   "impronta": "7abb721f1d55999e4c4f27c001cc3be7ff827f5113d4560bdcd22b603bdeaa03",
+   "specie": "Delibird",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 9,
+    "posto": 22
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 12,
+   "posto": 14,
+   "impronta": "7aab04a7e2e5f9bc7fee93954f0e2da7ba3824bc73030065b221c243aad8db7e",
+   "specie": "Machop",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 11,
+    "posto": 29
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 12,
+   "posto": 15,
+   "impronta": "ad74ae76b09d380a276e021c5a885132d1cf94f503d179dbc9218cf747b9d4dd",
+   "specie": "Magikarp",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 23
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 12,
+   "posto": 20,
+   "impronta": "e2beac94545b8d4aefd352c34baed822ffec043152e17f05bee64a3d9f75c450",
+   "specie": "Poliwag",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 20
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 12,
+   "posto": 21,
+   "impronta": "e6bc9c3441750016faa649758415ba279297869d34c8f3dcf315c0a058aac77d",
+   "specie": "Poliwag",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 10,
+    "posto": 20
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 12,
+   "posto": 22,
+   "impronta": "0fec8c4a0bb403739cd24cb88400763c3c251e46699ef7f6fa298fb4c148094b",
+   "specie": "Snorlax",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 12,
+    "posto": 13
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 12,
+   "posto": 23,
+   "impronta": "0636d75921f0670527ce37e99dda73ed481ceb61c61fdc99b360b889d4f260c6",
+   "specie": "Snorlax",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 12,
+    "posto": 13
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 13,
+   "posto": 11,
+   "impronta": "864b77cf656e93544863cf63f6b36ba9ba827210540c967ff5855e5476a111fc",
+   "specie": "Pichu",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 13,
+    "posto": 6
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 13,
+   "posto": 12,
+   "impronta": "1122c9dd144cdab1d51d2f5cedb98d470f36d047994917b0b7ab07ee41d5f705",
+   "specie": "Cleffa",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 13,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME10",
+   "box": 13,
+   "posto": 14,
+   "impronta": "c928d0e969cbf870e45aba063935c8f6059849e6445c343c82e6d0a7ed28fc67",
+   "specie": "Smoochum",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-09",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME10",
+    "box": 13,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME3",
+   "box": 30,
+   "posto": 2,
+   "impronta": "bdd69c902dc2b1da6b732b85491f46253da68b057a379cf9f3fc2207561f0bf7",
+   "specie": "Golbat",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 33,
+   "data_incontro": "2026-10-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME1",
+    "box": 29,
+    "posto": 6
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME3",
+   "box": 30,
+   "posto": 12,
+   "impronta": "44d27c42c41db662acf772278d586fc8838c332d1154798d4855fbd4f635aec4",
+   "specie": "Hoothoot",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 6,
+   "data_incontro": "2026-10-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 27,
+    "posto": 13
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME3",
+   "box": 30,
+   "posto": 18,
+   "impronta": "6f9bf0c874345c94abb62c6a12c4cfd103bb39bdeb5a483fac275d143d156534",
+   "specie": "Pikachu",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 10,
+   "data_incontro": "2026-10-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 30,
+    "posto": 17
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 12,
+   "impronta": "4e000f4fc2d5463b137f8da693692356cc547100fe82cef2546367b2cc20189b",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 13,
+   "impronta": "21058727d82dfb5c7625941d5e6a452a8edd88a3cd59476a4edceb357607cbc6",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 14,
+   "impronta": "1bbf93d839f31f84ee020f913e6d80b10216d5010fad4438b7baa7d0fea863df",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 15,
+   "impronta": "18f6e163a4a06ea2da570bf6b83faa0f8ec1ccd90e2e3dd41626ef87dfbc734e",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 16,
+   "impronta": "5095a3919af57d794659dafe52afa1559bc8af85e3aa25176a75ba4f2588e444",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 17,
+   "impronta": "0b49c30b10d186ae740ab211edf817dca374b0d4027d070f3c0caaa7a5c9b2e8",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 18,
+   "impronta": "e0deb594d6fa8d39b3bc2c6ec006ff2ee046a38343acc4c35d69075ae07d1429",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 19,
+   "impronta": "41b3960c03f717f6c72bf92a53a09a91d7a97a9c7c93d80b28eb9ab97ac36303",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 20,
+   "impronta": "595f8f05aec551a82bacd513fd6f9aea673901c6327ef8faba78a3925391fedd",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 21,
+   "impronta": "a309467d3fe1bf6ebf67e82c37f04e6674e0e8e4c84728db4256c4139e86f767",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 22,
+   "impronta": "d2da542d16bf164d92e3f4c7a9bc6b384707e14bd9e4e42c2bf3082c57d167ee",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 23,
+   "impronta": "d29f77cad66816b7e15231bf963264b56a07fea244d42e11846a509cd6ec5ac2",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 24,
+   "impronta": "8672201fcf8d8ecdd7b7f9bd8284db8bb7993da29eff2876a5cab938a798e612",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 25,
+   "impronta": "8016916031bfe86c347a98fc55cee6b466559b951f459af9107bc583a9c2d192",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 26,
+   "impronta": "cecd77e1a7bfc6b1f93c9a3aece65b9070561728c25f861a5be7402fd7e0f30e",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 27,
+   "impronta": "3daa1302f58c5e94527a2ee9fdd78860a6602ee26030f148e3646e6626c5bae0",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 28,
+   "impronta": "13b95ce4260dfc50a6374c02457a24c320aac85f283cb659133c5943d97b22b4",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 29,
+   "impronta": "c21e54a3a9b5c29ad58fe2c5ef86357908f601d8fea5bffe5bc3f1380235bb64",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 2,
+   "posto": 30,
+   "impronta": "3f03510c6f5a901bf1e17ef2885ef2f947ebd17485c948ab3cd2ff148c71c9b1",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 1,
+   "impronta": "52ec4fc7d93f0564d246d4de2dc6f2af037119a27fcade04ba23bd95b6ee5464",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 2,
+   "impronta": "d59f21e7ff99af0299a0466ce7d851d31a67207661d9c47be6519f2b97b9a490",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 3,
+   "impronta": "d0d403598415a9f34f8ac865f9751b97d700e4aa270fd7578dc58ad1254b601c",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 4,
+   "impronta": "e2521dc6be5b437013852fab10a4b7e4dd1f2e3a31ec530f2f5b40e6800fa464",
+   "specie": "Unown",
+   "forma": "?",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 5,
+   "impronta": "c8d7c1ee50964a20148be06a066d14e0e5e4856fd236ef7ae1c0c776901a5404",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 6,
+   "impronta": "85d17e429d4dd71f705f73f3662c3210b14fab1cfa68d858f2ea8b4cd064b3d3",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 7,
+   "impronta": "e198935b258e53f44a2f67cba7d4ef7b494f0a51efdccc87f560b4518db741e2",
+   "specie": "Unown",
+   "forma": "!",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 2,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 9,
+   "impronta": "86e893de280cbfc259e11e280f3288b47b3f4c7154e6f2da54f135a89369b070",
+   "specie": "Deoxys",
+   "forma": "",
+   "gioco": "OR",
+   "sfera": "Poké Ball",
+   "livello": 80,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 3,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 10,
+   "impronta": "ab8899e824a2376d1d5b93ba08d988ec6b4971c0eff1bae91c3457e1158c497d",
+   "specie": "Deoxys",
+   "forma": "",
+   "gioco": "OR",
+   "sfera": "Poké Ball",
+   "livello": 80,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 3,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 12,
+   "impronta": "3e3d55f51d3d914587f4bb40694b490f140d454f5c73d122a2c3305bcd5c595f",
+   "specie": "Basculin",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 3,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 15,
+   "impronta": "a8c068a85cea61a41bafb5d4614d18b4ec4d952e022ca37f4aa636fb145da327",
+   "specie": "Deerling",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 3,
+    "posto": 14
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 16,
+   "impronta": "bc0fcefb9aec352716a89004c4c9d64f437b39e31f7b5c693148859e7348b620",
+   "specie": "Deerling",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 3,
+    "posto": 14
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 20,
+   "impronta": "fbcb9c5db4ade87d7779c94c8fc36ab7dd2d7dbfddcca5a37772bdbb4bab1fbb",
+   "specie": "Sawsbuck",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 3,
+    "posto": 19
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 21,
+   "impronta": "c47c6643bbeb917bdde414e852fbd9098c57328cc83a9c9d4490c4d01f797ab5",
+   "specie": "Sawsbuck",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 3,
+    "posto": 18
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 22,
+   "impronta": "33478433b63f5dac07bb9535821acb9ae19435d8736897f60fc7027b0ec07ef7",
+   "specie": "Tornadus",
+   "forma": "Totem",
+   "gioco": "B2",
+   "sfera": "Dream Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 26,
+    "posto": 26
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 23,
+   "impronta": "ddb68c4ad7d3d0b153d51790df2ad8705a57495ac0af5cea340cf5c0a0a4cef6",
+   "specie": "Thundurus",
+   "forma": "Totem",
+   "gioco": "B2",
+   "sfera": "Dream Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 26,
+    "posto": 27
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 3,
+   "posto": 24,
+   "impronta": "60ed953765eadad804719406f4fb6b26e4d26118a1ebfe9194b0a1df9c2bcdd9",
+   "specie": "Landorus",
+   "forma": "Totem",
+   "gioco": "B2",
+   "sfera": "Dream Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 26,
+    "posto": 28
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 4,
+   "posto": 22,
+   "impronta": "8065e80d38588491ee10b8cca85ac8251cc6e8d6e053659a4083b994e860a22f",
+   "specie": "Wynaut",
+   "forma": "",
+   "gioco": "D",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 26,
+    "posto": 3
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 5,
+   "posto": 9,
+   "impronta": "0bb9cda9fed0f062439d581522786fd7998086040e25e88787144f346a12ccfd",
+   "specie": "Lilligant",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 5,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 6,
+   "posto": 11,
+   "impronta": "0185a7dbda9cdbee99a3299b6c760f4ef0d59eebbcbe63dfb24b2626c59c225a",
+   "specie": "Wobbuffet",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 5,
+    "posto": 18
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 6,
+   "posto": 13,
+   "impronta": "c0c35644eb20fa1e3784e461399051607f2c1cab5255f46b26ab298777561f6f",
+   "specie": "Kirlia",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 5,
+    "posto": 20
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 6,
+   "posto": 15,
+   "impronta": "796451bf7639773e018057608313d6b678ee4ef6cca8af59d44129078c28e2fb",
+   "specie": "Gallade",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 5,
+    "posto": 22
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 6,
+   "posto": 18,
+   "impronta": "02cd5fe10c478cbb4821bfac614017b79173c693c72d1557453cd1375e6c010e",
+   "specie": "Rhyhorn",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 5,
+    "posto": 25
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 6,
+   "posto": 20,
+   "impronta": "4b3b75c0d5f28e4843f298d91adac41069e0d357527df4bf7734e2629f8e22bf",
+   "specie": "Rhyperior",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 5,
+    "posto": 27
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 6,
+   "posto": 21,
+   "impronta": "b54ee815f5c2fcc8e2e735ad0ead7fc25e5629ec43ded85475e4bfa8afdcc015",
+   "specie": "Shellos",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 5,
+    "posto": 28
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 6,
+   "posto": 24,
+   "impronta": "9bb350cb720c59ac0c85ca466f6c73c239e00ce1f0d2bb422296470b543cf0b5",
+   "specie": "Spiritomb",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 6,
+    "posto": 1
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 6,
+   "posto": 30,
+   "impronta": "9177d58d8f7573ad8c5de0aa7f6bc215afbd04f96f6001884624824a29063403",
+   "specie": "Togetic",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 6,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 7,
+   "posto": 1,
+   "impronta": "b4e1946e2df38569d77627d008d6556ecc886f3612fb6212df461bfb51e4f710",
+   "specie": "Togekiss",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 6,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 7,
+   "posto": 2,
+   "impronta": "fc3c75c61b5bb5c3c6b39e3171b40f04a45a9b5120c13f2ca3a785c4b4f30f2a",
+   "specie": "Gigalith",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 35,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 5,
+    "posto": 12
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 9,
+   "posto": 13,
+   "impronta": "d36dca8df6a0907d1eb78b291ec7f2011806c8ae5ed49e74c5e63a7a6ada1c63",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "FR",
+   "sfera": "Poké Ball",
+   "livello": 25,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 9,
+    "posto": 12
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 11,
+   "posto": 15,
+   "impronta": "4e545c83854d0e6d73340f7fb54d8772c13f66bd7a6a27ca3fb88bafa6236f41",
+   "specie": "Lugia",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Dream Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 26,
+    "posto": 14
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 11,
+   "posto": 16,
+   "impronta": "86992011b408a979c918036de0762e5777801f1735b473249cdf817fc8fdb5d3",
+   "specie": "Ho-Oh",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Dream Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 26,
+    "posto": 15
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 5,
+   "impronta": "8b1eb359af5fd28da802b02e0d20bd501a6642becb98e5312aa83198a5560b62",
+   "specie": "Deoxys",
+   "forma": "",
+   "gioco": "OR",
+   "sfera": "Poké Ball",
+   "livello": 80,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 3,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 9,
+   "impronta": "18eb7604e98571eb3714eba34e5238463b362b440dd66f238d1e529ef73e0fbc",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 10,
+   "impronta": "a9c9c52849a89c828b5c2ac043f0a4179f125516d0c2f378d75914687f128b15",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 12,
+   "impronta": "f1b584e9b0a0a1797c264a1d581ce8ac62e96de64642bfbfa1dd4f5da5d50761",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 13,
+   "impronta": "88ed94a9ddf346cdbe326e7aa41f97f462be6b014df9433ea625da4f5cf60d7d",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 14,
+   "impronta": "0c959e8cff2b3e4811eae5e7745a20135217461c7b2d85a36c441a77c787b70c",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 15,
+   "impronta": "34bab8e8385f86be501bb0db91ee703d766325d749f6d8a508486ebf19b9f1a2",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 16,
+   "impronta": "8afbd1a1d8dbe4d439dff7b034f91791220d68d151444dfb8bd1de81f2c72f42",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 17,
+   "impronta": "1c23f725d7b372aa4c9a224ef00e2c2d562cef34676532123beea7a5423c6c8a",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 18,
+   "impronta": "5b8e9ea0d3e706bb88598f1c43452e5f0751e7134068a20c4c81641a4dab3610",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 19,
+   "impronta": "c3780268e5d582ec6f529baacf6a531d6b15c7741be140727c4d238c6154f06d",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 20,
+   "impronta": "0bafdf40482e27a615680c5f100ec356b40fe979866c81c0f0b9b48a7859a646",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 21,
+   "impronta": "d0f118a662855436f4a11c55931147c92e404f70f36a5197043859a90830c057",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 22,
+   "impronta": "c819a48760331419ca56d7a514f6bb1a5d851e2bc643cbd5f0923351a963c34e",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 23,
+   "impronta": "c3b4727047150145559e365dde445bc08499bac32cb853d2fe3a03af6910358f",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 24,
+   "impronta": "8abe1017869eb17e34f68eae15fcfffb648ace4bd1f11609871c1187060a0231",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 12,
+   "posto": 25,
+   "impronta": "8bedca4a07a7f6f826e8572a64d6e2d3141580c1050c49f646d70013b4669842",
+   "specie": "Vivillon",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 12,
+    "posto": 8
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 17,
+   "posto": 6,
+   "impronta": "68f670932ea77d08b6672d7c45c64383b8fcca0bb7104ab37681a2d593cf49b7",
+   "specie": "Mew",
+   "forma": "",
+   "gioco": "E",
+   "sfera": "Poké Ball",
+   "livello": 30,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 1,
+    "posto": 4
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 19,
+   "posto": 1,
+   "impronta": "bcbc2692f988caf9676d3524ed97225d255a958bb4a5f07554ddcbd8679d8e97",
+   "specie": "Sawsbuck",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 3,
+    "posto": 18
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 20,
+   "posto": 19,
+   "impronta": "5e51a7966cd37c7ae0565e298b0eafb7f0fefbf7010a39c46582bf9265dd7e0c",
+   "specie": "Metagross",
+   "forma": "",
+   "gioco": "R",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 20,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 20,
+   "posto": 22,
+   "impronta": "e5a4322e6faa676ddfc51730580959e5a3284fde0e8a761ed4d24da20d9b679c",
+   "specie": "Tyranitar",
+   "forma": "",
+   "gioco": "LG",
+   "sfera": "Ultra Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 20,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 21,
+   "posto": 8,
+   "impronta": "f7dd0a36ccdb23730e7d43a161b9d6209ff94355e6a784dbea63590bcafdb7a1",
+   "specie": "Articuno",
+   "forma": "",
+   "gioco": "LG",
+   "sfera": "Mega Ball",
+   "livello": 54,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 21,
+    "posto": 2
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 21,
+   "posto": 10,
+   "impronta": "cd00f6f6b8b329db2ba0dd8d3d76460182bee7e97f5186f111922caf4cd7af99",
+   "specie": "Porygon2",
+   "forma": "",
+   "gioco": "FR",
+   "sfera": "Poké Ball",
+   "livello": 49,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 21,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 21,
+   "posto": 12,
+   "impronta": "1b3ee3a45b408e1cfb04e1d6ec6b9737a09b9ddd2a560e5deadee0c119d54c36",
+   "specie": "Mewtwo",
+   "forma": "",
+   "gioco": "LG",
+   "sfera": "Master Ball",
+   "livello": 70,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 21,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 21,
+   "posto": 13,
+   "impronta": "ad2e6217fe1dc660178ac4e1bf86914ae90178b027a37dba9e5a368f29176ebe",
+   "specie": "Tyranitar",
+   "forma": "",
+   "gioco": "LG",
+   "sfera": "Ultra Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 20,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 21,
+   "posto": 16,
+   "impronta": "e82594c2284575090fd1ff569fda4705b5535677bef1fbbac94e1ac030e37a3f",
+   "specie": "Sudowoodo",
+   "forma": "",
+   "gioco": "E",
+   "sfera": "Ultra Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 21,
+    "posto": 15
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 21,
+   "posto": 22,
+   "impronta": "429db43f01d16c5df25db9ce5c10d39c48c449b16e6c745e3c0ffcaadbb8ecca",
+   "specie": "Linoone",
+   "forma": "",
+   "gioco": "E",
+   "sfera": "Ultra Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 21,
+    "posto": 21
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 21,
+   "posto": 23,
+   "impronta": "a4e3e6eb2c44d74dd7df0cea76715a784e8199bf0725647d87aa0437fc5f30f0",
+   "specie": "Linoone",
+   "forma": "",
+   "gioco": "E",
+   "sfera": "Ultra Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 21,
+    "posto": 21
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 22,
+   "posto": 11,
+   "impronta": "0929bd84179f92207a5db70140b0537a3fc0660d5153cdf4fb3408db82ee5c1d",
+   "specie": "Sudowoodo",
+   "forma": "",
+   "gioco": "E",
+   "sfera": "Ultra Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 21,
+    "posto": 15
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 22,
+   "posto": 17,
+   "impronta": "f366ef054972eff97c35f58f3b58f52336ec3d59c6972f228cf2ef7c4d66e824",
+   "specie": "Walrein",
+   "forma": "",
+   "gioco": "S",
+   "sfera": "Ultra Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 22,
+    "posto": 16
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 22,
+   "posto": 21,
+   "impronta": "2524470e90ced9eaf3ec9d559f1ddf2945fefcaadfa4530ed10a6b8ccd5890db",
+   "specie": "Cloyster",
+   "forma": "",
+   "gioco": "FR",
+   "sfera": "Ultra Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 22,
+    "posto": 18
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 22,
+   "posto": 23,
+   "impronta": "db191e993c1e9302c83394068c3a1f1c8cddd06ed858cbe1f0a1e6b8af2f77a8",
+   "specie": "Tyranitar",
+   "forma": "",
+   "gioco": "LG",
+   "sfera": "Ultra Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 20,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 22,
+   "posto": 24,
+   "impronta": "a8ca11bc0309d6b570ad6d9c37cb2ab78e05ecef693cbd2e6985b9a9e157f47f",
+   "specie": "Tyranitar",
+   "forma": "",
+   "gioco": "LG",
+   "sfera": "Ultra Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 20,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 22,
+   "posto": 25,
+   "impronta": "30d6a358c19b4b221fd13bb61d72871b81ef38b265483dac30ad1410c4bf4a0f",
+   "specie": "Tyranitar",
+   "forma": "",
+   "gioco": "LG",
+   "sfera": "Ultra Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 20,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 22,
+   "posto": 27,
+   "impronta": "79133e0a6b2e326129a67d7d1ba2c5ce53c7175fccea4630b6c96f19a7213e80",
+   "specie": "Zangoose",
+   "forma": "",
+   "gioco": "R",
+   "sfera": "Ultra Ball",
+   "livello": 15,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 22,
+    "posto": 26
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 22,
+   "posto": 28,
+   "impronta": "0d066e29ba63c96fb9e013090cd16ff396a4a5ad11c65ca9529f72af46618d9d",
+   "specie": "Zangoose",
+   "forma": "",
+   "gioco": "R",
+   "sfera": "Ultra Ball",
+   "livello": 15,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 22,
+    "posto": 26
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 22,
+   "posto": 29,
+   "impronta": "a3292304810eae13a765d149c8b4d90f9e03bb3d194f6f811c8b8ee6722100e7",
+   "specie": "Suicune",
+   "forma": "",
+   "gioco": "R",
+   "sfera": "Poké Ball",
+   "livello": 73,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 21,
+    "posto": 3
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 22,
+   "posto": 30,
+   "impronta": "9f7c63e297d6a3df034f571dbe6dd4a51b80377040b2668102550e64c2cc788b",
+   "specie": "Suicune",
+   "forma": "",
+   "gioco": "R",
+   "sfera": "Poké Ball",
+   "livello": 73,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 21,
+    "posto": 3
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 23,
+   "posto": 22,
+   "impronta": "3c6421973bcc7921e067017e0876ed2c01b57b4d91bf9f8969522d08dda055a6",
+   "specie": "Sceptile",
+   "forma": "",
+   "gioco": "R",
+   "sfera": "Poké Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 21,
+    "posto": 20
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 25,
+   "posto": 22,
+   "impronta": "997a740b2d9dacec5f0eac3ec9cb8dedfe7947a035a415ce273e8c6fad2b71bf",
+   "specie": "Natu",
+   "forma": "",
+   "gioco": "E",
+   "sfera": "Safari Ball",
+   "livello": 25,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 23,
+    "posto": 5
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 26,
+   "posto": 11,
+   "impronta": "913d60a48cc99ea101925b5881b5d6bb4ef277366a9a152f69db84fd54e38874",
+   "specie": "Cloyster",
+   "forma": "",
+   "gioco": "FR",
+   "sfera": "Ultra Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 22,
+    "posto": 18
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 26,
+   "posto": 17,
+   "impronta": "888c3e1dbd5c97bb7591007d14e05bb3c395ef8a6e7a107bd97d36f268cc96e6",
+   "specie": "Metagross",
+   "forma": "",
+   "gioco": "R",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 22,
+    "posto": 19
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 26,
+   "posto": 23,
+   "impronta": "e232ec1d937175f992b4959a9b32f1b42a8f58f803eca144bae62bc32eb6b919",
+   "specie": "Gyarados",
+   "forma": "",
+   "gioco": "LG",
+   "sfera": "Ultra Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 26,
+    "posto": 12
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 28,
+   "posto": 18,
+   "impronta": "a5e63ce768a500c2b85f9bffae47f3990bbf9da8445b8eee8687fa378557db96",
+   "specie": "Plusle",
+   "forma": "",
+   "gioco": "CXD",
+   "sfera": "Poké Ball",
+   "livello": 13,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME1",
+    "box": 8,
+    "posto": 3
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 30,
+   "posto": 5,
+   "impronta": "b77ab41dd2493cd1b12cf0f2f7610ff418cfdcd7ea9b8675a98a9cab0a87406a",
+   "specie": "Darmanitan",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 29,
+    "posto": 13
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 30,
+   "posto": 9,
+   "impronta": "460bec19c893c9b209823548f52ba0d4c68f71c6d95c2e50facc02aaea9dd940",
+   "specie": "Celebi",
+   "forma": "",
+   "gioco": "R",
+   "sfera": "Poké Ball",
+   "livello": 10,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME1",
+    "box": 7,
+    "posto": 28
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 30,
+   "posto": 12,
+   "impronta": "a998e8875780b10fcd2ee0ba718b20d70a34d83c78bf3d21f3192470b041b100",
+   "specie": "Ho-Oh",
+   "forma": "",
+   "gioco": "S",
+   "sfera": "Poké Ball",
+   "livello": 70,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME1",
+    "box": 7,
+    "posto": 29
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 30,
+   "posto": 26,
+   "impronta": "a83a2fdbd57d8590cb861507611dca2a8eaf08dc6faf62c507dc3b01d7225bde",
+   "specie": "Smeargle",
+   "forma": "",
+   "gioco": "E",
+   "sfera": "Poké Ball",
+   "livello": 40,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME1",
+    "box": 14,
+    "posto": 29
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 30,
+   "posto": 27,
+   "impronta": "0d2428de3bc5f4e609862bd97615d63c0aa4df8d315fb44b5fe8119f59b5418c",
+   "specie": "Celebi",
+   "forma": "",
+   "gioco": "R",
+   "sfera": "Poké Ball",
+   "livello": 10,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME1",
+    "box": 7,
+    "posto": 28
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME6",
+   "box": 31,
+   "posto": 2,
+   "impronta": "770223d1fd4923694aa4f8e94685c53d724bf28a93f7bd1a3dca95ac721e3b3b",
+   "specie": "Ho-Oh",
+   "forma": "",
+   "gioco": "S",
+   "sfera": "Poké Ball",
+   "livello": 70,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME1",
+    "box": 7,
+    "posto": 29
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 8,
+   "impronta": "9bcc40511e10ffbb559410235d145fbf892e2b92d65480a185b144f86f7c5849",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 10,
+   "impronta": "1fc5f1e73d97796ad26c3c8c12143d864a27b7cb2bd65ab34192ded9f7c2a80b",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 11,
+   "impronta": "4542c027420413991ae0e391324c1c4151fecd3dc26789b60b5fa95c26316955",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 12,
+   "impronta": "eac2a20fd5049c751e64bbeb08041d6b3a588831d0453adf341d8153b5bc3a9e",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 13,
+   "impronta": "70298b5ccc67748f479ea1e96dacc8cca92a015b43b29e06e33073d48fd3d223",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 14,
+   "impronta": "451cb3fe2a09b92af3a356957153e0a69e21641b66470b4197aa28aa5e1f5583",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 15,
+   "impronta": "ad03d97d689a69341d59a5886d6e8b6de4cfee23ef2c386a29447d42486e47dd",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 16,
+   "impronta": "d4350d23f1d0c78ab5be8a533b2fbb9e5ad03a91538c4a4fe8358e58e355f355",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 17,
+   "impronta": "bca12a020b48105539e9c961e5b14929922fc3c1ae824b1ebed57163189d945b",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 18,
+   "impronta": "99714ee8fad279778744a33ed9cf12c6323ba8c67f5c169737d112accc92fc97",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 19,
+   "impronta": "4d4acdede2fde6c2481bbd65e69e6619d4f8f64307460cb3ea9b78470578e6ac",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 20,
+   "impronta": "dd1d77aa0ac71121f1f9256a5152be0690241ded05c0333c1798986dfd905a18",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 21,
+   "impronta": "1e6ac82678fbcdd5f5fe1644796f006781fcffe01b4c425ee2b14f609770d157",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 22,
+   "impronta": "b00c4f4d505487fbb24866666c8f861c4478251f7b4d3c55308a13c83d97fc86",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 23,
+   "impronta": "91d8486b9a9e57a8e29054bf8e3c61c50420fb42234f7787ea940e03c3b0d9b6",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 24,
+   "impronta": "84f2a4b846121029d9d11c98e9b11fb9fa37673dc474499525cc32358f67a1f4",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 9
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 28,
+   "impronta": "11f76f9b137bcc1b838af29f419f895bdb7f2dc1d84d4601bf2f5c94b6edc605",
+   "specie": "Oricorio",
+   "forma": "",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 27
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 29,
+   "impronta": "77784b69b59f54b7586b59e724302c141bc45ccd184599de9f85cd6edb5fb76e",
+   "specie": "Oricorio",
+   "forma": "",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 27
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 1,
+   "posto": 30,
+   "impronta": "949f33f125a4929b582d5dbb1af2bc584356bc965ebe24ab66599c9fb7a4f82a",
+   "specie": "Oricorio",
+   "forma": "",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 27
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 2,
+   "posto": 3,
+   "impronta": "9fad860b0732f4b03b9b6f788f4b91ca72a0e91dd070530a6ebc85bce7e388c0",
+   "specie": "Lycanroc",
+   "forma": "",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 2
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 2,
+   "posto": 5,
+   "impronta": "5c6af1626635dc4007ff3924c00f9776fe029f7a33f55bb824189a3e14b104ef",
+   "specie": "Minior",
+   "forma": "N-Rosso",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 4
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 2,
+   "posto": 6,
+   "impronta": "eceb90fd8211873dbbcf949d1187bb3ba781659a11258019ba3c712904507f47",
+   "specie": "Minior",
+   "forma": "N-Rosso",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 4
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 2,
+   "posto": 7,
+   "impronta": "a004db7c1779ef971401f53573158fb91d8b40dc48046ad6d0f325b7dda7dcf8",
+   "specie": "Minior",
+   "forma": "N-Rosso",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 4
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 2,
+   "posto": 8,
+   "impronta": "0f168795e5cdfe8363230a9f627a6e96c8682b72bec1dd26183144b538c43916",
+   "specie": "Minior",
+   "forma": "N-Rosso",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 4
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 2,
+   "posto": 9,
+   "impronta": "12975266362a07198cc2509ae2c5fd6a757213d35f8231952ec8bda20a854481",
+   "specie": "Minior",
+   "forma": "N-Rosso",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 4
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 2,
+   "posto": 10,
+   "impronta": "6fdddb157980ed21ee97d93c9345494aacbeadcaf3796b57128607d514264360",
+   "specie": "Minior",
+   "forma": "N-Rosso",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 4
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 3,
+   "posto": 27,
+   "impronta": "6b8b9ced405a63311ff0b4bb64b88743570b766661407a52ae916557e854c821",
+   "specie": "Tsareena",
+   "forma": "",
+   "gioco": "SN",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 3,
+    "posto": 22
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 5,
+   "posto": 19,
+   "impronta": "d0344dbab80d49fa7707b9ce14313292ff7909728222663e2c12f10456990bbb",
+   "specie": "Rhyperior",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 29
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 6,
+   "posto": 16,
+   "impronta": "ba92ea81e60da448ef01ab774647de3c69ebc9ffd06f318ed9a5edb8f32889d5",
+   "specie": "Tyrogue",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 25
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 6,
+   "posto": 17,
+   "impronta": "a1b6311821353bd095cbec116f5c49ad48ca1aad76bf6a5c8e7583ae9d003925",
+   "specie": "Smoochum",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 3,
+    "posto": 27
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 6,
+   "posto": 19,
+   "impronta": "c499f99bab57ef902c5b8d65dfae7a0112f95da63d4d6e4d1b408057b4795ec9",
+   "specie": "Magby",
+   "forma": "",
+   "gioco": "SI",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME4",
+    "box": 4,
+    "posto": 1
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 8,
+   "posto": 14,
+   "impronta": "a387d05cf03df23b2294efcb95bc30b348aabbf92538b20dec427c7b83275f74",
+   "specie": "Rhyperior",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 10,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 3,
+    "posto": 6
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 8,
+   "posto": 18,
+   "impronta": "1f802d2742d03cbda5bf1e248e458caedef1db4bc5f9993d37ce04c4c36265be",
+   "specie": "Salazzle",
+   "forma": "",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 16,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 7,
+    "posto": 18
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 10,
+   "posto": 17,
+   "impronta": "714db412bf06993fb1e9ab82c3d56185f5ed0566e532e97bec761b2b7b82f723",
+   "specie": "Vivillon",
+   "forma": "Deserto",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 12,
+   "posto": 20,
+   "impronta": "854a3b52e4ea807e4eb8bc5f99131aa8e6455cc91f4f90c26882f4fee9677c74",
+   "specie": "Oricorio",
+   "forma": "",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 1,
+    "posto": 27
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 12,
+   "posto": 27,
+   "impronta": "87b8b311d20d46c624a928e7ee17256d9c1a7db3db41e9717d9ddb62726d0f83",
+   "specie": "Lycanroc",
+   "forma": "",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 1
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 13,
+   "posto": 14,
+   "impronta": "39164da4387b27b0c9d0feb17acfec9a1b4a6980e4480601f08990e7723db8b7",
+   "specie": "Minior",
+   "forma": "N-Rosso",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 1,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 4
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 18,
+   "posto": 20,
+   "impronta": "68777fa217d0ec1d1879868232efbf61f793c842ce70ffffa91630b60174c1d7",
+   "specie": "Nidorina",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 14
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 18,
+   "posto": 21,
+   "impronta": "836aac2534fae8cce20c162a967614a8917517fe7f5e2974df86004e84bfaf9f",
+   "specie": "Nidoqueen",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 15
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 19,
+   "posto": 5,
+   "impronta": "5a3348ccf609532c16f5cfff201b0a70e807ace5d25f80d3b485559be9670695",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 19,
+   "posto": 9,
+   "impronta": "613e0b20b3057eb84a6a305c84d1cbc7546e479726f1a88e4b1b5aedb7dd3484",
+   "specie": "Rapidash",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 14,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 3,
+    "posto": 7
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 19,
+   "posto": 11,
+   "impronta": "6a57f1254eb37d6658b6d966832abd3b47decdbd72357bcbdc6e957a3debb220",
+   "specie": "Muk",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 30
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 19,
+   "posto": 20,
+   "impronta": "f67bce79b7382238b3d179b9c3d6eb4aaabfb01945344f04ede7dc6a15aff4e3",
+   "specie": "Marowak",
+   "forma": "Alola",
+   "gioco": "US",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 19,
+    "posto": 15
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 19,
+   "posto": 25,
+   "impronta": "1663a7e6dc7fa9d78673b9e50eb0596fead758212a8245e43c6aaf77ec4e9e87",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 19,
+   "posto": 27,
+   "impronta": "4adf5fce2157fdf963641f4448f94584004bdbe1e05acb17fbbba6ccd53cc3f5",
+   "specie": "Machamp",
+   "forma": "",
+   "gioco": "RD",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 2,
+    "posto": 25
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 8,
+   "impronta": "8bf1f4036ab81de8372d6b2e7f4cee49871d4777cc2454c67fdd03c8a200d7f0",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 10,
+   "impronta": "ffeb0b4e6fb536cba2bd5d26e92a12d7d5de736528e0f5566590f1a3b2148a9a",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 11,
+   "impronta": "809e3a547eb4b8fdf5f1ff5c81f43f69a1409d5cbcb19db22d653d9ea26dd86a",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 12,
+   "impronta": "e4e6d2a878e16cbc0b072c7b6501154d806d449caf0e4cabb67fd7a6c6e10b93",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 13,
+   "impronta": "f65526a4b8787cdc5791d8a62f9ccbd875c9170e8486c83cdccd67ef09d3babb",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 14,
+   "impronta": "6c5dd23014eacca20637c0e422bfa157d37e5314cd040797ae262d99ec7c65f0",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 15,
+   "impronta": "e75614f5eb1e20744563aaaa902f0e2257650776cda17b2956d9849c8350acb1",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 16,
+   "impronta": "0634803c3e51ed413d8a901815ee155f2126a7af1151008e16e3aa388557f4b9",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 17,
+   "impronta": "ef3778bc214599b2f226fdf25e8638c8f8f019c24e76dba909c9fabea46eb612",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 18,
+   "impronta": "75cd748bf514c18e694a708d14190d18a0f517ef5bb50033cb8ed1f069a2befa",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 19,
+   "impronta": "b8e518ff86b1437996b9a08d4d22ec7c1ae72d5db7343fa72a4325932f389ce8",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 20,
+   "impronta": "c39ea84db5f7a473982e90865dce057b75798a98175102ccee2c6b6c6843902b",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 21,
+   "impronta": "431a630a4e4cf3802a5fa9f689ee1b3ed089b348bbc8f7e248ef241cb536093f",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 22,
+   "impronta": "9a315139bae0b1b935fc10af880e6eda2ac0f1d644b6266715e110bb8a519617",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 23,
+   "impronta": "5d06ecca3109cdcdd785bc4b52ce67a04d74b18985f6a9af11c1e4194682c5d6",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 24,
+   "impronta": "40f54e3546b942f09baee827731503021858bb4a46164edc7e734602a6afdb62",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 25,
+   "impronta": "2d32a46f8d1c14718e9d287a11e7b32fef1e133ae702158e6e02a3e829cdc6e3",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 26,
+   "impronta": "5397eaa1c91b32bb7f344a16bd9418d8b6060c4ab336ba788255726179bbfc71",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 27,
+   "impronta": "3eccea0fd61935ff6c60bb82043a9e0f0b924fcd015acf2c6b15c4de86418b62",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 28,
+   "impronta": "774c5e986409439916844f9e693bf8e393dbb4f93f9cba42fc3297921b62a2fe",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 29,
+   "impronta": "bfac13f8865011ba4f75a7271dd9c56e7159374d8183afd2d6f0ec7f0ceb5334",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 20,
+   "posto": 30,
+   "impronta": "a088d57e28e34d6efa50fe4e7b4b7405c43597ba8e7873008e97673a7adbabe4",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 21,
+   "posto": 1,
+   "impronta": "1223774de4fb9338a04ec1902ad60677344a6efa75a50c26711ffdda99320394",
+   "specie": "Unown",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 5,
+   "data_incontro": "2026-11-04",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 6,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 21,
+   "posto": 19,
+   "impronta": "89a832756f32e4b9d47e13f8cf4f7a893f7739c20a0b0ca4632f082cd32c0e68",
+   "specie": "Bisharp",
+   "forma": "",
+   "gioco": "X",
+   "sfera": "Poké Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-05",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME5",
+    "box": 20,
+    "posto": 13
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 21,
+   "posto": 28,
+   "impronta": "df61d7518f44ffdd1bdabc14302964178ca88274a5b90f7b854fa539174f8ac6",
+   "specie": "Bisharp",
+   "forma": "",
+   "gioco": "B2",
+   "sfera": "Poké Ball",
+   "livello": 100,
+   "data_incontro": "2026-11-05",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 19,
+    "posto": 4
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 22,
+   "posto": 1,
+   "impronta": "538fe644d7c012af3a5f3b88c1338f77d0434335fcd70b928a6f207248c691e6",
+   "specie": "Ursaring",
+   "forma": "",
+   "gioco": "C",
+   "sfera": "Poké Ball",
+   "livello": 25,
+   "data_incontro": "2026-11-05",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME7",
+    "box": 8,
+    "posto": 6
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME7",
+   "box": 22,
+   "posto": 2,
+   "impronta": "a36aca8a48e033b2c976d6fc9ef5704e53c53810f3afad4848197160b6cbc494",
+   "specie": "Celebi",
+   "forma": "",
+   "gioco": "R",
+   "sfera": "Poké Ball",
+   "livello": 10,
+   "data_incontro": "2026-11-05",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME1",
+    "box": 7,
+    "posto": 28
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 2,
+   "posto": 11,
+   "impronta": "e7f5c290a0dd8a52b4d0d6918c8e15fad868031f2c505b0e8e3d65099ac3a573",
+   "specie": "Giratina",
+   "forma": "",
+   "gioco": "Pt",
+   "sfera": "Poké Ball",
+   "livello": 47,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 16,
+    "posto": 20
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 2,
+   "posto": 18,
+   "impronta": "8979c69bb221819d6181c26edc805dde7f20054fcb7e9c6afab6529d72a35875",
+   "specie": "Onix",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 10,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 27,
+    "posto": 28
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 2,
+   "posto": 20,
+   "impronta": "9844b9a0f3d6941bc8a1bc5248b52b4df1c66e465c50a9d525be9db3dcb619ba",
+   "specie": "Rattata",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 16,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 28,
+    "posto": 10
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 2,
+   "posto": 22,
+   "impronta": "84aea285ec933641f4cacc06b82f13345a1a35265e77e5ac6d7b66411917bc8c",
+   "specie": "Goldeen",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 22,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 28,
+    "posto": 18
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 2,
+   "posto": 23,
+   "impronta": "11f2fdbb47e1aaa3604ed392e6266972f2db33921f802a60ead8bc8980004b09",
+   "specie": "Ponyta",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 19,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 28,
+    "posto": 23
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 2,
+   "posto": 25,
+   "impronta": "9ac034a696f525f34db1b66d5754bf5b1470cb2b184137dc74310c98ccd88ad1",
+   "specie": "Golbat",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 33,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME1",
+    "box": 29,
+    "posto": 6
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 2,
+   "posto": 27,
+   "impronta": "72a1505943a8f2c05fb049f46cc54336894911139a37b4b6220e08f0d3f6d246",
+   "specie": "Mareep",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 19,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 29,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 2,
+   "posto": 28,
+   "impronta": "b5b9ca790a646b4247fb8bd3ec2f1006662b61a2d3480864c6acfd822f37988e",
+   "specie": "Haunter",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 25,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 29,
+    "posto": 14
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 2,
+   "posto": 29,
+   "impronta": "d66fdb0afa76760de0ad04377dad7ddb1f101440a5eff0b5d1830fdce03f8684",
+   "specie": "Magikarp",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 30,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 29,
+    "posto": 19
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 3,
+   "posto": 2,
+   "impronta": "57d513a0fe96086ee34689526bd24a34a0f4da79427704744f3c900df42d573b",
+   "specie": "Chingling",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 26,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 29,
+    "posto": 29
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 3,
+   "posto": 3,
+   "impronta": "294da37b6a7cff024f0b6d5cfb740f7389cabef23eb2318ddbc55bd2137d02bc",
+   "specie": "Noctowl",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 30,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 30,
+    "posto": 1
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 3,
+   "posto": 5,
+   "impronta": "b8b397f875e9c9f36ff9ce9a7317e779abfe868a668e58bd6dc388e53c7118e1",
+   "specie": "Zubat",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 9,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": false,
+   "gemello": {
+    "gruppo": "HOME3",
+    "box": 30,
+    "posto": 11
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 4,
+   "posto": 1,
+   "impronta": "a14eef9b5dbada543f5b8a410ce81fc62f1357da3742d482ccae9a29b9c59509",
+   "specie": "Snorlax",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 50,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME6",
+    "box": 8,
+    "posto": 5
+   }
+  },
+  {
+   "dove": "in HOME",
+   "gruppo": "HOME9",
+   "box": 4,
+   "posto": 7,
+   "impronta": "51cbb51dca66a708f9ead888226f88755575dffc463f755234cfd85f53df8afe",
+   "specie": "Suicune",
+   "forma": "",
+   "gioco": "HG",
+   "sfera": "Poké Ball",
+   "livello": 40,
+   "data_incontro": "2026-11-07",
+   "accetta_sv": true,
+   "gemello": {
+    "gruppo": "HOME9",
+    "box": 4,
+    "posto": 6
+   }
+  }
+ ]
+}

@@ -892,6 +892,40 @@ Lette la sera e la notte del 2026-12-09 da subagent delegati, su richiesta del p
 | Gfinity, trasferimenti da e verso Diamante Lucente e Perla Splendente | https://www.gfinityesports.com/pokemon/transferz-from-brilliant-diamond-shining-pearl-to-home/ | LETTA il 2026-12-09: le mosse si riportano a quelle del gioco, la sfera appare come Strana Ball e torna normale in HOME. Livello 4, da confermare con la prova di andata e ritorno | PKD |
 | iMore, quando si può scambiare con Diamante Lucente e Perla Splendente | https://www.imore.com/pokemon-home-when-can-i-trade-brilliant-diamond-and-shining-pearl | LETTA il 2026-12-09, nessuna condizione di trama indicata. Livello 4 | PKD |
 
+## Le fonti della verifica del parcheggio, 2026-12-10
+
+Lette dai subagent della mattina del 2026-12-10, su richiesta del proprietario di verificare subito cloud, compatibilità con Switch 2, tempo di gioco e box prima di comprare giochi per il parcheggio. Rapporti in `_notes/lavoro/controllo-completo-20261209/09-cloud-switch2.md` e `10-tempo-sblocco.md`.
+
+| Fonte | URL | Autorevole su | Track |
+|---|---|---|---|
+| bulbapedia.bulbagarden.net | https://bulbapedia.bulbagarden.net/wiki/PC_storage_system | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+| cbr.com | https://www.cbr.com/pokemon-longest-games-ranked-howlongtobeat | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+| ec.nintendo.com | https://ec.nintendo.com/AU/en/titles/70010000039956 | LETTA il 2026-12-10 da un subagent: eShop australiano di Perla Splendente: Save Data Cloud «Not supported». Avviso del produttore | PKD |
+| ec.nintendo.com | https://ec.nintendo.com/AU/en/titles/70010000099366 | LETTA il 2026-12-10 da un subagent: eShop australiano di Leggende Z-A, Switch 2 Edition: Save Data Cloud «Not supported». Avviso del produttore | PKD |
+| ec.nintendo.com | https://ec.nintendo.com/apps/0100000011d90000/AU?lang=en | LETTA il 2026-12-10 da un subagent: eShop australiano di Diamante Lucente: Save Data Cloud «Not supported». Avviso del produttore | PKD |
+| en-americas-support.nintendo.com | https://en-americas-support.nintendo.com/app/answers/detail/a_id/41213/p/897/c/978 | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+| en-americas-support.nintendo.com | https://en-americas-support.nintendo.com/app/answers/detail/a_id/41267/kw/brilliant%20diamond | LETTA il 2026-12-10 da un subagent: Save Data Cloud su Switch 2: il supporto si legge nell'eShop. Avviso del produttore | PKD |
+| en-americas-support.nintendo.com | https://en-americas-support.nintendo.com/app/answers/detail/a_id/45047 | LETTA il 2026-12-10 da un subagent: trasferimento dei salvataggi fra console vicine per singolo titolo: è uno spostamento, l'origine si cancella, quindi non è una copia di riserva. Avviso del produttore | PKD |
+| en-americas-support.nintendo.com | https://en-americas-support.nintendo.com/app/answers/detail/a_id/48803/c/183 | LETTA il 2026-12-10 da un subagent: FAQ di HOME: nessun requisito di trama citato; Premium per account; sulla stessa console si deposita anche nei salvataggi di altri utenti. Avviso del produttore | PKD |
+| en-americas-support.nintendo.com | https://en-americas-support.nintendo.com/app/answers/detail/a_id/60278/p/989/c/120 | LETTA il 2026-12-10 da un subagent: Scarlatto e Violetto: il Poké Portal si apre al primo Centro Pokémon di Los Platos; non nomina HOME. Avviso del produttore | PKD |
+| game8.co | https://game8.co/games/Pokemon-Brilliant-Diamond-Shining-Pearl/archives/347181 | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+| gamerant.com | https://www.gamerant.com/pokemon-games-main-series-ranked-completion-times | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+| gamewith.net | https://gamewith.net/pokemon-scarletviolet/article/show/37224 | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+| nintendo.com | https://www.nintendo.com/us/store/products/pokemon-home-switch | LETTA il 2026-12-10 da un subagent: HOME su Switch 2 supportato, collega Scarlatto, Violetto, Diamante Lucente, Perla Splendente, Arceus, Spada e Scudo. Avviso del produttore | PKD |
+| nintendo.com | https://www.nintendo.com/us/store/products/pokemon-scarlet-114549 | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+| nintendo.com | https://www.nintendo.com/us/store/products/pokemon-sword-switch | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+| nintendolife.com | https://www.nintendolife.com/guides/which-nintendo-switch-games-do-not-support-cloud-saves | LETTA il 2026-12-10 da un subagent: guida del 2025-06-16: senza cloud Arceus, Let's Go, Scarlatto e Violetto, Spada e Scudo. Livello 3 | PKD |
+| pokemon.com | https://www.pokemon.com/us/pokemon-news/players-can-now-connect-pokemon-scarlet-and-pokemon-violet-to-pokemon-home | LETTA il 2026-12-10 da un subagent: HOME 3.0.0 con Scarlatto e Violetto: un Pokémon passa solo dove compare. Livello 2 | PKD |
+| rpgsite.net | https://www.rpgsite.net/guide/18700-how-to-transfer-pokemon-legends-z-a-save-data-from-switch-1-to-2-edition-sync | LETTA il 2026-12-10 da un subagent: Z-A senza cloud; il salvataggio si sposta fra console, non si copia. Livello 4 | PKD |
+| serebii.net | https://serebii.net/brilliantdiamondshiningpearl/boxcustom.shtml | LETTA il 2026-12-10 da un subagent: Diamante Lucente e Perla Splendente: fino a 40 box. Livello 3 | PKD |
+| serebii.net | https://serebii.net/brilliantdiamondshiningpearl/pokemonhome.shtml | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+| serebii.net | https://serebii.net/scarletviolet/pokemonhome.shtml | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+| switch-software-compatibility.nintendo.com | https://switch-software-compatibility.nintendo.com/en-GB/details/010018e011d92000 | LETTA il 2026-12-10 da un subagent: compatibilità con Switch 2 di Perla Splendente, «Supported», problemi precedenti risolti il 2026-01-13. Avviso del produttore | PKD |
+| switch-software-compatibility.nintendo.com | https://switch-software-compatibility.nintendo.com/en-US/details/0100000011d90000 | LETTA il 2026-12-10 da un subagent: compatibilità con Switch 2 di Diamante Lucente, «Supported», crash risolti il 2026-01-13. Avviso del produttore | PKD |
+| switch-software-compatibility.nintendo.com | https://switch-software-compatibility.nintendo.com/en-US/details/01001f5010dfa000 | LETTA il 2026-12-10 da un subagent: compatibilità con Switch 2 di Leggende Arceus, «Supported». Avviso del produttore | PKD |
+| techbloat.com | https://www.techbloat.com/how-nintendo-switch-online-cloud-saves-work-and-which-games-are-excluded.html | LETTA il 2026-12-10 da un subagent: fonte secondaria che riprende l'elenco Nintendo al 2026-07-30: senza cloud tutti i giochi Pokémon per Switch, da Let's Go a Z-A. Livello 4 | PKD |
+| touchtapplay.com | https://www.touchtapplay.com/how-to-get-more-storage-boxes-in-pokemon-scarlet-and-violet | NON LETTA il 2026-12-10: estratto di ricerca o pagina bloccata (403 o 404). Indica dove cercare e non è una fonte consultata | PKD |
+
 <!-- indice-fonti-unico: inizio, generato da tools/indice-fonti-unico.py -->
 
 ## Indice unico: dove sta ciascuna fonte, e dove finisce

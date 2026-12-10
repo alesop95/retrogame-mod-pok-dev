@@ -25,3 +25,10 @@ bool Qualche(ushort s, byte f) => giochi.Any(g => g.accetta(s, f));
 Console.WriteLine($"in almeno un gioco: HOME {home.Count(x => Qualche(x.s, x.f))}, nuovi {nuovi.Count(x => Qualche(x.s, x.f))}");
 bool SvBd(ushort s, byte f) => giochi[0].accetta(s, f) || giochi[1].accetta(s, f);
 Console.WriteLine($"in Scarlatto, Violetto, Diamante Lucente o Perla Splendente: HOME {home.Count(x => SvBd(x.s, x.f))}, nuovi {nuovi.Count(x => SvBd(x.s, x.f))}");
+// Con un secondo argomento scrive, per ogni coppia (specie, forma) di "home" e "nuovi", i giochi che la accettano: lo usa
+// `tools/censimento-parcheggio.py` per scegliere esemplare per esemplare dove si può parcheggiare (2026-12-10).
+if (args.Length > 1)
+{
+    var tutte = home.Concat(nuovi).Distinct().Select(x => new { specie = x.s, forma = x.f, giochi = giochi.Where(g => g.accetta(x.s, x.f)).Select(g => g.nome).ToArray() });
+    File.WriteAllText(args[1], JsonSerializer.Serialize(tutte));
+}

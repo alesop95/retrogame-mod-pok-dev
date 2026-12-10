@@ -555,7 +555,7 @@ Stato al 2026-12-01, pomeriggio: punti 3 e 4 fatti. Le 69 partite di `/3ds/Check
 
 Scritto il 2026-12-07 per ADR-161, ADR-162 e ADR-163: i Pokémon che mancano in HOME secondo l'elenco unico `pokedex-home-completo/data/giro20-elenco.json`, 629 in tutto alla prima misura, 625 dopo la verifica dei rimasti fuori, del controllo prima di Bank e della simulazione di HOME dopo il giro (sotto). Le richieste di produzione le scrive `tools/giro20-richieste.py` dalle misure d'origine di ciascuna voce (casella, luogo, sfera, allenatore dello scambio, livello), e le produce `tools/pkhex-produci-elenco` con la libreria di PKHeX 26.12.02: 620 conformi, lotto `_notes/lotti/lotto-giro20/esemplari/` con il rapporto, e le stesse copie divise per gioco d'origine in `_notes/lotti/lotto-giro20/per-gioco/`. Nove erano rimasti fuori alla prima corsa e sono stati verificati lo stesso giorno. Beedrill di Rosso e Blu, Pidgeot e Mew di Giallo non si possono ottenere: sono scambi che stanno nella tabella del gioco ma che nessun personaggio offre, segnati «unused» in `data/events/trades.asm` dei disassemblati pokered e pokeyellow e assenti dagli scambi della libreria (`Encounters1.cs`); `tools/confronta-foglio-greenpangolin.py` li segna ora «scambio mai usato dal gioco». Gengar e Golem della Blu giapponese, Golem di Alola dello scambio di Hepa e Trevenant dello scambio di Hepa erano già in HOME (GIAPPONE2 e HOME5): sono scambi che evolvono all'arrivo, e le due misure cercavano la specie di partenza invece dell'evoluzione; `confronta-foglio-greenpangolin.py` e `tools/statici-per-gioco.py` accettano ora l'evoluzione, e lo stesso difetto in `pkhex-produci-elenco` riportava l'esemplare alla specie di partenza staccandolo dallo scambio. Restano da aggiungere Machamp di Giallo, prodotto conforme dopo la correzione, e il Minccino di Nero 2: la libreria non ha il Minccino interagibile, e quello prodotto è un Minccino selvatico di Nero 2, che in HOME vale come un Minccino di Nero 2 non nato da un uovo, cioè ciò che la misura chiede. L'elenco rigenerato conta 554 per famiglia più 68 per gioco esatto, 622: i 620 di prima più questi due. Il controllo prima di Bank rifatto con PKHeX 26.12.02 ha poi un residuo di uno negli incontri fissi: lo Scizor della Foresta Ingresso di Nero e Bianco, livello 10, che la libreria nuova attribuisce a Nero e Bianco e che in HOME non c'è (ci sono lo Scyther di Nero e lo Scizor di Nero 2 della stessa foresta). Lo produce `pkhex-produci-elenco --statici` dentro il controllo, ed entra nel giro: 623. Il controllo definitivo del 2026-12-07 ha poi simulato HOME dopo il giro, cioè il giudizio del giro 19 più quello della copia, e rilanciato su quella simulazione tutte le misure del controllo prima di Bank: 15 voci per traccia erano riconosciute dalla libreria, una volta convertite per HOME, come un incontro diverso da quello chiesto (per esempio il Gengar degli incontri SOS letto come Haunter evoluto per scambio). Undici sono ora prodotte con un controllo che le giudica nella forma che avranno in HOME; quattro, Jumpluff, Masquerain e Duskull in superficie e Corphish con la Super Canna del Safari di HeartGold e SoulSilver, non si distinguono a nessun livello da un'altra area dello stesso Safari e restano nel giro con la nota «non rappresentabile». Mancavano anche Litwick della Torre Cielo e Golett della Torre Dragospira di Nero e Bianco, perché la quinta generazione conserva il luogo d'incontro in HOME: entrano nel giro, che arriva a 625. Sulla simulazione dopo il giro tutte le misure del controllo sono a zero, tranne l'Unown di un luogo di quarta generazione, che HOME riscrive e che quindi non si può rappresentare, e le due riserve Cranidos e Shieldon per il GTS. Rifatta il 2026-12-07 anche togliendo le 996 voci da liberare, cioè sullo stato vero dopo il punto della liberazione e il giro (8154 esemplari nei giudizi): stesso esito, e restano soltanto il Mew in Cura Ball, impossibile, e il Pokémon dell'anziano di Fluxopoli, di X e Y. La simulazione non si fa più cambiando a mano `tools/in_home.py`: si lancia `HOME_SIMULA_GIRO=GIRO20=<giudizio della copia> HOME_SIMULA_LIBERATI=1 python tools/controllo-prima-di-bank.py --scrivi`, e poi lo stesso comando senza le due variabili per rimettere i documenti sullo stato vero.
 
-La copia è `_notes/salvataggi/prove/per-home/ultraluna-giro-20-v6/main`, 625 Pokémon, 445440 byte, SHA-256 `e24ce33d493cd4bed2578454dd8f276059405dbb58423132cce7430fd5e42c87`, scritta da `tools/pkhex-scrivi-salvataggio` sulla copia del giro 19 svuotata, con `--svuota --includi-mn --regione-dal-salvataggio --data-poke-transfer --box-per-gioco`: 625 scritti, nessun escluso, riletti identici; giudicata 625 conformi su 625 nel contesto di Ultraluna (`_notes/lavoro/giudizi-copie/giro20-v6-20261207.json`). Sostituisce le copie `ultraluna-giro-20-completo`, `-finale`, `-623`, `-def` e `-v5`, che non si usano più e si possono cancellare insieme ai loro giudizi. Gli esemplari di terza e quarta generazione portano un giorno di Poké Transfer fra il 2011 e il 2013 (ADR-128); quelli di Game Boy sono convertiti con il gioco della Console Virtuale della voce, come fa Poké Transporter. L'unico cromatico è il Pikachu con il berretto Compagno. La copia precedente da 2, `ultraluna-giro-20`, con i soli Cranidos e Shieldon, non serve più: i due sono nel box 24 di questa, posti 28 e 29.
+La copia da usare dal 2026-12-10 è `_notes/salvataggi/prove/per-home/ultraluna-giro-20-v7/main`, 610 Pokémon, 445440 byte, SHA-256 `d33f54640cd4bdde7072dd1f51e5d499b69a1c8955fd0976dea7b97361dca787`: è la v6 qui sotto con 15 posti svuotati da `tools/pkhex-togli-posti`, cioè le copie che in HOME avrebbero avuto un gemello uguale in tutto ciò che il progetto misura (censimento verificato di `tools/censimento-parcheggio.py`); gli altri 610 sono identici byte per byte alla v6 e giudicati 610 conformi su 610 (`_notes/lavoro/giudizi-copie/sim-giri20-22-senza-doppioni.json`), e il controllo prima di Bank simulato con le copie nuove dà lo stesso esito. Restano dei posti vuoti nei box 8, 9, 10, 11 e 13. La copia di partenza era `_notes/salvataggi/prove/per-home/ultraluna-giro-20-v6/main`, 625 Pokémon, 445440 byte, SHA-256 `e24ce33d493cd4bed2578454dd8f276059405dbb58423132cce7430fd5e42c87`, scritta da `tools/pkhex-scrivi-salvataggio` sulla copia del giro 19 svuotata, con `--svuota --includi-mn --regione-dal-salvataggio --data-poke-transfer --box-per-gioco`: 625 scritti, nessun escluso, riletti identici; giudicata 625 conformi su 625 nel contesto di Ultraluna (`_notes/lavoro/giudizi-copie/giro20-v6-20261207.json`). Sostituisce le copie `ultraluna-giro-20-completo`, `-finale`, `-623`, `-def` e `-v5`, che non si usano più e si possono cancellare insieme ai loro giudizi. Gli esemplari di terza e quarta generazione portano un giorno di Poké Transfer fra il 2011 e il 2013 (ADR-128); quelli di Game Boy sono convertiti con il gioco della Console Virtuale della voce, come fa Poké Transporter. L'unico cromatico è il Pikachu con il berretto Compagno. La copia precedente da 2, `ultraluna-giro-20`, con i soli Cranidos e Shieldon, non serve più: i due sono nel box 24 di questa, posti 28 e 29.
 
 Ogni gioco d'origine comincia in un box nuovo che porta il suo nome; i giochi con pochi Pokémon dividono un box, che porta le loro sigle. Come stanno nei box, con il primo e l'ultimo Pokémon di ciascuno:
 
@@ -568,12 +568,12 @@ Ogni gioco d'origine comincia in un box nuovo che porta il suo nome; i giochi co
 | 5 | HeartGold | 30 | Vigoroth | Spheal |
 | 6 | HeartGold | 26 | Sealeo | Unown |
 | 7 | SoulSilver | 5 | Caterpie | Sandslash |
-| 8 | Nero | 30 | Mankey | Scizor |
-| 9 | Ne Bi | 19 | Tyranitar | Poochyena |
-| 10 | Nero 2 | 30 | Fearow | Doduo |
-| 11 | Nero 2 | 30 | Hypno | Bagon |
+| 8 | Nero | 27 | Mankey | Scizor |
+| 9 | Ne Bi | 18 | Tyranitar | Poochyena |
+| 10 | Nero 2 | 28 | Fearow | Farfetch'd |
+| 11 | Nero 2 | 24 | Hypno | Bagon |
 | 12 | Nero 2 | 22 | Shelgon | Minccino |
-| 13 | Bianco 2 | 10 | Mr. Mime | Illumise |
+| 13 | Bianco 2 | 7 | Mr. Mime | Heracross |
 | 14 | X | 30 | Ivysaur | Magneton |
 | 15 | X | 30 | Farfetch'd | Hoppip |
 | 16 | X | 30 | Aipom | Cascoon |
@@ -589,7 +589,7 @@ Ogni gioco d'origine comincia in un box nuovo che porta il suo nome; i giochi co
 
 Le sigle dei box condivisi: Oro, Cr Cristallo, Ru Rubino, Sm Smeraldo, RF Rosso Fuoco, Ne Nero, Bi Bianco, Y, RO Rubino Omega, ZA Zaffiro Alpha, So Sole, US Ultrasole, UL Ultraluna. Dal box 26 al 32 è tutto vuoto.
 
-PRIMA DEL GIRO, la liberazione delle 996 voci con il foglio sul Desktop: HOME è a 8649, e 8649 più 625 farebbe 9274, oltre i 9000 posti. Dopo la liberazione HOME scende a 7653 e con il giro arriva a 8278. In Bank i box sono 100 da 30, quindi i 25 box del giro ci stanno insieme a ciò che c'è già solo se Bank è vuota: se non lo è, il proprietario lo dice prima del punto 16.
+PRIMA DEL GIRO, la liberazione delle 996 voci e delle 279 copie doppie con i due fogli sul Desktop: HOME è a 8649, e 8649 più 610 farebbe 9259, oltre i 9000 posti. Dopo la liberazione HOME scende a 7374 e con il giro arriva a 7984. In Bank i box sono 100 da 30, quindi i 25 box del giro ci stanno insieme a ciò che c'è già solo se Bank è vuota: se non lo è, il proprietario lo dice prima del punto 16.
 
 I nomi delle cartelle e delle riserve portano la data del giorno in cui si fa il giro, scritta come nei giri precedenti, per esempio `20261210`; qui sotto è `GIORNO`.
 
@@ -606,10 +606,10 @@ I nomi delle cartelle e delle riserve portano la data del giorno in cui si fa il
 11. Proprietario: Checkpoint, Pokémon Ultra Moon, Backup, nome `GIORNO-rilett20`.
 12. Proprietario: spegni, SD nel PC, e dimmelo.
 13. Agente: SHA-256 di `GIORNO-rilett20/main` uguale a quello della copia.
-14. Agente: giudizio della rilettura, 625 conformi negli stessi posti; `prima20` giudicata; `prima20` e `rilett20` nelle due riserve.
+14. Agente: giudizio della rilettura, 610 conformi negli stessi posti; `prima20` giudicata; `prima20` e `rilett20` nelle due riserve.
 15. Proprietario: SD nel 3DS. Poi le voci cromatiche del Pokédex (ADR-164, aggiunte il 2026-12-09): avvia Ultraluna, apri lo scanner QR dal menu del gioco e inquadra dallo schermo del PC, uno alla volta, i cinque codici di `_notes/lavoro/qr-pokedex/` nell'ordine dei numeri: `1-victini-cromatico.png`, `2-greninja-di-ash-cromatico.png`, `3-floette-fiore-eterno-cromatico.png`, `4-hoopa-vincolato-cromatico.png`, `5-hoopa-libero-cromatico.png`. Lo scanner non dà il Pokémon, registra la voce nel Pokédex. Se un codice non viene letto, ingrandisci l'immagine a tutto schermo e riprova; se lo scanner dice che non si può più leggere oggi, dimmi quanti ne ha letti. Alla fine salva la partita ed esci. Da qui la partita non è più identica alla copia, ed è voluto: le riserve `prima20` e `rilett20` sono già fatte.
 16. Proprietario: il passaggio alla banca e a HOME, box per box nell'ordine dei numeri. Se qualcuno resta nei box, lascialo lì e dimmi box e posto.
-17. Proprietario: foto del totale di HOME, che è quello di prima più 625. Poi, nel Pokédex di HOME, guarda Victini, Greninja, Floette e Hoopa e dimmi se compare la forma cromatica (Greninja di Ash, Floette Fiore Eterno, Hoopa vincolato e libero). Se non c'è, si riprova al giro 21 con le stesse scansioni del punto 15 del giro 20.
+17. Proprietario: foto del totale di HOME, che è quello di prima più 610 (7984 se prima c'erano i 7374 dopo la liberazione). Poi, nel Pokédex di HOME, guarda Victini, Greninja, Floette e Hoopa e dimmi se compare la forma cromatica (Greninja di Ash, Floette Fiore Eterno, Hoopa vincolato e libero). Se non c'è, si riprova al giro 21 con le stesse scansioni del punto 15 del giro 20.
 18. Agente: GIRO20 «in HOME» in `tools/stampa-collezione.py`, giudizio nuovo, documenti rigenerati come al giro 19.
 19. Proprietario: nel GTS dai il Cranidos o lo Shieldon del box 24, posti 28 e 29, a chi offre l'altro, come nel foglio `coppie-gts`, e guarda «Trade Cranidos and Shieldon!».
 
@@ -657,14 +657,14 @@ Scritto il 2026-12-07 su richiesta del proprietario dello stesso giorno: aggiung
 14. Agente: giudizio della rilettura, 17 conformi negli stessi posti; `prima21` giudicata; `prima21` e `rilett21` nelle due riserve.
 15. Proprietario: SD nel 3DS.
 16. Proprietario: il passaggio alla banca e a HOME. Se qualcuno resta nei box, lascialo lì e dimmi box e posto.
-17. Proprietario: foto del totale di HOME, che è quello di prima più 17 (8295 se prima c'erano gli 8278 del giro 20).
+17. Proprietario: foto del totale di HOME, che è quello di prima più 17 (8001 se prima c'erano i 7984 del giro 20).
 18. Agente: GIRO21 «in HOME» in `tools/stampa-collezione.py`, `GIUDIZIO_CORRENTE` di `tools/in_home.py` portato al nuovo giudizio, `CONTROLLO-PRIMA-DI-BANK.md` rigenerato.
 
 ## Giro 22, una cartuccia per volta, pronto il 2026-12-09
 
 Scritto il 2026-12-09 per ADR-164: il primo giro dei 2523 esemplari che il proprietario ha voluto il 2026-12-09, cioè un esemplare per ogni singola cartuccia e uno per ogni simbolo d'origine mancante (`pokedex-home-completo/PARCHEGGIO-SWITCH.md`). Le richieste le scrive `tools/giri-adr164-richieste.py` dalla misura su HOME dopo il giro 20; `tools/pkhex-produci-elenco` ne ha prodotti 2417 conformi su 2523 (i 106 non riusciti sono nella voce delle pendenze). Questo giro porta i primi 650 nell'ordine di produzione, tutti voci per cartuccia, perché è quanto sta nei posti liberi di HOME dopo il giro 21 senza parcheggio: HOME passa da 8295 a 8945 e restano 55 posti. I giri successivi chiedono prima il parcheggio nei giochi per Switch.
 
-La copia è `_notes/salvataggi/prove/per-home/ultraluna-giro-22/main`, 650 Pokémon, 445440 byte, SHA-256 `fd9bd7746a184886669475f2c525953502caf31e448cf68887505faabce7c74e`, scritta da `tools/pkhex-scrivi-salvataggio` sulla copia del giro 21 svuotata, con `--svuota --includi-mn --regione-dal-salvataggio --data-poke-transfer --box-per-gioco`: 650 scritti, nessun escluso, riletti identici; giudicata 650 conformi su 650 nel contesto di Ultraluna (`_notes/lavoro/giudizi-copie/giro22-20261209.json`). Simulazione di HOME dopo i giri 20, 21 e 22, con i vecchi liberati: le voci per singola cartuccia scendono da 1845 a 1192, cioè 653 in meno, tre più dei 650 perché qualche esemplare chiude due voci; i simboli d'origine restano quelli di prima, perché il giro non ne porta. File di misura ripristinati identici dopo la simulazione.
+La copia da usare dal 2026-12-10 è `_notes/salvataggi/prove/per-home/ultraluna-giro-22-v2/main`, 638 Pokémon, 445440 byte, SHA-256 `c8233cae3b3a0abe0dda8d1935d485b9289cbff4a7207eb9df035ea75ecb044b`: è la copia qui sotto con 12 posti svuotati da `tools/pkhex-togli-posti`, per la stessa ragione e con la stessa verifica del giro 20 (638 conformi su 638, altri posti identici byte per byte). Restano dei posti vuoti nei box 10, 11, 12, 13 e 14. La copia di partenza era `_notes/salvataggi/prove/per-home/ultraluna-giro-22/main`, 650 Pokémon, 445440 byte, SHA-256 `fd9bd7746a184886669475f2c525953502caf31e448cf68887505faabce7c74e`, scritta da `tools/pkhex-scrivi-salvataggio` sulla copia del giro 21 svuotata, con `--svuota --includi-mn --regione-dal-salvataggio --data-poke-transfer --box-per-gioco`: 650 scritti, nessun escluso, riletti identici; giudicata 650 conformi su 650 nel contesto di Ultraluna (`_notes/lavoro/giudizi-copie/giro22-20261209.json`). Simulazione di HOME dopo i giri 20, 21 e 22, con i vecchi liberati: le voci per singola cartuccia scendono da 1845 a 1192, cioè 653 in meno, tre più dei 650 perché qualche esemplare chiude due voci; i simboli d'origine restano quelli di prima, perché il giro non ne porta. File di misura ripristinati identici dopo la simulazione.
 
 | Box | Pokémon | Primo | Ultimo | Giochi d'origine |
 |---|---|---|---|---|
@@ -673,16 +673,16 @@ La copia è `_notes/salvataggi/prove/per-home/ultraluna-giro-22/main`, 650 Poké
 | 3 | 30 | Aipom | Chatot | Perla |
 | 4 | 3 | Burmy | Cresselia | Platino |
 | 5-9 | 124 | Exeggcute | Giratina | SoulSilver |
-| 10 | 12 | Farfetch'd | Volbeat | Nero |
-| 11-12 | 57 | Mankey | Smoochum | Bianco |
-| 13-14 | 58 | Fearow | Minun | Bianco 2, un X |
+| 10 | 11 | Farfetch'd | Volbeat | Nero |
+| 11-12 | 54 | Mankey | Smoochum | Bianco |
+| 13-14 | 50 | Fearow | Minun | Bianco 2, un X |
 | 15-21 | 210 | Ivysaur | Klefki | Y |
 | 22 | 9 | Phantump | Binacle | Zaffiro Alpha e Y |
 | 23-24 | 33 | Pikachu | Kommo-o | Sole |
 | 25-26 | 39 | Pikachu | Kommo-o | Luna |
 | 27-28 | 43 | Pikachu | Gorebyss | Ultrasole e Ultraluna |
 
-Si fa DOPO il giro 21. I Pokémon di GO che il proprietario manda in HOME occupano gli stessi posti: con 55 posti liberi dopo questo giro, se le catture da mandare sono più di 55 si mandano dopo il parcheggio.
+Si fa DOPO il giro 21. I Pokémon di GO che il proprietario manda in HOME occupano gli stessi posti: con 361 posti liberi dopo questo giro, se le catture da mandare sono più di 361 si mandano dopo il parcheggio.
 
 1. Proprietario: spegni il 3DS del tutto.
 2. Proprietario: SD nel PC, e dimmi la lettera.
@@ -697,10 +697,10 @@ Si fa DOPO il giro 21. I Pokémon di GO che il proprietario manda in HOME occupa
 11. Proprietario: Checkpoint, Pokémon Ultra Moon, Backup, nome `GIORNO-rilett22`.
 12. Proprietario: spegni, SD nel PC, e dimmelo.
 13. Agente: SHA-256 di `GIORNO-rilett22/main` uguale a quello della copia.
-14. Agente: giudizio della rilettura, 650 conformi negli stessi posti; `prima22` giudicata; `prima22` e `rilett22` nelle due riserve.
+14. Agente: giudizio della rilettura, 638 conformi negli stessi posti; `prima22` giudicata; `prima22` e `rilett22` nelle due riserve.
 15. Proprietario: SD nel 3DS. Se al giro 20 le voci cromatiche del Pokédex non sono comparse in HOME, qui si rifanno le scansioni del punto 15 del giro 20 prima del passaggio.
 16. Proprietario: il passaggio alla banca e a HOME, box per box nell'ordine dei numeri. Se qualcuno resta nei box, lascialo lì e dimmi box e posto.
-17. Proprietario: foto del totale di HOME, che è quello di prima più 650 (8945 se prima c'erano gli 8295 del giro 21).
+17. Proprietario: foto del totale di HOME, che è quello di prima più 638 (8639 se prima c'erano gli 8001 del giro 21).
 18. Agente: GIRO22 «in HOME» in `tools/stampa-collezione.py`, `GIUDIZIO_CORRENTE` di `tools/in_home.py` portato al nuovo giudizio, `CONTROLLO-PRIMA-DI-BANK.md` rigenerato.
 
 ## Giri 23 e 24, il resto di ADR-164, pronti il 2026-12-09
@@ -711,26 +711,27 @@ Prima di questi giri serve il PARCHEGGIO: dopo il giro 22 HOME ha 55 posti liber
 
 | Copia | Gioco | Pokémon | SHA-256 |
 |---|---|---|---|
-| `ultraluna-giro-23/main` | Ultraluna | 897 | `9afc225015d0a5b53e2b8e390ae32f4ebe4153584a67bf1268e6a236656b1cd5` |
+| `ultraluna-giro-23-v2/main`, da usare dal 2026-12-10 | Ultraluna | 892 | `358596ecf2ba9c31c60593bc07cf9ce776e31a6727143e113f417941c5a57a7b` |
+| `ultraluna-giro-23/main`, la copia di partenza, da non usare | Ultraluna | 897 | `9afc225015d0a5b53e2b8e390ae32f4ebe4153584a67bf1268e6a236656b1cd5` |
 | `ultraluna-giro-24/main` | Ultraluna | 867 | `49996937c7eb6bb58d6056cc96b0bf54a98daf36fedbe36ad6c0579815630543` |
 | `ultraluna-giro-24-coda/main` | Ultraluna | 4 | `eeb3f8fc42756029ae528f29e6524f8afbc91fed2417ce969987b457528f5385` |
 | `luna-giappone-giro-24/main` | Luna, console giapponese | 24 | `b5a999d2a217cc339e3e70194e70b71605a89ad22cac65dd594ef6fce7fd2751` |
 
 Le tre copie di Ultraluna sono scritte in catena, ciascuna sulla precedente svuotata (la prima sulla copia del giro 22), con `--svuota --includi-mn --regione-dal-salvataggio --data-poke-transfer --box-per-gioco`; la copia giapponese sulla copia di Luna del giro 11 (`luna-giappone-3`) svuotata, con `--regione-giappone`, perché gli scambi e i premi delle versioni giapponesi di Verde e Blu la libreria li ammette solo su una console giapponese. Tutte scritte, rilette identiche e giudicate conformi (`_notes/lavoro/giudizi-copie/giri23-24-20261209.json`). Correzione dello scrittore nello stesso giro: dopo un uovo di terza generazione la cache dell'allenatore tornava a quello di riserva della libreria, e ogni esemplare convertito dopo prendeva la regione americana ed era escluso (680 nella prima prova del giro 23).
 
-Giro 23, `ultraluna-giro-23`:
+Giro 23, `ultraluna-giro-23-v2`: la copia di partenza senza 5 doppioni (Nidorina box 3 posto 23, Togepi box 20 posto 16, Tornadus, Thundurus e Landorus box 30 posti 15-17), tolti il 2026-12-10 da `tools/pkhex-togli-posti` perché avevano un gemello uguale in tutto ciò che il progetto misura, nella stessa copia o in HOME; giudicata 892 conformi (`_notes/lavoro/giudizi-copie/giro23-v2-20261210.json`), con il controllo prima di Bank simulato identico salvo il numero degli esemplari. Restano 5 posti vuoti.
 
 | Box | Pokémon | Primo | Ultimo | Giochi d'origine |
 |---|---|---|---|---|
 | 1-2 | 47 | Alakazam | Weepinbell | Rosso |
-| 3 | 28 | Mr. Mime | Dratini | Verde |
+| 3 | 27 | Mr. Mime | Dratini | Verde |
 | 4 | 30 | Eevee | Jumpluff | Oro |
 | 5 | 25 | Lanturn | Zigzagoon | Oro, Argento, Rubino |
 | 6 | 28 | Makuhita | Happiny | Zaffiro, Smeraldo, Rosso Fuoco, Verde Foglia, Diamante, Perla, Platino |
 | 7 | 15 | Onix | Stunky | HeartGold, SoulSilver, Nero |
 | 8-15 | 235 | Mawile | Anorith | Bianco |
-| 16-20 | 150 | Rattata | Togepi | Nero 2 |
-| 21-30 | 300 | Tympole | Aerodactyl | Bianco 2 |
+| 16-20 | 149 | Rattata | Togepi | Nero 2 |
+| 21-30 | 297 | Tympole | Aerodactyl | Bianco 2 |
 | 31 | 9 | Magikarp | Mewtwo | Bianco 2 e X |
 | 32 | 30 | Chespin | Bisharp | Y |
 

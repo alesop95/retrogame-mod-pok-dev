@@ -4,6 +4,100 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-10, sera. Le correzioni dell'audit fatte, controllo finale del progetto
+
+Il proprietario: «devi anche farle quelle correzioni e fare poi una controllata finale per il progetto». Fatte, sulle famiglie dove un controllo automatico è possibile:
+- famiglia D: `tools/indice-aggiornato.py` (`--check` e `--autotest` in `tools/controlli-progetto.txt`) si ferma se la riga «Data snapshot» di `index.md` è più vecchia dell'ultima voce del work log, o se dopo il commit di riferimento ci sono commit di lavoro. Al primo lancio l'indice era fermo al 2026-12-03 («giro 20 da produrre») con il commit di riferimento `b67a3ee`, indietro di 12 commit (L-024): portato a `c113ba9` e allo stato di oggi;
+- famiglia C: `tools/giri-pronti.py --check`. Per le 7 copie dei giri pronti (elenco `GIRI` di `doppioni-nei-giri.py`) verifica tre cose: ogni esemplare del giudizio è conforme, la copia non è più recente del giudizio e i primi 8 caratteri della sua SHA-256 sono in `RUNBOOK-PASSO-2.md`. Verde; provato su un runbook vuoto, si ferma (uscita 1).
+
+Restano senza controllo automatico, dichiarati in `_notes/lavoro/audit-correzioni/ESITO.md`, le famiglie A (un asse che nessuna decisione nomina), E (fatti inventati), F (passi con la console) e G (forma delle risposte), e due casi minori della C (Ritorno senza amicizia, l'Unown di una forma sola).
+
+Controllo finale del progetto:
+- `controllo-prima-di-bank.py --esito` su HOME di oggi dà «mancano 3003» (per cartuccia 2324, simboli 678, obblighi 1); l'obbligo è lo Scizor della Foresta Ingresso di Nero, già nel giro 20 (box 8 posto 30). I due Scizor del giro 23 sono di Bianco e Bianco 2, quindi non sono doppioni.
+- Fonte viva cambiata all'apertura, `pokepc/dataset` da `f2cd072` a `8fdf771`, letta: il clone è aggiornato e `CONFRONTO-LIVINGDEX-POKEPC.md` è rigenerato. Cambia solo la riga del commit, perché le novità sono Champions, Pokopia e la data delle voci; nessuna voce nuova nel Pokédex di HOME. Segnato con `controlla-fonti-vive.py --segna`.
+- Yveltal cromatico di Z-A: password `ENJ0YH0L1DAYS` (con zeri), pubblicata il 2026-12-10 sulla pagina ufficiale pokemon.com/uk «Get Shiny Yveltal in Pokémon Legends: Z-A via Mystery Gift», fino al 2027-02-04. Serebii la conferma; PocketMonsters.Net riporta per errore quella di Xerneas. Scritta in `pending.md` e in `DA-FARE.tex`.
+- Il foglio sul Desktop `Da fare - 2026-12-10.pdf` è rifatto: le 4 pagine nuove più le 12 degli allegati di prima, 16 pagine, con il codice verificato nel testo del PDF.
+- Nella sostituzione del sorgente LaTeX l'heredoc ha trasformato `\t` in una tabulazione (L-004), corretta per byte e riletta con `od -c`.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, controlli di registro e di copie.
+
+## 2026-12-10, pomeriggio tardi. Foto del GTS cancellate dall'origine, audit delle correzioni avviato
+
+Il proprietario ha chiesto se le cartelle `a)` e `b)` di `Downloads/Telegram Desktop` fossero state lette e si potessero cancellare. Erano le 11 foto del 2026-12-07 sulla sfida di Lunatone e Solrock, già copiate con trascrizione in `_notes/fonti/consegne/2026-12-07-telegram-gts/`: le 11 impronte SHA-256 dell'origine coincidono ciascuna con un file della copia, quindi gli originali e le due cartelle sono stati cancellati alle 15:12. Nella stessa cartella resta un documento personale del proprietario, non aperto. Il proprietario deduce che i prossimi tre scambi del GTS siano Nidoking, Gengar e Mimikyu: coincide con la voce B(9) di `pending.md` (Nidoqueen femmina livello 60 per Nidoking, Nidorino maschio livello 60 per Gengar, Pikachu femmina livello 60 per Mimikyu). La finestra del piano si è azzerata (14:12 UTC), quindi l'audit delle correzioni è partito: quattro subagent estraggono le correzioni da `progress.md` in quattro intervalli (righe 1-1175, 1176-2437, 2438-4418, 4419-6629) in `_notes/lavoro/audit-correzioni/parte-1..4.json`; il giudizio sul presidio di ciascuna resta all'agente principale.
+
+Esito dell'audit. Le quattro parti danno 656 correzioni in tutto `progress.md`: l'agente se n'è accorto in 395, uno strumento in 133, il proprietario in 115, un audit in 13 (perimetro: la parte delle righe 2568-4418 è stata cercata per parole chiave e non letta riga per riga, quindi è un conto per difetto). Le 115 del proprietario sono raggruppate in sette famiglie, con il presidio di oggi, in `_notes/lavoro/audit-correzioni/ESITO.md`:
+- A, 28, «completo» su un perimetro stretto: presidio parziale (`controllo-prima-di-bank.py --check-obblighi`, L-022);
+- B, 7, doppioni: coperto da `doppioni-nei-giri.py`;
+- C, 15, esemplari che HOME o il gioco rifiutano: coperto nel passo di produzione;
+- D, 8, cose già fatte richieste di nuovo: controllo nuovo;
+- E, 22, fatti inventati o a memoria: solo regole;
+- F, 13, passi su console e cartuccia: non automatizzabile;
+- G, 22, forma delle risposte: solo regole.
+
+Controllo nuovo per la famiglia D: `tools/gia-fatti.py`, con `--check` e `--autotest` in `tools/controlli-progetto.txt` e l'elenco in `pokedex-home-completo/data/gia-fatti.json`: Xerneas e Vivillon di Z-A, le 7 coppie del GTS fatte e la Scatola Magica. Al primo lancio ha trovato in `pending.md` tre frasi vecchie che chiedevano ancora cose fatte (riscattare Xerneas, «restano 17 coppie», «DA FARE» Electivire e Magmortar), corrette. La voce dell'audit in `pending.md` è chiusa.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, è un controllo di registro e non una scelta architetturale.
+
+## 2026-12-10, notte. Controllo fisso dei doppioni nei giri, audit delle correzioni rimandato
+
+Il proprietario ha chiesto un controllo su tutte le correzioni che ha dovuto fare in questi mesi, perché il progetto ne esca irrobustito. Nuovo `tools/doppioni-nei-giri.py`, in `tools/controlli-progetto.txt`: simula HOME dopo la liberazione e tutti i giri pronti (giudizi `sim-giri20-22-senza-doppioni.json`, `giro23-v2-20261210.json`, `giri23-24-20261209.json` senza la vecchia copia del giro 23) e si ferma se un esemplare di un giro pronto ha un gemello con la chiave verificata. Prova: sulle copie vecchie trova 32 doppioni (i 27 dei giri 20 e 22 e i 5 del giro 23), su quelle nuove nessuno in 3052 esemplari. Lezione L-028 registrata. L'audit completo di `progress.md` è rimandato, con la sua voce nel registro delle pendenze: i subagent erano fermi alla riserva del piano. Prima misura deterministica: una ricerca stretta (proprietario vicino a una parola di correzione nello stesso periodo) trova 21 paragrafi, 7 a settembre, 4 a ottobre, 6 a novembre, 4 a dicembre; sottostima, perché molte correzioni sono scritte senza nominare il proprietario.
+
+**Template:** L-028
+
+**Didattica:** nessuna
+
+## 2026-12-10, sera tardi. Come sono nati i doppioni, e 5 doppioni tolti dal giro 23
+
+Domanda del proprietario: come è stato possibile generare doppioni. Misura sulle 279 copie secondarie in HOME (HOME simulata dopo i giri 20-22 senza doppioni, chiave verificata di `tools/censimento-parcheggio.py`), per origine del lotto rispetto al gemello: 166 nello stesso giro e nello stesso lotto, 32 nello stesso giro da lotti diversi, 81 in giri diversi da lotti diversi (per esempio Celebi e Ho-Oh del complemento di Rubino nel giro 1, riprodotti dall'elenco di produzione nei giri 8 e 9). La causa è che ogni misura del progetto chiedeva se mancasse qualcosa e nessuna se qualcosa fosse già presente identico: ogni voce produceva il proprio esemplare anche quando un'altra voce, o un giro precedente, ne aveva già uno uguale. Controllo esteso ai giri non ancora fatti: 5 doppioni nel giro 23 (Nidorina, Togepi, Tornadus, Thundurus, Landorus), tolti nella copia `ultraluna-giro-23-v2` (892, SHA-256 358596ec…, giudicata 892 conformi); il controllo prima di Bank simulato dopo i giri 20-24 (`sim-giri20-24-senza-doppioni.json`) con e senza i 5 differisce solo nel numero degli esemplari, e nessuno nei giri 24, coda e copia giapponese. I giri 23 e 24 chiedono ora 1426 posti. Nota sul perimetro della verifica: le voci per singola cartuccia e per simbolo sono misurate da `elenco-produzione.py` come «voci coperte dalle copie per HOME», 1790 su 1792 in tutte le simulazioni con e senza doppioni.
+
+**Template:** nessuna
+
+**Didattica:** nessuna
+
+## 2026-12-10, sera. I 27 doppioni tolti dalle copie dei giri, gli esemplari per gli scambi esclusi
+
+Il proprietario: «se ce li devo mettere e cancellare doppioni non ce li metto per niente». Nuovo `tools/pkhex-togli-posti`: svuota dei posti in una copia nuova di un salvataggio, rilegge e confronta byte per byte gli altri posti. Copie nuove `ultraluna-giro-20-v7` (610, SHA-256 d33f5464…, 15 posti svuotati nei box 8, 9, 10, 11, 13) e `ultraluna-giro-22-v2` (638, SHA-256 c8233cae…, 12 posti svuotati nei box 10-14), giudicate 610 e 17 e 638 conformi (`_notes/lavoro/giudizi-copie/sim-giri20-22-senza-doppioni.json`); il controllo prima di Bank simulato con le copie nuove differisce dal vecchio solo nel numero di esemplari (8794 contro 8821) e nei posti. I controlli dei box del runbook (box 1, 14, 25 del giro 20; 1, 15, 28 del giro 22) non cambiano; aggiornate le tabelle dei box e i totali di HOME (7374, 7984, 8001, 8639). Il proprietario: «come doppioni non contano quelli che volutamente vengono mandati in home per fare le sfide degli scambi»: verificato che i 91 del giro 18 non sono mai candidati né gemelli, perché `in_home` li esclude con `da_scambiare`. Correzione: la pagina delle 24 coppie del GTS nel foglio dei doppioni proponeva copie doppie da dare, ma le metà da dare sono già quelle del giro 18; tolta.
+
+**Template:** nessuna
+
+**Didattica:** nessuna
+
+## 2026-12-10, pomeriggio. Copie doppie verificate: 306 da liberare, le 707 erano sbagliate
+
+Il proprietario: «nella liberazione su HOME c'è qualcos'altro che è effettivamente doppione o eliminabile?». Aggiunto `HOME_SIMULA_TOLTI` a `tools/in_home.py`, che toglie dalla HOME simulata un elenco di esemplari, e misurato il controllo prima di Bank (`--esito`, HOME simulata dopo la liberazione e i giri 20-22, 8821 esemplari) con e senza le copie secondarie di quattro chiavi. Senza mosse (932 copie, e le 707 del foglio del parcheggio): 41 mosse aperte, Dunsparce della costante multipla di 100 aperto, 42 obblighi in più, 55 eventi persi da HOME. Con le mosse ma senza date (854): esito uguale, ma 50 eventi passano da «in HOME sotto una carta gemella» a «prodotto, non in HOME». Con le date (298): ancora 3 eventi spostati, perché le carte gemelle si distinguono per PID e valori fissi. Con la chiave finale (mosse, abilità, allenatore; per gli eventi anche PID, costante, valori individuali, natura, livello; per Dunsparce la costante; gli originali del proprietario mai candidati): 306 copie, esito, mosse, eventi e marchio identici; cambia solo il conto informativo dei Mew cromatici, da 5 a 4. Correzione dichiarata: il foglio del parcheggio delle 707 di stamattina era sbagliato e l'ho tolto dal Desktop; `tools/censimento-parcheggio.py` usa ora la chiave verificata e `tools/elenco-parcheggio.py` produce il foglio `Copie doppie da liberare` (279 adesso in 155 gruppi, 27 dopo i giri 20-22). Stampabile aggiornato: due voci nuove di liberazione, HOME a 7374, 7999, 8016, 8666 e 8639; i giri 23 e 24 chiedono 1431 posti.
+
+**Template:** nessuna
+
+**Didattica:** nessuna
+
+## 2026-12-10, primo pomeriggio. Foglio del parcheggio, sessi, correzione del censimento
+
+Mentre il proprietario libera in HOME. Correzione: il censimento contava 701 copie secondarie perché i giri simulati hanno tutti il gruppo GIRO20, e due esemplari con stesso box e posto in giri diversi si confondevano (Sudowoodo e Pineco); la chiave ora include l'impronta, e le copie sono 707 (213, 426, 68), i posti mancanti 1030. Nuovo `tools/elenco-parcheggio.py`: foglio da stampare (`_notes/stampa/parcheggio/`, copia sul Desktop) con 359 gruppi di copie uguali e 707 da spostare, la prova di andata e ritorno con un Bulbasaur di Bianco 2 (9 fiocchi, Bank 20) e le 24 coppie del GTS con una metà da Switch, di cui 10 con una copia doppia da dare. I 4 esemplari dei sessi prodotti con `pkhex-produci-elenco`, conformi, sesso letto dai byte: `_notes/lotti/sessi/`.
+
+**Template:** nessuna
+
+**Didattica:** nessuna
+
+## 2026-12-10, tarda mattina. Censimento del parcheggio, ponte del Game Boy, Yveltal
+
+Il proprietario: secondo account di HOME da lasciar perdere, in Scarlatto o Violetto le copie meno importanti, finire il censimento e aggiornare documentazione e lista. `tools/censimento-parcheggio.py` (nuovo, controllo in `tools/controlli-progetto.txt`) e il secondo argomento di `tools/pkhex-parcheggio-switch`: 938 copie secondarie in HOME dopo i giri 20-22, 707 accettate da Scarlatto o Violetto, contro 1737 posti necessari; la scelta per gli altri 1030 è del proprietario. Domanda del proprietario: un ponte via cavo Game Link modificato dalla prima e seconda alla terza generazione renderebbe legittimi i doni e gli esclusivi del Game Boy, e quindi portabili fino a HOME? No: la libreria converte un `PK1` o un `PK2` solo verso la settima generazione, cioè la via di Poké Transporter dalla Console Virtuale (`PKM/Util/Conversion/EntityConverter.cs` righe 144-145), e un esemplare di terza generazione è conforme solo se corrisponde a un incontro della terza generazione; il motivo è scritto in `sub-gen12-gen3-bridge.md`. Yveltal cromatico di Z-A: parola d'ordine non trovata il 2026-12-10 mattina su Serebii (notizie, Z-A, codici, eventi via Internet), Pokémon (italiano e americano), sito di Z-A e Nintendo, letti da un subagent.
+
+**Template:** nessuna
+
+**Didattica:** nessuna
+
+## 2026-12-10, mattina. Correzioni allo stampabile, parcheggio da verificare prima di comprare
+
+Il proprietario ha fatto `chiudi` (`c113ba9`) e ha chiesto le correzioni subito. Correzione: lo stampabile e il registro del 2026-12-09 chiedevano lo Xerneas cromatico e il Vivillon motivo Poké Ball di Z-A, che il proprietario ha già riscattato (2026-11-23 e 2026-11-09); il controllo 03 li dava come buchi e l'agente non li ha confrontati col registro prima di stampare (L-022). Correzione: il parcheggio non è obbligatorio, serve solo ai giri 23 e 24; e com'era scritto non rispettava la regola delle due copie di riserva, perché un salvataggio di un gioco per Switch non modificata forse non ha copia nel cloud. Il proprietario ha una Switch 2 con Leggende Z-A, i cui box sono pieni; può comprare anche Scarlatto o Violetto. Verifiche lanciate subito: cloud e copie, compatibilità con Switch 2, ritorno dei dati in HOME (`09-cloud-switch2.md`); tempo di gioco e box di Scarlatto, Violetto, Diamante Lucente e Perla Splendente (`10-tempo-sblocco.md`). Esito delle verifiche (`09-cloud-switch2.md`, `10-tempo-sblocco.md`, sezione nuova di `PARCHEGGIO-SWITCH.md`, 27 righe nuove in `SOURCES.md`): nessun gioco Pokémon per Switch ha copia nel cloud, quindi il parcheggio è senza copia di riserva e la scelta è del proprietario; Scarlatto o Violetto con due salvataggi su due utenti danno 1920 posti, 1-3 ore ciascuno; compatibilità con Switch 2 confermata per Diamante Lucente, Perla Splendente e Arceus; Bank verso un secondo account di HOME non documentato. Stampabile rigenerato, `Da fare - 2026-12-10.pdf`, quello del 2026-12-09 tolto dal Desktop. Composizione dei giri 23 e 24 per il proprietario, da `richieste.json` e residui: 977 doni, Pokémon fissi e incontri d'evento di una cartuccia precisa, 84 scambi in gioco, 23 uova, 7 incontri su caselle speciali, 676 simboli d'origine (323 Kalos, 272 Alola, 76 Game Boy, 5 senza simbolo), più il Graveler e i 24 giapponesi.
+
+**Template:** nessuna
+
+**Didattica:** nessuna
+
 ## 2026-12-09, sera. Giri 23 e 24 pronti, esito unico prima di Bank, stampabile unico
 
 Richiesta del proprietario: «ora puoi fare 10 e 11», cioè preparare i giri 23 e 24 e il verdetto unico prima di Bank, più uno stampabile unico di tutto ciò che deve fare e un controllo completo notturno con subagent fino alle 08:50 del 2026-12-10. Chiarito con una domanda che i giri 23-24 e il parcheggio stanno prima di Bank.

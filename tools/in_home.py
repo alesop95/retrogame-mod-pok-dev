@@ -41,9 +41,17 @@ if _SIMULA:
             os.path.join(RADICE, "pokedex-home-completo", "data", "sostituzioni-ridata.json"), encoding="utf-8"))}
         _base = [dict(c, esemplari=[x for x in c["esemplari"] if (c["gruppo"], x["box"], x["posto"], x["impronta"]) not in _via])
                  for c in _base]
+    # Con HOME_SIMULA_TOLTI=percorso.json (2026-12-10) la simulazione toglie anche gli esemplari elencati, ciascuno come
+    # [gruppo, box, posto, impronta], con il gruppo del giro simulato per quelli del giro: serve a provare che liberare o
+    # parcheggiare le copie secondarie di `tools/censimento-parcheggio.py` non sposta il verdetto prima di Bank.
+    _tolti_p = os.environ.get("HOME_SIMULA_TOLTI", "")
+    if _tolti_p:
+        _tolti = {tuple(t) for t in _json.load(open(_tolti_p, encoding="utf-8"))}
+        _base, _giro = ([dict(c, esemplari=[x for x in c["esemplari"] if (c["gruppo"], x["box"], x["posto"], x["impronta"]) not in _tolti])
+                         for c in l] for l in (_base, _giro))
     # un file solo per simulazione, sovrascritto a ogni lancio: i sottoprocessi degli strumenti lo rifanno identico
     import hashlib as _hashlib
-    _chiave = _hashlib.sha256((_SIMULA + os.environ.get("HOME_SIMULA_LIBERATI", "")).encode("utf-8")).hexdigest()[:12]
+    _chiave = _hashlib.sha256((_SIMULA + os.environ.get("HOME_SIMULA_LIBERATI", "") + os.environ.get("HOME_SIMULA_TOLTI", "")).encode("utf-8")).hexdigest()[:12]
     GIUDIZIO_CORRENTE = os.path.join(_tempfile.gettempdir(), "home-simulata-%s.json" % _chiave)
     with open(GIUDIZIO_CORRENTE, "w", encoding="utf-8") as _f:
         _json.dump({"copie": _base + _giro}, _f, ensure_ascii=False)

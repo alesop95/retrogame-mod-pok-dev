@@ -1,0 +1,14 @@
+{
+  "nota": "Cose che il proprietario ha già fatto e che nessun foglio o registro deve chiedergli di nuovo (audit delle correzioni, 2026-12-10). Ogni voce: le parole che la riconoscono in una frase; tools/gia-fatti.py --check si ferma se una frase che le contiene non dice anche che è fatta.",
+  "voci": [
+    {"voce": "Xerneas cromatico di Leggende Z-A", "fatto_il": "2026-11-23", "parole": ["Xerneas"]},
+    {"voce": "Vivillon motivo Poké Ball di Leggende Z-A", "fatto_il": "2026-11-09", "parole": ["Vivillon motivo Poké Ball", "Vivillon Poké Ball"]},
+    {"voce": "GTS, Electivire e Magmortar", "fatto_il": "2026-12-02", "parole": ["Trade Electivire and Magmortar", "Electivire e Magmortar"]},
+    {"voce": "GTS, Gardevoir e Gallade", "fatto_il": "2026-12-02", "parole": ["Gardevoir e Gallade"]},
+    {"voce": "GTS, Glalie e Froslass", "fatto_il": "2026-12-02", "parole": ["Glalie e Froslass"]},
+    {"voce": "GTS, Hitmonlee e Hitmonchan", "fatto_il": "2026-12-02", "parole": ["Hitmonlee e Hitmonchan"]},
+    {"voce": "GTS, Latias e Latios", "fatto_il": "2026-12-02", "parole": ["Latias e Latios"]},
+    {"voce": "GTS, Lunatone e Solrock", "fatto_il": "2026-12-07", "parole": ["Lunatone e Solrock"]},
+    {"voce": "Scatola Magica 50 su 50", "fatto_il": "2026-12-02", "parole": ["Scatola Magica 50"]}
+  ]
+}

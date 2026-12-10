@@ -1,6 +1,6 @@
 # Confronto fra la nostra enumerazione e quella di PokePC Classic
 
-> I dati vengono dal deposito `pokepc/dataset`, che dal 2026-09-22 alimenta il servizio dopo la chiusura del tracciatore classico, al commit f2cd072 2026-11-19, disposizione `modern/home/fully-sorted`.
+> I dati vengono dal deposito `pokepc/dataset`, che dal 2026-09-22 alimenta il servizio dopo la chiusura del tracciatore classico, al commit 8fdf771 2026-12-09, disposizione `modern/home/fully-sorted`.
 
 > Documento generato da `tools/confronta-livingdex-pokepc.py`. Non si modifica a mano: si rigenera. Non fonde le due enumerazioni e non decide chi abbia ragione; le mette una accanto all'altra e classifica le divergenze per contrassegno.
 
