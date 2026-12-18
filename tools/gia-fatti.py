@@ -18,8 +18,8 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 ELENCO = RADICE / "pokedex-home-completo" / "data" / "gia-fatti.json"
-TESTI = [RADICE / ".claude" / "memory" / "pending.md",
-         RADICE / "_notes" / "stampa" / "da-fare" / "DA-FARE.tex"]
+# dal 2026-12-11 il foglio a mano DA-FARE.tex è ritirato: pagina e PDF del Desktop si generano da pending.md
+TESTI = [RADICE / ".claude" / "memory" / "pending.md"]
 FATTO = re.compile(r"CORREZIONE|fatt[oaie]|riscattat|complet|chius[oaie]|già|gia'|in HOME|FATT", re.I)
 
 

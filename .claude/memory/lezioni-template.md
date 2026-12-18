@@ -141,3 +141,27 @@ Un generatore che riceve un vincolo nuovo e risponde «ok» dice di aver prodott
 ## L-028 - 2026-12-10 - Un controllo che chiede solo che cosa manca non vede ciò che è di troppo
 
 Ogni misura del progetto chiedeva se mancasse qualcosa alla collezione e nessuna se qualcosa fosse già presente identico: ogni voce produceva il proprio esemplare anche quando un'altra voce o un giro precedente ne aveva già uno uguale, e 279 copie doppie sono entrate in HOME, 166 nate nello stesso lotto, con altre 32 nei giri pronti; le ha viste il proprietario. Un insieme che si riempie contro un tetto (posti, quote, budget) si controlla nei due sensi: ciò che manca e ciò che è doppio, e il controllo dei doppioni si mette fra i controlli di chiusura e si prova su un caso noto che deve fallire. Lo stesso giorno la prima chiave dei doppioni, più larga, è stata smentita dalla simulazione: la chiave di un doppione si verifica rifacendo la misura completa senza i candidati.
+
+## L-029 - 2026-12-10 - Un nome proprio in un'altra lingua non si traduce: si prende dalla fonte ufficiale di quella lingua
+
+Un nome di luogo, oggetto o personaggio tradotto a memoria sembra plausibile e passa ogni controllo, perché nessuno strumento sa che il nome giusto è un altro: in un progetto istanziato una traduzione letterale si è propagata in 17 file e due strumenti prima che il proprietario la fermasse, e due nomi inventati sono stati scritti come ufficiali. Il nome si cerca nella fonte ufficiale della lingua di arrivo, e nel documento si scrive accanto il nome nella lingua d'origine, così che chi legge possa verificarlo; un nome che non si trova si marca come non verificato invece di tradurlo.
+
+## L-030 - 2026-12-10 - Un passo su un programma con interfaccia si scrive dalla schermata reale, non dalla documentazione
+
+Una procedura operativa scritta da documentazione o da ragionamento descrive finestre di conferma che non esistono, impostazioni che si credono conservate e stati che il programma non mostra: in un progetto istanziato tredici correzioni del proprietario su procedure con lettore di cartucce e console venivano da passi mai visti a schermo. Ogni passo nuovo si scrive come un gesto e ciò che si deve vedere dopo, si marca da verificare finché qualcuno non lo ha visto sulla schermata reale, e la prima esecuzione si fa un passo per volta sul segnale di chi ha la macchina in mano.
+
+## L-031 - 2026-12-10 - Chi deve agire riceve prima l'essenziale, e l'elenco completo sta in un documento che non cambia a ogni risposta
+
+Una risposta lunga che a ogni giro corregge qualcosa della precedente lascia chi deve agire senza sapere che cosa fare adesso, e la fiducia cade anche quando ogni correzione è giusta: in un progetto istanziato il proprietario ha chiesto un punto alla volta dopo una serie di risposte esatte e illeggibili. La risposta apre con l'azione che spetta a lui adesso e con la misura che la conferma; l'elenco completo in ordine di priorità sta in un documento stampabile rigenerato dal registro, e la risposta vi rimanda invece di riscriverlo diverso ogni volta.
+
+## L-032 - 2026-12-18 - Una riscrittura della storia lascia nei registri identificativi di commit che non esistono più
+
+Dopo una riscrittura della storia gli strumenti che rimappano le ancore aggiornano i campi che conoscono, e i registri che ripetono lo stesso dato a mano restano con l'identificativo vecchio, che ha l'aspetto di uno valido. In un progetto istanziato la tabella di stato delle schede dell'indice ha portato per undici giorni un commit cancellato dalla sanatura, mentre le schede dicevano già quello nuovo: nessun controllo confrontava il registro con la sua sorgente né chiedeva se il commit esistesse. Un dato ripetuto in un registro si controlla contro il file che lo possiede, e un identificativo di commit contro il repository.
+
+## L-033 - 2026-12-18 - Una promessa dell'agente scritta dentro una voce del proprietario non entra in nessuna lista di lavoro
+
+Un registro che dice per ogni voce chi agisce classifica la voce, non le frasi che contiene: quando l'agente scrive dentro una voce del proprietario «il foglio lo preparo io», quella promessa non compare fra il lavoro dell'agente e nessuno la ricorda. In un progetto istanziato il foglio promesso per una sfida è rimasto non fatto per nove giorni, finché una ricognizione non l'ha letto. Lo strumento che compone le liste cerca le frasi di promessa dentro le voci altrui e le mostra fra il lavoro dell'agente, oppure la promessa diventa una voce propria.
+
+## L-034 - 2026-12-18 - Un foglio di lavoro estratto da un PDF è una fotografia: si legge dal file che il generatore scrive
+
+Per comporre un documento unico è comodo estrarre le pagine dei fogli già stampati e tenerne una copia, ma la copia smette di seguire i dati alla prima rigenerazione e ha lo stesso aspetto di quella buona. In un progetto istanziato quattro fogli del documento di lavoro del proprietario erano copie estratte da un PDF precedente; erano ancora uguali ai sorgenti per caso. Il compositore legge ogni foglio dal file che il suo generatore scrive, e la chiusura rigenera quei fogli dai dati prima di comporre.

@@ -4,6 +4,82 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-18, pomeriggio. Irrobustimento in autonomia: foglio delle coppie, registro riallineato, quattro controlli
+
+Mandato del proprietario del 2026-12-18: lavorare da solo fino al reset dei limiti settimanali su riorganizzazione e irrobustimento, senza toccare il limite della settimana dopo. Nessun commit; i controlli di chiusura erano verdi alla partenza.
+
+La voce 9b del registro diceva «il foglio con la tabella e i Pokémon di riserva lo preparo io», e il foglio non c'era. Nuovo `tools/foglio-coppie-gts.py`, con i dati in `pokedex-home-completo/data/coppie-gts.json` (44 sfide di coppia, 43 aperte, titoli confrontati con la tabella di `_notes/lavoro/controllo-completo-20261209/01-sfide-home.md`, presa da Bulbapedia): scrive il foglio «Coppie nel GTS», 2 pagine, con sesso e livello della metà da dare letti dalla copia GIRO18 del giudizio corrente, e si ferma se la metà manca o è della collezione. Le 24 metà del 3DS delle sfide con una forma di Switch ci sono tutte, copie per gli scambi del giro 18 (box 2 posti 11-30, box 3 posti 1-4). Il foglio scritto a mano di prima è ritirato con suffisso `.vecchio`. Voci 8, 9 e 9b agganciate con `[foglio: Coppie nel GTS]`.
+
+`tools/lista-priorita.py`: una promessa dell'agente scritta dentro una voce del proprietario («lo preparo io», «te lo do io») ora compare nella sezione «Le faccio io» della pagina; i quattro fogli che hanno un generatore o un sorgente si leggono da lì (tabella `SORGENTI`) e non da copie estratte, e `chiudi` rigenera prima del PDF quelli che vengono dai dati (`elenco-da-liberare.py --stampa`, `elenco-parcheggio.py`, `foglio-coppie-gts.py`); la sezione «Già fatte» non ripete le voci di `gia-fatti.json` (Yveltal, lista degli Alfa e gate comparivano due volte); 21 prove. Le copie in `_notes/stampa/fogli-di-lavoro/` erano ancora identiche nel testo ai sorgenti rigenerati, e sono tolte. `Da fare.pdf` sul Desktop ha 18 pagine.
+
+`tools/indice-aggiornato.py` confronta ora la tabella delle schede di `index.md` con il `last-verified-commit` di ogni scheda e con l'esistenza del commit: la tabella diceva ancora `7d96648` per 15 schede e `8cc1798` per deployment, entrambi cancellati dalla sanatura della storia del 2026-12-07, mentre le schede dicevano `82afbe1` e `26909c4`. Corretta.
+
+Nuovo `tools/caratteri-di-controllo.py` in `chiudi`, per i file tracciati e quelli nuovi non ignorati: durante il giro una riscrittura da riga di comando di `lista-priorita.py` aveva messo due U+0008 al posto di `\b`, visti solo rileggendo i byte; `check-eol.py` del template non gira qui e intero si fermerebbe sull'archivio dell'indice, misto nella storia. 1378 file puliti.
+
+Registro. Censimento delle novità degli eventi (sei liste di Bulbapedia lette con `action=compare`, due notizie di Serebii): nessun Pokémon nuovo per la collezione, `controlla-eventi-nuovi.py --segna`. Voce 7d: i quattro esemplari (Venusaur, Weavile e Pyroar femmina, Lumineon maschio) sono già prodotti e conformi in `_notes/lotti/sessi/`, ora lo dice. Voce 30: tolta la coda per l'agente che la pagina mostrava al proprietario. Voci per l'agente superate: gli incontri condizionati (riga 1070) sono nell'elenco unico del giro 20 e nelle copie dei giri 20 e 22; il file stampabile della collezione (riga 61) è il catalogo vivente del 2026-11-23. Un agente in sola lettura ha confrontato le righe 60-166 con le prove del repository: dopo la mia verifica sono annotate come chiuse o superate undici voci (Verde Foglia letta, giro 18 e 19 in HOME, Zaffiro estratta, gate, Verde Foglia al 100% preparata, foglio Emerald Frontier, pacchetto `alignment`, date del 2026-11-30 scadute) e il blocco dei paragrafi storici porta in testa che cosa vi resta valido. Non accolta la sua ipotesi sulle lezioni L-012 - L-020, che `lezioni-template.py controlla` dà ancora aperte.
+
+Schede: `dev-testing.md` con i controlli di oggi (48 invocazioni di 37 strumenti), `current-work.md` con le righe del fuoco e della pila allo stato di oggi.
+
+**Template:** L-032, L-033, L-034.
+
+**Didattica:** nessuna, registro e controlli.
+
+## 2026-12-11, tarda mattinata. Una sola fonte per ciò che il proprietario legge
+
+Il proprietario ha chiesto perché il foglio «Da fare» potesse restare indietro rispetto al registro, e di non fare le cose a pezzi. Causa: c'erano due liste scritte a mano, la voce «Ordine di priorità» di `pending.md` e il sorgente `_notes/stampa/da-fare/DA-FARE.tex`, e la seconda aveva già due numeri vecchi (55 posti dopo il giro 22 e HOME a 8945, misure di prima delle 279 copie doppie; oggi 361 e 8639). CORREZIONE strutturale: il registro è la sola fonte. Le voci dei gruppi A-I sono riscritte in parole chiare con il come si fa preso dal foglio (passi del GTS con sesso e livello di ogni Pokémon da dare, PUCCETTO, Meltan, sfide dell'app, parcheggio), i riferimenti tecnici fra `[agente: ...]`, i fogli di lavoro agganciati con `[foglio: nome]`; in testa le righe «Scadenza:» e «Regole:». È emersa una voce che la pagina non mostrava: spuntare il foglio degli Alfa di Z-A stava dentro la (22) già fatta, ora è la (22b).
+
+`tools/lista-priorita.py --desktop` scrive dal registro la pagina `Azioni manuali - sempre aggiornato.html` e `Da fare.pdf`, cioè la stessa pagina stampata con `chrome-headless-shell` seguita dai fogli di lavoro delle sole voci aperte, presi da `_notes/stampa/fogli-di-lavoro/` (Da liberare in HOME, 5 pagine; Copie doppie da liberare, 2; Codici QR, 2; Meltan e Melmetal, 3; estratti dal PDF del 2026-12-11); la pagina dice a che pagine del PDF sta ogni foglio, e il foglio di una voce fatta esce dal PDF. Misura del 2026-12-11: 4 pagine di lista più 4 fogli, 16 pagine. `--check` si ferma anche su un numero ripetuto (un «(22)» dentro un riferimento tecnico era stato letto come voce), e l'autotest ha 14 prove. `DA-FARE.tex` ritirato come `DA-FARE-ritirato-20261211.tex.vecchio`, `gia-fatti.py` legge solo `pending.md`; dal Desktop tolti `Da fare - 2026-12-11.pdf` e `Copie doppie da liberare - 2026-12-10.pdf`, i cui contenuti stanno nel PDF nuovo. Il `.txt` delle azioni è tolto su richiesta del proprietario. Pagina 1 e 5 del PDF controllate a vista.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, registro.
+
+## 2026-12-11. Yveltal ricevuto, pila letta
+
+Il proprietario ha mandato le foto del Dono segreto di Leggende Z-A (screenshot 532-534): «Shiny Yveltal Gift», ricevuto il 2026-12-10 alle 18:43, Yveltal cromatico livello 100, allenatore originale Kalos, ID 261210. La voce C(11) di `pending.md` è chiusa, il foglio stampato lo mette fra i già riscattati, e `pokedex-home-completo/data/gia-fatti.json` ha la voce nuova, così `gia-fatti.py --check` si ferma se un foglio lo chiede di nuovo.
+
+Ha mandato anche la scheda Amazon del prodotto per la pila (screenshot 535-538), che il 2026-12-10 non si era aperta: IWANGDO, CR1616 al litio da 3 V con linguette da saldare, 10 pezzi, un cacciavite e punte da 3,8 e 4,5 mm. CORREZIONE di una premessa: il prodotto era indicato per Rosso e Argento, ma lo Studio 01 di `cart-battery-restoration` dà CR2025 come formato di campo per quelle cartucce; il CR1616 è un formato GBA, quindi serve alla pila esaurita di Smeraldo. Voce H(24) aggiornata, da riproporre quando si passa alle cartucce.
+
+Il proprietario ha chiesto che cosa deve fare per fidarsi che il progetto sia stabile, dopo che ogni giro trova errori nuovi. Risposta data: gli errori trovati negli ultimi giri stanno nei testi di registro (voci ferme, frasi vecchie, una lista scritta a memoria), non nei giri da portare in HOME, che sono sorvegliati da controlli che girano a ogni `chiudi` (impronta di ogni copia, giudizio di ogni esemplare, doppioni); la fiducia va messa nei controlli e non nella prosa dell'agente.
+
+Poi il proprietario ha chiesto due file sul Desktop, sempre aggiornati, con tutte le sue azioni manuali. Fatto con `tools/lista-priorita.py --desktop`, che scrive `Azioni manuali - sempre aggiornato.html` (stampabile, colori del design system del progetto; il `.txt` della prima versione è tolto su richiesta del proprietario, che usa solo la pagina) nella cartella Desktop dell'utente, o in quella di `AZIONI_MANUALI_DIR`: in testa la voce da fare adesso, poi le voci da fare in ordine di priorità con una casella da spuntare, le decisioni, ciò che fa l'agente e le cose già fatte da non rifare, prese da `gia-fatti.json`. Perché il file non debba indovinare, ogni voce aperta di `pending.md` porta ora l'etichetta di chi agisce («Tu:», «Tu, ora:», «Tu, decisione:», «Tu, con l'agente:», «Tu, con altre persone:», «Io:»): 20 voci l'hanno ricevuta, e `--check` si ferma se una voce aperta ne è senza. Tre voci erano un titolo senza contenuto nella lista e sono state riempite dal registro: (27) le quattro domande della tesi, (28) la segnalazione a Serebii con la bozza pronta, (29) la prova dei fori della mappa dei box (ADR-138); (30) dice che il Celebi della GS Ball è una decisione. `chiudi` esegue `--autotest` (7 prove) e `--desktop` a ogni chiusura, quindi i file seguono il registro; resa della pagina controllata con `chrome-headless-shell`.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, registro.
+
+## 2026-12-10, notte. Seconda passata dell'audit: presidi verificati, tre lezioni, registro ripulito
+
+Il proprietario ha fatto `chiudi` (`58957be`) e ha chiesto un controllo approfondito: se manca ancora qualcosa, se la lista è definitiva, se ogni errore corretto è diventato una lezione e il progetto si è irrobustito. Ha anche indicato il prodotto per la pila tampone usato da un amico, due link brevi di Amazon che portano alla stessa scheda (codice B0989CRC1W). Un subagent non l'ha letta (503 di Amazon), quindi la voce H(24) di `pending.md` e il foglio stampato chiedono il formato scritto sulla pila e il titolo della scheda, da confrontare con la sezione 7 dello Studio 01 (CR2025 di solito, porta-pila con pile nude).
+
+Indice portato al commit `58957be`, come chiede il controllo nuovo dopo ogni commit.
+
+Presidi citati su tutte le 656 correzioni, verificati uno per uno:
+- 60 ADR e 28 lezioni esistono tutti;
+- `cervello.py` è oggi `brain.py`;
+- 38 citazioni puntavano a strumenti che chiudi non lanciava (L-026). Gli 8 con un controllo o un'autoprova, tutti verdi, sono ora in `tools/controlli-progetto.txt`.
+
+Lezioni: L-029, L-030 e L-031, per le tre famiglie che non ne avevano (nomi tradotti a memoria, passi mai visti a schermo, forma delle risposte).
+
+Stato vecchio trovato e corretto:
+- la lista della sera chiedeva cose fatte (la lista degli Alfa XL, il gate dei pacchetti) perché scritta a memoria e non dal registro (ADR-163);
+- il gruppo A di `pending.md` mescolava storia e stato: riscritto con le sole voci aperte (1)-(7d), con la storia in un paragrafo a parte, senza togliere testo;
+- C(11) diceva Yveltal «da pubblicare»;
+- il controllo completo diceva 1431 posti e «l'agente la ricontrolla»;
+- la scheda `sub-pokedex-home-completo.md` era ferma al 2026-12-07 (copia v6, 625 Pokémon): aggiornata a `58957be` con la riga dell'indice;
+- il registro non numerava le sfide di HOME che non dipendono dai giri, ora (17b), né le 31 sfide con una metà da Switch, ora (9b).
+
+Controlli nuovi in chiudi:
+- `tools/lista-priorita.py --check` stampa la lista dal registro (35 voci in 9 gruppi) e si ferma sui numeri fuori sequenza;
+- `indice-aggiornato.py` controlla anche la scheda del fuoco corrente: provato sulla scheda di prima, si ferma;
+- `gia-fatti.json` ha 3 voci in più.
+
+Il foglio `Da fare - 2026-12-10.pdf` sul Desktop è rifatto: 16 pagine, con la pila e il codice di Yveltal verificati nel testo del PDF. Esito completo nella seconda sezione di `_notes/lavoro/audit-correzioni/ESITO.md`.
+
+**Template:** L-029, L-030, L-031.
+
+**Didattica:** nessuna, controlli di registro.
+
 ## 2026-12-10, sera. Le correzioni dell'audit fatte, controllo finale del progetto
 
 Il proprietario: «devi anche farle quelle correzioni e fare poi una controllata finale per il progetto». Fatte, sulle famiglie dove un controllo automatico è possibile:

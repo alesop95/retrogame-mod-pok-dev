@@ -24,6 +24,8 @@ elenco-da-liberare.py --check
 racconti-eventi.py verifica
 # Il cervello del vault, dal 2026-11-30 (ADR-153): le tre note generate seguono i registri e ogni
 # collegamento fra doppie quadre delle note di brain/ porta a una nota del vault.
+# le note generate di brain/ (non tracciate) si riscrivono prima del controllo: uno strumento nuovo le lasciava indietro e fermava chiudi senza un difetto vero (2026-12-18, due volte nello stesso giorno); il controllo resta per i collegamenti
+brain.py genera
 brain.py --check
 # Gli obblighi delle decisioni, dal 2026-12-02 (ADR-161, L-022): ogni ADR deve avere la sua misura nella tabella
 # del controllo prima di Bank, oppure stare fra quelle che non chiedono di portare esemplari; si ferma su una nuova.
@@ -62,3 +64,29 @@ indice-aggiornato.py --autotest
 indice-aggiornato.py --check
 # le copie dei giri pronti sono quelle giudicate, conformi e scritte nel runbook (audit delle correzioni, 2026-12-10)
 giri-pronti.py --check
+
+# Presidi citati da correzioni passate che chiudi non lanciava (audit delle correzioni, 2026-12-10, L-026): ciascuno era
+# scritto nel work log come la protezione di un errore, ma girava solo se qualcuno se ne ricordava.
+stato-residuo-corpus.py --check
+censimento-condizionati.py --check
+mosse-mn.py --check
+enumera-differenze-sesso.py --check
+controlla-eventi-nuovi.py --autotest
+mosse-perdute.py --self-test
+censimento-fonti-reddit.py --self-test
+censimento-eventi-tabelle.py --self-test
+# i fogli «Da liberare in HOME» e «Copie doppie da liberare» si rigenerano dai dati prima del PDF «Da fare», che li legge da dove i generatori li scrivono (2026-12-18)
+elenco-da-liberare.py --stampa
+elenco-parcheggio.py
+# il foglio «Coppie nel GTS» si scrive dai dati delle coppie e dalla copia GIRO18, prima del PDF «Da fare» che lo contiene (2026-12-18)
+foglio-coppie-gts.py --autotest
+foglio-coppie-gts.py --check
+foglio-coppie-gts.py
+# la lista delle priorità si legge dal registro, con i numeri in sequenza (audit delle correzioni, 2026-12-10, ADR-163)
+lista-priorita.py --check
+# i due file delle azioni manuali sul Desktop del proprietario si rigenerano dal registro a ogni chiusura (richiesta del 2026-12-11)
+lista-priorita.py --autotest
+lista-priorita.py --desktop
+# nessun carattere di controllo nei file di testo: è l'escape di uno script finito sul disco (2026-12-18, due U+0008 in lista-priorita.py)
+caratteri-di-controllo.py --autotest
+caratteri-di-controllo.py
