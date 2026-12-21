@@ -4,7 +4,7 @@ generated-from-branch: main
 generated-date: 2026-08-31
 covers-paths:
   - poke-ace/
-last-verified-commit: 82afbe1
+last-verified-commit: cb0db5f
 stato: tre studi scritti; bloccato su una decisione dell'utente, e la verifica pratica è possibile dal 2026-10-07, quando Rosso Fuoco e Verde Foglia su Switch si collegano a HOME, ma non è eseguita perché dipende dalla decisione aperta
 ---
 

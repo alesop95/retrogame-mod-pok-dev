@@ -4,7 +4,7 @@ generated-from-branch: main
 generated-date: 2026-09-01
 covers-paths:
   - cart-battery-restoration/
-last-verified-commit: 82afbe1
+last-verified-commit: cb0db5f
 stato: runbook scritto (dal 2026-11-30 è lo Studio 01 dentro la pagina della cartella); diagnosi conclusa il 2026-09-01, i due salvataggi sono perduti e l'operazione diventa di rischio basso
 ---
 

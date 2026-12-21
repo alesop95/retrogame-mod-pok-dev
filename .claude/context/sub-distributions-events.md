@@ -4,7 +4,7 @@ generated-from-branch: main
 generated-date: 2026-08-28
 covers-paths:
   - recreate-pokemon-distributions-events/
-last-verified-commit: 82afbe1
+last-verified-commit: cb0db5f
 stato: attivo; dal 2026-09-25 la libreria PKHeX.Core produce e giudica i lotti (ADR-081), 2010 conformi su 2010 al 2026-09-25 (oggi 3681 su 3681, vedi la sezione del 2026-09-25), il Parco Amici di quarta e' rigenerato con la libreria (ADR-082); la produzione che resta, le 40 voci da periferiche, si governa dalla coda del primo tempo, ADR-040 è chiusa (al 2026-11-30 27 delle 28 voci coreane sono già nelle copie per HOME, e la ventottesima, Rayquaza `EVT-4-0235`, ha la decisione finale)
 ---
 
@@ -93,3 +93,7 @@ Sono ora lette tutte e cinque, con gli offset presi dalle classi omonime della f
 Le due grandezze che cambiano sono queste: gli esemplari saliti da 1860 a 2115 e le specie distinte portate dai doni senza scadenza salite da 9 a 130, con l'unione di tutti i doni che passa da 261 a 325. La prova che la lettura sia giusta e non soltanto plausibile è che il numero di specie più alto di ciascuna famiglia coincide con il tetto del proprio gioco, cioè 893 per Spada e Scudo, 905 per Leggende Arceus, 493 per Diamante Lucente, 1008 per Scarlatto e Violetto e 721 per Z-A: se gli offset o la conversione fossero sbagliati quei cinque numeri non tornerebbero tutti.
 
 Il documento generato non porta più alcuna cella che dica non letti, e al loro posto dichiara in prosa che le dieci famiglie sono lette e perché le ultime cinque lo sono diventate.
+
+## Aggiunta del 2026-12-18: i lotti per Switch con la libreria 26.12.02
+
+Il lotto completo degli eventi per Switch è rigenerato con `tools/pkhex-eventi-switch` sulla release 26.12.02: 29470 esemplari conformi, 21 in più da sei carte nuove di Leggende Z-A e di Scarlatto e Violetto, e il lotto scelto passa da 701 a 707. Il catalogo `EVENTI-GEN3.md` ha due colonne in più, il luogo e il livello d'incontro, senza cambi nelle voci. Le 14 liste di eventi per Switch di Bulbapedia sono confrontate con il lotto scelto da `tools/confronta-eventi-switch.py`, che scrive `pokedex-home-completo/CONFRONTO-EVENTI-SWITCH.md` e ferma `chiudi` se una carta delle liste manca senza un motivo scritto: 220 schede su 234 sono nel lotto, 13 sono scambi di persona senza carta, e lo Yveltal cromatico di Leggende Z-A non è ancora nella libreria.

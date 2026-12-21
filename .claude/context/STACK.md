@@ -16,7 +16,7 @@ covers-paths:
   - switch-modding/
   - tools/
   - scripts/
-last-verified-commit: 82afbe1
+last-verified-commit: cb0db5f
 ---
 
 # Stack
@@ -72,6 +72,8 @@ Aggiornato il 2026-10-07, contando i file di primo livello di `tools/` con esten
 Aggiornato il 2026-11-30, con lo stesso perimetro del 2026-10-07 (`ls tools/*.py`, `ls tools/*.ps1` e i file `.csproj` nelle sottocartelle di `tools/`): 116 programmi Python, 3 script PowerShell e 33 progetti C#. Il conteggio dei Python comprende `tools/brain.py` (ADR-153), non ancora tracciato in quel giorno e tracciato al 2026-12-07. I numeri di sopra (52, 75, 89, 18) sono storico e non vanno citati.
 
 Aggiornato il 2026-12-07 con `sync-context` contro HEAD `7d96648`, stesso perimetro del 2026-10-07 (file di primo livello di `tools/` per estensione, uguali fra disco e `git ls-files`; `.csproj` nelle sottocartelle di `tools/`): 125 programmi Python, 3 script PowerShell (`chiudi-sessione.ps1`, `latest-screenshot.ps1`, `ripristina-ambiente.ps1`), 1 script di shell (`chiudi-sessione.sh`) e 37 progetti C#, tutti `pkhex-*` e tutti con il `.csproj` omonimo. Alla stessa data `tools/` conta 210 file tracciati in tutto; dall'ancora `90adea9`, che contava 75 programmi Python, sono stati aggiunti 121 file e modificati 41 sotto `tools/`, e nessuno rimosso. La suite di `pokebridge` è ancora a 206 prove, riletta il 2026-12-07 con `python tests/run_tests.py` dalla cartella del pacchetto (0,683 s) e con `python -m unittest discover -s tests` (0,752 s), entrambe verdi; il pacchetto e le sue prove non hanno differenze rispetto a `90adea9` (`git diff --stat` vuoto su `pokebridge/` e `tests/`). Le dipendenze Python fissate in `tools/requirements.txt` sono dodici (fra cui Pillow, PyMuPDF, python-docx, openpyxl, matplotlib, numpy, faster-whisper, `rapidocr-onnxruntime`, `yt-dlp`, `git-filter-repo`), e il conto delle cinque dipendenze esterne del 2026-09-29 le ricomprende solo in parte: l'elenco autorevole è quel file. Lette direttamente: Python 3.13.14, `yt-dlp` 2026.8.19, SDK .NET 10.0.404. Non rimisurati in questo giro: la versione di TinyTeX e quella di `git-filter-repo` installate.
+
+Aggiornato il 2026-12-18 con `sync-context` contro HEAD `cb0db5f`, stesso perimetro: 139 programmi Python tracciati, più `tools/confronta-eventi-switch.py` scritto in questo giro e non ancora committato, 3 script PowerShell, 1 script di shell e 40 progetti C# `pkhex-*`, fra cui i tre nuovi `pkhex-parcheggio-switch`, `pkhex-qr-pokedex` e `pkhex-togli-posti`. `tools/` conta 231 file tracciati; dall'ancora `82afbe1` ne sono stati aggiunti 21 e modificati 18, nessuno rimosso. I programmi nuovi servono al fuoco corrente: la lista del registro e i suoi fogli (`lista-priorita.py`, `foglio-coppie-gts.py`, `gia-fatti.py`), i giri e il parcheggio (`giri-pronti.py`, `giri-adr164-richieste.py`, `giri-adr164-residui.py`, `doppioni-nei-giri.py`, `censimento-parcheggio.py`, `elenco-parcheggio.py`, `cartucce-senza-incontro.py`, `lingue-carte.py`) e i controlli di chiusura (`indice-aggiornato.py`, `guardia-pubblicazione.py`, `caratteri-di-controllo.py`). La suite di `pokebridge` resta a 206 prove, verde il 2026-12-18 con `python tests/run_tests.py` (0,520 s), e il pacchetto non ha differenze da `82afbe1`. `tools/requirements.txt` porta ancora dodici dipendenze. La libreria PKHeX.Core è alla release 26.12.02 (`2a98ea6`, `tools/pkhex-versione.txt`).
 
 ## Gli strumenti di lettura delle fonti, e da dove passano
 

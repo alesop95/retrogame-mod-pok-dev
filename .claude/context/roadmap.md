@@ -14,7 +14,7 @@ covers-paths:
   - cart-battery-restoration/
   - pokedex-home-completo/
   - switch-modding/
-last-verified-commit: 82afbe1
+last-verified-commit: cb0db5f
 ---
 
 # Direzione
@@ -122,6 +122,10 @@ La quarta è lo stato di Smeraldo e delle cartucce: Smeraldo, Rubino e Zaffiro s
 La quinta riguarda i due track nati il 2026-08-31 e la via di Discord: il track dell'esecuzione di codice resta studio in attesa di una decisione del proprietario, e Discord è fuori perimetro (ADR-093, ADR-094). La porta di ottobre 2026 per la terza generazione risulta aperta dalla notizia di HOME del 2026-10-07, e non è stata provata su materiale sacrificabile.
 
 Il track nato il 2026-11-17, `switch-modding/` (ADR-133), non è bloccato da nulla di tecnico e lo blocca un dato del proprietario, il numero di serie della Switch del primo modello da comprare; i suoi esemplari si sommano alla collezione, e dalla fase Switch dipendono le taglie (Alfa XL, XXL, XXS, marchi Jumbo e Mini), che un Pokémon passato da Bank non ha (ADR-162, ADR-163). La lista degli Alfa di Leggende Z-A è in `pokedex-home-completo/ALFA-ZA.md`. Il track delle distribuzioni ha la produzione per HOME chiusa e legge le revisioni nuove delle fonti vive a ogni apertura.
+
+## Aggiornamento del 2026-12-18
+
+Lo stato del fuoco al 2026-12-18 supera quello del paragrafo del 2026-12-07 in tre punti. I giri dal 20 al 24 sono tutti pronti: 20, 21 e 22 portano HOME a 8639 dopo che il proprietario avrà liberato le 996 voci e le 279 copie doppie, mentre 23 e 24 aspettano la decisione sul parcheggio, perché non hanno posto (`pokedex-home-completo/PARCHEGGIO-SWITCH.md`). Il controllo prima di Bank simulato su HOME dopo tutti e cinque i giri, rifatto la sera del 2026-12-18 sui dati di quel giorno, dà «completo», a parte la sfida di Cranidos e Shieldon da fare nel GTS e due voci di Bianco che chiedono un allenatore coreano, da decidere (ADR-164). La misura per singola cartuccia è decisa e prodotta nei giri; le decisioni aperte del proprietario sono quelle elencate nel gruppo A del registro, e il registro è la sola fonte di ciò che il proprietario legge (pagina e PDF sul Desktop da `tools/lista-priorita.py`). Per la fase Switch, l'ordine d'acquisto rigenerato con la libreria 26.12.02 sta in `pokedex-home-completo/STRATEGIA-SWITCH.md`, e il confronto delle liste di eventi di Bulbapedia con i lotti per Switch in `pokedex-home-completo/CONFRONTO-EVENTI-SWITCH.md`.
 
 ## Come si aggiunge un sottoprogetto
 

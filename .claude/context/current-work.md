@@ -14,7 +14,7 @@ covers-paths:
   - cart-battery-restoration/
   - pokedex-home-completo/
   - switch-modding/
-last-verified-commit: 82afbe1
+last-verified-commit: cb0db5f
 stato: adozione conclusa; undici track, fuoco corrente sul completamento del Pokedex nel deposito
 ---
 

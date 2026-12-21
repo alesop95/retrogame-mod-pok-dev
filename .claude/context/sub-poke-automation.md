@@ -4,7 +4,7 @@ generated-from-branch: main
 generated-date: 2026-08-26
 covers-paths:
   - poke-automation-study/
-last-verified-commit: 82afbe1
+last-verified-commit: cb0db5f
 stato: studio cominciato, scopo del track da decidere
 ---
 

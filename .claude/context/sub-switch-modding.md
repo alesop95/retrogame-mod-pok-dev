@@ -4,7 +4,7 @@ generated-from-branch: main
 generated-date: 2026-11-17
 covers-paths:
   - switch-modding/
-last-verified-commit: 82afbe1
+last-verified-commit: cb0db5f
 stato: attivo, il proprietario cerca una Switch del primo modello usata; lista degli Alfa di Z-A pronta il 2026-12-07
 ---
 

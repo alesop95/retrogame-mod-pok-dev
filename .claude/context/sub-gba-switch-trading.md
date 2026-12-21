@@ -4,7 +4,7 @@ generated-from-branch: main
 generated-date: 2026-08-24
 covers-paths:
   - gba-switch-pokemon-trading/
-last-verified-commit: 82afbe1
+last-verified-commit: cb0db5f
 stato: in ricerca, nessun ambiente allestito
 ---
 

@@ -285,9 +285,10 @@ def rapporto(s, pkhex):
     # Fiocchi.
     r.append("## Fiocchi")
     r.append("")
-    r.append("Il corpus nomina %d fiocchi distinti. Il progetto non ha ancora un'enumerazione "
-             "dell'asse dei fiocchi, quindi qui non c'e' un confronto ma un elenco, ed è il "
-             "materiale di partenza per costruirla." % len(t["fiocchi"]))
+    r.append("Il corpus nomina %d fiocchi distinti. Qui sono un elenco e non un confronto: "
+             "l'enumerazione dell'asse dei fiocchi e la copertura dei lotti stanno in "
+             "`FIOCCHI.md` (`tools/fiocchi.py`) e ciò che si perde con Bank in "
+             "`FIOCCHI-PRIMA-DI-BANK.md`." % len(t["fiocchi"]))
     r.append("")
     r.append("| Fiocco | Documenti | Uno dei documenti |")
     r.append("|---|---|---|")

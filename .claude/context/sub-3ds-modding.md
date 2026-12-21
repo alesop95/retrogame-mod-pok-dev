@@ -4,7 +4,7 @@ generated-from-branch: main
 generated-date: 2026-08-24
 covers-paths:
   - 3ds-related/
-last-verified-commit: 82afbe1
+last-verified-commit: cb0db5f
 stato: attivo, console ponte verso HOME (Checkpoint, Bank, Transporter) fino alla chiusura della banca del 2027-02-26; dump DS chiuso per decisione del proprietario
 ---
 

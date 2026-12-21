@@ -90,3 +90,5 @@ lista-priorita.py --desktop
 # nessun carattere di controllo nei file di testo: è l'escape di uno script finito sul disco (2026-12-18, due U+0008 in lista-priorita.py)
 caratteri-di-controllo.py --autotest
 caratteri-di-controllo.py
+# ogni carta delle liste di eventi per Switch di Bulbapedia è nel lotto scelto, o ha un motivo scritto (2026-12-18)
+confronta-eventi-switch.py --check
