@@ -52,8 +52,9 @@ import in_home  # noqa: E402
 USCITA = os.path.join(RADICE, "pokedex-home-completo", "data", "censimento-parcheggio.json")
 PARCHEGGIO = os.path.join(QUI, "pkhex-parcheggio-switch")
 SV = "Scarlatto o Violetto"
-# HOME dopo il giro 22 con le copie senza doppioni e le 279 liberate: 8639; il giro 23 ne porta 892 (copia v2 senza 5 doppioni), il 24 con coda e copia giapponese 895
-SERVONO = {"prima del giro 23": 531, "prima del giro 24": 895}
+# HOME dopo il giro 22 con le copie senza doppioni e le 279 liberate: 8639, 8636 dal 2026-12-20 dopo i 3 Tatsugiri portati in
+# Leggende Z-A; il giro 23 ne porta 892 (copia v2 senza 5 doppioni), il 24 con coda e copia giapponese 895
+SERVONO = {"prima del giro 23": 528, "prima del giro 24": 895}
 
 
 ORIGINALI = ("VERDEFOGLIA", "DIAMANTE", "SMERALDO", "RUBINO")

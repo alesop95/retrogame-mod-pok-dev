@@ -4,6 +4,40 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-21, quarto giro. Sfide con metà da Switch e tre Alfa di Z-A dopo Bank
+
+Il proprietario: «è comunque fase switch, la mettiamo nel calendario dopo la chiusura di bank insieme ai tre alfa premio di leggende ZA». La voce (9b) diventa (24b) nel gruppo H, dopo il 2027-02-26, con la precisazione che non serve iniettare niente: le 16 metà che Violetto non dà si cercano nel GTS di HOME dando la metà del 3DS già in HOME, oppure con uno scambio online da Violetto con chi ha Scarlatto (Poké Portal, Scambio link con un codice concordato, abbonamento online). Il ritiro di Chikorita, Tepig e Totodile Alfa di Z-A diventa la voce (24c); la (16) dice solo di non ritirarli adesso. Il riferimento a (9b) nella sezione delle sfide del registro è portato a (24b).
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, registro.
+
+## 2026-12-21, terzo giro. La 9b ricontata con Violetto
+
+Il proprietario ha confermato la nota sugli starter Alfa di Z-A, ora nella prima frase della voce (16), quella che compare nella lista. Ricontata la voce (9b) con Violetto, scartato il conto rapido del giro prima, che sbagliava per due ragioni: la forma normale nella libreria si chiama «Normal» e non è vuota, e alcune specie del dump hanno il nome italiano, quindi il conto si fa per numero del Pokédex. Perimetro: incontri di Violetto in `_notes/lavoro/dati/incontri-switch.json` (libreria 26.12.02), legali, esclusi raid di distribuzione, doni e incontri a tempo; un incontro solo da uovo conta a parte, perché chiede già un genitore; il DLC si riconosce dal luogo, con la stessa espressione di `tools/studio-switch.py`. Delle 24 sfide con una metà da Switch: 6 dal gioco base (Wugtrio, Clodsire, Toedscruel nella prima parte; Meowth di Galar, Slowking di Galar, Kleavor da un raid a 6 stelle più avanti), 2 con il DLC (Arcanine e Qwilfish di Hisui), 3 solo da uovo (Electrode, Sneasler, Zoroark di Hisui), 13 assenti. Delle 7 della sola Switch, 5 risultano da Violetto, ma la libreria elenca nell'Area Zero anche le esclusive dell'altra versione, quindi vanno viste in gioco; Koraidon e Miraidon, Polteageist e Sinistcha assenti. Scritto nel campo «violetto» di `pokedex-home-completo/data/coppie-gts.json`, con una riga «nota_violetto», nello stesso formato a una riga per sfida; il foglio non cambia, per richiesta del proprietario di tenere il «Da fare» com'era.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, misura.
+
+## 2026-12-21, seguito. Voce 12 com'era, Z-A collegato a HOME
+
+Il proprietario: «lascia perdere il Da fare teniamo quello vecchio com'era prima perchè io non riesco ad andare abbastanza avanti su violetto in pochi giorni, chiudiamo il resto». La voce (12) torna al testo di prima, Walking Wake e Iron Leaves dalla comunità dopo Bank, con la ragione e le fonti dell'evento nella parte per l'agente; il resto del giro resta. Ha collegato Leggende Z-A a HOME: la voce (16) chiede di guardare se fra i Regali misteriosi ci sono Chikorita, Tepig e Totodile Alfa, il dono del primo deposito da Z-A, e di non ritirarli prima della liberazione perché prendono posti. La voce (21b) dice che lo scambio in locale porta i Pokémon nel Violetto vero della Switch 2, e da lì HOME li porta negli altri giochi.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, registro.
+
+## 2026-12-21. Tatsugiri in Leggende Z-A, Violetto comprato, iniezione senza rete
+
+Dopo il `chiudi` del proprietario (`8743fec`), riferimento dell'indice portato a `8743fec`. Lette su sua richiesta le 9 foto in `Downloads/Telegram Desktop` del 2026-12-20, ore 20:53-21:03: tre Tatsugiri portati da HOME in Leggende Z-A per una missione secondaria, Adagiata giapponese (allenatore みお, ID 631287, livello 75, femmina, incontrata a Paldea il 2026-03-22), Tesa coreana (피스맛쥐오, ID 902565, livello 51, maschio, Paldea il 2026-08-17) e Arcuata giapponese (すやあ, ID 954739, livello 40, maschio, Kalos il 2026-09-03); HOME avvisa che un Pokémon portato in Z-A non va più in altri giochi. Non sono esemplari dei giri. Il totale di HOME scende di 3: `tools/elenco-da-liberare.py` ha `USCITI_ZA = 3` e il foglio dice da 8646 a 7650; registro (1)-(6) aggiornato a 7650, 7371, 7981, 7998, 8636, 364 posti liberi, 1423 posti per i giri 23 e 24 (`tools/censimento-parcheggio.py`, `SERVONO` 528 e 895); nota di superamento in testa alla tabella di `ROADMAP.md`. Il proprietario ha cominciato la liberazione e ha comprato Violetto, che gioca sulla Switch 2.
+
+Conseguenze di Violetto. Voce (12): Iron Leaves e Walking Wake si possono prendere entro il 7 gennaio 2027 unendosi ai raid di altri dal Poké Portal (Walking Wake anche con l'altra versione), senza aver finito la storia, con l'abbonamento online; data prudente 18:59 UTC del 7 gennaio, contro le 23:59 UTC scritte prima (estratti di ricerca di Serebii, Nintendo Wire e notizie ufficiali di Scarlatto e Violetto, in `SOURCES.md` come non aperte). Voce (6): il parcheggio non chiede più un acquisto. Voce (9b): da ricontare quali metà dà Violetto; un primo conto rapido sugli incontri della libreria è stato scartato perché dava assenti le esclusive di Violetto, quindi è sbagliato nel metodo. Domanda del proprietario sull'iniezione: nuovo «Studio 02» in `switch-modding/switch-modding.md`, il salvataggio di Violetto resta sulla Switch 2, la console modificata lavora su un secondo salvataggio nella copia del sistema senza rete e passa i Pokémon con lo scambio in locale (tasto L nel Poké Portal, dalla guida di Nintendo); restano da verificare l'abbonamento per il solo locale e la parità di versione del gioco sulla copia senza rete. Decisione del proprietario aperta come voce (21b).
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, registro e studio.
+
 ## 2026-12-18, sera. Sessione autonoma: verdetto dopo i giri, fase Switch, schede, fonti
 
 Partita alle 18:05 su mandato del proprietario, dopo il suo `chiudi` (`cb0db5f`); riferimento dell'indice portato a `cb0db5f`.

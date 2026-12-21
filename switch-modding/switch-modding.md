@@ -80,6 +80,36 @@ Per la modifica la console basta da sola, con un paio di Joy-Con qualunque per i
 
 CORREZIONE del 2026-11-17: l'agente aveva supposto che il proprietario avesse già una Switch del primo modello, perché gioca a Leggende Z-A; il proprietario ha precisato che non ha una Switch 1 e deve comprarla. Resta da decidere se la console nuova avrà un account Nintendo diverso o lo stesso, con la regola di una sola console principale: è da decidere prima di comprare, e il proprietario non ha Scarlatto né Violetto (pending, ADR-120).
 
+## Studio 02: l'iniezione nei giochi per Switch senza portare in rete la console modificata
+
+> Scritto il 2026-12-21 su domanda del proprietario, che il 2026-12-20 ha comprato Violetto e lo gioca sulla Switch 2, mentre la Switch del primo modello da modificare non è ancora comprata. La domanda: se Violetto si gioca sulla Switch 2, per lavorarci dalla console modificata bisogna portare quella in rete, e il rischio di ban torna. Ciò che è letto e ciò che è inferito sono distinti in ogni paragrafo; nessuna fonte nuova è stata letta per questo studio, salvo dove è detto.
+
+### Il principio: il salvataggio non si sposta, si spostano i Pokémon
+
+Inferito dallo studio 01. Il salvataggio di Violetto con cui il proprietario gioca resta sulla Switch 2, che va in rete, usa HOME e non esegue niente di modificato. La Switch modificata non riceve quel salvataggio e non ne ha bisogno: lavora su un salvataggio suo. Spostare il salvataggio da una console all'altra chiederebbe il trasferimento dei dati dell'utente, che passa dai server, oppure la copia dei salvataggi nel cloud, che i giochi Pokémon per Switch non hanno (verificato il 2026-12-10, `PARCHEGGIO-SWITCH.md`); entrambe le vie metterebbero in rete la console modificata, ed è proprio ciò che si vuole evitare.
+
+### La console modificata come banco di lavoro
+
+Letto nella guida NH Switch Guide il 2026-11-17 (studio 01): la copia del sistema sulla microSD, cioè l'emuMMC, isola il lavoro modificato dalla memoria interna; sulla copia si consiglia 90DNS, che blocca i server; la memoria interna resta pulita e si avvia con il firmware originale. Inferito: tutto il lavoro di iniezione si fa sulla copia, che non va mai in rete; la memoria interna può andare in rete, ma non serve che ci vada.
+
+Sulla copia gira un secondo salvataggio di Violetto, con un allenatore del proprietario. Il gioco deve poter partire sulla copia: serve una seconda copia di Violetto, su cartuccia o digitale, perché una cartuccia non può stare in due console nello stesso momento e lo scambio chiede le due console accese insieme. Il salvataggio si esporta sul PC con uno strumento di gestione dei salvataggi della copia (per esempio JKSV o Checkpoint per Switch), si apre con PKHeX, vi si mettono gli esemplari generati e giudicati conformi dalla libreria, e si rimette sulla copia. Il flusso è lo stesso del 3DS, dove il progetto lo ha usato per tutti i giri: riserva in doppia copia prima di scrivere, rilettura byte per byte dopo, come vuole `rules/hardware-and-perimeter.md`.
+
+### Il passaggio alla Switch 2: lo scambio in locale
+
+Inferito, da verificare prima di comprare la console: Violetto ha lo scambio con un'altra console vicina in comunicazione locale, senza internet, dal Poké Portal con la connessione in rete spenta. Il proprietario scambia dalla Switch modificata, sulla copia e senza rete, alla Switch 2; dalla Switch 2 l'esemplare va in HOME come uno catturato. La console modificata non parla mai con i server. Letto il 2026-12-21 sulla guida di Nintendo per Scarlatto e Violetto: il Poké Portal passa dalla comunicazione in internet a quella locale con il tasto L, lo Scambio link funziona in entrambe, ed è disponibile dopo il primo Centro Pokémon, a Los Platos; Nintendo dice che lo scambio in locale vale su Switch 2 e su Switch. La stessa pagina elenca fra i requisiti l'abbonamento e la connessione, senza dire se valgono anche per il solo locale: resta da provare. Inferito, e da verificare: per scambiare, i due giochi devono avere la stessa versione, e la copia del sistema senza rete non scarica aggiornamenti; l'aggiornamento di Violetto va quindi portato sulla copia in un altro modo, che va studiato prima di cominciare.
+
+### Che cosa resta del rischio
+
+Inferito. Il rischio di ban per la console nasce da ciò che la console modificata fa in rete, e con questo schema la console modificata non va in rete. Resta il rischio per l'account che porta gli esemplari in HOME, che dipende dalla legalità degli esemplari e non dalla console: è lo stesso rischio che il progetto ha già gestito con i giri dal 3DS, giudicando ogni esemplare con la libreria prima del deposito, e la misura resta quella. Gli esemplari degli eventi a tempo per Switch si portano solo come nel lotto scelto, con il giudizio di conformità di ciascuno.
+
+### Lo stesso schema per gli altri giochi
+
+Inferito: vale per ogni gioco per Switch che scambia in locale e parla con HOME, cioè Spada e Scudo, Diamante Lucente e Perla Splendente, Leggende Arceus e Leggende Z-A, con lo stesso limite: una seconda copia del gioco per la console modificata, se il gioco deve girare su entrambe nello stesso momento.
+
+### Che cosa decide il proprietario
+
+Se adottare questo schema (registro, voce 21b), e se Violetto è su cartuccia o digitale, perché da questo dipende come procurare la seconda copia.
+
 ## Decisioni
 
 ADR-133 apre il track e somma alla collezione i lotti della fase Switch. Il testo sta in [[decisioni]].

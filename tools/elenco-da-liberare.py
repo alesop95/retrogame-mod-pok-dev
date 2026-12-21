@@ -77,6 +77,10 @@ GIRO18_SCAMBI = 93
 # Il giro 19, GIRO19 (ADR-155), è entrato in HOME il 2026-12-02, prima della liberazione: foto del proprietario con 8649,
 # cioè 8647 più Rattata e Raticate di Alola cromatici.
 GIRO19_CROMATICI = 2
+# Il 2026-12-20 il proprietario ha portato da HOME in Leggende Z-A tre Tatsugiri, uno per forma, per una missione
+# secondaria (foto del 2026-12-20, ore 21:02): Adagiata giapponese di みお livello 75, Tesa coreana di 피스맛쥐오 livello 51,
+# Arcuata giapponese di すやあ livello 40. Non sono esemplari dei giri; il totale di HOME scende di 3.
+USCITI_ZA = 3
 # Da liberare anche fuori dalla ridatazione (ADR-144): i tre Pokémon dello staff del Daisuki Club passati il 2026-11-07
 # con l'allenatore «ウッツ?», perché la libreria scriveva «?» al posto del trattino largo della fonte. I sostituti, con
 # «ウッツー» e le date degli scambi GTS, sono nel giro 17. In HOME il vecchio sta sotto «Bank 19», il nuovo sotto «Bank 23».
@@ -142,8 +146,9 @@ def componi():
     dopo16 = dopo15 + GIRO16_ZAFFIRO
     dopo17 = dopo16 + GIRO17_CHIUSURA
     dopo_utz = dopo17 - (len(ALTRI_DA_LIBERARE) if ALTRI_LIBERATI else 0)
-    inizio = dopo_utz + GIRO18_SCAMBI + GIRO19_CROMATICI  # il totale da cui parte la liberazione delle etichette
-    finale = dopo17 + GIRO18_SCAMBI + GIRO19_CROMATICI - len(sostituzioni) - len(ALTRI_DA_LIBERARE)
+    dopo19 = dopo_utz + GIRO18_SCAMBI + GIRO19_CROMATICI
+    inizio = dopo19 - USCITI_ZA  # il totale da cui parte la liberazione delle etichette
+    finale = dopo17 + GIRO18_SCAMBI + GIRO19_CROMATICI - USCITI_ZA - len(sostituzioni) - len(ALTRI_DA_LIBERARE)
     o = ["# Esemplari da liberare in HOME dopo i giri 12 e 13", "",
          "> Documento generato da `tools/elenco-da-liberare.py --stampa`, insieme al PDF accanto. Non si modifica a mano e non si tiene: si rigenera. Il legame fra esemplare vecchio e nuovo sta in `pokedex-home-completo/data/sostituzioni-ridata.json`.", "",
          "Ogni voce è un esemplare già in HOME con la data di incontro fuori dalla finestra dell'evento (ADR-126). Il suo sostituto è uguale in tutto, specie, sesso, livello, sfera, natura, abilità, mosse, allenatore, lingua e statistiche, salvo la data di incontro, e arriva in HOME con i giri 12 (RIDATA2, Ultraluna) e 13 (RIDATA1, Rubino Omega). Si libera solo dopo che entrambi i giri sono passati: se un sostituto non arrivasse, il vecchio sarebbe ancora lì.", "",
@@ -158,10 +163,11 @@ def componi():
          "| Dopo il giro 16 (ZAFFIRO1, %d esemplari, entrato prima della liberazione) | %d |" % (GIRO16_ZAFFIRO, dopo16),
          "| Dopo il giro 17 (GIRO17, %d esemplari, entrato prima della liberazione) | %d |" % (GIRO17_CHIUSURA, dopo17),
          ] + (["| Dopo i %d «ウッツ?», liberati il %s | %d |" % (len(ALTRI_DA_LIBERARE), ALTRI_LIBERATI, dopo_utz)] if ALTRI_LIBERATI else []) + [
-         "| Dopo il giro 18 (GIRO18, %d esemplari, entrato il 2026-11-30 prima della liberazione) | %d |" % (GIRO18_SCAMBI, inizio - GIRO19_CROMATICI),
-         "| Dopo il giro 19 (GIRO19, %d esemplari, entrato il 2026-12-02 prima della liberazione) | %d |" % (GIRO19_CROMATICI, inizio),
+         "| Dopo il giro 18 (GIRO18, %d esemplari, entrato il 2026-11-30 prima della liberazione) | %d |" % (GIRO18_SCAMBI, dopo19 - GIRO19_CROMATICI),
+         "| Dopo il giro 19 (GIRO19, %d esemplari, entrato il 2026-12-02 prima della liberazione) | %d |" % (GIRO19_CROMATICI, dopo19),
+         "| Dopo i %d Tatsugiri portati in Leggende Z-A il 2026-12-20 | %d |" % (USCITI_ZA, inizio),
          "| Dopo la liberazione di tutte le %d voci | %d |" % (len(sostituzioni) + len(ALTRI_DA_LIBERARE), finale), "",
-         "Il totale cresce di %d rispetto a prima dei giri: sono i due Jirachi cromatici, che non sostituiscono nessuno, i %d di Diamante, i %d di Verde Foglia, i %d di Zaffiro, i %d del giro 17, i %d del giro 18 e i %d del giro 19, meno i %d di «ウッツ?». Gli scambi del giro 18 non lo cambiano, perché ogni scambio porta un Pokémon in cambio." % (finale - HOME_OGGI, GIRO14_DIAMANTE, GIRO15_VERDEFOGLIA, GIRO16_ZAFFIRO, GIRO17_CHIUSURA, GIRO18_SCAMBI, GIRO19_CROMATICI, len(ALTRI_DA_LIBERARE)), "",
+         "Il totale cresce di %d rispetto a prima dei giri: sono i due Jirachi cromatici, che non sostituiscono nessuno, i %d di Diamante, i %d di Verde Foglia, i %d di Zaffiro, i %d del giro 17, i %d del giro 18 e i %d del giro 19, meno i %d di «ウッツ?» e i %d Tatsugiri portati in Leggende Z-A. Gli scambi del giro 18 non lo cambiano, perché ogni scambio porta un Pokémon in cambio." % (finale - HOME_OGGI, GIRO14_DIAMANTE, GIRO15_VERDEFOGLIA, GIRO16_ZAFFIRO, GIRO17_CHIUSURA, GIRO18_SCAMBI, GIRO19_CROMATICI, len(ALTRI_DA_LIBERARE), USCITI_ZA), "",
          "## Riepilogo per etichetta, nell'ordine di liberazione", "",
          "| Etichetta | Voci | Totale prima | Totale dopo |", "|---|---|---|---|"]
     totale = inizio

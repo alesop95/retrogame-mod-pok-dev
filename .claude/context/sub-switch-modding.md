@@ -24,6 +24,8 @@ Segnato il 2026-12-03 su richiesta del proprietario (ADR-162, ADR-163). Le tagli
 
 ## Prossimo passo concreto
 
+Aggiornamento del 2026-12-21: il proprietario ha comprato Violetto e lo gioca sulla Switch 2. Lo schema per lavorare dalla console modificata senza portarla in rete sta nello «Studio 02» della pagina del track: il salvataggio non si sposta, la console modificata lavora su un secondo salvataggio nella copia del sistema e passa i Pokémon con lo scambio in locale. La scelta è del proprietario (registro, voce 21b).
+
 Il proprietario cerca gli annunci con le parole, i link e il messaggio della sezione «Come si cercano gli annunci» dello studio, e manda all'agente il numero di serie del candidato, che l'agente confronta con la tabella prima dell'acquisto. Il proprietario non ha una Switch del primo modello (2026-11-17, ancora vero al 2026-12-07).
 
 ## Decisioni aperte

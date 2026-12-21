@@ -10,6 +10,8 @@ L'ordine non è quello dell'importanza ma quello del rendimento. Un passo che co
 
 ## La roadmap al 2026-12-09, che prevale su tutte le sezioni sotto
 
+Nota del 2026-12-21: i totali di HOME di questa tabella sono quelli del 2026-12-09 e sono superati. Quelli correnti stanno nelle voci (1)-(6) del gruppo A di `.claude/memory/pending.md`, che è la sola fonte: 8646 prima della liberazione, dopo che il 2026-12-20 il proprietario ha portato tre Tatsugiri in Leggende Z-A, poi 7650, 7371, 7981, 7998 e 8636 dopo il giro 22; i giri 23 e 24 chiedono 1423 posti. Dal 2026-12-20 il proprietario ha Violetto, quindi il passo 6 non chiede più un acquisto.
+
 Scritta il 2026-12-09 notte su richiesta del proprietario («aggiorna la roadmap, io devo fare un sacco di cose»). Elenca i passi del proprietario nell'ordine in cui vanno fatti, con il numero di HOME atteso dopo ciascuno; il perché di ogni voce sta in `.claude/memory/pending.md`, i passi dei giri in `RUNBOOK-PASSO-2.md`, il parcheggio in `PARCHEGGIO-SWITCH.md`. Tutto ciò che passa da Bank va fatto entro giovedì 2027-02-25 alle 19:00 dell'ora del Pacifico, cioè le 04:00 italiane del 26 (pagina di assistenza Nintendo 61543, letta il 2026-12-09): l'ultima sera utile è il 25.
 
 | Ordine | Che cosa | Chi | Sblocca | HOME dopo |
