@@ -240,6 +240,15 @@ def numero_specie(s):
     return int(m.group(1)) if m else 0
 
 
+def righe_stampate(c):
+    """Le righe del foglio: i Pokémon identici nella stessa etichetta stanno su una riga con il loro numero."""
+    n = 0
+    for voci in c["per_etichetta"].values():
+        n += len({(s["specie"], s["forma"], s["sesso"], s["cromatico"], s["livello"]) + allenatore_home(s) + (s["data_vecchia"],)
+                  for s in voci})
+    return n
+
+
 def pdf(c):
     """Il foglio da stampare, ridotto a ciò che serve a riconoscere il vecchio in HOME e a sapere dove sta il sostituto.
 
@@ -264,24 +273,26 @@ def pdf(c):
 \pagestyle{plain}
 \newcommand{\V}[1]{\par\hangindent=4mm\hangafter=1\noindent$\square$\,#1\par}
 \begin{document}
-{\DStitoli\bfseries\fontsize{15}{18}\selectfont\color{DSrosso} Da liberare in HOME}\hfill{\DSdati\small %(n)d esemplari \textbullet\ HOME con tutti i giri fino al 18, prima di liberare: \textbf{%(d13)d} \textbullet\ a liberazione finita: \textbf{%(fin)d}}\par\smallskip
-{\footnotesize\textbf{Come si libera in sicurezza.} 1) In HOME scegli l'etichetta \textbf{Bank N} del riquadro e cerca la specie. 2) Apri la scheda: allenatore, ID e livello devono essere quelli della riga, e la data di incontro (\emph{fateful encounter on\dots}) deve essere la \textbf{data da liberare}. 3) Solo allora libera. Dopo la freccia ci sono l'etichetta e la data del sostituto, identico salvo la data: una scheda con quella data è il sostituto e non si tocca. Dove è scritto \textbf{stessa data}, vecchio e sostituto differiscono solo per il gioco d'origine e decide l'etichetta: si libera quello sotto la Bank del riquadro. Le date sono scritte come le mostra HOME, mese/giorno/anno. Un \textbf{\texttimes 2} significa due esemplari identici nella stessa etichetta: si liberano entrambi. $\bigstar$ = cromatico.}\par\smallskip
+{\DStitoli\bfseries\fontsize{15}{18}\selectfont\color{DSrosso} Da liberare in HOME}\hfill{\DSdati\small %(n)d Pok\'emon in %(righe)d righe \textbullet\ HOME con tutti i giri fino al 18, prima di liberare: \textbf{%(d13)d} \textbullet\ a liberazione finita: \textbf{%(fin)d}}\par\smallskip
+{\footnotesize\textbf{Come si libera in sicurezza.} 1) In HOME scegli l'etichetta \textbf{Bank N} del riquadro e cerca la specie. 2) Apri la scheda: allenatore, ID e livello devono essere quelli della riga, e la data di incontro (\emph{fateful encounter on\dots}) deve essere la \textbf{data da liberare}. 3) Solo allora libera. Dopo la freccia ci sono l'etichetta e la data del sostituto, identico salvo la data: una scheda con quella data è il sostituto e non si tocca. Dove è scritto \textbf{stessa data}, vecchio e sostituto differiscono solo per il gioco d'origine e decide l'etichetta: si libera quello sotto la Bank del riquadro. Le date sono scritte come le mostra HOME, mese/giorno/anno. Un \textbf{\texttimes 2} significa due esemplari identici nella stessa etichetta: si liberano entrambi, e la riga conta due nel totale. $\bigstar$ = cromatico.}\par\smallskip
 \hrule\smallskip
 \begin{multicols}{2}\footnotesize
 """ % {"a": g["margine_anelli_mm"], "car": caratteri,
        "stile": os.path.join(DS, "collezione-stile.tex").replace("\\", "/"), "n": c["n"],
-       "d13": prima, "fin": finale}]
+       "d13": prima, "fin": finale, "righe": righe_stampate(c)}]
     totale = prima
     for box in sorted(c["per_etichetta"]):
         voci = c["per_etichetta"][box]
-        t.append(r"\par\smallskip{\setlength{\fboxsep}{1pt}\colorbox{DSgiallo!35}{\parbox{\linewidth}{\DStitoli\bfseries\small Bank %d\hfill{\DSdati\scriptsize %d voci \textbullet\ HOME da %d a %d}}}}\par\smallskip" % (
-            box, len(voci), totale, totale - len(voci)))
-        totale -= len(voci)
         gruppi = collections.OrderedDict()
         for s in sorted(voci, key=lambda s: (numero_specie(s), s["forma"], s["sesso"], s["livello"], s["allenatore"], s["data_vecchia"])):
             nome, ident = allenatore_home(s)
             chiave = (s["specie"], s["forma"], s["sesso"], s["cromatico"], s["livello"], nome, ident, s["data_vecchia"])
             gruppi.setdefault(chiave, []).append(s)
+        # Dal 2026-12-21, su richiesta del proprietario: il riquadro conta i Pokémon e le righe, perché una riga con
+        # il segno di moltiplicazione vale più Pokémon e «voci» lasciava il dubbio su che cosa si contasse.
+        t.append(r"\par\smallskip{\setlength{\fboxsep}{1pt}\colorbox{DSgiallo!35}{\parbox{\linewidth}{\DStitoli\bfseries\small Bank %d\hfill{\DSdati\scriptsize %d Pok\'emon in %d %s \textbullet\ HOME da %d a %d}}}}\par\smallskip" % (
+            box, len(voci), len(gruppi), "riga" if len(gruppi) == 1 else "righe", totale, totale - len(voci)))
+        totale -= len(voci)
         for (specie, forma, sesso, crom, liv, nome, ident, dv), ss in gruppi.items():
             sostituti = collections.Counter((x["box_nuovo"], x["data_nuova"]) for x in ss)
             dove = "; ".join(("Bank %d %s" % (b, data_home(d))) + (r" \texttimes%d" % k if k > 1 else "")

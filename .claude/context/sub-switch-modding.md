@@ -24,7 +24,9 @@ Segnato il 2026-12-03 su richiesta del proprietario (ADR-162, ADR-163). Le tagli
 
 ## Prossimo passo concreto
 
-Aggiornamento del 2026-12-21: il proprietario ha comprato Violetto e lo gioca sulla Switch 2. Lo schema per lavorare dalla console modificata senza portarla in rete sta nello «Studio 02» della pagina del track: il salvataggio non si sposta, la console modificata lavora su un secondo salvataggio nella copia del sistema e passa i Pokémon con lo scambio in locale. La scelta è del proprietario (registro, voce 21b).
+Aggiornamento del 2026-12-21: il proprietario ha comprato Violetto e lo gioca sulla Switch 2. Lo schema per lavorare dalla console modificata senza portarla in rete sta nello «Studio 02» della pagina del track: il salvataggio non si sposta, la console modificata lavora su un secondo salvataggio nella copia del sistema e passa i Pokémon con lo scambio in locale. La scelta è del proprietario (registro, voce 24d, dopo Bank). Il 2026-12-22 la pagina di Nintendo sul gioco con le console vicine, letta dalle schermate del proprietario, conferma che un gioco Switch va in locale fra Switch 2 e qualunque Switch; il 2026-12-22 lo studio 02 è chiuso: la 4.0.0 si scarica sulla console ancora originale, senza microSD, prima di creare la copia del sistema, che la eredita.
+
+Aggiornamento della sera del 2026-12-21, con pagine di assistenza di Nintendo: l'iniezione su Switch serve; il salvataggio sta nella console e non nella cartuccia, quindi gli esemplari entrano nel Violetto della Switch 2 con lo Scambio link in locale e restano nei box del gioco finché HOME ha posto. Proposta: una cartuccia di Scarlatto per la console modificata. Da provare con la console in mano: scambio locale senza rete, abbonamento, versione 4.0.0.
 
 Il proprietario cerca gli annunci con le parole, i link e il messaggio della sezione «Come si cercano gli annunci» dello studio, e manda all'agente il numero di serie del candidato, che l'agente confronta con la tabella prima dell'acquisto. Il proprietario non ha una Switch del primo modello (2026-11-17, ancora vero al 2026-12-07).
 

@@ -4,6 +4,56 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-22, quarto giro. Violetto si gioca nel frattempo
+
+Il proprietario chiede se può giocare Violetto sulla Switch 2 in attesa della console. Sì: il salvataggio della Switch 2 è la destinazione dello schema e giocarci non tocca niente; anzi le evoluzioni di Wugtrio, Clodsire e Toedscruel servono alle sfide (24b). Due cautele scritte nella voce (24d): niente Pokémon da Violetto in HOME prima della chiusura di Bank, perché i posti servono ai giri; il gioco resta aggiornato in rete, come già fa.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, risposta.
+
+## 2026-12-22, terzo giro. Schermate di switch.hacks.guide
+
+Il proprietario ha catturato dal telefono le pagine del sito, che alla lettura automatica non risponde. La pagina degli aggiornamenti: firmware 23.6.0 supportato, Atmosphère 1.12.3 (11 dicembre 2026), hekate v6.5.6 (13 dicembre 2026); estrazione del firmware della memoria interna con Goldleaf in sysCFW per aggiornare l'emuMMC. Riguarda il firmware e non il gioco, e conferma la procedura scelta senza cambiarla. Correzione: l'indirizzo che avevo dato per la pagina della creazione dell'emuMMC (`user_guide/emummc/making_emummc/`) risponde 404, l'avevo dedotto dai risultati di ricerca senza verificarlo; la pagina del blocco dei server non è stata catturata. Nessuna delle due serve prima della console. Scritti: studio 02, riga in `SOURCES.md`, nota della voce (24d). Le sei foto cancellate da Telegram Desktop su richiesta del proprietario, dopo la lettura.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, studio.
+
+## 2026-12-22, secondo giro. Studio 02 chiuso: la versione 4.0.0 nella copia del sistema
+
+Il proprietario: «studia e risolvi … chiudiamo questo studio». Soluzione scritta nello studio 02 di `switch-modding/switch-modding.md`, sezione sulla versione 4.0.0: la console, ancora originale e senza microSD, scarica in rete il firmware e la 4.0.0 di Scarlatto nella memoria interna; si controllano la versione e il supporto di Atmosphère per quel firmware; si crea la copia del sistema con Hekate, che è la memoria interna di quel momento (risposta della comunità; che porti anche gli aggiornamenti installati è inferito) e quindi nasce con la 4.0.0; si bloccano i server con `/atmosphere/hosts/emummc.txt` (documentazione di Atmosphère, letta: il blocco predefinito copre solo la telemetria); prova di scambio in locale. Per una versione futura: esportare il salvataggio d'iniezione, aggiornare la memoria interna, ricreare la copia, reimportare. Via scartata: nxdumptool più DBI. Il sito switch.hacks.guide non risponde (certificato scaduto); lette le copie di wi-fi-labs e galacticnx e due file di Atmosphère, più tre estratti di ricerca; 8 righe in `SOURCES.md` e la scheda del repository di Atmosphère in `docs/fonti-codice-schede.md`. Voce (24d) aggiornata; sulla console restano due controlli, non più punti di studio. Un subagente di lettura web.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, studio.
+
+## 2026-12-22. La pagina di Nintendo sul gioco con le console vicine, letta dalle schermate
+
+Il proprietario ha catturato la pagina «Play With Nearby Consoles» del supporto Switch 2, che alla lettura automatica del 2026-12-21 rispondeva 403. Letta: per un gioco Switch, come Scarlatto e Violetto, la comunicazione locale vale fra una Switch 2 e qualunque console della famiglia Switch; per un gioco Switch 2 l'abbonamento Nintendo Switch Online non serve, mentre per un gioco Switch la nota non è ripetuta; quando si smette si esce dal locale dal gioco, non sospendendo, perché un'interruzione può far perdere progressi e oggetti. Due dei tre punti aperti della voce (24d) passano da «nessuna fonte» a «regola ufficiale, da provare con Violetto»; resta aperto solo il modo di portare la versione 4.0.0 nella copia del sistema. Scritti: studio 02 di `switch-modding/switch-modding.md`, riga in `SOURCES.md`, nota della voce (24d) in `pending.md`, scheda `sub-switch-modding.md`. Le schermate non si citano per nome, come vuole la regola sugli screenshot.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, studio.
+
+## 2026-12-21, sesto giro. Iniezione su Switch approvata per dopo Bank, ricerca nella comunità
+
+Il proprietario approva lo schema e lo mette nella fase Switch dopo la chiusura di Bank, che resta la priorità; cerca intanto una cartuccia di Scarlatto, solo per il salvataggio d'iniezione. La voce (21b) diventa (24d) nel gruppo H; i rimandi nelle schede e nell'indice sono portati a (24d). Ricerca nella comunità con cinque ricerche web (estratti, pagine non aperte, 11 righe in `SOURCES.md`): la versione 4.0.0 di Scarlatto e Violetto è l'aggiornamento per Switch 2 (Serebii, Nintendo Life, PokéJungle), quindi per il limite letto sulla pagina di Nintendo l'allineamento in locale dalla Switch 2 alla Switch modificata non vale: è l'inferenza che cambia il piano, e la versione va portata nella copia del sistema dalla memoria interna della stessa console, installando solo nella copia con i server bloccati (guida di dardel). Le guide di gioco dicono che lo scambio in locale non chiede l'abbonamento. Sul locale fra Switch 2 e Switch nessuna fonte. Rischio: la comunità indica come causa di segnalazione la copia modificata in rete, e lo scambio in locale di esemplari conformi come percorso prudente. Studio 02 con le sezioni «Ricerca nella comunità», «Fonti ufficiali di Nintendo lette» e «Quando: fase Switch, dopo Bank».
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, studio.
+
+## 2026-12-21, quinto giro. Iniezione su Switch: come arrivano i Pokémon nella cartuccia, con le fonti di Nintendo
+
+Dopo il `chiudi` del proprietario. Correzione: la risposta di prima trattava l'abbonamento Nintendo Switch Online come incerto, mentre il proprietario ce l'ha; il fatto non era scritto in nessun file del progetto, ora sta in `.claude/context/STACK.md` insieme alla Switch 2, alle cartucce e ai giochi. La domanda del proprietario, fissata: l'iniezione su Switch serve, quindi serve la console modificata, e gli esemplari devono arrivare nei giochi su cartuccia della Switch 2, nei box, perché HOME non basta. Lette quattro pagine di assistenza di Nintendo con un subagente di lettura web (una quinta, sul gioco con console vicine su Switch 2, ha risposto 403): salvataggi nella memoria della console e non nella cartuccia; Scambio link in locale con il tasto L e codice di 8 cifre; stessa versione obbligatoria, ultima 4.0.0 del 2 giugno 2025, allineabile senza internet con «Match Version With Local Users» anche fra Switch 2 e Switch, salvo i giochi aggiornati con funzioni per Switch 2; abbonamento elencato in generale e non scritto per il solo locale. Riscritta la sezione del passaggio nello studio 02 di `switch-modding/switch-modding.md`, aggiunta «Dove non si parcheggia: Leggende Z-A»; voce (21b) riscritta come proposta di una cartuccia di Scarlatto per la console modificata; cinque righe in `SOURCES.md`. Aperti da verificare: se la 4.0.0 è un aggiornamento per Switch 2, se lo scambio locale senza rete chiede l'abbonamento, se il locale fra Switch 2 e Switch vale per Violetto.
+
+**Template:** nessuna.
+
+Controllo del foglio «Da liberare in HOME», chiesto dal proprietario («alcune righe in realtà contano x2»): il foglio sul Desktop parte da 8646 e arriva a 7650; i 996 sono Pokémon, non righe. Ricontato con `tools/elenco-da-liberare.py`: 958 righe stampate, di cui 30 valgono più Pokémon (26 ×2, 1 ×3, 2 ×4, 1 ×5, cioè 68 Pokémon in 30 righe; per esempio due Pikachu cromatici in Bank 1), 958 - 30 + 68 = 996; i riquadri per etichetta sommano 996 e scendono da 8646 a 7650. Il foglio ora scrive in testa e in ogni riquadro «N Pokémon in M righe», e la legenda dice che una riga ×2 conta due; la voce (1) del registro dice lo stesso. I numeri non cambiano: la stampa del proprietario resta valida.
+
+**Didattica:** nessuna, studio.
+
 ## 2026-12-21, quarto giro. Sfide con metà da Switch e tre Alfa di Z-A dopo Bank
 
 Il proprietario: «è comunque fase switch, la mettiamo nel calendario dopo la chiusura di bank insieme ai tre alfa premio di leggende ZA». La voce (9b) diventa (24b) nel gruppo H, dopo il 2027-02-26, con la precisazione che non serve iniettare niente: le 16 metà che Violetto non dà si cercano nel GTS di HOME dando la metà del 3DS già in HOME, oppure con uno scambio online da Violetto con chi ha Scarlatto (Poké Portal, Scambio link con un codice concordato, abbonamento online). Il ritiro di Chikorita, Tepig e Totodile Alfa di Z-A diventa la voce (24c); la (16) dice solo di non ritirarli adesso. Il riferimento a (9b) nella sezione delle sfide del registro è portato a (24b).

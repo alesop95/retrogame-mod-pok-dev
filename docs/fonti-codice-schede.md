@@ -2,7 +2,7 @@
 
 > Documento generato da `tools/schede-fonti-codice.py` dalle schede scritte leggendo README e metadati di ciascun repository, raccolti da `tools/raccogli-fonti-codice.py`. Non si modifica a mano: si correggono le schede e si rigenera. Il censimento con i dati di uso è `docs/censimento-fonti-codice.md`, il giudizio su che cosa ciascuna fonte può aggiungere agli strumenti è `docs/potenziamento-dalle-fonti.md`.
 
-Repository descritti: 120, raggruppati per il primo track del progetto che li cita; quelli che il registro non associa a un track stanno in fondo. La riga dei metadati dice linguaggio, licenza, data dell'ultimo aggiornamento e stato, letti dall'API di GitHub il giorno della raccolta. Una scheda dice su che cosa poggia, e ciò che non ha potuto accertare è scritto, non taciuto.
+Repository descritti: 121, raggruppati per il primo track del progetto che li cita; quelli che il registro non associa a un track stanno in fondo. La riga dei metadati dice linguaggio, licenza, data dell'ultimo aggiornamento e stato, letti dall'API di GitHub il giorno della raccolta. Una scheda dice su che cosa poggia, e ciò che non ha potuto accertare è scritto, non taciuto.
 
 ## Pokédex completo in HOME (PKD)
 
@@ -17,6 +17,18 @@ Come funziona. Usa `PKHeX.Core` e l'interfaccia `IPlugin` di PKHeX; si compila c
 Relazione con il progetto. Riferimento per i track EVT e PKD su generazione e giudizio di legalità di esemplari con `PKHeX.Core`; secondo parere possibile sul nostro uso della libreria, che non lo usa direttamente.
 
 Da verificare. L'ultimo push dichiarato nei metadati risale al 2024-05-08: lo stato di manutenzione rispetto alle versioni recenti di PKHeX non è accertato.
+
+### `Atmosphere-NX/Atmosphere`
+
+https://github.com/Atmosphere-NX/Atmosphere · non raccolto · licenza - · aggiornato - · - · track PKD · non usato dal codice del progetto · scheda da documentazione e modello di configurazione
+
+Che cosa è. Il firmware personalizzato di riferimento per la Nintendo Switch, in C++, mantenuto dal team Atmosphère; comprende Exosphère, Mesosphère e i moduli di sistema che sostituiscono quelli originali.
+
+Come funziona. Dalla documentazione letta il 2026-12-22: il modulo DNS.mitm risponde alle richieste di risoluzione dei nomi con un file degli host; per la copia del sistema (emuMMC) cerca prima /atmosphere/hosts/emummc_<id>.txt, poi /atmosphere/hosts/emummc.txt, poi default.txt, e per impostazione predefinita rimanda all'indirizzo locale soltanto i server della telemetria. Il modello di exosphere.ini porta l'opzione blank_prodinfo_emummc, predefinita a 0, che il suo commento dichiara non nota come sicura.
+
+Relazione con il progetto. SOURCES.md lo registra per PKD il 2026-12-22, per lo studio 02 di switch-modding (l'iniezione nei giochi per Switch senza portare in rete la console modificata): il file degli host dell'emuMMC è il modo con cui la copia del sistema resta senza server di Nintendo. Nessuno strumento del progetto lo usa.
+
+Da verificare. Il codice non è stato letto; quali versioni di Atmosphère supportino il firmware che la console avrà si legge nelle note di rilascio il giorno in cui la console arriva.
 
 ### `ctrl-cheeb-del/pokeheartgold`
 
