@@ -4,6 +4,16 @@ Registro append-only in ordine cronologico inverso: la voce più recente sta in 
 
 Le voci datate prima del 2026-08-24 sono antecedenti all'adozione del sistema e alla nascita del repository git: sono ricostruite dalle date dichiarate negli handoff, non da commit, e sono marcate come tali.
 
+## 2026-12-22, quinto giro. Dopo il commit fccaea7: i tre starter di Z-A ritirati, HOME 8644
+
+Il proprietario ha chiuso con `chiudi` (commit `fccaea7`) e ha mandato 7 foto dell'app di HOME per telefono, lette e poi cancellate su sua richiesta: il messaggio del collegamento dei giochi, i Regali misteriosi con «Pokémon Legends: Z-A Link Gift» numeri 1, 2 e 3 (Chikorita, Tepig, Totodile, ricevuti il 2026-12-20) tutti «Already claimed», e la lista «All Pokémon» a 8644 con i tre in testa. La voce (24c), che li rimandava a dopo Bank, è chiusa: il proprietario li ha ritirati prima, e ciascuno prende un posto.
+
+Conti, ricontati con gli strumenti: `elenco-da-liberare.py` ha la costante nuova `REGALI_ZA = 3`, e il totale atteso senza liberazioni è 8649; la foto dice 8644, quindi ne risultano liberati 5, che è una deduzione dal totale e non un conteggio delle voci spuntate. A liberazione finita HOME arriva a 7653 (prima 7650), poi 7374, 7984, 8001 e 8639 con 361 posti (prima 364); `censimento-parcheggio.py` porta i posti che mancano ai giri 23 e 24 a 1426 (prima 1423, «prima del giro 23» da 528 a 531). Registro aggiornato nelle voci (1)-(6), (16), (24c) tolta, nota dei doni di HOME; `gia-fatti.json` ha la voce dei tre starter; scheda del fuoco aggiornata; Desktop rigenerato.
+
+**Template:** nessuna.
+
+**Didattica:** nessuna, aggiornamento di conti.
+
 ## 2026-12-22, quarto giro. Violetto si gioca nel frattempo
 
 Il proprietario chiede se può giocare Violetto sulla Switch 2 in attesa della console. Sì: il salvataggio della Switch 2 è la destinazione dello schema e giocarci non tocca niente; anzi le evoluzioni di Wugtrio, Clodsire e Toedscruel servono alle sfide (24b). Due cautele scritte nella voce (24d): niente Pokémon da Violetto in HOME prima della chiusura di Bank, perché i posti servono ai giri; il gioco resta aggiornato in rete, come già fa.

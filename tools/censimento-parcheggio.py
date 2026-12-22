@@ -53,8 +53,8 @@ USCITA = os.path.join(RADICE, "pokedex-home-completo", "data", "censimento-parch
 PARCHEGGIO = os.path.join(QUI, "pkhex-parcheggio-switch")
 SV = "Scarlatto o Violetto"
 # HOME dopo il giro 22 con le copie senza doppioni e le 279 liberate: 8639, 8636 dal 2026-12-20 dopo i 3 Tatsugiri portati in
-# Leggende Z-A; il giro 23 ne porta 892 (copia v2 senza 5 doppioni), il 24 con coda e copia giapponese 895
-SERVONO = {"prima del giro 23": 528, "prima del giro 24": 895}
+# Leggende Z-A, 8639 dal 2026-12-22 dopo i 3 doni di Z-A ritirati da HOME (restano 361 posti); il giro 23 ne porta 892 (copia v2 senza 5 doppioni), il 24 con coda e copia giapponese 895
+SERVONO = {"prima del giro 23": 531, "prima del giro 24": 895}
 
 
 ORIGINALI = ("VERDEFOGLIA", "DIAMANTE", "SMERALDO", "RUBINO")
