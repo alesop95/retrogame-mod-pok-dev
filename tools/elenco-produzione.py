@@ -29,6 +29,7 @@ Uso
     python tools/elenco-produzione.py            riepilogo
     python tools/elenco-produzione.py --scrivi   scrive pokedex-home-completo/ELENCO-PRODUZIONE.md e
                                                  _notes/lavoro/elenco-produzione.json
+    python tools/elenco-produzione.py --check    esce con 1 se il documento non è allineato, senza scrivere niente
 """
 
 import argparse
@@ -39,6 +40,9 @@ import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rigenera_sicuro  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAVORO = os.path.join(RADICE, "_notes", "lavoro", "giudizi-copie")
@@ -427,9 +431,37 @@ def fondi(voci):
     return esemplari
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scrivi", action="store_true")
+    p.add_argument("--check", action="store_true", help="confronta il documento generato senza scrivere niente")
     a = p.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     voci, mosse, nomi, nomi_forma = raccogli()
@@ -467,11 +499,13 @@ def main():
         tot = copie_fatte + TETTO_STATICI + n
         print("posti di HOME, %s: %d copie + %d statici + %d = %d su %d, restano %d" %
               (nome, copie_fatte, TETTO_STATICI, n, tot, POSTI_HOME, POSTI_HOME - tot))
-    if not a.scrivi:
+    if not (a.scrivi or a.check):
         return 0
-    os.makedirs(os.path.dirname(USCITA_JSON), exist_ok=True)
-    with open(USCITA_JSON, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"voci": voci, "mosse": mosse, "esemplari": esemplari}, f, ensure_ascii=False, indent=1)
+    # il JSON di lavoro sotto _notes/ non è tracciato e serve agli strumenti di produzione: il --check non lo scrive
+    if a.scrivi:
+        os.makedirs(os.path.dirname(USCITA_JSON), exist_ok=True)
+        with open(USCITA_JSON, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"voci": voci, "mosse": mosse, "esemplari": esemplari}, f, ensure_ascii=False, indent=1)
     r = ["# L'elenco unico di produzione prima della chiusura di Bank", "",
          "> Documento generato da `tools/elenco-produzione.py --scrivi`. Non si modifica a mano: si rigenera dopo ogni copia "
          "nuova e dopo ogni decisione che aggiunge voci. Mette insieme le voci di ADR-108, ADR-109, ADR-110 e ADR-111, toglie "
@@ -510,10 +544,8 @@ def main():
           "pre-evoluzione con l'origine giusta, e l'evoluzione si fa su Switch. Sono %d:" % len(su_switch), ""]
     r += ["- %s" % v["voce"].replace("\n", " ") for v in su_switch]
     r += ["", "## Le mosse che su 3DS non si imparano", "", ", ".join(mosse) + "."]
-    with open(USCITA, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(r) + "\n")
-    print("Scritto " + os.path.relpath(USCITA, RADICE))
-    return 0
+    return confronta_o_scrivi(USCITA, "\n".join(r) + "\n", a.check, "tools/elenco-produzione.py --scrivi",
+                              schema=r"^#{1,6} ")
 
 
 if __name__ == "__main__":

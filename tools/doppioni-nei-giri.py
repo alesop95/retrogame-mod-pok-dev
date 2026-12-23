@@ -29,9 +29,16 @@ import sys
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
 GIUDIZI = os.path.join(RADICE, "_notes", "lavoro", "giudizi-copie")
-# i giri pronti e non ancora passati, nell'ordine in cui si fanno; si aggiorna quando un giro passa in HOME o cambia copia
+# i giudizi dei giri pronti, nell'ordine in cui si fanno; si aggiorna quando un giro cambia copia. Un giro passato in HOME
+# non va tolto a mano: dal 2026-12-23 un gruppo segnato «in HOME» in STATO_GRUPPO di stampa-collezione.py non è più un giro
+# pronto (`salta` qui sotto, e `in_home.py` lo toglie dalla simulazione), con lo stesso gesto del punto 18.
 GIRI = ["sim-giri20-22-senza-doppioni.json", "giro23-v2-20261210.json", "giri23-24-20261209.json"]
 SALTA = {"giri23-24-20261209.json": {"GIRO23"}}  # la copia del giro 23 in quel giudizio è la vecchia, sostituita dalla v2
+
+
+def salta(nome, gruppo, gruppi_in_home):
+    """Vero se la copia di quel gruppo, nel giudizio `nome` di GIRI, non è un giro pronto: sostituita o già in HOME."""
+    return gruppo in SALTA.get(nome, ()) or gruppo in gruppi_in_home
 
 if __name__ == "__main__":
     copie = []
@@ -52,6 +59,8 @@ if __name__ == "__main__":
     cp = importlib.util.module_from_spec(s)
     s.loader.exec_module(cp)
     tutte = json.load(open(in_home.GIUDIZIO_CORRENTE, encoding="utf-8"))["copie"]
+    # i giri pronti sono i gruppi che la simulazione aggiunge davvero: un gruppo già in HOME ne esce da solo
+    copie = [c for c in copie if c["gruppo"] in in_home.GRUPPI_SIMULATI]
     pronti = {c["copia"] for c in copie}
     esemplari = [(c["copia"], x) for c in tutte for x in c["esemplari"] if in_home.in_home(c["gruppo"], x)]
     doppi = [(g, x, m[0]) for m in cp.gruppi(esemplari) for g, x in m[1:] if g in pronti]

@@ -657,8 +657,10 @@
    "categoria": "cromatico",
    "testo": "Of all the Ash-hat Pikachu, only the Partner Cap Pikachu handed out through Ultra Sun and Ultra Moon's QR giveaway rolls full shiny odds; it shows no special colouring, only the shiny sparkle.",
    "fonte": "https://pokemaps.net/guides/before-pokemon-bank-shuts-down",
-   "esito": "smentita dalla libreria",
-   "motivo": "il Pikachu con il berretto di Partner non esce cromatico in Ultrasole e Ultraluna: l'unico Pikachu fisso è quello di Ohana senza berretto (Encounters7USUM.cs riga 39), il berretto esiste solo come dono evento con il cromatico bloccato",
+   "esito": "coperta da una misura",
+   "motivo": "la carta dono «Partner Cap» di Ultrasole e Ultraluna nella libreria ammette il cromatico (Shiny Random, `tools/pkhex-statici-per-gioco --pikachu-compagno`), come dice la fonte; il Pikachu con il berretto di Partner, cromatico, è previsto nel giro 20, box 24, posto 21 della copia `ultraluna-giro-20-v7`, giudicato conforme nella simulazione dei giri 20-22 senza doppioni; non è ancora in HOME, perché il giro 20 non è ancora stato fatto (correzione del 2026-12-23)",
+   "esito_20261201": "smentita dalla libreria",
+   "motivo_20261201": "il Pikachu con il berretto di Partner non esce cromatico in Ultrasole e Ultraluna: l'unico Pikachu fisso è quello di Ohana senza berretto (Encounters7USUM.cs riga 39), il berretto esiste solo come dono evento con il cromatico bloccato",
    "riesame_20261202": "RIAPERTA il 2026-12-02 (ADR-161): la carta dono «Partner Cap» di Ultrasole e Ultraluna nella libreria ammette il cromatico (Shiny Random, `tools/pkhex-statici-per-gioco --pikachu-compagno`); in HOME non c'è: va nel giro 20."
   },
   {

@@ -8,11 +8,23 @@ vedi_anche: ["[[05-testo-e-charmap]]", "[[04-cifratura-gen3]]", "[[21-collaudo]]
 
 # Gli strumenti del progetto
 
-Questa nota documenta gli strumenti che esistono, che cosa fanno e come si rilanciano. Sono pochi e deliberatamente piccoli: rispondono al principio, registrato nella regola di token economy del progetto, di spingere su codice deterministico tutto ciò che non richiede comprensione semantica, e di conservarne l'esito come stato ispezionabile su disco invece che come risposta in una conversazione.
+Questa nota documenta gli strumenti del progetto, che cosa fanno e come si rilanciano. Non sono più pochi. Al 2026-12-23 la cartella `tools/` conta 191 voci tracciate di primo livello, contate con `git ls-files tools`: 144 programmi (140 in Python, 3 in PowerShell, 1 in Bash), 40 cartelle `pkhex-*` in C# sulla libreria del verificatore e 7 file di configurazione e di dati. Restano fuori da quel conto gli strumenti che vivono nelle cartelle dei sottoprogetti, come `gba-save-extraction-smeraldo/tools/` e `pokemon-gen12-gen3-bridge-original-hardware/tools/`. Le sezioni che seguono coprono gli strumenti che hanno un ragionamento da spiegare, non tutti: un indice completo e tracciato non c'è ancora, e oggi l'elenco intero, con la prima riga di descrizione di ciascuno, sta soltanto nelle note locali dell'agente, fuori da Git. Ogni file in `tools/` dice comunque in testa perché esiste e come si usa. Tutti rispondono al principio, registrato nella regola di token economy del progetto, di spingere su codice deterministico tutto ciò che non richiede comprensione semantica, e di conservarne l'esito come stato ispezionabile su disco invece che come risposta in una conversazione.
+
+## La catena verso HOME, vista dagli strumenti
+
+Il fuoco del progetto è una catena: gli esemplari nascono come file, si giudicano con la libreria PKHeX.Core compilata dal sorgente, si scrivono in copie di salvataggi di Rubino Omega o di Ultraluna, arrivano sul 3DS con Checkpoint, passano da Bank e Transporter ed entrano in HOME. I vincoli di ciascun passaggio, con la loro fonte, stanno in `pokedex-home-completo/CATENA-DI-TRASFERIMENTO.md`, e i passi sulla console in `pokedex-home-completo/RUNBOOK-PASSO-2.md`; questa sezione dice soltanto quale strumento serve a quale anello, perché la maggior parte di questi strumenti non ha altrove una descrizione tracciata. Ogni strumento citato porta in testa al proprio file il perché e l'uso.
+
+La produzione passa da `tools/pkhex-genera`, che dal 2026-09-23 è il generatore del progetto (ADR-081): uno strumento Python deterministico decide le richieste dai dati del progetto, la libreria costruisce e giudica. Le voci che la libreria non sa costruire da sola, perché chiedono la ricerca di un seme e, per i cromatici, una coppia di identificativi compatibile con il valore di personalità, le produce `tools/pkhex-rng-gc`, che accetta un esemplare solo se il giudizio lo dice conforme. Gli scambi in gioco con un valore di personalità fissato si compongono senza cercare un seme: `genera-scambio-gen3.py`, descritto più sotto, e i suoi analoghi `genera-scambio-gen4.py` e `genera-scambio-gen5.py`, sulle voci che `censimento-scambi.py` legge dalle tabelle del verificatore. I doni da carta con la data di incontro fuori dalla finestra dell'evento si rigenerano con `tools/pkhex-ridata`, sul piano di `tools/piano-ridata.py` (ADR-126), cambiando soltanto ciò che serve alla data: stesso valore di personalità, stessi valori individuali, stesse mosse.
+
+Il giudizio è `tools/pkhex-giudica`, descritto più sotto. La scrittura nelle copie è `tools/pkhex-scrivi-salvataggio`, che giudica di nuovo ogni esemplare e non sovrascrive mai il salvataggio di partenza; `tools/pkhex-togli-posti` toglie dei posti da una copia già fatta scrivendone una nuova, senza spostare gli altri esemplari, così che i controlli dei box del runbook restino validi. Le copie si raggruppano in giri numerati, e prima che un giro vada sulla console due controlli di chiusura ne rispondono: `tools/doppioni-nei-giri.py` si ferma se un giro non ancora passato in HOME porta un esemplare già presente identico, e `tools/giri-pronti.py` verifica che le copie dei giri pronti siano quelle giudicate e tutte conformi.
+
+Dopo HOME la domanda cambia da che cosa produrre a che cosa manca e che cosa avanza. Il modulo `tools/in_home.py` tiene in un posto solo lo stato di ogni gruppo di copie, cioè se è davvero in HOME, per tutti gli strumenti che misurano la copertura. `tools/controllo-prima-di-bank.py` rifà sullo stesso giudizio tutte le misure di ciò che deve passare da Bank prima della chiusura, scrive `pokedex-home-completo/CONTROLLO-PRIMA-DI-BANK.md` e con `--check-obblighi` ferma la chiusura su una decisione senza misura; `tools/copertura-lotti.py` dice quali caselle di specie e forma fino alla settima generazione le copie non coprono. Per ciò che avanza, `tools/elenco-da-liberare.py` lega ogni esemplare con la data fuori finestra al suo sostituto e compone l'elenco da liberare in HOME, `tools/censimento-parcheggio.py` trova le copie secondarie da parcheggiare in Scarlatto o Violetto e `tools/elenco-parcheggio.py` stampa il foglio delle copie doppie da liberare, e `tools/pkhex-parcheggio-switch` dice quanti esemplari accoglie ciascun gioco per Switch (ADR-164).
+
+L'ultimo anello è il proprietario, che lavora da fogli stampati. `tools/lista-priorita.py` legge la lista delle pendenze in ordine di priorità dal registro e ne scrive la pagina delle azioni manuali e il PDF «Da fare» (ADR-163), `tools/foglio-coppie-gts.py` scrive il foglio delle coppie da scambiare nel GTS, e `tools/gia-fatti.py` controlla che né il registro né i fogli chiedano una cosa già fatta. I due controlli dei giri, il controllo prima di Bank, il piano delle date, l'elenco da liberare, il censimento e il foglio del parcheggio e i tre strumenti dei fogli del proprietario sono elencati in `tools/controlli-progetto.txt`, che `chiudi` esegue prima di ogni commit; gli strumenti in C# della catena non lo sono.
 
 ## Il presupposto comune: i disassemblati in locale
 
-Due dei tre strumenti leggono dai disassemblati, che non stanno nel repository e non devono starci. Si ottengono con cloni superficiali, che bastano perché serve solo lo stato corrente.
+I primi strumenti del progetto, a cominciare da `extract_charmaps.py`, leggono dai disassemblati, che non stanno nel repository e non devono starci. Si ottengono con cloni superficiali, che bastano perché serve solo lo stato corrente.
 
 ```
 git clone --depth 1 https://github.com/pret/pokecrystal
@@ -24,7 +36,7 @@ Conviene tenerli fuori dal repository, per esempio in una cartella di lavoro tem
 
 ## Dove vivono gli strumenti esterni, e perché non nel repository
 
-Questo documento descrive due famiglie di strumenti che vanno tenute distinte, perché la loro collocazione segue regole opposte. Gli strumenti di questo progetto sono programmi brevi sulla sola libreria standard, vivono in `tools/`, sono versionati e si leggono come si legge il resto del repository. Gli strumenti esterni sono binari di terzi da decine di megabyte, e non entrano nel repository in alcuna forma.
+Questo documento descrive due famiglie di strumenti che vanno tenute distinte, perché la loro collocazione segue regole opposte. Gli strumenti di questo progetto sono programmi propri, in Python con le dipendenze fissate in `tools/requirements.txt` e in C# sulla libreria del verificatore compilata dal sorgente, vivono in `tools/`, sono versionati e si leggono come si legge il resto del repository. Gli strumenti esterni sono binari di terzi da decine di megabyte, e non entrano nel repository in alcuna forma.
 
 I tre posti candidati sono tre e due sono sbagliati, e vale enunciare perché, perché la ragione del secondo errore non è evidente ed è stata scoperta ragionandoci sopra il 2026-09-01.
 
@@ -32,7 +44,7 @@ Dentro `tools/` è sbagliato perché quella cartella è tracciata. Un binario di
 
 Dentro `_notes/` è sbagliato per una ragione diversa e meno visibile. Quella cartella è esclusa in blocco, quindi il rischio del commit non c'è; l'esclusione però protegge dal commit e non dalla cancellazione, e la pulizia profonda di git, che è un gesto di manutenzione ordinaria, elimina proprio i file ignorati. Uno strumento collocato là viene distrutto da un comando che si dà per rimettere in ordine un albero di lavoro, e con esso spariscono le copie di riserva che ha scritto accanto a sé. Sono le sole copie che non si possono riscaricare.
 
-Il posto giusto è fuori dal repository, in una cartella condivisa fra i progetti che ne hanno bisogno, per esempio `E:\tools\pkhex` e `E:\tools\dce`. Ne discendono tre proprietà che nessuna delle altre due collocazioni ha: lo strumento non interagisce con git in alcun modo, sopravvive a qualunque operazione sul repository, ed è condiviso con gli altri progetti che nasceranno dal template invece di essere scaricato una volta per ciascuno. Il prezzo è che il percorso è specifico della macchina e va comunicato allo strumento che lo invoca, e i nostri lo prevedono già: si passa con l'opzione dedicata oppure si mette in una variabile d'ambiente.
+Il posto giusto è fuori dal repository, in una cartella condivisa fra i progetti che ne hanno bisogno, per esempio `<cartella condivisa degli strumenti>\pkhex` e `<cartella condivisa degli strumenti>\dce`, il cui percorso reale resta nel livello privato della postazione. Ne discendono tre proprietà che nessuna delle altre due collocazioni ha: lo strumento non interagisce con git in alcun modo, sopravvive a qualunque operazione sul repository, ed è condiviso con gli altri progetti che nasceranno dal template invece di essere scaricato una volta per ciascuno. Il prezzo è che il percorso è specifico della macchina e va comunicato allo strumento che lo invoca, e i nostri lo prevedono già: si passa con l'opzione dedicata oppure si mette in una variabile d'ambiente.
 
 ## extract_charmaps.py
 
@@ -65,7 +77,7 @@ Riferisce poi le anomalie che sa riconoscere: un identificatore di oggetto fuori
 
 Ha due verifiche incrociate che valgono più del resto. La prima è che il denaro, smascherato con la stessa chiave, deve stare sotto il suo tetto: se non ci sta, la chiave o l'offset sono sbagliati, e lo strumento lo dice invece di produrre numeri senza senso. La seconda è che uno slot vuoto in una tasca mascherata contiene la chiave stessa, quindi la chiave si ricava per una seconda via indipendente e le due si confrontano.
 
-Sul lato Rosso Fuoco e Verde Foglia lo strumento è onesto sui propri limiti: legge la chiave al suo offset e la riferisce, ma non pretende di elencare le tasche, perché i loro offset non sono stati verificati sul disassemblato di quel gioco in questa revisione.
+Sul lato Rosso Fuoco e Verde Foglia una prima stesura di questa nota diceva che lo strumento leggeva soltanto la chiave, senza elencare le tasche, perché i loro offset non erano verificati. Non è più così: lo strumento porta ora le tasche di quei due giochi, con la chiave a 0xF20 dentro SaveBlock2, e il suo commento di testa le dichiara verificate su `pret/pokefirered` il 2026-08-25, con la correzione di una fonte secondaria che indicava la chiave a 0x0AF8.
 
 ## Il pacchetto pokebridge
 
@@ -223,7 +235,7 @@ dotnet run -c Release -- "../../_notes/salvataggi/terzi/main(7)" "../../_notes/s
 
 ## pkhex-forme-battaglia
 
-Scrive in JSON le coppie specie e forma che la libreria dichiara di sola battaglia, interrogando `FormInfo.IsBattleOnlyForm` su ogni specie del Dex Nazionale e su ogni indice di forma da 1 a 31, con il commit del clone da cui la risposta viene. Esiste perché fino al 2026-09-29 `checklist-pokedex.py` leggeva dal sorgente i due elenchi di specie `BattleMegas` e `BattleForms` e marcava di sola battaglia ogni forma non base di quelle specie: interrogata la regola sulle 170 forme così marcate, 29 si depositano, fra cui il Greninja con Morfosi, che scade con la banca. La regola per forma è un'espressione C# e non una tabella, quindi non la legge Python ma la valuta la libreria. La checklist legge l'uscita da `_notes/forme-di-battaglia.json`, oppure dal percorso passato con `--forme-battaglia`, e va rigenerata dopo ogni aggiornamento del clone.
+Scrive in JSON le coppie specie e forma che la libreria dichiara di sola battaglia, interrogando `FormInfo.IsBattleOnlyForm` su ogni specie del Dex Nazionale e su ogni indice di forma da 1 a 31, con il commit del clone da cui la risposta viene. Esiste perché fino al 2026-09-29 `checklist-pokedex.py` leggeva dal sorgente i due elenchi di specie `BattleMegas` e `BattleForms` e marcava di sola battaglia ogni forma non base di quelle specie: interrogata la regola sulle 170 forme così marcate, 29 si depositano, fra cui il Greninja con Morfosi, che scade con la banca. La regola per forma è un'espressione C# e non una tabella, quindi non la legge Python ma la valuta la libreria. La checklist legge l'uscita da `_notes/lavoro/dati/forme-di-battaglia.json`, oppure dal percorso passato con `--forme-battaglia`, e va rigenerata dopo ogni aggiornamento del clone.
 
 ```powershell
 cd "E:/retrogame-mod-pok-dev/tools/pkhex-forme-battaglia"
@@ -439,7 +451,7 @@ dotnet run -c Release -- "../../recreate-pokemon-distributions-events/allenatore
 
 ## pkhex-incursioni-swsh
 
-Censisce le incursioni di evento di Spada e Scudo, cioè le tane di distribuzione delle Wild Area News, che per ADR-097 contano come esemplari da distribuzione. Legge per riflessione le tabelle interne `Dist_SW` e `Dist_SH` di `Encounters8Nest` (classe `EncounterStatic8ND`), con indice dell'evento, specie, forma, abilità, livello, livello Dynamax, fattore Gigantamax, blocco o garanzia del cromatico, IV perfetti e mosse, e scrive il dump in `_notes/incursioni-swsh.json`: le righe distinte con le versioni in cui compaiono, e le chiavi di collezione, cioè specie, forma, Gigantamax e cromatico garantito, con l'indicazione se la chiave esiste anche fuori dagli eventi (tane ordinarie, statici, grotte di cristallo, avventure Dynamax, incontri selvatici, lette dalle altre tabelle di `Encounters8` e `Encounters8Nest`). Con il terzo argomento confronta la pagina Bulbapedia della Wild Area News del 2021 con la libreria e assegna a ogni evento l'indice con più specie in comune; con il quarto giudica ogni `.pk8` della cartella dei lotti e segna come coperta la chiave il cui incontro riconosciuto è una tana di distribuzione, o il cui file nasce da una tana di distribuzione anche quando la libreria lo attribuisce a una tana ordinaria; con il quinto genera un esemplare per ogni chiave che `lotto-eventi-switch-scelta` non copre, in una sottocartella per versione che porta il nome del lotto seguito dalla versione, perché `pkhex-giudica` chiama ogni voce del registro con la cartella del file, con `rapporto.json`. Le cartelle che cominciano con `lotto-incursioni-` sono uscite dello strumento e non contano come copertura, e una cartella di uscita che contenga già esemplari si rifiuta.
+Censisce le incursioni di evento di Spada e Scudo, cioè le tane di distribuzione delle Wild Area News, che per ADR-097 contano come esemplari da distribuzione. Legge per riflessione le tabelle interne `Dist_SW` e `Dist_SH` di `Encounters8Nest` (classe `EncounterStatic8ND`), con indice dell'evento, specie, forma, abilità, livello, livello Dynamax, fattore Gigantamax, blocco o garanzia del cromatico, IV perfetti e mosse, e scrive il dump in `_notes/lavoro/dati/incursioni-swsh.json`: le righe distinte con le versioni in cui compaiono, e le chiavi di collezione, cioè specie, forma, Gigantamax e cromatico garantito, con l'indicazione se la chiave esiste anche fuori dagli eventi (tane ordinarie, statici, grotte di cristallo, avventure Dynamax, incontri selvatici, lette dalle altre tabelle di `Encounters8` e `Encounters8Nest`). Con il terzo argomento confronta la pagina Bulbapedia della Wild Area News del 2021 con la libreria e assegna a ogni evento l'indice con più specie in comune; con il quarto giudica ogni `.pk8` della cartella dei lotti e segna come coperta la chiave il cui incontro riconosciuto è una tana di distribuzione, o il cui file nasce da una tana di distribuzione anche quando la libreria lo attribuisce a una tana ordinaria; con il quinto genera un esemplare per ogni chiave che `lotto-eventi-switch-scelta` non copre, in una sottocartella per versione che porta il nome del lotto seguito dalla versione, perché `pkhex-giudica` chiama ogni voce del registro con la cartella del file, con `rapporto.json`. Le cartelle che cominciano con `lotto-incursioni-` sono uscite dello strumento e non contano come copertura, e una cartella di uscita che contenga già esemplari si rifiuta.
 
 Una riga a cromatico garantito si genera chiedendo il cromatico, perché nelle tane la lucentezza viene dal seme e la libreria non la forza: un esemplare non cromatico nato da quella riga non vi si accorda, e la libreria lo attribuisce a un'altra riga dello stesso evento o lo rifiuta. È la causa delle 20 voci di tana che `pkhex-eventi-switch` rifiutava in `lotto-eventi-switch-completo`, cinque incontri distinti per specie, forma, indice e livello, tutti su righe a cromatico garantito. All'opposto, ogni altra riga si genera chiedendo il non cromatico: sulle righe con il blocco la libreria lo impone da sé, su quelle libere un seme cromatico capiterebbe una volta su 4096 e darebbe all'esemplare la chiave sbagliata. Dopo la generazione lo stato ottenuto si confronta con quello atteso, e un esemplare che non vi corrisponde non si scrive. Un limite della libreria resta: per un esemplare cromatico di tana non verifica la correlazione con il seme e lo attribuisce al primo incontro compatibile, spesso una tana ordinaria, quindi alcuni cromatici generati sono conformi ma non riconosciuti come evento. Il campo che dice se una riga è riconosciuta come distribuzione dipende dal seme, che è casuale, e fra una corsa e l'altra varia di qualche unità.
 
@@ -466,7 +478,7 @@ python tools/censimento-incursioni-swsh.py --check
 
 ## pkhex-incontri-switch e studio-switch.py
 
-Il primo chiede alla libreria, per ogni specie e forma presente nei dieci giochi per Switch, gli incontri con versione, metodo, luogo e livello, e li giudica rigenerando l'esemplare con la specie e la forma cercate; scrive `_notes/incontri-switch.json`. Il secondo collega gli incontri alle voci di `LISTA-COMPLETA.md`, scarta quelli a tempo, attribuisce i DLC dal luogo, calcola l'ordine di acquisto a partire dai giochi posseduti e scrive `pokedex-home-completo/STUDIO-SWITCH.md`. I giochi posseduti stanno nella costante `POSSEDUTI`.
+Il primo chiede alla libreria, per ogni specie e forma presente nei dieci giochi per Switch, gli incontri con versione, metodo, luogo e livello, e li giudica rigenerando l'esemplare con la specie e la forma cercate; scrive `_notes/lavoro/dati/incontri-switch.json`. Il secondo collega gli incontri alle voci di `LISTA-COMPLETA.md`, scarta quelli a tempo, attribuisce i DLC dal luogo, calcola l'ordine di acquisto a partire dai giochi posseduti e scrive `pokedex-home-completo/STUDIO-SWITCH.md`. I giochi posseduti stanno nella costante `POSSEDUTI`.
 
 ```powershell
 cd "E:/retrogame-mod-pok-dev/tools/pkhex-incontri-switch"
@@ -558,7 +570,7 @@ Il ponte fra i due esiste già e non va costruito: `tools/read-chat-export.py` e
 
 ### Dove vivono i file
 
-Il programma non entra nel repository e va nella cartella condivisa fuori da esso, secondo la convenzione enunciata in apertura di questo documento: per esempio `E:\tools\dce` per la riga di comando e `E:\tools\dce-gui` per l'interfaccia grafica. Va notato che tenerlo nella cartella dei download del sistema, come è accaduto durante il primo allestimento, è la collocazione peggiore di tutte fra quelle fuori dal repository, perché quella cartella si svuota per abitudine o per strumento di pulizia e il percorso che si è scritto nei comandi smette di esistere senza preavviso. Gli export vanno sotto `_notes/fonti/discord/dce/`, che il `.gitignore` esclude in blocco: restano locali per costruzione, e questo è voluto perché sono contenuto di terzi.
+Il programma non entra nel repository e va nella cartella condivisa fuori da esso, secondo la convenzione enunciata in apertura di questo documento: per esempio `<cartella condivisa degli strumenti>\dce` per la riga di comando e `<cartella condivisa degli strumenti>\dce-gui` per l'interfaccia grafica. Va notato che tenerlo nella cartella dei download del sistema, come è accaduto durante il primo allestimento, è la collocazione peggiore di tutte fra quelle fuori dal repository, perché quella cartella si svuota per abitudine o per strumento di pulizia e il percorso che si è scritto nei comandi smette di esistere senza preavviso. Gli export vanno sotto `_notes/fonti/discord/dce/`, che il `.gitignore` esclude in blocco: restano locali per costruzione, e questo è voluto perché sono contenuto di terzi.
 
 ### Gli export si conservano compressi
 
@@ -622,7 +634,7 @@ Il filtro `--track` prende le sigle di `SOURCES.md` e seleziona i canali che la 
 
 ```powershell
 python tools/export-discord.py --track EVT --dry-run
-python tools/export-discord.py --track EVT --dce "E:\tools\dce\DiscordChatExporter.Cli.exe"
+python tools/export-discord.py --track EVT --dce "$env:DCE_PATH"
 ```
 
 ```bash
@@ -630,7 +642,7 @@ python tools/export-discord.py --track EVT --dry-run
 python tools/export-discord.py --track EVT --dce "$HOME/DiscordChatExporter.Cli/DiscordChatExporter.Cli.exe"
 ```
 
-La prova a vuoto serve a due cose e non a una: dice quali canali verrebbero esportati, e dice quali sono già sul disco e verrebbero saltati, cosicché il conto di ciò che manca si legge senza consultare la tabella dei server in `pending.md`. Sul track degli eventi al 2026-09-14 riferisce sei canali, due dei quali già esportati, e i quattro che restano sono esattamente quelli che quella tabella dichiara mancanti: è una verifica incrociata gratuita fra lo strumento e la memoria del progetto.
+Nel blocco per PowerShell il percorso dell'eseguibile arriva dalla variabile d'ambiente `DCE_PATH`, che lo strumento legge anche da sé quando `--dce` manca, così che il percorso reale della postazione non stia nel repository. La prova a vuoto serve a due cose e non a una: dice quali canali verrebbero esportati, e dice quali sono già sul disco e verrebbero saltati, cosicché il conto di ciò che manca si legge senza consultare la tabella dei server in `pending.md`. Sul track degli eventi al 2026-09-14 riferisce sei canali, due dei quali già esportati, e i quattro che restano sono esattamente quelli che quella tabella dichiara mancanti: è una verifica incrociata gratuita fra lo strumento e la memoria del progetto.
 
 ### I server piccoli, esportati interi
 
@@ -640,7 +652,7 @@ Vale dire perché questa via esiste accanto all'altra e non al suo posto. Un ide
 
 ```powershell
 python tools/export-discord.py --guilds --dry-run
-python tools/export-discord.py --guilds --dce "C:\Users\Utente\Downloads\DiscordChatExporter.Cli.win-x64\DiscordChatExporter.Cli.exe"
+python tools/export-discord.py --guilds --dce "$env:DCE_PATH"
 ```
 
 ```bash
@@ -684,14 +696,14 @@ Va registrata anche una cattiva pratica di cui questo strumento è stato l'occas
 
 ## Gli strumenti di infrastruttura
 
-Nella cartella `tools/` della radice ci sono i due strumenti che servono al repository e non ai giochi. Il primo, `md-unwrap.py`, attua la convenzione di formattazione Markdown del progetto, cioè un paragrafo per riga sorgente, e ha una modalità di sola verifica per il controllo prima di un commit.
+Nella cartella `tools/` della radice una parte degli strumenti serve al repository e non ai giochi. Quando questa sezione è stata scritta erano due, e i due restano il caso tipico; oggi accanto a loro ci sono i controlli di prosa e di formato (`lint-md-tables.py`, descritto sopra, `lint-memoria.py`, `lint-prosa.py`, `lint-didattica.py`, `fix-accents.py`, `fix-missing-accents.py`, `fix-dashes.py`, `caratteri-di-controllo.py`), le guardie di pubblicazione (`guardia-pubblicazione.py`, `Test-Anonymization.py`), la scrittura sicura dei file generati (`rigenera_sicuro.py`), il generatore dell'indice dei track nel README (`aggiorna-readme.py`) e lo script di chiusura `chiudi-sessione.ps1`, con la sua gemella `chiudi-sessione.sh`, che prima di ogni commit esegue i controlli propri e quelli elencati in `tools/controlli-progetto.txt`. Il primo dei due originari, `md-unwrap.py`, attua la convenzione di formattazione Markdown del progetto, cioè un paragrafo per riga sorgente, e ha una modalità di sola verifica per il controllo prima di un commit.
 
 ```
 python tools/md-unwrap.py .
 python tools/md-unwrap.py --check .
 ```
 
-Il secondo, `lint-md-commands.py`, verifica che i comandi di shell dentro i blocchi recintati non siano spezzati su più righe, perché `md-unwrap` per contratto non tocca il contenuto dei blocchi recintati e quindi un comando spezzato là dentro non lo corregge nessuno.
+Il secondo dei due originari, `lint-md-commands.py`, verifica che i comandi di shell dentro i blocchi recintati non siano spezzati su più righe, perché `md-unwrap` per contratto non tocca il contenuto dei blocchi recintati e quindi un comando spezzato là dentro non lo corregge nessuno.
 
 ## marchi.py, l'asse che il formato teneva nascosto accanto ai fiocchi
 
@@ -743,11 +755,11 @@ La terza è che lo strumento riusa due cose invece di riscriverle, ed è la ragi
 
 Il lotto prodotto conta diciannove esemplari. Tre giri di giudizio esterno ne hanno corretti sette campi in tutto, e l'ultimo vale la nota perché è una regola di formato e non un valore: i byte che stanno dentro un campo di nome dopo il terminatore devono essere azzerati, mentre l'encoder del pacchetto del ponte riempie l'avanzo ripetendo il terminatore. La correzione sta qui e non là, perché quel riempimento è ciò che le duecentosei prove del ponte danno per buono e una regola che vale per una classe non si impone a tutto il sistema. Il campo del nome dell'allenatore è lungo sette byte, quindi un nome di sei o sette caratteri non lascia spazzatura e uno più corto sì: era la ragione per cui otto voci su diciannove passavano già prima della correzione.
 
-## save-deploy.py, il cancello prima dell'hardware
+## save-deploy.py, il controllo del file prima dell'hardware
 
-Tre dei cinque sottoprogetti convergono, presto o tardi, sulla stessa operazione: prendere un file di salvataggio e metterlo su un supporto fisico, cioè una cartuccia tramite il lettore oppure la scheda SD della console modificata. È l'unica operazione irreversibile del progetto, e per questo esiste uno strumento alla radice invece di tre procedure separate dentro i sottoprogetti.
+I track che scrivono su cartuccia o su SD convergono sulla stessa operazione: prendere un file di salvataggio e metterlo su un supporto fisico, cioè una cartuccia tramite il lettore oppure la scheda SD della console modificata. È l'operazione irreversibile del progetto, e per questo esiste uno strumento alla radice invece di procedure separate dentro i sottoprogetti.
 
-La cosa da capire di questo strumento è che non scrive, e non scriverà finché l'hardware non è presente e collaudato. Ciò che fa è la parte che si può scrivere oggi e che evita i danni. Esamina il file: la dimensione confrontata con quelle che hanno un significato, l'impronta SHA-256 che identifica il contenuto, il numero di settori che portano la firma 0x08012025, il numero di settori il cui checksum torna, l'identificazione del gioco con il margine sul secondo candidato, e i due casi degenerati del file interamente a zero e del file interamente a 0xFF, che è lo stato di una flash cancellata. Poi verifica le precondizioni della destinazione e produce il piano dei passi.
+La cosa da capire di questo strumento è che non scrive. Quando è nato il lettore non c'era ancora, e la sezione diceva che non avrebbe scritto finché l'hardware non fosse stato presente e collaudato. Il lettore è arrivato il 2026-09-09, e le scritture vere sono state fatte senza passare da qui: Rubino e Smeraldo il 2026-11-20, e prima ancora, il 2026-09-23, il lotto del Parco Lotta su Smeraldo, con FlashGBX e la sua voce «Restore from save data file», seguendo i passi di `pokedex-home-completo/RUNBOOK-ESTRAZIONI.md` e dei runbook del track Smeraldo. Il doppio backup su due volumi e la rilettura confrontata con l'impronta SHA-256 del file scritto li hanno fatti il proprietario e l'agente a mano, passo per passo; le copie dei giri verso HOME arrivano invece sulla SD del 3DS con Checkpoint, secondo `pokedex-home-completo/RUNBOOK-PASSO-2.md`. Oggi quindi lo strumento è un controllo facoltativo del file e delle precondizioni, che non scrive e che nessun runbook chiama; se debba diventare obbligatorio prima di ogni scrittura, o essere ritirato, è una decisione del proprietario non ancora presa. Ciò che fa è la parte che evita i danni prima della scrittura. Esamina il file: la dimensione confrontata con quelle che hanno un significato, l'impronta SHA-256 che identifica il contenuto, il numero di settori che portano la firma 0x08012025, il numero di settori il cui checksum torna, l'identificazione del gioco con il margine sul secondo candidato, e i due casi degenerati del file interamente a zero e del file interamente a 0xFF, che è lo stato di una flash cancellata. Poi verifica le precondizioni della destinazione e produce il piano dei passi.
 
 La validazione non è duplicata: lo strumento importa `emerald_bag_decode.py` dal track Smeraldo e usa le sue funzioni di validazione dei settori, di ricostruzione dello slot e di identificazione del gioco. Un secondo esemplare della stessa formula di checksum sarebbe un secondo posto dove sbagliarla.
 
@@ -759,9 +771,18 @@ python tools/save-deploy.py plan "salvataggio.sav" --target gbxcart --backup "X:
 
 La parte più importante è il cancello dei backup, che mette in atto in codice il vincolo normativo di `.claude/rules/hardware-and-perimeter.md`. Lo strumento pretende due backup dichiarati, verifica che i percorsi siano distinti, che i file esistano e siano leggibili, che la dimensione coincida con quella dell'originale e che le due impronte coincidano fra loro, e rifiuta anche il caso in cui i due backup stiano sullo stesso volume, perché un guasto del supporto li perderebbe insieme. Quando una di queste condizioni manca, il piano non viene stampato affatto: è una scelta deliberata, perché una lista di passi mostrata sotto un elenco di problemi invita a eseguirla comunque.
 
-Il piano, quando esce, ha cinque passi nell'ordine che la regola impone: dump del contenuto attuale del supporto, confronto con i backup dichiarati, scrittura, rilettura confrontata byte per byte, e infine avvio del gioco, che è un controllo diverso dal precedente e non lo sostituisce. Poi lo strumento dichiara che la scrittura non viene tentata e dice cosa manca a quella destinazione: per la cartuccia mancano il lettore e un collaudo su un esemplare sacrificabile, per la scheda SD manca la decisione su quale percorso sia quello giusto per il titolo installato.
+Il piano, quando esce, ha cinque passi nell'ordine che la regola impone: dump del contenuto attuale del supporto, confronto con i backup dichiarati, scrittura, rilettura confrontata byte per byte, e infine avvio del gioco, che è un controllo diverso dal precedente e non lo sostituisce. Poi lo strumento dichiara che la scrittura non viene tentata e dice cosa manca a quella destinazione: per la scheda SD la decisione su quale percorso sia quello giusto per il titolo installato; per la cartuccia il testo dello strumento dice ancora che mancano il lettore e un collaudo su un esemplare sacrificabile, che è lo stato di quando è nato e non quello di oggi.
 
 Il collaudo è avvenuto su un salvataggio Smeraldo sintetico generato per l'occasione, con quattordici settori firmati e coerenti, e ha verificato i tre casi che contano: il file valido identificato come Smeraldo con punteggio sei contro zero e meno tre, il rifiuto del file interamente a zero e della dimensione non riconosciuta, e il rifiuto del piano nei tre modi in cui i backup possono essere insufficienti, cioè uno solo, inesistente, oppure due sullo stesso volume.
+
+## prepare-cover-sprite.py, lo sprite del frontespizio
+
+Serve soltanto allo sprite del frontespizio della tesi locale, che sta in `tesi/` e non si trova in un clone. Lo sprite scaricato ha uno sfondo opaco grigio chiarissimo, che su una pagina bianca si vede come un rettangolo attorno alla figura: lo strumento rende trasparenti i pixel di sfondo, con una soglia che si può rileggere e cambiare, e ritaglia i margini vuoti. Non ricampiona e non ridimensiona, per non perdere i bordi netti della pixel art, e la dimensione finale si stabilisce in LaTeX, dove l'immagine si rimpicciolisce. Richiede Pillow.
+
+```
+python tools/prepare-cover-sprite.py <sorgente.png> <destinazione.png>
+python tools/prepare-cover-sprite.py <sorgente.png> <destinazione.png> --soglia 12
+```
 
 ## Che cosa manca
 

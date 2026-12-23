@@ -4,8 +4,8 @@ generated-from-branch: main
 generated-date: 2026-11-17
 covers-paths:
   - switch-modding/
-last-verified-commit: cb0db5f
-stato: attivo, il proprietario cerca una Switch del primo modello usata; lista degli Alfa di Z-A pronta il 2026-12-07
+last-verified-commit: da91472
+stato: attivo, il proprietario cerca una Switch del primo modello usata e non l'ha ancora comprata (registro, voce 21); Violetto comprato il 2026-12-20 e giocato sulla Switch 2; lista degli Alfa di Z-A pronta il 2026-12-07; studio 02 sull'iniezione senza portare in rete la console modificata chiuso il 2026-12-22, iniezione approvata per dopo Bank (ADR-166)
 ---
 
 # Sottoprogetto: una Switch modificata per la fase Switch
@@ -24,11 +24,11 @@ Segnato il 2026-12-03 su richiesta del proprietario (ADR-162, ADR-163). Le tagli
 
 ## Prossimo passo concreto
 
-Aggiornamento del 2026-12-21: il proprietario ha comprato Violetto e lo gioca sulla Switch 2. Lo schema per lavorare dalla console modificata senza portarla in rete sta nello «Studio 02» della pagina del track: il salvataggio non si sposta, la console modificata lavora su un secondo salvataggio nella copia del sistema e passa i Pokémon con lo scambio in locale. La scelta è del proprietario (registro, voce 24d, dopo Bank). Il 2026-12-22 la pagina di Nintendo sul gioco con le console vicine, letta dalle schermate del proprietario, conferma che un gioco Switch va in locale fra Switch 2 e qualunque Switch; il 2026-12-22 lo studio 02 è chiuso: la 4.0.0 si scarica sulla console ancora originale, senza microSD, prima di creare la copia del sistema, che la eredita.
+Aggiornamento del 2026-12-21: il proprietario ha comprato Violetto e lo gioca sulla Switch 2. Lo schema per lavorare dalla console modificata senza portarla in rete sta nello «Studio 02» della pagina del track: il salvataggio non si sposta, la console modificata lavora su un secondo salvataggio nella copia del sistema e passa i Pokémon con lo scambio in locale. Il proprietario ha approvato lo schema il 2026-12-21 per dopo Bank (ADR-166, registro, voce 24d) e cerca una cartuccia di Scarlatto per il salvataggio d'iniezione. Il 2026-12-22 la pagina di Nintendo sul gioco con le console vicine, letta dalle schermate del proprietario, conferma che un gioco Switch va in locale fra Switch 2 e qualunque Switch; il 2026-12-22 lo studio 02 è chiuso: la 4.0.0 si scarica sulla console ancora originale, senza microSD, prima di creare la copia del sistema, che la eredita. Dal 2026-12-23 i passi del giorno in cui la console arriva, con le due riserve della memoria interna e le prove da fare con la console in mano, stanno in `switch-modding/RUNBOOK-GIORNO-SWITCH.md`; il protocollo di verifica che li governa è in `dev-testing.md`, sezione «Protocollo per la Switch modificata».
 
 Aggiornamento della sera del 2026-12-21, con pagine di assistenza di Nintendo: l'iniezione su Switch serve; il salvataggio sta nella console e non nella cartuccia, quindi gli esemplari entrano nel Violetto della Switch 2 con lo Scambio link in locale e restano nei box del gioco finché HOME ha posto. Proposta: una cartuccia di Scarlatto per la console modificata. Da provare con la console in mano: scambio locale senza rete, abbonamento, versione 4.0.0.
 
-Il proprietario cerca gli annunci con le parole, i link e il messaggio della sezione «Come si cercano gli annunci» dello studio, e manda all'agente il numero di serie del candidato, che l'agente confronta con la tabella prima dell'acquisto. Il proprietario non ha una Switch del primo modello (2026-11-17, ancora vero al 2026-12-07).
+Il proprietario cerca gli annunci con le parole, i link e il messaggio della sezione «Come si cercano gli annunci» dello studio, e manda all'agente il numero di serie del candidato, che l'agente confronta con la tabella prima dell'acquisto; nei file tracciati si scrive solo l'esito del confronto e mai il numero, che se serve va in `_notes/lavoro/riservato/`, come prescrive la sezione «Segreti non ruotabili» di `design-and-security.md`. Il proprietario non ha una Switch del primo modello (2026-11-17, ancora vero al 2026-12-07).
 
 ## Decisioni aperte
 

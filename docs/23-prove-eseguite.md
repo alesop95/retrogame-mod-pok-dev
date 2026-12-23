@@ -10,7 +10,7 @@ vedi_anche: ["[[21-collaudo]]", "[[22-strumenti]]", "[[20-architettura-codice]]"
 
 Questa nota esiste perché la domanda giusta, davanti a un progetto che dichiara di aver verificato molte cose, è sempre la stessa: verificato come, e con che cosa. Senza una risposta scritta, la parola verificato si degrada in fretta fino a significare letto da qualche parte. Qui c'è l'inventario preciso, compreso l'elenco di ciò che non è stato verificato affatto, che è la parte più utile.
 
-Una precisazione di vocabolario da fare subito, perché evita un fraintendimento serio. Nulla di quanto segue è una simulazione nel senso dell'emulazione: non è stato lanciato nessun emulatore, non è stato eseguito nessun gioco, non è stato letto nessun salvataggio reale e non è stata toccata nessuna console. Le verifiche sono di due tipi soltanto: lettura del codice sorgente dei giochi, e prove di programma su dati costruiti a tavolino.
+Una precisazione di vocabolario da fare subito, perché evita un fraintendimento serio. Nulla di quanto segue è una simulazione nel senso dell'emulazione. Quando la nota è stata scritta, fra il 2026-08-25 e il 2026-08-27, le verifiche del ponte fra le generazioni erano di due tipi soltanto: lettura del codice sorgente dei giochi, e prove di programma su dati costruiti a tavolino. Per quel perimetro non era stato lanciato nessun emulatore né eseguito nessun gioco, e i due tipi sono descritti qui come erano. Da allora il progetto ha aggiunto un terzo tipo, che quella frase escludeva: salvataggi reali letti e riscritti con rilettura, e il giudizio di ogni esemplare prodotto con la libreria di un verificatore indipendente. È descritto nella sezione «Il terzo tipo» più sotto.
 
 ## Il primo tipo: lettura del sorgente
 
@@ -93,20 +93,28 @@ La difesa che manca è il confronto con un'implementazione indipendente, e qui v
 
 Il confronto con un salvataggio reale resta l'ultima parola, perché è il solo che verifica anche le assunzioni che condividiamo con noi stessi, ma non è un prerequisito.
 
+## Il terzo tipo: salvataggi reali e un verificatore indipendente
+
+Questa sezione è stata aggiunta il 2026-12-23, perché la nota diceva ancora che nessun salvataggio reale era stato letto e nessuna console toccata, mentre il progetto lo faceva da mesi. Le impronte e i percorsi delle copie non stanno qui: stanno nel livello privato, e qui si citano soltanto le decisioni e le pagine che li descrivono.
+
+Il lettore di cartucce GBxCart RW è arrivato il 2026-09-09 ed è stato collegato il 2026-09-15. Da allora le cartucce possedute si leggono con FlashGBX: Smeraldo e Rubino, poi Verde Foglia il 2026-11-24 e Zaffiro il 2026-11-25. Le scritture vere sulle cartucce sono state il lotto del Parco Lotta su Smeraldo il 2026-09-23 e le scritture di Rubino e di Smeraldo del 2026-11-20 (ADR-134, ADR-135), e per ciascuna la rilettura della cartuccia ha dato la stessa impronta SHA-256 del file scritto. La procedura, con la regola delle due copie di riserva prima di ogni scrittura, sta in `pokedex-home-completo/RUNBOOK-ESTRAZIONI.md` e nella pagina [[gba-save-extraction-smeraldo]]. Sul 3DS i salvataggi di Rubino Omega e di Ultraluna si leggono e si scrivono con Checkpoint a ogni giro verso HOME, con la stessa disciplina: riserva della cartella della SD su due percorsi, scrittura della copia, rilettura dalla SD e confronto dell'impronta, passo per passo in `pokedex-home-completo/RUNBOOK-PASSO-2.md`.
+
+Il verificatore indipendente è la libreria PKHeX.Core, compilata dal sorgente. Dal 2026-09-23 `tools/pkhex-genera` genera gli esemplari con la libreria (ADR-081), e dal 2026-09-24 `tools/pkhex-giudica` giudica ogni lotto senza interfaccia: entrambi sono descritti in [[22-strumenti]]. È il confronto con un'implementazione indipendente che la sezione sulla simmetria chiedeva, ma applicato agli esemplari prodotti e non alle strutture del pacchetto `pokebridge` campo per campo. Il primo giudizio del lotto del Parco Amici, prodotto dalla sintesi di `pokebridge/parco_amici.py`, ha contestato il 2026-09-24 148 esemplari su 203, e da quel giudizio anche quel lotto si genera con la libreria (ADR-082). Il confronto campo per campo di un salvataggio sintetico di `pokebridge` aperto con PKHeX, descritto sopra, questa nota non lo registra come fatto.
+
 ## Che cosa non è stato verificato per niente
 
-L'elenco è importante quanto quello di sopra, e va tenuto aggiornato invece che dimenticato.
+L'elenco è importante quanto quello di sopra, e va tenuto aggiornato invece che dimenticato. Al 2026-12-23 le righe superate restano nella tabella, segnate come tali con la data e la decisione che le supera, perché anche ciò che una volta mancava è informazione; le altre restano aperte.
 
 | Area | Stato |
 |---|---|
-| lettura di un salvataggio reale, di qualsiasi generazione | mai fatta, manca il lettore hardware |
-| confronto dell'interpretazione dei campi con `PKHeX` o `PKSav` | mai fatto, ed è il prossimo controllo che costa meno |
+| lettura di un salvataggio reale, di qualsiasi generazione | superata: dal 2026-09-15 le cartucce si leggono con il lettore, e dal 2026-11-20 Rubino e Smeraldo sono state anche scritte e rilette con la stessa impronta (ADR-134, ADR-135); vedi «Il terzo tipo» |
+| confronto dell'interpretazione dei campi con `PKHeX` o `PKSav` | superata in parte: dal 2026-09-24 ogni lotto si giudica con PKHeX.Core (ADR-081, ADR-082); resta non registrato il confronto campo per campo di un salvataggio sintetico di `pokebridge` |
 | protocollo del cavo Link in esecuzione | mai provato; il codice non esiste ancora |
 | collaudo su BGB via TCP | mai fatto; è possibile e documentato, ma nessun emulatore è stato lanciato |
 | payload di esecuzione di codice | mai costruito né provato |
 | multiboot e scambio a caldo della cartuccia | mai provati, richiedono hardware |
 | strutture Gen 3 in lettura e scrittura | scritte e provate su dati sintetici: 51 prove, compresa la simmetria su cinquecento buffer con seme fissato. Resta non verificato il confronto con un salvataggio reale |
-| offset dello zaino per Rosso Fuoco e Verde Foglia | dichiarati non verificati nello strumento stesso |
+| offset dello zaino per Rosso Fuoco e Verde Foglia | superata sul sorgente: lo strumento li dichiara verificati su `pret/pokefirered` il 2026-08-25 e ora elenca le tasche; questa nota non registra un confronto con un salvataggio reale di quei giochi |
 | offset dei salvataggi Gen 2 per lingue diverse dall'inglese | fuori dalla portata dei disassemblati pret |
 
 ## Il metodo, in una riga

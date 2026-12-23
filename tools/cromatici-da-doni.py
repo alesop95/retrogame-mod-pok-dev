@@ -5,7 +5,7 @@ Perché esiste. La misura dei cromatici escludeva le carte dono, e il 2026-12-02
 mostrato il caso del Pikachu con il berretto Compagno, che la carta di Ultrasole e Ultraluna ammette cromatico (ADR-161).
 Le carte vengono da `tools/pkhex-statici-per-gioco --cromatici-da-doni`, in `_notes/lavoro/cromatici-da-doni.json`.
 
-Uso:  python tools/cromatici-da-doni.py [--scrivi]
+Uso:  python tools/cromatici-da-doni.py [--scrivi | --check]
 """
 import argparse
 import collections
@@ -17,15 +17,44 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
 sys.path.insert(0, QUI)
 import in_home  # noqa: E402
+import rigenera_sicuro  # noqa: E402
 
 DONI = os.path.join(RADICE, "_notes", "lavoro", "cromatici-da-doni.json")
 CROMATICI = os.path.join(RADICE, "pokedex-home-completo", "data", "cromatici-solo-3ds.json")
 USCITA = os.path.join(RADICE, "pokedex-home-completo", "data", "cromatici-da-doni.json")
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scrivi", action="store_true")
+    p.add_argument("--check", action="store_true", help="confronta il file generato senza scriverlo")
     a = p.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -47,11 +76,12 @@ def main():
     print("specie e forme senza via cromatica dopo Bank: %d; con una carta dono cromatica possibile e nessun cromatico in HOME: %d" % (len(esito), len(m)))
     for e in m:
         print("  %s forma %d (%s): %s" % (e["specie"], e["forma_n"], e["forma"], "; ".join(e["carte_che_ammettono_il_cromatico"][:2])))
-    if a.scrivi:
-        json.dump({"nota": "Generato da tools/cromatici-da-doni.py --scrivi sul giudizio %s, 2026-12-02, ADR-161." % os.path.basename(in_home.GIUDIZIO_CORRENTE),
-                   "voci": esito}, open(USCITA, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
-        print("scritto", os.path.relpath(USCITA, RADICE))
+    if a.scrivi or a.check:
+        testo = json.dumps({"nota": "Generato da tools/cromatici-da-doni.py --scrivi sul giudizio %s, 2026-12-02, ADR-161." % os.path.basename(in_home.GIUDIZIO_CORRENTE),
+                   "voci": esito}, ensure_ascii=False, indent=1)
+        return confronta_o_scrivi(USCITA, testo, a.check, "tools/cromatici-da-doni.py --scrivi")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

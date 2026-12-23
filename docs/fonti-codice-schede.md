@@ -2,7 +2,7 @@
 
 > Documento generato da `tools/schede-fonti-codice.py` dalle schede scritte leggendo README e metadati di ciascun repository, raccolti da `tools/raccogli-fonti-codice.py`. Non si modifica a mano: si correggono le schede e si rigenera. Il censimento con i dati di uso è `docs/censimento-fonti-codice.md`, il giudizio su che cosa ciascuna fonte può aggiungere agli strumenti è `docs/potenziamento-dalle-fonti.md`.
 
-Repository descritti: 121, raggruppati per il primo track del progetto che li cita; quelli che il registro non associa a un track stanno in fondo. La riga dei metadati dice linguaggio, licenza, data dell'ultimo aggiornamento e stato, letti dall'API di GitHub il giorno della raccolta. Una scheda dice su che cosa poggia, e ciò che non ha potuto accertare è scritto, non taciuto.
+Repository descritti: 122, raggruppati per il primo track del progetto che li cita; quelli che il registro non associa a un track stanno in fondo. La riga dei metadati dice linguaggio, licenza, data dell'ultimo aggiornamento e stato, letti dall'API di GitHub il giorno della raccolta. Una scheda dice su che cosa poggia, e ciò che non ha potuto accertare è scritto, non taciuto.
 
 ## Pokédex completo in HOME (PKD)
 
@@ -1253,6 +1253,18 @@ Come funziona. Gestisce più client simultanei (sul 3DS i socket bastano per 4 o
 Relazione con il progetto. Nessun track lo cita nel registro delle fonti. Per natura può servire a copiare file da e verso la SD di 3DS e Switch, quindi al track 3DS; non risulta usato da strumenti del progetto.
 
 Da verificare. Il registro delle fonti non gli associa alcun track: l'uso nel progetto è solo ipotizzato.
+
+### `nh-server/switch-guide`
+
+https://github.com/nh-server/switch-guide · non raccolto · licenza - · aggiornato - · - · track - · non usato dal codice del progetto · scheda da sorgente della documentazione
+
+Che cosa è. Il sorgente della guida della comunità NH Switch Guide alla modifica della Nintendo Switch, in Markdown: le pagine dall'ingresso in modalità RCM alla preparazione della microSD, alle copie di riserva essenziali e all'avvio del firmware personalizzato.
+
+Come funziona. Letto il 2026-12-23 al commit 6207e3f del 2026-12-13: le pagine rcm/index, entering_rcm, sending_payload, all/partitioning_sd, sd_preparation, making_essential_backups e launching_cfw descrivono i passi con hekate, la partizione per la copia del sistema (emuMMC) e il file atmosphere/hosts/emummc.txt, che la guida fornisce pronto da nintendohomebrew.com per tenere la copia lontana dai server di Nintendo.
+
+Relazione con il progetto. SOURCES.md lo registra per switch-modding il 2026-12-23: è la fonte dei passi di switch-modding/RUNBOOK-GIORNO-SWITCH.md. Nessuno strumento del progetto lo usa.
+
+Da verificare. La guida cambia: il giorno in cui arriva la console i passi si rileggono sulla versione corrente.
 
 ### `Olmectron/Simple-Web-App-GUI-for-YANBF-Generator`
 

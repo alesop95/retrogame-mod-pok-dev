@@ -22,9 +22,21 @@ prodotto dell'ordine che la dà, preferendo la cattura alla schiusa e la schiusa
 per Switch dà si cercano in Pokémon GO e nei regali di HOME dal dataset di PokePC, e poi nelle copie del progetto.
 Scrive `pokedex-home-completo/STUDIO-SWITCH.md`.
 
+Le copie del progetto
+---------------------
+Fino al 2026-12-23 le copie si leggevano da `_notes/stampa/collezione.json`, un file che non esiste più, e solo se
+esisteva: il documento portava 0 esemplari per Celebi, Deoxys e Victini senza nessun avviso, mentre
+`STRATEGIA-SWITCH.md` li dice già nelle copie per HOME. Ora gli esemplari si contano in due colonne: quelli già in
+HOME, dal giudizio corrente e dai gruppi di `tools/in_home.py` (cioè `STATO_GRUPPO` di `stampa-collezione.py`), e
+quelli dei giri pronti, dai giudizi dell'elenco `GIRI` di `tools/doppioni-nei-giri.py`. Un giudizio assente ferma lo
+strumento, e lo ferma anche un conteggio a zero per Celebi, Deoxys e Victini insieme, che è il sintomo del difetto
+di prima. Con `--copie GIUDIZIO.json` si conta un altro giudizio al posto di quello corrente. I commit dei due cloni
+si leggono con `git rev-parse`, non si scrivono a mano.
+
 Uso
 ---
     python tools/studio-switch.py
+    python tools/studio-switch.py --copie _notes/lavoro/giudizi-copie/<giudizio>.json --uscita <file di prova>
 """
 
 import collections
@@ -34,16 +46,53 @@ import io
 import json
 import os
 import re
+import subprocess
+import sys
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEDE = os.path.join(RADICE, "_notes", "fonti", "cloni", "pokepc-dataset", "data", "pokemon")
 INCONTRI = os.path.join(RADICE, "_notes", "lavoro", "dati", "incontri-switch.json")
-COPIE = os.path.join(RADICE, "_notes", "stampa", "collezione.json")
 USCITA = os.path.join(RADICE, "pokedex-home-completo", "STUDIO-SWITCH.md")
 
 spec = importlib.util.spec_from_file_location("lista", os.path.join(RADICE, "tools", "lista-completa.py"))
 lista = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lista)
+sys.path.insert(0, os.path.join(RADICE, "tools"))
+import in_home  # noqa: E402  i gruppi già in HOME e il giudizio corrente
+
+_s = importlib.util.spec_from_file_location("dng", os.path.join(RADICE, "tools", "doppioni-nei-giri.py"))
+dng = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(dng)
+SENTINELLE = (251, 386, 494)  # Celebi, Deoxys, Victini: nelle copie per HOME da novembre 2026
+
+
+def commit(clone):
+    r = subprocess.run(["git", "-C", clone, "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit("studio-switch: non leggo il commit di %s" % os.path.relpath(clone, RADICE))
+    return r.stdout.strip()
+
+
+def conta_copie(giudizio):
+    """Esemplari per numero di specie: (già in HOME, nei giri pronti)."""
+    if not os.path.isfile(giudizio):
+        sys.exit("studio-switch: manca il giudizio delle copie %s" % giudizio)
+    in_casa, pronti = collections.Counter(), collections.Counter()
+    for _, x in in_home.esemplari_in_home(json.load(io.open(giudizio, encoding="utf-8"))["copie"]):
+        in_casa[x["numero"]] += 1
+    for nome in dng.GIRI:
+        p = os.path.join(dng.GIUDIZI, nome)
+        if not os.path.isfile(p):
+            sys.exit("studio-switch: manca il giudizio del giro pronto %s" % nome)
+        for c in json.load(io.open(p, encoding="utf-8"))["copie"]:
+            # un giro già segnato «in HOME» è contato fra quelli in HOME, non di nuovo fra i pronti
+            if dng.salta(nome, c["gruppo"], in_home.GRUPPI_IN_HOME):
+                continue
+            for x in c["esemplari"]:
+                pronti[x["numero"]] += 1
+    if not any(in_casa[n] + pronti[n] for n in SENTINELLE):
+        sys.exit("studio-switch: Celebi, Deoxys e Victini risultano a zero nelle copie: il giudizio letto non è quello giusto")
+    return in_casa, pronti
 
 A_TEMPO = {"EncounterDist9", "EncounterMight9", "EncounterOutbreak9", "EncounterStatic8ND"}
 DLC_SV = re.compile(r"Kitakami|Apple Hills|Reveler|Oni |Oni's|Infernal Pass|Crystal Pool|Wistful Fields|Mossfell|Fellhorn|"
@@ -97,6 +146,16 @@ def norma(s):
 
 
 def main():
+    argv = sys.argv[1:]
+
+    def opzione(nome, predefinito):
+        if nome in argv:
+            i = argv.index(nome)
+            return argv[i + 1]
+        return predefinito
+    giudizio = opzione("--copie", in_home.GIUDIZIO_CORRENTE)
+    uscita = opzione("--uscita", USCITA)
+    in_casa, pronti = conta_copie(giudizio)
     nomi = [r.rstrip("\r") for r in io.open(lista.NOMI_IT, encoding="utf-8").read().split("\n")]
     # Il nome inglese accanto all'italiano quando differiscono: per le specie recenti il solo nome italiano non si
     # riconosce a colpo d'occhio, e il 2026-10-01 ha fatto credere inventati Acquecrespe e Fogliaferrea.
@@ -196,16 +255,12 @@ def main():
                 return p, x
         return None, None
 
-    copie = collections.Counter()
-    if os.path.exists(COPIE):
-        for c in json.load(io.open(COPIE, encoding="utf-8"))["copie"]:
-            if c["gruppo"].startswith("per HOME"):
-                for e in c["esemplari"]:
-                    copie[e["numero"]] += 1
     senza = [v for v in voci if not v["prodotti"]]
     non_collegate = [v for v in voci if v["indice"] is None]
     r = ["# Studio Switch: quali giochi comprare, in che ordine, e dove si ottiene ogni voce", "",
-         "> Documento generato da `tools/studio-switch.py` dagli incontri della libreria (`tools/pkhex-incontri-switch`, clone PKHeX `e15d246`) e dal dataset `pokepc/dataset` (`5fd44c1`). Non si modifica a mano: si rigenera.", "",
+         "> Documento generato da `tools/studio-switch.py` dagli incontri della libreria (`tools/pkhex-incontri-switch`, clone PKHeX `%s`) e dal dataset `pokepc/dataset` (`%s`). Non si modifica a mano: si rigenera." % (
+             commit(os.path.join(RADICE, "_notes", "fonti", "cloni", "pkhex")),
+             commit(os.path.join(RADICE, "_notes", "fonti", "cloni", "pokepc-dataset"))), "",
          "Le voci della lista completa, senza le forme da oggetto tenuto, sono %d. Quelle che almeno un gioco per Switch dà con un incontro permanente sono %d; quelle che nessuno dà sono %d. Gli incontri a tempo (doni segreti, raid e focolai di distribuzione, raid a sette stelle) non contano, perché oggi non si giocano più. Una voce si ottiene anche per evoluzione o per uovo: la colonna del metodo lo dice." % (
              len(voci), len(voci) - len(senza), len(senza)), "",
          "## L'ordine di acquisto", "",
@@ -214,11 +269,11 @@ def main():
     for n, (p, g, tot) in enumerate(passi):
         r.append("| %d | %s | %d | %d |" % (n, nome_prodotto(p) + (" (posseduto)" if p in POSSEDUTI else ""), g, tot))
     r += ["", "## Le voci che nessun gioco per Switch dà", "",
-          "Per queste la via è Pokémon GO, un regalo di HOME, oppure le copie preparate dal progetto per la banca. L'ultima colonna conta gli esemplari della specie, in qualunque forma, nelle copie per HOME.", "",
-          "| Dex | Specie | Forma | Classe | Via gratuita | Esemplari nelle copie |", "|---|---|---|---|---|---|"]
+          "Per queste la via è Pokémon GO, un regalo di HOME, oppure le copie preparate dal progetto per la banca. Le ultime due colonne contano gli esemplari della specie, in qualunque forma: quelli delle copie già passati in HOME (giudizio `%s`) e quelli dei giri pronti e non ancora passati." % os.path.basename(giudizio), "",
+          "| Dex | Specie | Forma | Classe | Via gratuita | Già in HOME | Nei giri pronti |", "|---|---|---|---|---|---|---|"]
     for v in sorted(senza, key=lambda x: (x["dex"], x["forma"])):
         via = ", ".join({"go": "Pokémon GO", "home": "regalo di HOME"}[g] for g in v["gratis"]) or "nessuna"
-        r.append("| %d | %s | %s | %s | %s | %d |" % (v["dex"], v["specie"], v["forma"], v["classe"], via, copie[v["dex"]]))
+        r.append("| %d | %s | %s | %s | %s | %d | %d |" % (v["dex"], v["specie"], v["forma"], v["classe"], via, in_casa[v["dex"]], pronti[v["dex"]]))
     r += ["", "## Dove e come, voce per voce", "",
           "La via indicata è nel primo prodotto dell'ordine di acquisto che dà la voce, preferendo la cattura alla schiusa e la schiusa all'evoluzione. I luoghi sono i nomi inglesi della libreria. La colonna degli altri prodotti dice dove altro si trova.", "",
           "| Dex | Specie | Forma | Prodotto | Metodo | Luogo | Livello | Altri prodotti |", "|---|---|---|---|---|---|---|---|"]
@@ -235,7 +290,7 @@ def main():
               "| Dex | Specie | Forma | Classe |", "|---|---|---|---|"]
         for v in sorted(non_collegate, key=lambda x: (x["dex"], x["forma"])):
             r.append("| %d | %s | %s | %s |" % (v["dex"], v["specie"], v["forma"], v["classe"]))
-    io.open(USCITA, "w", encoding="utf-8", newline="\n").write("\n".join(r) + "\n")
+    io.open(uscita, "w", encoding="utf-8", newline="\n").write("\n".join(r) + "\n")
     print("voci", len(voci), "senza switch", len(senza), "non collegate", len(non_collegate))
     for p, g, tot in passi:
         print(nome_prodotto(p), g, tot)

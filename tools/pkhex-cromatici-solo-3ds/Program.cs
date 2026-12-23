@@ -21,16 +21,24 @@
 // voci solo-3DS senza copia si cerca, in Ultrasole/Ultraluna, Rubino Omega/Zaffiro Alpha, X/Y e poi i giochi piu' vecchi,
 // un incontro non-dono, non bloccato, che resti legale da cromatico.
 //
-// Uso:  dotnet run -c Release -- [COLLEZIONE.json] [USCITA.json]
-//       predefiniti: _notes/lavoro/giudizi-copie/dopo-20261202-giro19.json e pokedex-home-completo/data/cromatici-solo-3ds.json
-//       (i percorsi predefiniti si risolvono risalendo fino alla cartella con CLAUDE.md).
+// Uso:  dotnet run -c Release -- COLLEZIONE.json [USCITA.json]
+//       COLLEZIONE è obbligatoria ed è il giudizio corrente, GIUDIZIO_CORRENTE di tools/in_home.py, che lo stampa con
+//       python -c "import sys; sys.path.insert(0, 'tools'); import in_home; print(in_home.GIUDIZIO_CORRENTE)"
+//       USCITA ha per predefinito pokedex-home-completo/data/cromatici-solo-3ds.json, risolto risalendo fino alla cartella
+//       con CLAUDE.md. Fino al 2026-12-23 anche la collezione aveva un predefinito, il nome del giudizio scritto qui a mano:
+//       al punto 18 di un giro si aggiornava in_home.py e questo restava al giro precedente senza nessun errore.
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using PKHeX.Core;
 
 string radice = Directory.GetCurrentDirectory();
 while (!File.Exists(Path.Combine(radice, "CLAUDE.md")) && Directory.GetParent(radice) is { } p) radice = p.FullName;
-string collezione = args.Length > 0 ? args[0] : Path.Combine(radice, "_notes", "lavoro", "giudizi-copie", "dopo-20261202-giro19.json");
+if (args.Length == 0)
+{
+    Console.Error.WriteLine("uso: dotnet run -c Release -- COLLEZIONE.json [USCITA.json]; COLLEZIONE è GIUDIZIO_CORRENTE di tools/in_home.py");
+    Environment.Exit(2);
+}
+string collezione = args[0];
 string uscita = args.Length > 1 ? args[1] : Path.Combine(radice, "pokedex-home-completo", "data", "cromatici-solo-3ds.json");
 
 var it = GameInfo.GetStrings("it");

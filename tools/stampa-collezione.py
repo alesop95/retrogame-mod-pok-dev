@@ -21,9 +21,15 @@ Le miniature si generano una volta in `_notes/stampa/miniature/` con Pillow, a 9
 
 Uso
 ---
-    python tools/stampa-collezione.py _notes/lavoro/giudizi-copie/dopo-bfe89c7-pedigree.json --pdf
+    python tools/stampa-collezione.py <giudizio corrente> --pdf
     python tools/stampa-collezione.py ... --gruppo HOME1 --gruppo GIAPPONE
     python tools/stampa-collezione.py ... --immagini "<cartella delle illustrazioni, divisa per generazione>"
+
+Il giudizio corrente è `GIUDIZIO_CORRENTE` di `tools/in_home.py`, che si aggiorna al punto 18 di ogni giro; il suo
+percorso lo stampa `python -c "import sys; sys.path.insert(0, 'tools'); import in_home; print(in_home.GIUDIZIO_CORRENTE)"`.
+Fino al 2026-12-23 l'esempio qui sopra nominava il giudizio del 2026-11-05, che non ha i gruppi dei giri successivi, e
+chi lo copiava otteneva un catalogo superato senza nessun errore. Qui il nome non si scrive: `in_home.py` importa questo
+strumento per leggere `STATO_GRUPPO`, quindi un predefinito preso da lì sarebbe un import circolare.
 """
 
 import argparse

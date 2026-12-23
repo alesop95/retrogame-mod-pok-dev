@@ -4,7 +4,7 @@
 
 ## Dove siamo
 
-Al 2026-11-30, secondo l'indice di stato, HOME conta 8554 esemplari: il giro 17 è in HOME dal 2026-11-26, il giro 18 (`ultraluna-giro-18`, 93 copie conformi) è pronto e il proprietario lo porta oggi, restano da liberare 996 voci vecchie e la ridatazione dei 1964 esemplari di terza e quarta generazione è rimandata alla fine. Vedi [[memoria/index|indice di stato]] e la scheda [[contesto/sub-pokedex-home-completo]], riallineata il 2026-11-30.
+Al 2026-12-22, secondo l'indice di stato, la foto del proprietario dà HOME a 8644 esemplari: i giri dal 1 al 19 sono in HOME, la liberazione delle 996 voci vecchie è cominciata il 2026-12-20 e dopo di essa vengono le 279 copie doppie, poi i giri 20, 21 e 22, pronti. Anche i giri 23 e 24 sono pronti, ma chiedono un parcheggio nei giochi per Switch su cui decide il proprietario, e la ridatazione dei 1964 esemplari di terza e quarta generazione resta rimandata (ADR-156). I totali attesi dopo ciascun passo non si ricopiano qui: stanno nel gruppo A di [[memoria/pending]], che è la sola fonte. Vedi [[memoria/index|indice di stato]] e la scheda [[contesto/sub-pokedex-home-completo]].
 
 ## Che cosa conta
 
@@ -12,13 +12,13 @@ Il risultato che governa la pianificazione è misurato e non assunto: la chiusur
 
 La strada è una catena (vedi [[catena-verso-home]]): gli esemplari si producono come file, si giudicano con la libreria PKHeX.Core, si scrivono in un salvataggio di Rubino Omega o di Ultraluna con Checkpoint sul 3DS, passano da Bank e Transporter e arrivano in HOME. I lotti sono raggruppati in giri numerati, che la tabella in testa a [[pokedex-home-completo/ROADMAP]] ordina e che [[giri-verso-home]] riassume; lo stato di ogni copia sta in [[pokedex-home-completo/COPIE-PER-HOME]] e il pedigree di ogni esemplare in `pokedex-home-completo/pedigree/`. Ogni passaggio sulla console segue un runbook, [[pokedex-home-completo/RUNBOOK-PASSO-2]], con riserve in doppia copia e rilettura prima di ogni scrittura.
 
-Gli assi della collezione sono più della sola specie: forme, esemplari da distribuzione, mosse che nessun titolo insegna più, fiocchi conferiti da vie chiuse, sfide interne al deposito, scambi in gioco e incontri condizionati, e dal 2026-09-12 i marchi, che ADR-058 tiene distinti dai fiocchi. Le sfide e il catalogo sono in [[collezione-e-sfide]] e [[collezione-e-sfide]]. Prima di Bank il controllo rifatto con le misure di ADR-145 per allenatore e ID dà tutto completo (2026-11-26, [[pokedex-home-completo/CONTROLLO-PRIMA-DI-BANK]]), e ADR-146 misura ogni obbligo delle decisioni; ADR-147 ha corretto il caso di Electivire e Magmortar, che vengono da HeartGold.
+Gli assi della collezione sono più della sola specie: forme, esemplari da distribuzione, mosse che nessun titolo insegna più, fiocchi conferiti da vie chiuse, sfide interne al deposito, scambi in gioco e incontri condizionati, e dal 2026-09-12 i marchi, che ADR-058 tiene distinti dai fiocchi. Le sfide e il catalogo sono in [[collezione-e-sfide]]. Prima di Bank il controllo rifatto con le misure di ADR-145 per allenatore e ID dà tutto completo (2026-11-26, [[pokedex-home-completo/CONTROLLO-PRIMA-DI-BANK]]), e ADR-146 misura ogni obbligo delle decisioni; ADR-147 ha corretto il caso di Electivire e Magmortar, che vengono da HeartGold.
 
 Le estrazioni dalle cartucce possedute alimentano il track: Verde Foglia estratta il 2026-11-24 (387 Pokémon, 374 dei 381 nei box conformi), Smeraldo e Rubino dalle scritture del track [[gba-save-extraction-smeraldo]], Diamante letta con Checkpoint il 2026-11-17. La procedura è in [[pokedex-home-completo/RUNBOOK-ESTRAZIONI]]. Una regola di metodo ricorrente è l'identificativo segreto unico per l'allenatore del progetto (ADR-099).
 
 ## Decisioni
 
-ADR-026 fa del completamento del Pokédex l'obiettivo principale e ne fa un sottoprogetto. ADR-044 stabilisce che la completezza si misura come chiusura e non si dichiara. ADR-049 e ADR-050 fissano il criterio di produzione per le vie chiuse o impercorribili entro la scadenza, ADR-052 ordina la coda per scadenza. ADR-105 mette prima tutto ciò che scade con la banca; ADR-119 chiude tutti i lotti per HOME in un giro, e ADR-128 dà ai Pokémon di terza e quarta generazione un giorno di Poké Transfer fra il 2011-03-04 e il 2013-12-31. ADR-132 toglie il limite di assistenza su Bank e Transporter il 2026-11-17. ADR-143 rimanda la ridatazione dei 1964 e prepara il giro 17, ADR-148 dichiara pronto il giro 18. Il testo di ciascuno è raggiungibile da [[decisioni]].
+ADR-026 fa del completamento del Pokédex l'obiettivo principale e ne fa un sottoprogetto. ADR-044 stabilisce che la completezza si misura come chiusura e non si dichiara. ADR-049 e ADR-050 fissano il criterio di produzione per le vie chiuse o impercorribili entro la scadenza, ADR-052 ordina la coda per scadenza. ADR-105 mette prima tutto ciò che scade con la banca; ADR-119 chiude tutti i lotti per HOME in un giro, e ADR-128 dà ai Pokémon di terza e quarta generazione un giorno di Poké Transfer fra il 2011-03-04 e il 2013-12-31. ADR-132 toglie il limite di assistenza su Bank e Transporter il 2026-11-17. ADR-143 rimanda la ridatazione dei 1964 e prepara il giro 17, ADR-148 dichiara pronto il giro 18, ADR-156 rimanda ancora la ridatazione. ADR-157 e ADR-158 chiudono le sfide di scambio nel GTS, con Cranidos e Shieldon nel giro 20; ADR-159 e ADR-160 aggiungono gli incontri condizionati e mettono la liberazione prima del giro 20, il cui contenuto definiscono ADR-161, ADR-162 e ADR-163; ADR-164 dice sì alla singola cartuccia, ai simboli d'origine e alle voci cromatiche dello scanner QR, ADR-165 sceglie il parcheggio nei giochi per Switch e la liberazione delle copie doppie, ADR-166 mette dopo Bank la fase Switch. Il testo di ciascuno è raggiungibile da [[decisioni]].
 
 ## Il sottoprogetto in breve
 
@@ -37,7 +37,7 @@ Resta una sola eccezione possibile a livello di specie, e va verificata prima di
 ## I file di questo sottoprogetto
 
 ```
-README.md                          questo file
+pokedex-home-completo.md           questo file
 ROADMAP.md                         l'ordine in cui le cose vanno fatte, con le dipendenze e chi esegue
 STUDIO-01-che-cosa-vincola-la-scadenza.md   la verifica indipendente e il suo esito
 CONFRONTO-FOGLIO-LIVINGDEX.md               il confronto con il foglio comunitario, e le divergenze
@@ -48,7 +48,7 @@ EVENTI-SENZA-CARTA.md                       la coda delle consegne che non lasci
 CATENA-DI-TRASFERIMENTO.md                  i vincoli di ogni passaggio e la via in emulazione
 COPIE-PER-HOME.md                           le copie dei salvataggi per HOME per gruppo, e che cosa è trasferito
 RUNBOOK-PASSO-1.md                          la prova pilota con Rubino Omega, passo per passo, con le verifiche
-RUNBOOK-PASSO-2.md                          i giri da 2 a 18 di Rubino Omega e di Ultraluna, passo per passo, con le impronte e i Pokémon di controllo
+RUNBOOK-PASSO-2.md                          i giri da 2 a 24 di Rubino Omega e di Ultraluna, passo per passo, con le impronte e i Pokémon di controllo
 RUNBOOK-ESTRAZIONI.md                       l'estrazione di Verde Foglia e Diamante con FlashGBX e Checkpoint, passo per passo
 ESEMPLARI-DA-GO.md                          gli esemplari arrivati in HOME da Pokémon GO e il loro pedigree
 DONI-HOME.md                                i doni di HOME e che cosa serve per averli

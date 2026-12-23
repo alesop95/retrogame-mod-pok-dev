@@ -10,7 +10,7 @@ esemplare (voci del Pokédex registrate con i codici QR, nomi di soli spazi) le 
 La copia della pagina usata sta in `_notes/fonti/raccolte/reddit-1ya8lld-fonti-2026-12-02/bank-exclusives.html`, letta
 il 2026-12-02; i nomi delle sfere vengono tradotti con le tabelle degli oggetti del clone di PKHeX.
 
-Uso:  python tools/confronta-bank-exclusives.py [--scrivi]
+Uso:  python tools/confronta-bank-exclusives.py [--scrivi | --check]
 """
 import argparse
 import json
@@ -22,6 +22,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
 sys.path.insert(0, QUI)
 import in_home  # noqa: E402
+import rigenera_sicuro  # noqa: E402
 
 TESTI = os.path.join(RADICE, "_notes", "fonti", "cloni", "pkhex", "PKHeX.Core", "Resources", "text")
 USCITA = os.path.join(RADICE, "pokedex-home-completo", "data", "confronto-bank-exclusives.json")
@@ -45,9 +46,37 @@ COMBI = [("Rattata", 0, ["Safari Ball", "Dream Ball"] + APRICORN),
          ("Darumaka", 0, ["Master Ball"]), ("Darmanitan", 0, ["Master Ball"])]
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scrivi", action="store_true")
+    p.add_argument("--check", action="store_true", help="confronta il file generato senza scriverlo")
     a = p.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -106,11 +135,12 @@ def main():
         "nomi fatti di soli spazi, possibili solo nelle Virtual Console di Rosso, Verde, Blu e Giallo"]
     for k, v in out.items():
         print("%s: %d%s" % (k, len(v), (": " + "; ".join(v[:60])) if v else ""))
-    if a.scrivi:
-        json.dump({"nota": "Generato da tools/confronta-bank-exclusives.py --scrivi sul giudizio %s, 2026-12-02. Fonte: altissimo1, Bank-Exclusive Entities, letta il 2026-12-02." % os.path.basename(in_home.GIUDIZIO_CORRENTE),
-                   "mancanti": out}, open(USCITA, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
-        print("scritto", os.path.relpath(USCITA, RADICE))
+    if a.scrivi or a.check:
+        testo = json.dumps({"nota": "Generato da tools/confronta-bank-exclusives.py --scrivi sul giudizio %s, 2026-12-02. Fonte: altissimo1, Bank-Exclusive Entities, letta il 2026-12-02." % os.path.basename(in_home.GIUDIZIO_CORRENTE),
+                   "mancanti": out}, ensure_ascii=False, indent=1)
+        return confronta_o_scrivi(USCITA, testo, a.check, "tools/confronta-bank-exclusives.py --scrivi")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

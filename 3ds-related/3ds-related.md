@@ -4,7 +4,7 @@ Porta un Old 3DS XL su custom firmware e ne dumpa le cartucce possedute, per con
 
 ## Dove siamo
 
-Al 2026-11-30 la scheda [[contesto/sub-3ds-modding]] dà il track come attivo; l'[[memoria/index|indice di stato]] non ne porta novità. Il custom firmware (boot9strap e Luma3DS v13.4 con MSET9, dal firmware 11.17.0-50E) è installato e verificato. Il dump con GodMode9 è a metà: tre titoli 3DS dumpati (Omega Ruby, Y, Moon), restano cinque cartucce DS da dumpare, cioè Diamante, Perla, Platino, Nera 2 e SoulSilver. Per Diamante il 2026-11-17 si è letto soltanto il salvataggio con Checkpoint (ADR-129).
+Lo stato del track sta nella scheda [[contesto/sub-3ds-modding]] e nell'[[memoria/index|indice di stato]], e questa pagina non lo ripete (ADR-153). Ciò che non cambia da un giorno all'altro è questo. Il custom firmware (boot9strap e Luma3DS v13.4 con MSET9, dal firmware 11.17.0-50E) è installato e verificato. Il dump con GodMode9 ha prodotto tre titoli 3DS, Omega Ruby, Y e Moon. Il dump delle cartucce DS è chiuso: il 2026-11-30 il proprietario ha detto che quelle oltre Diamante vanno ignorate, e di Diamante si è estratto il solo salvataggio con Checkpoint il 2026-11-17 (ADR-129), da cui il giro 14.
 
 ## Che cosa conta
 
@@ -32,12 +32,12 @@ Il resoconto dell'installazione del custom firmware (`step02_cfw_mset9.md`) e il
 
 | Cosa cerchi | Dove sta |
 |---|---|
-| la procedura di dump da eseguire adesso, e il troubleshooting del seed e della SD | `.claude/context/sub-3ds-modding.md`, sezione «Procedure», e `.claude/context/dev-testing.md` |
+| la procedura di dump DS e 3DS, se servisse, e il troubleshooting del seed e della SD | `.claude/context/sub-3ds-modding.md`, sezione «Procedure», e `.claude/context/dev-testing.md` |
 | l'handoff originale: perimetro, hardware, dump cartuccia per cartuccia, homebrew | `archivio/handoff/3ds-related/HANDOFF_progetto_3DS.md` |
 | come è stato installato il custom firmware, passo per passo | `archivio/handoff/3ds-related/step02_cfw_mset9.md` |
 | le guide canoniche e gli strumenti di terze parti | `SOURCES.md` alla radice, colonna 3DS |
 | a che punto è il track e qual è il prossimo passo | `.claude/context/sub-3ds-modding.md` |
-| gli appunti operativi scritti prima del sistema: dove sta il salvataggio reale rispetto a Checkpoint, i dati sulla SD, l'installazione dei dump da GodMode9, il recap del dump, l'elenco dei giochi dumpati con i title ID, il collegamento all'emulatore Azahar | `appunti/` |
+| gli appunti operativi scritti prima del sistema: dove sta il salvataggio reale rispetto a Checkpoint, i dati sulla SD, l'installazione dei dump da GodMode9, il recap del dump, l'elenco dei giochi dumpati con i title ID | `appunti/` |
 
 Lo stato canonico del track vive nella scheda, e il quadro d'insieme di tutti i sottoprogetti in `.claude/memory/index.md`. Questo file dice cos'è il sottoprogetto; quelli dicono a che punto è.
 
@@ -45,7 +45,7 @@ Il formato dei salvataggi Pokemon non riguarda questo track, che dumpa file senz
 
 ## Le due avvertenze di perimetro
 
-Il dump si applica soltanto a esemplari di proprietà, e i salvataggi scaricati da internet non si importano su questa console. L'assistenza tecnica non copre Pokemon Bank e Pokemon Transporter su questa console, né file `.cia` di provenienza non chiarita: è un limite dichiarato che vale per tutte le sessioni e non si riapre implicitamente. Limite tolto dal proprietario il 2026-11-17, ADR-132.
+Il dump si applica soltanto a esemplari di proprietà, i salvataggi scaricati da internet non si importano su questa console, e l'assistenza non copre file `.cia` di provenienza non chiarita. Il limite di assistenza su Pokemon Bank e Pokemon Transporter, che valeva dal 2026-08-25, è stato tolto dal proprietario il 2026-11-17 (ADR-132): da allora i loro errori si diagnosticano come quelli di qualunque altro passo, con le regole di `.claude/rules/hardware-and-perimeter.md`.
 
 Il materiale di chiave console-unica, cioè `movable.sed`, `boot9.bin`, `boot11.bin`, `otp.bin`, i dump della NAND e i seed, è segreto nel senso pieno del termine e non è rigenerabile. Non entra nel version control, non si incolla in una chat e non si carica su servizi di terze parti. Anche l'identificatore della scheda SD, che ne è derivato, va trattato con la stessa riservatezza.
 

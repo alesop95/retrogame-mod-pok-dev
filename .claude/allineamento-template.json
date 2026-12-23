@@ -1,7 +1,7 @@
 {
-    "template_commit":  "b68a687eb9037ff6127bff0c7c93f75cb8ab857d",
-    "template_albero_claude":  "d265f23a8d424386877422d70cd49ea414bd93fe",
-    "data_commit_template":  "2026-12-04",
-    "allineato_il":  "2026-12-04",
-    "strumento":  "allinea-tutti.ps1"
+    "template_commit": "4964ff7d952a61645df11192d697fcc34d1ad520",
+    "template_albero_claude": "76434390e7bd93dbe4b773bc56ad19ee96ed0dda",
+    "data_commit_template": "2026-12-23",
+    "allineato_il": "2026-12-23",
+    "strumento": "allinea-dal-template.py --applica --rimuovi; 8 conflitti: 7 tenuti nella versione locale e da fondere a mano (voce 31 del registro), allinea-tutti.ps1 preso dal template"
 }

@@ -27,6 +27,7 @@ particolare, la libreria lo distingue solo dove la tabella lo separa.
 
 Uso:  python tools/condizionati-in-home.py            riepilogo
       python tools/condizionati-in-home.py --scrivi   anche `pokedex-home-completo/data/condizionati-in-home.json`
+      python tools/condizionati-in-home.py --check    esce con 1 se quel file non è allineato, senza scrivere
 """
 import argparse
 import collections
@@ -39,6 +40,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
 sys.path.insert(0, QUI)
 import in_home  # noqa: E402
+import rigenera_sicuro  # noqa: E402
 
 CSV = os.path.join(RADICE, "pokedex-home-completo", "data", "condizionati.csv")
 USCITA = os.path.join(RADICE, "pokedex-home-completo", "data", "condizionati-in-home.json")
@@ -142,9 +144,37 @@ def misura_37():
     return esito
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scrivi", action="store_true")
+    p.add_argument("--check", action="store_true", help="confronta il file generato senza scriverlo")
     a = p.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -162,12 +192,12 @@ def main():
             g, sum(n for (gg, _), n in conto.items() if gg == g), conto[(g, "coperta")], conto[(g, "mancante")], conto[(g, "non rappresentabile")]))
     print("TOTALE dalla terza alla settima: mancanti %d" % sum(e["stato"] == "mancante" for e in esito37))
     esito = {"controllo_incrociato_csv_quarta_quinta": esito, "voci": esito37}
-    if a.scrivi:
-        json.dump(dict({"nota": "Generato da tools/condizionati-in-home.py --scrivi sul giudizio %s. ADR-050, ADR-159, ADR-160, ADR-161, misura del 2026-12-02."
-                   % os.path.basename(in_home.GIUDIZIO_CORRENTE)}, **esito),
-                  open(USCITA, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
-        print("scritto", os.path.relpath(USCITA, RADICE))
+    if a.scrivi or a.check:
+        testo = json.dumps(dict({"nota": "Generato da tools/condizionati-in-home.py --scrivi sul giudizio %s. ADR-050, ADR-159, ADR-160, ADR-161, misura del 2026-12-02."
+                   % os.path.basename(in_home.GIUDIZIO_CORRENTE)}, **esito), ensure_ascii=False, indent=1)
+        return confronta_o_scrivi(USCITA, testo, a.check, "tools/condizionati-in-home.py --scrivi")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

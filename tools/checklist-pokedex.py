@@ -552,7 +552,9 @@ def riconcilia_con_i_lotti(eventi):
     giudicata: un file cambiato dopo il giudizio è una voce prodotta da rigiudicare, non una voce
     conforme. Senza l'uscita di `tools/pkhex-giudica` la funzione non cambia nulla e lo dice,
     perché dare per conforme un file che nessuno ha giudicato sarebbe l'errore che il giudice
-    esiste per evitare. Restituisce il conteggio per esito, che finisce nel documento.
+    esiste per evitare. Restituisce il conteggio per esito, che finisce nel documento, e sotto la
+    chiave «elenco dei file senza voce» i nomi dei file EVT- di un lotto che il catalogo non conosce:
+    fino al 2026-12-23 il loro numero si calcolava e poi non lo leggeva nessuno.
     """
     import hashlib
     esiti = {}
@@ -592,6 +594,7 @@ def riconcilia_con_i_lotti(eventi):
                 voce = per_codice.get("-".join(parti[:3]))
             if voce is None:
                 esiti["file senza voce nel catalogo"] = esiti.get("file senza voce nel catalogo", 0) + 1
+                esiti.setdefault("elenco dei file senza voce", []).append("%s/%s" % (lotto, nome))
                 continue
             resa, giudizio = stato_del_file(cartella, nome)
             if giudizio and giudizio.get("specie") not in (None, voce["nazionale"]):
@@ -878,6 +881,11 @@ def main(argv=None):
     print("")
     for k, n in sorted(rese.items(), key=lambda x: -x[1]):
         print("    %-42s %5d" % (k, n))
+    orfani = riconciliazione.get("elenco dei file senza voce", [])
+    if orfani:
+        print("")
+        print("  ATTENZIONE: %d file EVT- dei lotti non hanno una voce nel catalogo, quindi nessuna "
+              "resa li conta; i primi: %s" % (len(orfani), ", ".join(orfani[:5])))
     scad_ev = [e for e in eventi if e["sotto_scadenza"]]
     print("")
     print("  Le voci da evento sotto scadenza sono %d, e portano %d specie distinte. Sono il "
@@ -897,13 +905,14 @@ def main(argv=None):
     if a.richieste_doni:
         scrivi_richieste_doni(a.richieste_doni, eventi, a.secondo_tempo)
     if a.markdown:
-        scrivi(a.markdown, righe_specie, righe_forma, per_fonte, eventi)
+        scrivi(a.markdown, righe_specie, righe_forma, per_fonte, eventi,
+               riconciliazione.get("elenco dei file senza voce", []))
         print("")
         print("  scritto " + a.markdown)
     return 0
 
 
-def scrivi(percorso, righe_specie, righe_forma, per_fonte, eventi):
+def scrivi(percorso, righe_specie, righe_forma, per_fonte, eventi, orfani=()):
     r = []
     r.append("# Lista di spunta del Pokedex completo")
     r.append("")
@@ -1069,6 +1078,10 @@ def scrivi(percorso, righe_specie, righe_forma, per_fonte, eventi):
              "nel nome del file."
              % (len(prodotte), ", ".join("%s %d" % (k, n) for k, n in sorted(per_lotto.items()))))
     r.append("")
+    if orfani:
+        r.append("Attenzione: %d file con il codice di un evento stanno in un lotto ma non hanno una voce nel "
+                 "catalogo, quindi nessuna resa li conta: %s." % (len(orfani), ", ".join("`%s`" % o for o in orfani)))
+        r.append("")
     r.append("| Codice | Gen | Classe | Dex | Forma | Provenienza | Sotto scadenza | Primo della specie | Resa |")
     r.append("|---|---|---|---|---|---|---|---|---|")
     for x in eventi:

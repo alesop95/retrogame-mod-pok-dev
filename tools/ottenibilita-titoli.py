@@ -60,6 +60,7 @@ Uso
 ---
     python tools/ottenibilita-titoli.py --pkhex _notes/fonti/cloni/pkhex
     python tools/ottenibilita-titoli.py --pkhex <clone> --markdown <file.md>
+    python tools/ottenibilita-titoli.py --pkhex <clone> --markdown <file.md> --check
     python tools/ottenibilita-titoli.py --self-test
 """
 
@@ -71,6 +72,8 @@ import struct
 import sys
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rigenera_sicuro  # noqa: E402
 sys.path.insert(0, os.path.join(RADICE, "tools"))
 WILD = os.path.join("PKHeX.Core", "Resources", "legality", "wild")
 EVOLVE = os.path.join("PKHeX.Core", "Resources", "byte", "evolve")
@@ -593,8 +596,8 @@ def stampa(titoli, difetti, nomi, doni):
     return vincolate, unione_ott, unione_pres, in_gioco
 
 
-def scrivi(percorso, titoli, difetti, nomi, vincolate, unione_ott, unione_pres, doni,
-           in_gioco):
+def componi(titoli, difetti, nomi, vincolate, unione_ott, unione_pres, doni, in_gioco):
+    """Il testo del documento; lo scrive o lo confronta main (separati il 2026-12-23 per il --check)."""
     r = []
     r.append("# Ottenibilità nei titoli a via diretta")
     r.append("")
@@ -720,7 +723,34 @@ def scrivi(percorso, titoli, difetti, nomi, vincolate, unione_ott, unione_pres, 
         for sigla, motivo in difetti:
             r.append("- %s: %s" % (sigla, motivo))
         r.append("")
-    io.open(percorso, "w", encoding="utf-8", newline="").write("\n".join(r) + "\n")
+    return "\n".join(r) + "\n"
+
+
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
 
 
 def main(argv=None):
@@ -729,11 +759,18 @@ def main(argv=None):
     ap.add_argument("--markdown", help="scrive la misura come documento tracciato")
     ap.add_argument("--self-test", action="store_true", dest="self_test",
                     help="controlla i lettori su dati di prova, senza toccare il clone")
+    ap.add_argument("--check", action="store_true",
+                    help="con --markdown, confronta il documento senza scriverlo ed esce con 1 se diverge")
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()
     if not a.pkhex:
         ap.error("serve --pkhex, oppure --self-test")
+    if a.check and not a.markdown:
+        ap.error("--check confronta il file di --markdown, che manca")
+    if not os.path.isdir(a.pkhex):
+        print("fermo: manca il clone del verificatore in %s" % a.pkhex)
+        return 1
     import importlib.util
     spec = importlib.util.spec_from_file_location(
         "disp", os.path.join(RADICE, "tools", "disponibilita-titoli.py"))
@@ -748,10 +785,11 @@ def main(argv=None):
     titoli, difetti, doni = misura(a.pkhex)
     vincolate, unione_ott, unione_pres, in_gioco = stampa(titoli, difetti, nomi, doni)
     if a.markdown:
-        scrivi(a.markdown, titoli, difetti, nomi, vincolate, unione_ott, unione_pres, doni,
-               in_gioco)
+        testo = componi(titoli, difetti, nomi, vincolate, unione_ott, unione_pres, doni, in_gioco)
         print("")
-        print("  scritto " + a.markdown)
+        return confronta_o_scrivi(os.path.abspath(a.markdown), testo, a.check,
+                                  "tools/ottenibilita-titoli.py --pkhex %s --markdown %s" % (a.pkhex, a.markdown),
+                                  schema=r"^#{1,6} ")
     return 0
 
 

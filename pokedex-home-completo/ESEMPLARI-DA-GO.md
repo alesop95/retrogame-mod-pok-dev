@@ -14,16 +14,27 @@
 | 2026-11-17 | 7466 | giro 14 (DIAMANTE1, 245), foto del proprietario |
 | 2026-11-24 | 7825 | giro 15 (VERDEFOGLIA1, 359), riferito dal proprietario; i 996 non ancora liberati |
 | 2026-11-25 | 7892 | giro 16 (ZAFFIRO1, 67), foto del proprietario; i 996 non ancora liberati |
+| 2026-11-26 | 8557 | giro 17 di chiusura (+665), foto del proprietario |
+| 2026-11-27 | 8554 | i tre vecchi «ウッツ?» liberati (-3), foto del proprietario |
+| 2026-11-30 | 8647 | giro 18 degli scambi (+93), foto del proprietario |
+| 2026-12-02 | 8649 | giro 19 (+2), riferito dal proprietario; il Mewtwo di GO ripreso dal GTS lo stesso giorno potrebbe averlo portato a 8650, non verificato |
+| 2026-12-20 | 8646 | tre Tatsugiri portati da HOME in Leggende Z-A (-3), dalle foto della mossa; il totale è un conto, 8649 meno 3, non una foto del totale |
+| 2026-12-22 | 8644 | tre starter Alfa di Leggende Z-A ritirati dai Regali misteriosi (+3), foto del totale; il totale atteso senza liberazioni è 8649, quindi ne risultano liberati 5, per deduzione dal totale e non da un conteggio delle voci spuntate |
 
 Dal 2026-11-23, su richiesta del proprietario, il conto si tiene qui per ogni movimento, non solo per i giri. Contano le liberazioni, le sostituzioni, i lotti nuovi e ogni Pokémon mandato da GO. Ogni movimento entra prima fra gli attesi; quando una foto del totale lo conferma, passa nella tabella sopra.
 
-| Movimento atteso | Variazione | Totale atteso dopo | Chi agisce | Stato al 2026-11-23 |
+| Movimento atteso | Variazione | Totale atteso dopo | Chi agisce | Stato, con la data |
 |---|---|---|---|---|
-| liberazione dei 996 vecchi dell'elenco di `tools/elenco-da-liberare.py` | -996 | 6896 | proprietario | cominciata il 2026-11-24, elenco ristampato il 2026-11-25 con i totali da 7892 |
-| giro 17 di chiusura (ADR-142, ADR-143, ADR-144) | +665 | 8557 prima della liberazione, 7558 dopo quella dei 996 e dei tre vecchi «ウッツ?» | proprietario | in HOME dal 2026-11-26, 8557 dalla foto |
+| liberazione dei 996 vecchi dell'elenco di `tools/elenco-da-liberare.py` (foglio «Da liberare in HOME») | -996 | 7653 | proprietario | in corso al 2026-12-22: cominciata il 2026-11-24, ripresa il 2026-12-20 sul foglio che parte da 8649; 5 già liberati, per deduzione dalla foto di 8644 |
+| liberazione delle 279 copie doppie (foglio «Copie doppie da liberare») | -279 | 7374 | proprietario | da fare dopo i 996, al 2026-12-22 |
+| giro 20 | +610 | 7984 | proprietario con l'agente | da fare, al 2026-12-22 |
+| giro 21 | +17 | 8001 | proprietario con l'agente | da fare, al 2026-12-22 |
+| giro 22 | +638 | 8639, con 361 posti liberi | proprietario con l'agente | da fare, al 2026-12-22 |
+| giri 23 e 24, 1787 Pokémon pronti | +1787 | non entrano: chiedono 1426 posti oltre i 361 | proprietario, decisione | da decidere al 2026-12-22 se parcheggiarne in Violetto (ADR-165, `PARCHEGGIO-SWITCH.md`) |
+| giro 17 di chiusura (ADR-142, ADR-143, ADR-144) | +665 | 8557 | proprietario | FATTO il 2026-11-26, osservato nella tabella sopra |
 | 10ANNI veri di Verde Foglia al posto dei generati identici (ADR-136) | 0 | invariato | proprietario | i veri sono già in HOME da HOME6 (ADR-140); da decidere se liberare i generati italiani di HOME1 |
 | lotto di Verde Foglia, PUCCETTO per primo | +359 | 7825 | proprietario con l'agente | FATTO il 2026-11-24, giro 15 |
-| Pokémon catturati in GO il 2026-11-21 e 2026-11-22 (96, elenco in `_notes/fonti/raccolte/go-catture-2026-11-21-22/catture.md`) | +1 per ciascuno mandato | +k | proprietario | da dire quali e quanti si mandano |
+| Pokémon catturati in GO il 2026-11-21 e 2026-11-22 (96, elenco in `_notes/fonti/raccolte/go-catture-2026-11-21-22/catture.md`), più le 15 del 2026-12-02 | +1 per ciascuno mandato | +k | proprietario | da dire quali e quanti si mandano, al 2026-12-22 |
 | Meltan, tutti insieme | +1 per ciascuno | | proprietario | finché non si evolve con 400 caramelle; ogni invio riapre la Scatola misteriosa |
 
 I totali attesi dei giri si sono spostati di conseguenza: dopo il giro 11 HOME conta 6223 invece di 6221. I Meltan il proprietario li porta tutti insieme, quando ha finito di catturarli, e ciascuno arriva con la sua riga qui sotto.

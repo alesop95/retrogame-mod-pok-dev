@@ -31,6 +31,14 @@ _s.loader.exec_module(cp)
 USCITA = os.path.join(RADICE, "_notes", "stampa", "parcheggio")
 DS = os.path.join(RADICE, "pokedex-home-completo", "design-system")
 SV = cp.SV
+# I gruppi dei giri simulati e il loro nome vengono da `in_home` (dal 2026-12-23): fino a quel giorno la prova era
+# `gruppo == "GIRO20"`, e dopo il punto 18 del giro 20 i Pokémon veri del giro, in HOME, sarebbero finiti fra i doppi
+# «dopo i giri» da liberare. Un giro segnato «in HOME» esce dalla simulazione e da questo foglio da solo.
+SIMULATI = cp.in_home.GRUPPI_SIMULATI
+_n = cp.in_home.numeri_simulati()
+DOPO_GIRI = ("dopo i giri " + ", ".join(map(str, _n[:-1])) + " e " + str(_n[-1])) if len(_n) > 1 else (
+    "dopo il giro %d" % _n[0] if _n else "dopo i giri simulati")
+DOPO_BREVE = "dopo i " + cp.in_home.nome_giri_simulati() if len(_n) > 1 else DOPO_GIRI
 GIOCHI = {"RD": "Rosso", "GN": "Verde", "BU": "Blu", "YW": "Giallo", "GD": "Oro", "SI": "Argento", "C": "Cristallo",
           "R": "Rubino", "S": "Zaffiro", "E": "Smeraldo", "FR": "Rosso Fuoco", "LG": "Verde Foglia", "CXD": "Colosseum o XD",
           "D": "Diamante", "P": "Perla", "Pt": "Platino", "HG": "HeartGold", "SS": "SoulSilver", "B": "Nero", "W": "Bianco",
@@ -46,8 +54,8 @@ def dati():
 def riga(membri, dove):
     """Un gruppo di copie uguali, con quante ne restano e quante si liberano in quel momento."""
     x = membri[0][1]
-    da_togliere = [m for m in membri[1:] if not m[0].startswith(cp.ORIGINALI) and (m[0] == "GIRO20") == (dove == "giri")]
-    presenti = [m for m in membri if dove == "giri" or m[0] != "GIRO20"]
+    da_togliere = [m for m in membri[1:] if not m[0].startswith(cp.ORIGINALI) and (m[0] in SIMULATI) == (dove == "giri")]
+    presenti = [m for m in membri if dove == "giri" or m[0] not in SIMULATI]
     nome = x["specie"] + (" (%s)" % x["forma"] if x["forma"] else "")
     segni = ("★ " if x["cromatico"] else "") + {"M": "♂", "F": "♀"}.get(x["sesso"], "")
     return {"numero": x["numero"], "nome": nome, "segni": segni, "gioco": GIOCHI.get(x["gioco"], x["gioco"]), "sfera": x["sfera"],
@@ -76,9 +84,9 @@ def main():
     n_ora, n_dopo = sum(r["libera"] for r in ora), sum(r["libera"] for r in dopo)
     os.makedirs(USCITA, exist_ok=True)
     md = ["# Copie doppie da liberare in più, foglio del 2026-12-10", "",
-          "Da `tools/elenco-parcheggio.py` sul censimento verificato di `tools/censimento-parcheggio.py`: %d da liberare adesso in %d gruppi, %d dopo i giri 20-22 in %d gruppi." % (n_ora, len(ora), n_dopo, len(dopo)), "",
+          "Da `tools/elenco-parcheggio.py` sul censimento verificato di `tools/censimento-parcheggio.py`: %d da liberare adesso in %d gruppi, %d %s in %d gruppi." % (n_ora, len(ora), n_dopo, DOPO_BREVE, len(dopo)), "",
           "| Quando | N. | Pokémon | Gioco | Sfera | Livelli | Allenatore | Ne hai | Libera | Etichette |", "|---|---|---|---|---|---|---|---|---|---|"]
-    for quando, righe in (("adesso", ora), ("dopo i giri 20-22", dopo)):
+    for quando, righe in (("adesso", ora), (DOPO_BREVE, dopo)):
         for r in righe:
             md.append("| %s | %d | %s %s | %s | %s | %s | %s | %d | %d | %s |" % (quando, r["numero"], r["nome"], r["segni"], r["gioco"], r["sfera"],
                       ", ".join(map(str, r["livelli"])), r["allenatore"], r["hai"], r["libera"], ", ".join("Bank %d" % e for e in r["etichette"])))
@@ -104,7 +112,7 @@ def main():
          r"{\DStitoli\bfseries\small Dopo la liberazione dei 996}\par\smallskip\begin{multicols}{2}\footnotesize"]
     t += [voce(r) for r in ora]
     if dopo:
-        t.append(r"\end{multicols}\smallskip\hrule\smallskip{\DStitoli\bfseries\small Dopo i giri 20, 21 e 22: arrivano con i giri}\par\smallskip{\footnotesize Le etichette sono quelle del giro: Bank 1-32 del giro in cui arrivano.}\par\begin{multicols}{2}\footnotesize")
+        t.append(r"\end{multicols}\smallskip\hrule\smallskip{\DStitoli\bfseries\small %s: arrivano con i giri}\par\smallskip{\footnotesize Le etichette sono quelle del giro: Bank 1-32 del giro in cui arrivano.}\par\begin{multicols}{2}\footnotesize" % (DOPO_GIRI[0].upper() + DOPO_GIRI[1:]))
         t += [voce(r) for r in dopo]
     t.append(r"\end{multicols}\end{document}")
     io.open(os.path.join(USCITA, "DOPPIONI.tex"), "w", encoding="utf-8", newline="\n").write("\n".join(t) + "\n")

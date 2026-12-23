@@ -36,6 +36,7 @@ Uso
 ---
     python tools/mosse-perdute.py
     python tools/mosse-perdute.py --out pokedex-home-completo/MOSSE-PERDUTE.md
+    python tools/mosse-perdute.py --check        esce con 1 se il rapporto non è allineato, senza scriverlo
     python tools/mosse-perdute.py --self-test
 """
 
@@ -53,6 +54,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RADICE, "pokemon-gen12-gen3-bridge-original-hardware"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rigenera_sicuro  # noqa: E402
 
 MOSSE_DIR = os.path.join("PKHeX.Core", "Moves")
 TESTI = os.path.join("PKHeX.Core", "Resources", "text", "other", "en")
@@ -329,19 +332,46 @@ def self_test():
     return 1 if caduti else 0
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--pkhex", default=os.path.join("_notes", "fonti", "cloni", "pkhex"))
     p.add_argument("--out", default=os.path.join("pokedex-home-completo", "MOSSE-PERDUTE.md"))
     p.add_argument("--self-test", action="store_true")
+    p.add_argument("--check", action="store_true", help="confronta il rapporto con il file di --out senza scriverlo")
     a = p.parse_args()
     if a.self_test:
         return self_test()
     testo, quante, coperte = rapporto(a.pkhex)
-    io.open(a.out, "w", encoding="utf-8", newline="\n").write(testo)
-    print("%d mosse rese inefficaci ovunque, %d davvero perdute; rapporto in %s"
-          % (quante, coperte, a.out))
-    return 0
+    print("%d mosse rese inefficaci ovunque, %d davvero perdute" % (quante, coperte))
+    return confronta_o_scrivi(os.path.abspath(a.out), testo, a.check,
+                              "tools/mosse-perdute.py --pkhex %s --out %s" % (a.pkhex, a.out), schema=r"^#{1,6} ")
 
 
 if __name__ == "__main__":

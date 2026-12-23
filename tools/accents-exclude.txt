@@ -3,30 +3,19 @@
 ## motivo viene rifiutata, perche' il senso di questo file e' costringere a
 ## dichiarare la ragione invece di dimenticarla.
 ##
-## Perche' questo file esiste (voce C-46, 2026-09-23). Il 2026-09-01 una passata di
-## fix-accents.py rovino' la scheda refactor-53, che contiene le grafie sbagliate COME
-## DATO. La scheda refactor-54 racconto' l'errore e concluse, giustamente, che una nota
-## in prosa non e' una guardia; poi mostro' un frammento di codice come rimedio, e quel
-## codice non atterro' mai. Per ventidue giorni il rimedio e' esistito solo nella scheda
-## che lo mostrava, che e' una condizione peggiore dell'assenza dichiarata.
-##
-## MISURATO prima di compilare questo elenco, e il risultato ha corretto l'assunzione di
-## partenza. Con lo strumento di oggi, che salta i blocchi recintati e i code span, le
-## due schede che parlano di queste grafie NON verrebbero modificate: le loro occorrenze
-## stanno tutte dentro apici inversi. L'assunzione "il file che parla della cosa e' a
-## rischio" era vera nel 2026-09-01 e oggi lo e' solo in parte. Da qui due conseguenze.
-## La prima: refactor-54 NON e' elencato, perche' escluderlo non restringerebbe niente e
-## una regola che non restringe niente comunica una protezione che non esiste.
-## La seconda: refactor-53 resta elencato, e non per simmetria. Ha una storia reale di
-## danno, dichiara nel proprio cappello di dover essere escluso, e la sua sicurezza di
-## oggi dipende INTERAMENTE dal fatto che ogni occorrenza resti dentro un apice inverso:
-## basta che chi lo modifica ne scriva una in prosa perche' il difetto torni. Il margine
-## e' largo una modifica, su un file che esiste per contenere quelle grafie.
+## Le voci del template non valgono qui (2026-12-23). Il file e' stato istanziato dalla copia
+## del pacchetto fix-typography, che porta le esclusioni del progetto da cui il pacchetto e'
+## nato: due schede refactor che in questo progetto non esistono, e il motivo "cuggi'" per
+## interaction-style.md e progress.md, frase che in nessuno dei due file compare (0
+## occorrenze). Tolte le due schede assenti; le due voci restanti si sono misurate lanciando
+## fix-accents.py --check su una copia fuori dal repository, cioe' senza esclusioni:
+## interaction-style.md non verrebbe modificato (0 sostituzioni), quindi la sua voce e' tolta,
+## perche' una regola che non restringe niente comunica una protezione che non esiste;
+## progress.md riceverebbe 436 sostituzioni di 40 forme, 434 delle quali nelle voci del 22 e 23
+## settembre 2026, scritte in ASCII (righe 3121-3457 il 2026-12-23), quindi la voce resta con il motivo misurato. La copia nel
+## template resta com'e': porta i casi del template.
 
-.claude/context/refactor-53-apostrofi-al-posto-degli-accenti.md # e' il file che quella passata rovino' e che dichiara nel cappello di dover essere escluso: oggi le sue occorrenze stanno tutte in apici inversi e sono gia' protette, ma basta scriverne una in prosa perche' il danno torni, su un file che esiste per contenerle
-.claude/rules/interaction-style.md # contiene cuggi', che e' una virgoletta di chiusura dentro una frase detta da una persona e NON un accento mancante: e' il falso positivo dichiarato nella regola stessa, ed e' l'unico file dei tre che lo strumento modificherebbe davvero
-.claude/context/refactor-24-vetrina-pubblica-da-dati-privati.md # stessa frase detta dallo stakeholder, "la chiamo 'cuggi'": convertirla riscriverebbe le parole di una persona, che e' il genere di contenuto che non si tocca
-.claude/memory/progress.md # riporta la stessa frase in tre punti, nelle voci datate che la registrarono: una voce di work-log era vera quel giorno e non si riscrive
+.claude/memory/progress.md # e' il work log append-only: le voci del 22 e 23 settembre 2026 usano l'apostrofo al posto dell'accento, e una passata ne riscriverebbe 436 forme (misura del 2026-12-23, fix-accents.py --check su una copia); una voce datata era vera quel giorno e non si riscrive
 archivio/ # copie identiche, byte per byte, di documenti tolti dall'uso il 2026-11-20: si conservano come erano per ricostruire la storia, e correggerle le renderebbe non più identiche all'originale
 .claude/memory/archivio/ # stessa ragione: registri della memoria copiati identici il 2026-11-20 prima della riduzione
 tools/vault-progetto.py # copia dello strumento del pacchetto vault-di-progetto del template, scritta in ASCII come l'originale: correggerla qui la farebbe divergere dal template, che la riporta identica a ogni allineamento

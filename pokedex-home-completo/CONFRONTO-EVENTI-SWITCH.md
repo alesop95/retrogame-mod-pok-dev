@@ -1,10 +1,10 @@
 # Confronto delle liste di eventi di Bulbapedia con i lotti per Switch
 
-> Documento generato da `tools/confronta-eventi-switch.py` dalle liste di Bulbapedia lette con l'API il 2026-12-18 (`tools/fetch-bulbapedia.py`, 14 pagine, copia in `_notes/fonti/raccolte/bulbapedia-eventi-switch-2026-12-18/`), dal rapporto del lotto completo `_notes/lotti/lotto-eventi-switch-completo/` e dal manifesto del lotto scelto (707 esemplari). Non si modifica a mano: si rigenera.
+> Documento generato da `tools/confronta-eventi-switch.py` dalle liste di Bulbapedia lette con l'API il 2026-12-18 (`tools/fetch-bulbapedia.py`, 14 pagine, copia in `_notes/fonti/raccolte/bulbapedia-eventi-switch-2026-12-18/`), dal rapporto del lotto completo `_notes/lotti/lotto-eventi-switch-completo/` e dal manifesto del lotto scelto (741 esemplari). Non si modifica a mano: si rigenera.
 
 ## Che cosa si conta
 
-Le schede dei Pokémon delle liste di eventi di Spada e Scudo, Scarlatto e Violetto, Diamante Lucente e Perla Splendente, Leggende Arceus, Leggende Z-A e Let's Go, comprese quelle della Cina continentale e degli scambi di persona dell'ottava generazione: 234 in tutto. Le liste degli oggetti non portano Pokémon e non si contano; i regali di HOME stanno in `DONI-HOME.md`. Una scheda con il numero di carta si cerca per numero; una senza, per specie e allenatore nella stessa base.
+Le schede dei Pokémon delle liste di eventi di Spada e Scudo, Scarlatto e Violetto, Diamante Lucente e Perla Splendente, Leggende Arceus, Leggende Z-A e Let's Go, comprese quelle della Cina continentale e degli scambi di persona dell'ottava generazione: 234 in tutto. Le liste degli oggetti non portano Pokémon e non si contano; i regali di HOME stanno in `DONI-HOME.md`. Una scheda con il numero di carta si cerca per numero; una senza, per specie e allenatore nella stessa base e, se l'allenatore non trova la carta, per specie e titolo, preferendo le carte non ancora abbinate, purché ne resti una sola. Una scheda è nel lotto scelto se il lotto tiene la sua carta con la sua specie; «carta nel lotto, specie no» vuol dire che il lotto tiene la carta con un'altra specie. La forma non si confronta, perché le schede non la portano.
 
 | Esito | Schede |
 |---|---|

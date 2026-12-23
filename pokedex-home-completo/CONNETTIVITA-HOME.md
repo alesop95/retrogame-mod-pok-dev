@@ -12,6 +12,8 @@ La banca scambia nei due sensi con X, Y, Rubino Omega e Zaffiro Alpha, e con Sol
 
 HOME scambia nei due sensi con Let's Go Pikachu ed Eevee, Spada e Scudo, Diamante Lucente e Perla Splendente, Leggende Arceus, Scarlatto e Violetto, Leggende Z-A e Pokémon Champions. Riceve a senso unico da Pokémon GO e dalle versioni per Switch di Rosso Fuoco e Verde Foglia.
 
+Precisazione del progetto, del 2026-12-23, che non sta nella tabella: con Pokémon Champions il percorso nei due sensi vale solo per un Pokémon di HOME portato in visita, che resta bloccato in HOME finché non torna; i Pokémon nati in Champions, cioè regali, reclutati ed eventi, non si depositano in HOME e non contano per la collezione. Lo dicono la libreria di PKHeX, che per un esemplare di HOME conosce verso Champions i soli stati «depositato», bloccato finché non torna, e «restituito» (`PKHeX.Core/PKM/HOME/GameDataPC9.cs`, enumerazione `ChampionsTransferState`) e non ha incontri con Champions come gioco d'origine (`Legality/Encounters/Generator/EncounterGenerator.cs`, `EncounterGeneratorDummy` per Champions), e le fonti già registrate: la collezione di theSLAYER in `SOURCES.md`, per cui i regali e i reclutati di Champions non escono dal gioco, e la campagna con GO di `DONI-HOME.md`, che porta in Champions Pokémon di HOME come visitatori.
+
 ## Le regole, trascritte
 
 I percorsi di trasferimento e di scambio accettano ogni specie e forma presente in entrambi i giochi ai due capi del percorso, salvo quelli che accettano solo una selezione di Pokémon e con le restrizioni seguenti.
@@ -29,6 +31,12 @@ Pikachu con il Berretto Originale, Pikachu con il Berretto Mondiale, Spinda, Dia
 Nincada originario di Diamante Lucente o Perla Splendente non si sposta da HOME verso altri giochi che quei due; Nincada originario di altri giochi non si sposta da HOME verso quei due. Spinda non si sposta fra HOME e Diamante Lucente o Perla Splendente. I Pokémon allenati con l'Allenamento Supremo sotto il livello 100 non si spostano da HOME a Diamante Lucente o Perla Splendente.
 
 Un solo esemplare di ciascuna specie ottenibile una sola volta per salvataggio in Diamante Lucente, Perla Splendente e nelle versioni per Switch di Rosso Fuoco e Verde Foglia si sposta liberamente da un salvataggio verso HOME.
+
+## Un'aggiunta da un'altra fonte: che cosa HOME rifiuta da Rosso Fuoco e Verde Foglia per Switch
+
+Questa sezione non è trascritta dalla tabella di Muddy0258, che di queste versioni dice solo la regola dell'esemplare unico per salvataggio. Viene dalla pagina «Pokémon HOME» di Bulbapedia, revisione 4692055 del 2026-12-21, letta il 2026-12-23 con il confronto fra revisioni dell'API (copia in `_notes/fonti/raccolte/differenze-fonti-vive-2026-12-22/`); la pagina è sorvegliata in `data/fonti-sorvegliate.json`. Un Pokémon che non si può ottenere normalmente nelle versioni per Switch di Rosso Fuoco e Verde Foglia non si trasferisce: Mew, Celebi, Latias, Latios, Kyogre, Groudon, Rayquaza e Jirachi compaiono come Uovo, e ogni altro Pokémon non ottenibile compare normale ma il trasferimento dà un codice d'errore. Anche un Pokémon altrimenti ammesso è bloccato se ha un attributo impossibile in quelle versioni, e la pagina nomina le statistiche gara o il lustro aumentati, un fiocco ottenibile solo a Hoenn o a Orre, la cattura in Dive Ball o in Premier Ball, un luogo d'incontro a Hoenn e, in una frase aggiunta alla pagina il 2026-12-20 (revisione 4691566, perché i luoghi di Orre coincidono con quelli di Hoenn e di Kanto e si distinguono solo per il gioco d'origine), un gioco d'origine diverso da Rosso Fuoco o Verde Foglia. La pagina ufficiale giapponese delle versioni per Switch con HOME non è stata letta dal progetto, quindi i limiti che eventualmente aggiunge non sono riportati qui.
+
+Ne segue che la via di `STRATEGIA-SWITCH.md` che porta in HOME un esemplare passando da Rosso Fuoco per Switch vale solo per esemplari nati in Rosso Fuoco o Verde Foglia con un luogo d'incontro fuori da Hoenn: i file `.pk3` di Rubino, Zaffiro e Smeraldo delle cartucce del proprietario ne restano fuori, e lo stesso vale per ogni esemplare in Premier Ball.
 
 ## Che cosa vuol dire per la roadmap del 2026-10-05
 

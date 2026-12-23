@@ -13,14 +13,21 @@ contenerlo.
 Uso
 ---
     python tools/complemento-rubino-md.py
+    python tools/complemento-rubino-md.py --check
 
-Scrive `pokedex-home-completo/COMPLEMENTO-RUBINO.md`.
+Scrive `pokedex-home-completo/COMPLEMENTO-RUBINO.md`; con --check confronta il documento senza scriverlo ed esce
+con 1 se non è allineato.
 """
 
+import argparse
 import collections
 import json
+import os
 import sys
 from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rigenera_sicuro  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -43,7 +50,37 @@ def gruppo(motivo):
     return "Altro"
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--check", action="store_true", help="confronta il documento generato senza scriverlo")
+    args = p.parse_args()
     rapporto = json.loads(LOTTO.joinpath("esemplari", "rapporto.json").read_text(encoding="utf-8"))
     nomi = NOMI.read_text(encoding="utf-8").split("\n")
     per_gruppo = collections.OrderedDict((t, []) for _, t in GRUPPI)
@@ -69,9 +106,9 @@ def main():
             md.append("| %s | %s | %d | %s | %s | %s | `%s…%s` |" % (
                 e["id"], nomi[e["specie"]], e["livello"], e["voce"], e["allenatore"], e["motivo"].replace("|", "/"),
                 e["sha256"][:8], e["sha256"][-8:]))
-    USCITA.write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
-    print("scritto %s" % USCITA)
+    return confronta_o_scrivi(str(USCITA), "\n".join(md) + "\n", args.check, "tools/complemento-rubino-md.py",
+                              schema=r"^#{1,6} ")
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

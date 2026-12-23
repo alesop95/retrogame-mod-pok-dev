@@ -48,7 +48,7 @@ Chi vuole soltanto gli offset non ha bisogno di questo percorso: gli serve [[DAT
 |---|---|
 | [[20-architettura-codice]] | come si stratifica il codice perché resti valido qualunque opzione si scelga |
 | [[21-collaudo]] | che cosa si collauda su dati sintetici, che cosa su emulatore e che cosa solo su ferro |
-| [[22-strumenti]] | gli strumenti che il progetto ha già, cosa fanno e come si rilanciano |
+| [[22-strumenti]] | gli strumenti del progetto che hanno un ragionamento da spiegare, cosa fanno e come si rilanciano, e quale strumento serve a quale anello della catena verso HOME |
 | [[strumenti-esterni]] | gli strumenti interattivi citati dalle fonti, che cosa fanno e se il progetto ne eredita la logica, e gli strumenti del progetto che riprendono un'applicazione o un servizio del web, con lo sviluppo tecnico di ciascuno |
 | [[censimento-fonti-codice]] | i 110 repository di codice citati dal registro delle fonti, con metadati e uso nel progetto (generato) |
 | [[fonti-codice-schede]] | la scheda tecnica di ciascun repository di codice citato dalle fonti, raggruppata per track (generato) |
@@ -59,6 +59,7 @@ Chi vuole soltanto gli offset non ha bisogno di questo percorso: gli serve [[DAT
 
 | Nota | Che cosa contiene |
 |---|---|
+| [[diagrammi/README\|diagrammi]] | sette diagrammi dal 2026-12-23: la catena verso HOME, il ciclo di un giro, i controlli di chiusura, la mappa dei track, il calendario, il giorno della Switch e il flusso della memoria |
 | [[24-fonti-di-community]] | perché alcune informazioni esistono solo in una chat, come si esportano e a quale costo |
 | [[30-opzioni-implementative]] | le quattro strade di ADR-008, il loro costo reale alla luce di ciò che sappiamo oggi |
 | [[31-glossario]] | i termini che ricorrono in tutto il progetto |

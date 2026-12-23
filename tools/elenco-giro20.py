@@ -21,7 +21,7 @@ Fuori dall'elenco, dichiarati: i simboli d'origine per specie (asse non adottato
 rappresentabili in HOME, gli starter evoluti della demo di Rubino Omega e Zaffiro Alpha (la libreria non ha un incontro
 che li renda legali), Arceus di Platino (il Flauto Azzurro non è mai stato distribuito).
 
-Uso:  python tools/elenco-giro20.py [--scrivi]
+Uso:  python tools/elenco-giro20.py [--scrivi | --check]
 """
 import argparse
 import collections
@@ -31,6 +31,8 @@ import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
+sys.path.insert(0, QUI)
+import rigenera_sicuro  # noqa: E402
 DATI = os.path.join(RADICE, "pokedex-home-completo", "data")
 USCITA = os.path.join(DATI, "giro20-elenco.json")
 FAMIGLIA = {"RD": "RBY", "GN": "RBY", "BU": "RBY", "YW": "RBY", "GD": "GSC", "SI": "GSC", "C": "GSC", "R": "RS", "S": "RS", "E": "E",
@@ -50,9 +52,37 @@ def tipo(cat):
     return "scambio" if "trade" in c or c == "scambio" else ("uovo" if "egg" in c or c == "uovo" else "dono o fisso")
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scrivi", action="store_true")
+    p.add_argument("--check", action="store_true", help="confronta il file generato senza scriverlo")
     a = p.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -170,17 +200,17 @@ def main():
     print("GIRO 20 da produrre, per versione del gioco (ADR-163): %d esemplari" % (len(voci) + len([k for k in esatto if k not in voci])))
     print("misura per singola cartuccia (ADR-164): %d esemplari; tolte %d coppie senza incontro nella cartuccia o indistinguibili" % (len(cart), len(inesistenti)))
     print("  per gioco: " + ", ".join("%s %d" % kv for kv in sorted(per_gioco.items())))
-    if a.scrivi:
-        json.dump({"nota": "Generato da tools/elenco-giro20.py --scrivi, 2026-12-02, ADR-162. Regola per versione del gioco (ADR-163): si producono per_famiglia e in_piu_per_gioco_esatto; per_cartuccia misura la regola portata alla singola cartuccia, decisione aperta.",
+    if a.scrivi or a.check:
+        testo = json.dumps({"nota": "Generato da tools/elenco-giro20.py --scrivi, 2026-12-02, ADR-162. Regola per versione del gioco (ADR-163): si producono per_famiglia e in_piu_per_gioco_esatto; per_cartuccia misura la regola portata alla singola cartuccia, decisione aperta.",
                    "regola": "per versione del gioco (ADR-163): da produrre per_famiglia più in_piu_per_gioco_esatto; per_cartuccia è la misura della decisione aperta",
                    "per_cartuccia": [dict(v, chiave=[str(c) for c in k]) for k, v in cart.items()],
                    "per_cartuccia_per_gioco": dict(sorted(per_gioco.items())),
                    "per_cartuccia_senza_incontro": len(inesistenti),
                    "per_famiglia": [dict(v, chiave=[str(c) for c in k]) for k, v in voci.items()],
-                   "in_piu_per_gioco_esatto": [dict(v, chiave=[str(c) for c in k]) for k, v in esatto.items() if k not in voci]},
-                  open(USCITA, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
-        print("scritto", os.path.relpath(USCITA, RADICE))
+                   "in_piu_per_gioco_esatto": [dict(v, chiave=[str(c) for c in k]) for k, v in esatto.items() if k not in voci]}, ensure_ascii=False, indent=1)
+        return confronta_o_scrivi(USCITA, testo, a.check, "tools/elenco-giro20.py --scrivi")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

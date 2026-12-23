@@ -212,6 +212,15 @@ PAROLA_SERIALE_CORTO = re.compile(r"numero di serie|serial number|seriale del vo
 INTERVALLO_ANNI = re.compile(r"^(?:19|20)\d\d-(?:19|20)\d\d$")
 SEME_CONSOLE = re.compile(r"(?:movable\.sed|LocalFriendCodeSeed(?:_[AB])?)[^\n]{0,60}?"
                           r"(?<![0-9A-Za-z])([0-9A-Fa-f]{16,})(?![0-9A-Za-z])")
+# Il numero di serie di una Nintendo Switch, aggiunto il 2026-12-23 dal controllo profondo: il registro chiede al
+# proprietario di mandarlo per decidere se una console usata si può modificare, quindi passa per la sessione e la
+# regola chat-non-e-memoria spinge a scriverlo in un file tracciato. La forma è una X, due lettere di modello e di
+# regione e dieci o undici cifre, come XAW1 seguito dal resto; conta solo accanto a «numero di serie» o a «Switch».
+# Si esentano i valori che finiscono con almeno cinque zeri: sono i limiti dei lotti delle tabelle pubbliche, che la
+# scheda del track cita apposta, e un seriale vero che finisca così ha una probabilità di uno su centomila.
+SERIALE_SWITCH = re.compile(r"(?<![0-9A-Za-z])X[A-Z]{2}[0-9]{10,11}(?![0-9A-Za-z])")
+PAROLA_SWITCH = re.compile(r"\bSwitch\b", re.I)
+LIMITE_DI_LOTTO = re.compile(r"0{5}$")
 
 
 def cerca_id_console(contenuto):
@@ -234,6 +243,11 @@ def cerca_id_console(contenuto):
             trovati.append((m.start(), m.group(0), "numero di serie di volume"))
     for m in SEME_CONSOLE.finditer(contenuto):
         trovati.append((m.start(1), m.group(1), "seme o chiave della console"))
+    for m in SERIALE_SWITCH.finditer(contenuto):
+        if LIMITE_DI_LOTTO.search(m.group(0)):
+            continue
+        if vicino(PAROLA_SERIALE_CORTO, m.start(), m.end()) or vicino(PAROLA_SWITCH, m.start(), m.end()):
+            trovati.append((m.start(), m.group(0), "numero di serie di una Switch"))
     return sorted(trovati)
 
 
@@ -248,6 +262,7 @@ def autotest_console():
     id0, id1 = "ID" + "0", "ID" + "1"
     serie_lungo = "1A2B3C4D" + "-" + "5E6F" + ":" + "7A8B"
     serie_corto = "C0DE" + "-" + "BEEF"
+    serie_switch = "XAW1" + "0074123456"
     positivi = [
         ("cartella ID0 sulla stessa riga", "%s: Nintendo 3DS/%s/" % (id0, h32.upper()), h32.upper()),
         ("cartella ID1 nominata sulla riga prima",
@@ -256,6 +271,9 @@ def autotest_console():
         ("seriale di volume in forma corta", "Volume Serial Number is %s" % serie_corto, serie_corto),
         ("contenuto di movable.sed", "movable.sed: " + h32, h32),
         ("seme LocalFriendCodeSeed", "LocalFriendCodeSeed_B = " + h16, h16),
+        ("numero di serie di una Switch", "Il numero di serie della Switch del candidato: %s, controllato." % serie_switch,
+         serie_switch),
+        ("numero di serie di una Switch senza la parola Switch", "numero di serie " + serie_switch, serie_switch),
     ]
     negativi = [
         ("impronta SHA-256 accanto a ID0", "%s sha256 %s" % (id0, h32 * 2)),
@@ -267,6 +285,8 @@ def autotest_console():
         ("data accanto a serie", "serie del 2026-10-06"),
         ("righe di sorgente accanto a serie", "la serie di vittorie, righe 1836" + "-" + "1839"),
         ("indirizzi di memoria accanto a Serial", "Serial\n FFA9" + "-" + "FFAD - Serial status data"),
+        ("limite di lotto della tabella pubblica", "Switch, lotto da XAW1" + "0065000000 a XAW7" + "0017500000"),
+        ("forma di seriale Switch lontana dalle parole", "codice " + serie_switch + " di un prodotto"),
     ]
     falliti = 0
     for nome, testo, atteso in positivi:

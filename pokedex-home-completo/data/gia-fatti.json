@@ -101,6 +101,14 @@
       "parole": [
         "Chikorita, Tepig e Totodile"
       ]
+    },
+    {
+      "voce": "Violetto comprato",
+      "fatto_il": "2026-12-20",
+      "parole": [
+        "compri Scarlatto o Violetto",
+        "comprare Scarlatto o Violetto"
+      ]
     }
   ]
 }

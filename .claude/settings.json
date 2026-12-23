@@ -22,7 +22,21 @@
       "Read(.env.*)",
       "Read(~/.ssh/**)",
       "Read(~/.aws/credentials)",
-      "Bash(rm -rf:*)"
+      "Bash(rm -rf:*)",
+      "Bash(git add:*)",
+      "Bash(git clean:*)",
+      "Bash(git stash:*)",
+      "Bash(git checkout --:*)",
+      "Bash(git filter-repo:*)",
+      "Bash(python -m git_filter_repo:*)",
+      "Read(**/movable.sed)",
+      "Read(**/boot9.bin)",
+      "Read(**/boot11.bin)",
+      "Read(**/otp.bin)",
+      "Read(**/nand*.bin)",
+      "Read(**/sector0x96.bin)",
+      "Read(**/*.keys)",
+      "Read(**/LocalFriendCodeSeed_*)"
     ],
     "ask": [
       "Bash(npm publish:*)",
@@ -37,8 +51,8 @@
     "SessionStart": [
       {
         "hooks": [
-          { "type": "command", "command": "python \"E:/retrogame-mod-pok-dev/tools/controlla-eventi-nuovi.py\" --breve", "timeout": 30 },
-          { "type": "command", "command": "python \"E:/retrogame-mod-pok-dev/tools/controlla-fonti-vive.py\" --breve", "timeout": 90 }
+          { "type": "command", "command": "python tools/controlla-eventi-nuovi.py --breve", "timeout": 30 },
+          { "type": "command", "command": "python tools/controlla-fonti-vive.py --breve", "timeout": 90 }
         ]
       }
     ]

@@ -12,7 +12,7 @@ l'allenatore o l'ID; per un uovo, un esemplare nato da un uovo; per le altre cat
 di Stadium e Stadium 2 restano sulle cartucce Game Boy e non passano da Bank; quelli di HOME non dipendono da Bank: si
 contano a parte.
 
-Uso:  python tools/confronta-foglio-greenpangolin.py [--foglio XLSX] [--scrivi]
+Uso:  python tools/confronta-foglio-greenpangolin.py [--foglio XLSX] [--scrivi | --check]
       predefinito: _notes/fonti/raccolte/reddit-1ya8lld-fonti-2026-12-02/foglio-scambi-doni.xlsx (scaricato il 2026-12-02)
 """
 import argparse
@@ -26,6 +26,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
 sys.path.insert(0, QUI)
 import in_home  # noqa: E402
+import rigenera_sicuro  # noqa: E402
 
 FOGLIO = os.path.join(RADICE, "_notes", "fonti", "raccolte", "reddit-1ya8lld-fonti-2026-12-02", "foglio-scambi-doni.xlsx")
 USCITA = os.path.join(RADICE, "pokedex-home-completo", "data", "confronto-foglio-greenpangolin.json")
@@ -72,10 +73,38 @@ def chiave_gioco(g):
     return g
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--foglio", default=FOGLIO)
     p.add_argument("--scrivi", action="store_true")
+    p.add_argument("--check", action="store_true", help="confronta il file generato senza scriverlo")
     a = p.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -220,11 +249,12 @@ def main():
     for e in esito:
         if e["stato"] in ("mancante", "specie non riconosciuta", "gioco non riconosciuto"):
             print("  %s | %s | %s | %s | %s | in HOME dallo stesso gioco: %s" % (e["stato"], e["gioco"], e["pokemon"], e["categoria"], e["allenatore_id"], "; ".join(e.get("in_home_stesso_gioco", [])) or "niente"))
-    if a.scrivi:
-        json.dump({"nota": "Generato da tools/confronta-foglio-greenpangolin.py --scrivi sul giudizio %s, 2026-12-02, ADR-161." % os.path.basename(in_home.GIUDIZIO_CORRENTE),
-                   "righe": esito}, open(USCITA, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
-        print("scritto", os.path.relpath(USCITA, RADICE))
+    if a.scrivi or a.check:
+        testo = json.dumps({"nota": "Generato da tools/confronta-foglio-greenpangolin.py --scrivi sul giudizio %s, 2026-12-02, ADR-161." % os.path.basename(in_home.GIUDIZIO_CORRENTE),
+                   "righe": esito}, ensure_ascii=False, indent=1)
+        return confronta_o_scrivi(USCITA, testo, a.check, "tools/confronta-foglio-greenpangolin.py --scrivi")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

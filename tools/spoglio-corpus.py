@@ -329,18 +329,21 @@ def self_test():
           "Bulbasaur" not in testo[i:], testo[i:][:40])
 
     # I due formati della cartella dei testi, che confonderli rende un vocabolario cieco.
+    # La cartella di prova si toglie all'uscita dal blocco: fino al 2026-12-23 ogni corsa ne lasciava
+    # una nella cartella temporanea del sistema.
     import tempfile
-    d = tempfile.mkdtemp()
-    os.makedirs(os.path.join(d, TESTI))
-    io.open(os.path.join(d, TESTI, "prova.txt"), "w", encoding="utf-8").write(
-        "RibbonChampionKalos\tKalos Champion\nRibbonEffort\tEffort\n")
-    letti = carica_nomi(d, "prova.txt")
-    prova("dalla tabella a due campi si prende il nome e non la chiave",
-          letti == ["Kalos Champion", "Effort"], str(letti))
-    io.open(os.path.join(d, TESTI, "prova2.txt"), "w", encoding="utf-8").write(
-        "Bulbasaur\nIvysaur\n")
-    prova("dalla tabella a un campo si prende la riga",
-          carica_nomi(d, "prova2.txt") == ["Bulbasaur", "Ivysaur"], "")
+    with tempfile.TemporaryDirectory(prefix="spoglio-collaudo-", ignore_cleanup_errors=True) as d:
+        os.makedirs(os.path.join(d, TESTI))
+        with io.open(os.path.join(d, TESTI, "prova.txt"), "w", encoding="utf-8") as f:
+            f.write("RibbonChampionKalos\tKalos Champion\nRibbonEffort\tEffort\n")
+        letti = carica_nomi(d, "prova.txt")
+        prova("dalla tabella a due campi si prende il nome e non la chiave",
+              letti == ["Kalos Champion", "Effort"], str(letti))
+        with io.open(os.path.join(d, TESTI, "prova2.txt"), "w", encoding="utf-8") as f:
+            f.write("Bulbasaur\nIvysaur\n")
+        prova("dalla tabella a un campo si prende la riga",
+              carica_nomi(d, "prova2.txt") == ["Bulbasaur", "Ivysaur"], "")
+    prova("la cartella di prova non resta nella cartella temporanea", not os.path.exists(d), d)
 
     prova("gli ambigui sono pochi", len(AMBIGUI) < 40, str(len(AMBIGUI)))
 

@@ -108,6 +108,9 @@ OBBLIGHI = [
     ("ADR-123, ADR-124, ADR-125, ADR-130, ADR-131, ADR-136, ADR-140", "giri di bonifica e delle cartucce, già eseguiti", "giri in HOME della ROADMAP"),
     # dal 2026-12-09 (ADR-164): il si' del proprietario alla singola cartuccia e ai simboli d'origine, che non stanno nei posti di HOME
     ("ADR-164", "un esemplare per ogni singola cartuccia, i simboli d'origine per specie, le voci cromatiche con lo scanner QR", "elenco per cartuccia (`per_cartuccia` di giro20-elenco.json); simboli d'origine (Bank-Exclusive Entities); dove metterli e procedura QR da misurare"),
+    # dal 2026-12-22 (ADR-165): chiude la parte aperta di ADR-164, cioè dove mettere i giri 23 e 24; non chiede esemplari nuovi
+    # ma posti, quindi la misura è quella dei posti e non un elenco da produrre
+    ("ADR-165", "niente secondo account di HOME: posti per i giri 23 e 24 dal parcheggio in Violetto e dalla liberazione delle 279 copie doppie", "copie secondarie da parcheggiare (`tools/censimento-parcheggio.py`, `tools/pkhex-parcheggio-switch`); copie doppie da liberare (`tools/elenco-da-liberare.py`)"),
     ("ADR-105, ADR-157, ADR-158, ADR-159, ADR-160, ADR-161, ADR-162, ADR-163", "prima si chiude tutto ciò che passa da Bank: il giro 20 e la prova con fonti indipendenti", "incontri con traccia unica; decompilazioni; statici per gioco esatto; foglio di greenpangolin17; Bank-Exclusive Entities; cromatici da carte dono"),
     # dal 2026-12-02 le decisioni da ADR-001 ad ADR-105, passate da un subagente e verificate dall'agente (ADR-159)
     ("ADR-031, ADR-045", "tutti gli esemplari da distribuzione, un esemplare per ogni allenatore dichiarato", "eventi della libreria; varianti delle carte; Eventdex di Serebii"),
@@ -170,7 +173,14 @@ def misura_statici(copie, esemplari):
 NON_PRODUZIONE = set(range(2, 31)) | {32, 33, 34, 36, 37, 38, 39, 42, 43, 44, 46, 48, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62,
                   63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77, 78, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
                   93, 94, 95, 97, 98, 100, 101, 102, 103, 104, 112, 127, 129, 132, 133, 134, 135, 137, 138, 139, 149, 150, 151,
-                  152, 153, 154}
+                  152, 153, 154,
+                  # 2026-12-22: ADR-166 rimanda la fase Switch (iniezione, sfide con una metà da Switch, raid) a dopo Bank e
+                  # vieta di portare Pokémon da Violetto in HOME prima; ADR-167 riguarda la pila tampone e le cartucce DS
+                  # 2026-12-23: ADR-168 corregge ADR-082 e una frase sul .gitignore, e cambia il criterio del lotto
+                  # scelto per Switch, che è della fase dopo Bank e non tocca le misure di questo controllo
+                  166, 167, 168,
+                  # 2026-12-23: ADR-169 sposta le note dell'agente dentro il vault di Obsidian
+                  169}
 
 
 def controlla_obblighi():

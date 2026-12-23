@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Attraversa l'archivio delle distribuzioni di Serebii e ne ricava un censimento tracciato.
+"""Attraversa l'archivio delle distribuzioni di Serebii e ne ricava due tabelle e una coda tracciate.
 
 Perche' questa fonte, e perche' non basta la base dei doni del verificatore
 --------------------------------------------------------------------------
@@ -29,7 +29,11 @@ successiva, e non riscarica cio' che ha gia'. Non e' scrupolo formale: e' un sit
 persona, e mille richieste in pochi secondi sono un carico che non gli va imposto per una comodita'
 nostra. Le pagine grezze restano sotto `_notes/`, che git ignora, perche' sono contenuto di terzi;
 cio' che entra nel version control e' il censimento con l'attribuzione, non la copia, secondo la
-regola gia' scritta nel registro delle fonti.
+regola gia' scritta nel registro delle fonti. Le uscite tracciate sono tre: --censimento scrive
+pokedex-home-completo/data/serebii-eventi.csv, le distribuzioni lette dalle pagine di specie, e
+pokedex-home-completo/data/serebii-eventi-senza-specie.csv, quelle che solo le pagine indice
+conoscono; --senza-carta scrive pokedex-home-completo/EVENTI-SENZA-CARTA.md, la coda delle
+consegne che nessuna carta porta.
 
 Che cosa porta una voce, e che cosa se ne sa con certezza
 --------------------------------------------------------
@@ -51,6 +55,7 @@ Uso
     python tools/leggi-serebii-eventi.py --scarica --limite 20
     python tools/leggi-serebii-eventi.py --scarica
     python tools/leggi-serebii-eventi.py --censimento
+    python tools/leggi-serebii-eventi.py --senza-carta
     python tools/leggi-serebii-eventi.py --self-test
 """
 
@@ -68,7 +73,6 @@ from html import unescape
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(RADICE, "_notes", "fonti", "raccolte", "serebii")
 MAPPA = os.path.join(CACHE, "mappa.json")
-USCITA = os.path.join(RADICE, "pokedex-home-completo", "CENSIMENTO-SEREBII.md")
 TABELLA = os.path.join(RADICE, "pokedex-home-completo", "data", "serebii-eventi.csv")
 SOLO_INDICE = os.path.join(RADICE, "pokedex-home-completo", "data", "serebii-eventi-senza-specie.csv")
 
@@ -523,7 +527,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--mappa", action="store_true", help="scarica l'indice e ne estrae gli indirizzi")
     ap.add_argument("--scarica", action="store_true", help="scarica le pagine che mancano dalla cache")
-    ap.add_argument("--censimento", action="store_true", help="spoglia la cache e scrive i documenti")
+    ap.add_argument("--censimento", action="store_true", help="spoglia la cache e scrive le due tabelle CSV")
     ap.add_argument("--limite", type=int, default=0, help="quante pagine scaricare al massimo")
     ap.add_argument("--pausa", type=float, default=PAUSA, help="secondi fra una richiesta e l'altra")
     ap.add_argument("--senza-carta", action="store_true", dest="senza_carta",
@@ -642,26 +646,7 @@ def main(argv=None):
         print("scritte le tabelle in %s e %s" % (TABELLA, SOLO_INDICE))
         return 0
 
-        if not os.path.exists(MAPPA):
-            print("rifiutato: manca la mappa, si ottiene con --mappa")
-            return 1
-        voci_mappa = json.load(io.open(MAPPA, encoding="utf-8"))
-        tutte, pagine = [], 0
-        for v in voci_mappa:
-            if not v["url"].startswith("/events/dex/"):
-                continue
-            percorso = os.path.join(CACHE, nome_file(v["url"]) + ".html")
-            if not os.path.exists(percorso):
-                continue
-            html = io.open(percorso, encoding="utf-8", errors="replace").read()
-            tutte.extend(voci_della_pagina(html, v["url"]))
-            pagine += 1
-        io.open(TABELLA, "w", encoding="utf-8", newline="\n").write(in_csv(tutte))
-        print("censite %d distribuzioni da %d pagine di specie" % (len(tutte), pagine))
-        print("scritta la tabella in %s" % TABELLA)
-        return 0
-
-    ap.error("serve una fra --mappa, --scarica, --censimento e --self-test")
+    ap.error("serve una fra --mappa, --scarica, --censimento, --senza-carta e --self-test")
 
 
 if __name__ == "__main__":

@@ -314,19 +314,24 @@ def collaudo():
     prova("l'insieme della nona si legge dal verificatore che lo dichiara",
           nona == set(["RibbonMarkGourmand", "RibbonMarkTitan"]))
 
+    # La cartella di prova si toglie all'uscita dal blocco: fino al 2026-12-23 ogni corsa ne lasciava
+    # una nella cartella temporanea del sistema.
     import tempfile
-    cartella = tempfile.mkdtemp(prefix="marchi-collaudo-")
-    percorso = os.path.join(cartella, "esemplare.bin")
-    dato = bytearray(0x50)
-    dato[0x37] |= 1 << 1
-    open(percorso, "wb").write(bytes(dato))
-    conto, quanti = portati([percorso], {"RibbonMarkCloudy": (0x37, 1),
-                                         "RibbonMarkTitan": (0x3F, 5)})
+    with tempfile.TemporaryDirectory(prefix="marchi-collaudo-", ignore_cleanup_errors=True) as cartella:
+        percorso = os.path.join(cartella, "esemplare.bin")
+        dato = bytearray(0x50)
+        dato[0x37] |= 1 << 1
+        with open(percorso, "wb") as f:
+            f.write(bytes(dato))
+        conto, quanti = portati([percorso], {"RibbonMarkCloudy": (0x37, 1),
+                                             "RibbonMarkTitan": (0x3F, 5)})
+        corto = os.path.join(cartella, "corto.bin")
+        with open(corto, "wb") as f:
+            f.write(b"\x00" * 4)
+        conto2, _ = portati([corto], {"RibbonMarkTitan": (0x3F, 5)})
+    prova("la cartella di prova non resta nella cartella temporanea", not os.path.exists(cartella))
     prova("un marchio acceso si conta", conto.get("RibbonMarkCloudy") == 1 and quanti == 1)
     prova("negativo: un marchio spento non si conta", conto.get("RibbonMarkTitan", 0) == 0)
-    corto = os.path.join(cartella, "corto.bin")
-    open(corto, "wb").write(b"\x00" * 4)
-    conto2, _ = portati([corto], {"RibbonMarkTitan": (0x3F, 5)})
     prova("negativo: un file piu' corto della posizione non produce un errore ne' un falso "
           "positivo", conto2.get("RibbonMarkTitan", 0) == 0)
 

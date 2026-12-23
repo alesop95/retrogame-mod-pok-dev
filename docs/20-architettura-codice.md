@@ -10,6 +10,8 @@ vedi_anche: ["[[07-conversione-vincoli]]", "[[21-collaudo]]", "[[22-strumenti]]"
 
 Il progetto ha una decisione aperta, registrata come ADR-008, fra quattro strade implementative molto diverse fra loro. La tentazione naturale è aspettare la decisione prima di scrivere codice. Questa nota sostiene il contrario, e propone una stratificazione in cui la maggior parte del lavoro è indipendente dalla scelta.
 
+Il perimetro della nota è il ponte fra le generazioni su hardware originale, cioè la conversione dalla prima e seconda generazione alla terza, e resta valido per quel track. Non descrive l'architettura dell'intero progetto: gli strumenti della catena verso HOME, che è il fuoco corrente, sono collocati anello per anello nella sezione «La catena verso HOME, vista dagli strumenti» di [[22-strumenti]].
+
 ## L'osservazione che rende possibile tutto
 
 Chiunque trasferisca un Pokemon da generazione 1 o 2 a generazione 3 deve fare le stesse cose, indipendentemente da dove giri il codice. Deve interpretare la struttura sorgente, tradurre il testo, mappare la specie, ricostruire i campi che non esistono, comporre la struttura di destinazione, cifrarla e calcolarne il checksum. Che questo avvenga in Python su un portatile o in C su una GBA compilato con devkitARM non cambia niente della logica: cambia soltanto da dove arrivano i byte e dove vanno.

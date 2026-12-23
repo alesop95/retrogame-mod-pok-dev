@@ -149,11 +149,25 @@ dev.keys
 .switch/
 
 # Dati Pokemon esportati: sono contenuto di salvataggio, non conoscenza tecnica.
-# I .pk3 servono al trade LDN, gli altri formati coprono le generazioni successive.
+# Formati coperti: esemplari .pk1-.pk9, .pk[0-9]x, .pb, .ek, .pkm, .pa8 e .pa9 di
+# Arceus e Z-A; carte evento .wc, .wcfull, .wa, .wb, .pgf, .pgt, .pcd; i .bin degli
+# esemplari e delle copie Gen 3; i salvataggi 3DS di Checkpoint e JKSM, che si
+# chiamano main. Le uscite stanno sotto _notes/, ma queste righe proteggono anche
+# una cartella di uscita scelta altrove (controllo profondo del 2026-12-22).
 *.pk[0-9]
+*.pk[0-9]x
 *.pb[0-9]
 *.ek[0-9]
 *.pkm
+*.pa[0-9]
+*.wc[0-9]
+*.wc[0-9]full
+*.w[ab][0-9]
+*.pgf
+*.pgt
+*.pcd
+*.bin
+**/main
 
 # --- Ausiliari di LaTeX (report di milestone sotto reports/) --------------------
 # Il sorgente .tex e il preambolo sono tracciati; il PDF è escluso dalla riga *.pdf
@@ -191,3 +205,4 @@ _vault*/
 
 # Il cervello dell'agente: note locali del vault, non si versionano (ADR-154)
 brain/
+# dal 2026-12-23 le note stanno in _vault<nome>/brain/ (ADR-169), già coperte da _vault*/; la riga sopra resta per un clone vecchio

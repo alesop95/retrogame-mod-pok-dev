@@ -1,10 +1,10 @@
 # Sottoprogetto: correzione dell'inventario corrotto di Pokemon Smeraldo
 
-Nato per correggere un inventario corrotto della cartuccia di Pokémon Smeraldo, dove oggetti rari erano finiti nella tasca Strumenti Base, agendo sul salvataggio estratto fisicamente con un lettore GBxCart RW e FlashGBX, senza invalidarlo. Il track è cresciuto: oggi le due cartucce possedute, Smeraldo e Rubino, sono la collezione di terza generazione del progetto, e ogni scrittura su di esse è un'operazione irreversibile su hardware che non si ricompra.
+Nato per correggere un inventario corrotto della cartuccia di Pokémon Smeraldo, dove oggetti rari erano finiti nella tasca Strumenti Base, agendo sul salvataggio estratto fisicamente con un lettore GBxCart RW e FlashGBX, senza invalidarlo. Il track è cresciuto fino a comprendere le quattro cartucce GBA del proprietario. Smeraldo e Rubino formano la collezione di terza generazione scritta del progetto; Zaffiro è stata estratta il 2026-11-25 ed è servita da fonte per HOME, con il giro 16; Verde Foglia è stata estratta il 2026-11-24 e la sua scrittura al 100% è in attesa. Ogni scrittura su una cartuccia è un'operazione irreversibile su hardware che non si ricompra.
 
 ## Dove siamo
 
-Al 2026-11-30, secondo l'indice di stato, Smeraldo ha l'ultimo giro di ADR-134 scritto dal 2026-11-20 con rilettura identica; sono pronti come file Smeraldo con Salvadanaio e Grotta Mutevole e Rubino con lo scambio della grotta, da scrivere oggi con J: collegato (ADR-151). Lo stato sta nell'[[memoria/index|indice di stato]] e nella scheda [[contesto/sub-smeraldo-save-fix]], corretta il 2026-11-30.
+Lo stato del track sta nella scheda [[contesto/sub-smeraldo-save-fix]], nell'[[memoria/index|indice di stato]] e nelle voci del gruppo F del registro delle pendenze, e questa pagina non lo ripete (ADR-153). Le scritture ancora da fare sono tre, ciascuna con J: collegato e dopo due letture nuove della cartuccia: Verde Foglia al 100%, Smeraldo con il Salvadanaio e la Grotta Mutevole e senza le Safari Ball, e il Rubino con lo scambio della grotta (ADR-148, ADR-149, ADR-150, ADR-151).
 
 ## Che cosa conta
 
@@ -20,13 +20,13 @@ ADR-006 chiude Action Replay e apre l'estrazione fisica. ADR-029 distingue l'ini
 
 ## Il sottoprogetto in breve
 
-Riparare la tasca oggetti corrotta su una cartuccia originale di Pokemon Smeraldo, agendo sul salvataggio estratto fisicamente dalla cartuccia con un lettore invece che con codici trucco. È un runbook operativo su hardware fisico, dove gli errori sono irreversibili, non un progetto software.
+Riparare la tasca oggetti corrotta su una cartuccia originale di Pokemon Smeraldo, agendo sul salvataggio estratto fisicamente dalla cartuccia con un lettore invece che con codici trucco. È un runbook operativo su hardware fisico, dove gli errori sono irreversibili; gli strumenti in `tools/` servono a leggere, comporre e verificare i salvataggi, non sono un prodotto a sé.
 
 ## Che cosa c'è in questa cartella
 
 L'handoff originale, conservato identico in `archivio/handoff/gba-save-extraction-smeraldo/HANDOFF_progetto_smeraldo.md` dal 2026-11-23 (ADR-137), è oggi storia, e lo stato canonico sta nella scheda `.claude/context/sub-smeraldo-save-fix.md`. Contiene il problema di partenza, la strada dell'Action Replay e le ragioni per cui è stata chiusa, la pipeline attiva basata su GBxCart RW e FlashGBX, le scelte di hardware e software con le loro motivazioni, la sequenza di setup su Windows, il dettaglio dello step corrente sui driver CH340 e l'elenco esplicito di ciò che non è ancora stato fatto.
 
-In `tools/emerald_bag_decode.py` c'è lo strumento di diagnosi, che si usa appena esiste un dump. Non scrive nulla sul salvataggio: valida firma e checksum di ogni sezione, sceglie lo slot più recente, ricompone il blocco di salvataggio, identifica il gioco confrontando le prove di tre candidati, smaschera le quantità dello zaino e riferisce le anomalie che sa riconoscere.
+In `tools/emerald_bag_decode.py` c'è lo strumento di diagnosi, che si usa sui dump delle cartucce, a partire da quello di Smeraldo del 2026-09-17. Non scrive nulla sul salvataggio: valida firma e checksum di ogni sezione, sceglie lo slot più recente, ricompone il blocco di salvataggio, identifica il gioco confrontando le prove di tre candidati, smaschera le quantità dello zaino e riferisce le anomalie che sa riconoscere.
 
 L'identificazione del gioco esiste per una ragione trovata in una discussione di Project Pokemon: un editor che identifica un salvataggio di Smeraldo come Rubino o Zaffiro fa finire gli oggetti negli slot sbagliati, perché applica la maschera sbagliata. Lo strumento quindi non si fida del parametro `--game` e per default lo deduce, stampando le prove di tutti i candidati.
 
@@ -49,7 +49,7 @@ Ne segue una conseguenza che va tenuta presente prima di guardare il dump: una q
 | la ricerca sui sette simboli d'oro | `STUDIO-04-parco-lotta-simboli-oro.md` |
 | le squadre prodotte e il loro spazio nei box | `STUDIO-05-squadre-e-spazio-nei-box.md` |
 | il giro sulla cartuccia del Rubino per l'identificativo segreto e il Pokédex (ADR-099, ADR-089), passo per passo | `RUNBOOK-RUBINO-SID-POKEDEX.md` |
-| l'analisi dell'Action Replay del 2026-08-16, con il manuale e i caveat del Duo per Windows e il collegamento al video | `2026-08-16-analisi-action-replay/` |
+| l'analisi dell'Action Replay del 2026-08-16, con il manuale e i caveat del Duo per Windows; le fonti dell'analisi e il video stanno in `SOURCES.md`, colonna SME | `2026-08-16-analisi-action-replay/` |
 | che cosa c'è in ciascuna delle 420 posizioni dei box, con l'illustrazione di ogni esemplare | `MAPPA-BOX-SMERALDO.md`, generata da `tools/emerald_mappa_box.py` |
 | la disposizione prevista del complemento sul Rubino di prova | `MAPPA-BOX-RUBINO.md`, dallo stesso strumento |
 | la collezione intera da stampare, Smeraldo e Rubino | `MAPPA-BOX-COLLEZIONE.pdf`, fuori da git, dallo stesso strumento |

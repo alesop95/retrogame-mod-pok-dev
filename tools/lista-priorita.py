@@ -63,7 +63,17 @@ PARENTESI = re.compile(r"\[(agente|foglio):[^\]]*\]")
 FOGLIO = re.compile(r"\[foglio:\s*([^\]]+?)\s*\]")
 # una promessa dell'agente dentro una voce del proprietario («il foglio lo preparo io»): il 2026-12-18 quella della
 # voce 9b non compariva in nessuna lista e il foglio non esisteva; ora la pagina la mostra fra «Le faccio io»
-PROMESSA = re.compile(r"\b(?:l[oaie]|te\s+l[oaie]|ve\s+l[oaie]|glie\s*l[oaie])\s+(?:preparo|faccio|scrivo|do|produco|rifaccio|mando|stampo)\s+io\b", re.I)
+# Dal 2026-12-23 anche il participio seguito da «da me» («scelto da me», «giro 23 rifatto da me», voce 6) e il futuro
+# in prima persona di un elenco chiuso di verbi; il participio non dipende dalla vocale prima della t, altrimenti
+# «scelto», «rifatto» e «scritto» non si vedono. «non la faccio io» è un rifiuto, non una promessa.
+PROMESSA = re.compile(
+    r"(?<!\bnon\s)\b(?:l[oaie]|te\s+l[oaie]|ve\s+l[oaie]|glie\s*l[oaie])\s+(?:preparo|faccio|scrivo|do|produco|rifaccio|mando|stampo)\s+io\b"
+    r"|\b\w+[st][oaie]\s+da\s+me\b"
+    r"|\b(?:preparer|rifar|far|scriver|produrr|mander|stamper|aggiorner|rigenerer|ricalcoler|controller|verificher|dar)ò\b",
+    re.I,
+)
+# una promessa che dipende da una decisione ancora aperta del proprietario non è un lavoro già dovuto
+CONDIZIONE = re.compile(r"\bse\s+sì\b", re.I)
 NOME = "Azioni manuali - sempre aggiornato"
 PDF = "Da fare.pdf"
 
@@ -115,14 +125,18 @@ def problemi(vv):
 
 
 def promesse(vv):
-    """Le frasi delle voci aperte non dell'agente in cui l'agente promette qualcosa: (numero, frase)."""
+    """Le frasi delle voci aperte non dell'agente in cui l'agente promette qualcosa: (numero, frase, condizionata).
+    Condizionata è la promessa di una voce «Tu, decisione» o di una frase introdotta da «Se sì»."""
     out = []
     for v in vv:
         if v[4] or v[5] == "Io":
             continue
-        for f in re.split(r"(?<=[.;:])\s", v[6]):
+        pezzi = re.split(r"(?<=[.;:])\s", v[6])
+        for i, f in enumerate(pezzi):
             if PROMESSA.search(f):
-                out.append((v[2], pulito(f.strip().rstrip(";"))))
+                prima = pezzi[i - 1] if i else ""
+                cond = v[5] == "Tu, decisione" or bool(CONDIZIONE.search(f)) or bool(re.search(r"\bse\s+sì:\s*$", prima, re.I))
+                out.append((v[2], pulito(f.strip().rstrip(";")), cond))
     return out
 
 
@@ -222,7 +236,8 @@ def pagina(vv, quando, rif, intest=None, pagine=None):
         subito = f'<div class="ora"><div class="et">Adesso</div><div class="t">({e(s["subito"][2])}) {e(frase(s["subito"][6])[0])}</div></div>'
     avvisi = "".join(f'<div class="avviso"><b>{e(k)}.</b> {e(pulito(t))}</div>' for k, t in intest.items())
     agente = "".join(f"<li>({e(v[2])}) {e(frase(v[6])[0])}</li>" for v in s["agente"])
-    agente += "".join(f"<li>({e(n)}, dentro la tua voce) {e(f)}</li>" for n, f in promesse(vv))
+    agente += "".join(f"<li>({e(n)}, dentro la tua voce) {e(f)}</li>" for n, f, c in promesse(vv) if not c)
+    agente += "".join(f"<li>({e(n)}, solo se decidi di sì) {e(f)}</li>" for n, f, c in promesse(vv) if c)
     agente = agente or "<li>niente</li>"
     gf = gia_fatti(con_parole=True)
     fatte = "".join(f"<li>{e(pulito(a))} <span class='data'>{e(b)}</span></li>" for a, b, _ in gf)
@@ -363,9 +378,18 @@ def autotest():
     assert "domani." in t and "agente:" not in t
     pr = voci("A. X. (1) Tu, con l'agente: provare. Il foglio lo preparo io, con le riserve. (2) Io: lo faccio io. "
               "(3) FATTA: te lo do io.\n")
-    assert promesse(pr) == [("1", "Il foglio lo preparo io, con le riserve.")], promesse(pr)
+    assert promesse(pr) == [("1", "Il foglio lo preparo io, con le riserve.", False)], promesse(pr)
     assert "(1, dentro la tua voce) Il foglio lo preparo io" in pagina(pr, "oggi", "abc"), "la promessa non si vede"
     assert promesse(voci("A. X. (1) Tu: dai il tuo Pokémon io lo ricevo.\n")) == [], "falso positivo su «io»"
+    # forme «da me» e futuro, audit del 2026-12-23 (voce 6 del registro)
+    dm = voci("A. X. (1) Tu: prova con un Pokémon scelto da me. Poi il giro 23 rifatto da me. (2) Tu: il foglio "
+              "lo preparerò domani. (3) Tu: mandami la foto. (4) Tu: me lo hai detto. (5) Tu: la saldatura non la faccio io.\n")
+    assert [(n, c) for n, _, c in promesse(dm)] == [("1", False), ("1", False), ("2", False)], promesse(dm)
+    dc = voci("A. X. (1) Tu, decisione: vuoi provare? Se sì: prova con un Pokémon scelto da me. "
+              "(2) Tu: decidi. Se sì: lo faccio io.\n")
+    assert [(n, c) for n, _, c in promesse(dc)] == [("1", True), ("2", True)], promesse(dc)
+    assert "(1, solo se decidi di sì) Prova con un Pokémon scelto da me" in pagina(dc, "oggi", "abc").replace("prova", "Prova"), \
+        "la promessa condizionata non si vede come tale"
     assert pdf_foglio("Codici QR") == SORGENTI["Codici QR"], "un foglio generato si legge da una copia"
     assert pdf_foglio("Codici QR", Path("x")) == Path("x") / "Codici QR.pdf"
     assert pdf_foglio("Coppie nel GTS") == FOGLI / "Coppie nel GTS.pdf"

@@ -25,6 +25,7 @@ Uso
 ---
     python tools/copertura-lotti.py            riepilogo
     python tools/copertura-lotti.py --scrivi   scrive anche pokedex-home-completo/COPERTURA-LOTTI.md, generato
+    python tools/copertura-lotti.py --check    esce con 1 se quel documento non è allineato, senza scrivere
 """
 import argparse
 import collections
@@ -36,6 +37,7 @@ RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ATTESE = os.path.join(RADICE, "_notes", "lavoro", "giudizi-copie", "attese-fino-gen7.json")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import in_home  # noqa: E402  dal 2026-11-25: i gruppi in HOME e il giudizio corrente
+import rigenera_sicuro  # noqa: E402
 COPIE = in_home.GIUDIZIO_CORRENTE
 USCITA = os.path.join(RADICE, "pokedex-home-completo", "COPERTURA-LOTTI.md")
 
@@ -67,9 +69,37 @@ def escluso(n, f):
     return None
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scrivi", action="store_true")
+    p.add_argument("--check", action="store_true", help="confronta il documento generato senza scriverlo")
     a = p.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -91,7 +121,7 @@ def main():
     forme = [v for v in mancanti if v["forma_n"] > 0]
     print("caselle che chiedono un esemplare: %d, coperte %d, mancanti %d (specie %d, forme %d)" %
           (totale, totale - len(mancanti), len(mancanti), len(specie), len(forme)))
-    if a.scrivi:
+    if a.scrivi or a.check:
         r = ["# Le caselle che i lotti devono coprire fino alla settima generazione, e quelle che mancano", "",
              "> Documento generato da `tools/copertura-lotti.py --scrivi`. Non si modifica a mano: si rigenera dopo ogni copia "
              "nuova. Regola: tutto ciò che esiste nei giochi fino al 3DS va nei lotti prima della chiusura di Bank, la Switch serve "
@@ -108,9 +138,8 @@ def main():
         r += ["| %d | %s | %s |" % (v["numero"], v["specie"], ", ".join(v["giochi"])) for v in specie]
         r += ["", "## Forme mancanti", "", "| Numero | Specie | Forma | Giochi |", "|---|---|---|---|"]
         r += ["| %d | %s | %s | %s |" % (v["numero"], v["specie"], v["forma"], ", ".join(v["giochi"])) for v in forme]
-        with open(USCITA, "w", encoding="utf-8", newline="\n") as f:
-            f.write("\n".join(r) + "\n")
-        print("Scritto " + os.path.relpath(USCITA, RADICE))
+        return confronta_o_scrivi(USCITA, "\n".join(r) + "\n", a.check, "tools/copertura-lotti.py --scrivi",
+                                  schema=r"^#{1,6} ")
     return 0
 
 

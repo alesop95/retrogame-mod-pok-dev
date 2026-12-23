@@ -26,11 +26,20 @@ Una fonte che non risponde dice «non verificabile» ed esce con zero, come il c
 apertura non blocca una sessione, ma non fa passare il silenzio per un esito. A lettura fatta della fonte cambiata si
 registra lo stato con `--segna`.
 
+Un riferimento di Bulbapedia può portare più pagine, e la misura è allora l'elenco delle revisioni nell'ordine dei
+titoli restituiti dall'API, senza i titoli. Fino al 2026-12-23 il rapporto di una fonte così cambiata stampava le
+due stringhe intere e l'indirizzo della prima pagina del riferimento, e chi leggeva le posizioni nell'ordine del nome
+le attribuiva alla pagina sbagliata: la revisione 4678583 era della Safari Ball e non della Sport Ball (registro
+delle pendenze e work log). Ora, quando la misura differisce, il rapporto confronta le due stringhe posizione per
+posizione contro i titoli ordinati e stampa per ogni pagina cambiata il titolo e il suo indirizzo. Il formato di
+«censito» resta lo stesso, quindi nessuna voce risulta cambiata per il solo nuovo rapporto.
+
 Uso
 ---
     python tools/controlla-fonti-vive.py            rapporto completo
     python tools/controlla-fonti-vive.py --breve    poche righe, per l'hook SessionStart
     python tools/controlla-fonti-vive.py --segna    fonti lette: tutte allo stato corrente
+    python tools/controlla-fonti-vive.py --autotest
 """
 
 import argparse
@@ -49,6 +58,7 @@ RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRO = os.path.join(RADICE, "pokedex-home-completo", "data", "fonti-sorvegliate.json")
 UA = "retrogame-mod-pok-dev (controllo fonti, sola lettura)"
 BULBA_API = "https://bulbapedia.bulbagarden.net/w/api.php"
+BULBA_WIKI = "https://bulbapedia.bulbagarden.net/wiki/"
 ARCTIC = "https://arctic-shift.photon-reddit.com/api/posts/ids?ids="
 
 
@@ -62,13 +72,17 @@ def impronta(testo):
     return hashlib.sha256(testo.encode("utf-8")).hexdigest()[:16]
 
 
-def misura(f):
+def misura(f, titoli=None):
+    """La misura della fonte. Per Bulbapedia, se `titoli` è una lista, vi aggiunge i titoli delle pagine nell'ordine
+    della misura."""
     tipo, rif = f["tipo"], f["riferimento"]
     if tipo == "bulbapedia":
         q = urllib.parse.urlencode({"action": "query", "prop": "revisions", "rvprop": "ids|timestamp", "titles": rif,
                                     "format": "json"})
         # piu' pagine si possono sorvegliare insieme, con i titoli separati da «|», come l'API li accetta
         pagine = sorted(json.loads(scarica(BULBA_API + "?" + q))["query"]["pages"].values(), key=lambda x: x["title"])
+        if titoli is not None:
+            titoli.extend(p["title"] for p in pagine)
         return ", ".join("revisione %s del %s" % (p["revisions"][0]["revid"], p["revisions"][0]["timestamp"][:10]) for p in pagine)
     if tipo == "github":
         # git ls-remote non ha il limite di richieste dell'API anonima di GitHub, che una sessione supererebbe
@@ -102,17 +116,59 @@ def misura(f):
     raise ValueError("tipo sconosciuto: " + tipo)
 
 
+def indirizzo(titolo):
+    return BULBA_WIKI + urllib.parse.quote(titolo.replace(" ", "_"), safe="_()'!,")
+
+
+def pagine_cambiate(censito, ora, titoli):
+    """Le pagine di un gruppo di Bulbapedia la cui revisione è cambiata: [(titolo, era, ora)]. None se le due misure non
+    si possono confrontare posizione per posizione (una pagina in più o in meno)."""
+    prima, dopo = censito.split(", "), ora.split(", ")
+    if not (len(prima) == len(dopo) == len(titoli)):
+        return None
+    return [(t, a, b) for t, a, b in zip(titoli, prima, dopo) if a != b]
+
+
+def descrivi(f, ora, titoli):
+    """La riga del rapporto per una fonte cambiata."""
+    if f["tipo"] == "bulbapedia" and len(titoli) > 1:
+        diff = pagine_cambiate(f["censito"], ora, titoli)
+        if diff is not None:
+            return "%s: %s" % (f["nome"], "; ".join("%s, era «%s», ora «%s» (%s)" % (t, a, b, indirizzo(t))
+                                                      for t, a, b in diff))
+    return "%s: era «%s», ora «%s» (%s)" % (f["nome"], f["censito"], ora, f["url"])
+
+
+def autotest():
+    titoli = ["Beast Ball", "Dream Ball", "Moon Ball", "Safari Ball", "Sport Ball"]
+    censito = ", ".join("revisione %d del 2026-10-0%d" % (n, i) for i, n in enumerate((1, 2, 3, 4, 5), 1))
+    ora = censito.replace("revisione 2 ", "revisione 22 ").replace("revisione 4 ", "revisione 44 ")
+    d = pagine_cambiate(censito, ora, titoli)
+    assert [t for t, _, _ in d] == ["Dream Ball", "Safari Ball"], d
+    riga = descrivi({"tipo": "bulbapedia", "nome": "Sfere", "censito": censito, "url": BULBA_WIKI + "Dream_Ball"}, ora, titoli)
+    assert "Safari Ball" in riga and "Safari_Ball" in riga and "Sport Ball" not in riga, riga
+    assert pagine_cambiate(censito, ora, titoli[:4]) is None, "una pagina in meno non si confronta per posizione"
+    assert indirizzo("Hayley's trades") == BULBA_WIKI + "Hayley's_trades"
+    assert indirizzo("My Pokémon Ranch") == BULBA_WIKI + "My_Pok%C3%A9mon_Ranch"
+    print("controlla-fonti-vive: autotest verde (5 casi)")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--breve", action="store_true")
     ap.add_argument("--segna", action="store_true")
+    ap.add_argument("--autotest", action="store_true")
     a = ap.parse_args()
+    if a.autotest:
+        return autotest()
     sys.stdout.reconfigure(encoding="utf-8")
     reg = json.load(io.open(REGISTRO, encoding="utf-8"))
     cambiate, nuove, mute = [], [], []
     for f in reg["sorvegliate"]:
+        titoli = []
         try:
-            ora = misura(f)
+            ora = misura(f, titoli)
         except Exception as e:  # una fonte che non risponde non blocca, ma si dice
             mute.append("%s (%s)" % (f["nome"], type(e).__name__))
             continue
@@ -121,7 +177,7 @@ def main():
         elif not f.get("censito"):
             nuove.append("%s: %s" % (f["nome"], ora))
         elif f["censito"] != ora:
-            cambiate.append("%s: era «%s», ora «%s» (%s)" % (f["nome"], f["censito"], ora, f["url"]))
+            cambiate.append(descrivi(f, ora, titoli))
     if a.segna:
         with io.open(REGISTRO, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(reg, fh, ensure_ascii=False, indent=1)

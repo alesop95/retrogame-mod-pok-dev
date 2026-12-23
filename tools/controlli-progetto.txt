@@ -22,9 +22,12 @@ piano-ridata.py --check
 elenco-da-liberare.py --check
 # I racconti degli eventi del catalogo vivente di HOME (ADR-127, ADR-138): ogni carta dei pedigree ha il suo.
 racconti-eventi.py verifica
-# Il cervello del vault, dal 2026-11-30 (ADR-153): le tre note generate seguono i registri e ogni
+# Il cervello del vault, dal 2026-11-30 (ADR-153): le note generate seguono i registri e ogni
 # collegamento fra doppie quadre delle note di brain/ porta a una nota del vault.
 # le note generate di brain/ (non tracciate) si riscrivono prima del controllo: uno strumento nuovo le lasciava indietro e fermava chiudi senza un difetto vero (2026-12-18, due volte nello stesso giorno); il controllo resta per i collegamenti
+# dal 2026-12-23 la nota dei giri legge i passi dalla prima sezione «La roadmap al» della ROADMAP, e --check avvisa
+# (senza fermare) delle righe di stato datato nelle note scritte a mano; l'autotest prova i due riconoscimenti
+brain.py --autotest
 brain.py genera
 brain.py --check
 # Gli obblighi delle decisioni, dal 2026-12-02 (ADR-161, L-022): ogni ADR deve avere la sua misura nella tabella
@@ -42,6 +45,9 @@ censimento-fonti-codice.py --check
 confronta-foglio-livingdex.py --check
 confronta-livingdex-pokepc.py --dataset _notes/fonti/cloni/pokepc-dataset --check
 catalogo-eventi-gen3.py --pkhex _notes/fonti/cloni/pkhex --check
+# il conteggio dei doni segreti dalla quarta alla nona generazione segue la libreria (2026-12-23: era rimasto alle
+# cifre di due release prima); legge il clone sotto _notes/ e in un clone del repository si ferma
+conteggio-doni-moderni.py --pkhex _notes/fonti/cloni/pkhex --markdown recreate-pokemon-distributions-events/CONTEGGIO-DONI-MODERNI.md --check
 censimento-id-notevoli.py --check
 censimento-id-notevoli.py --self-test
 proponi-covers-paths.py --autotest
@@ -52,17 +58,25 @@ schede-fonti-codice.py --check
 # lingue delle carte evento G4-G7 contro HOME (voce 7b delle pendenze, 2026-12-07): rapporto di controllo-prima-di-bank
 lingue-carte.py --check
 lingue-carte.py --autotest
-# censimento delle copie secondarie da parcheggiare in Scarlatto o Violetto (2026-12-10)
+# censimento delle copie secondarie da parcheggiare in Scarlatto o Violetto (2026-12-10); dal 2026-12-23 l'autotest prova
+# che un giro segnato «in HOME» esce dalla simulazione dei giri invece di contare due volte, e che un gemello vero resta doppio
+censimento-parcheggio.py --autotest
 censimento-parcheggio.py --check
 # nessun doppione nei giri pronti e non ancora passati in HOME (2026-12-10)
 doppioni-nei-giri.py --check
 # nessuna richiesta di una cosa già fatta nel registro e nel foglio da stampare (audit delle correzioni, 2026-12-10)
 gia-fatti.py --autotest
 gia-fatti.py --check
-# l'indice della memoria non resta indietro: data dello snapshot e commit di riferimento (audit delle correzioni, 2026-12-10, L-024)
+# la catena di HOME nella scheda del fuoco e nella prima sezione della ROADMAP è quella delle voci (1)-(6) del registro
+# (2026-12-23: la scheda portava ancora la catena del 2026-12-21 con tutti i controlli verdi)
+catena-home.py --autotest
+catena-home.py --check
+# l'indice della memoria non resta indietro: data dello snapshot e commit di riferimento (audit delle correzioni, 2026-12-10, L-024),
+# e dal 2026-12-23 anche i totali della catena di HOME, che devono essere quelli delle voci (1)-(6) del registro
 indice-aggiornato.py --autotest
 indice-aggiornato.py --check
 # le copie dei giri pronti sono quelle giudicate, conformi e scritte nel runbook (audit delle correzioni, 2026-12-10)
+giri-pronti.py --autotest
 giri-pronti.py --check
 
 # Presidi citati da correzioni passate che chiudi non lanciava (audit delle correzioni, 2026-12-10, L-026): ciascuno era
@@ -90,5 +104,79 @@ lista-priorita.py --desktop
 # nessun carattere di controllo nei file di testo: è l'escape di uno script finito sul disco (2026-12-18, due U+0008 in lista-priorita.py)
 caratteri-di-controllo.py --autotest
 caratteri-di-controllo.py
-# ogni carta delle liste di eventi per Switch di Bulbapedia è nel lotto scelto, o ha un motivo scritto (2026-12-18)
+# il lotto scelto degli eventi per Switch segue il suo criterio, un esemplare per carta, specie, forma e cromatico
+# (2026-12-23: prima uno per carta, e ne restavano fuori 34); legge i lotti sotto _notes/ e in un clone si ferma
+scegli-eventi-switch.py --autotest
+scegli-eventi-switch.py --check
+# ogni carta delle liste di eventi per Switch di Bulbapedia è nel lotto scelto con la sua specie, o ha un motivo scritto
+# (2026-12-18; dal 2026-12-23 la specie si confronta, non solo la carta)
+confronta-eventi-switch.py --autotest
 confronta-eventi-switch.py --check
+# il rapporto delle fonti vive dice quale pagina di un gruppo di Bulbapedia è cambiata (2026-12-23)
+controlla-fonti-vive.py --autotest
+
+# Controlli già pronti che chiudi non lanciava, aggiunti il 2026-12-23 dall'audit dei controlli (L-011, L-026): ciascuno
+# passava a mano, ma un controllo affidato alla memoria di chi chiude non gira. Le righe che leggono un clone sotto
+# _notes/fonti/cloni/ (pkhex, ace-builder) o i lavori sotto _notes/ si fermano in un clone del repository, come quelle sopra.
+# Il README e il suo indice dei track: CLAUDE.md chiedeva di lanciarlo a mano prima dei comandi Git.
+aggiorna-readme.py --check
+alfa-za-documento.py --check
+censimento-incursioni-swsh.py --check
+censimento-scambi.py --pkhex _notes/fonti/cloni/pkhex --check
+catalogo-eventi.py --ace _notes/fonti/cloni/ace-builder --pkhex _notes/fonti/cloni/pkhex --check
+lista-completa.py --check
+design-system.py genera --check
+# legge le cartelle di calcolo salvate in locale sotto _notes/, senza rete; 13 secondi il 2026-12-23
+leggi-foglio-google.py --check
+marchi.py --pkhex _notes/fonti/cloni/pkhex --out pokedex-home-completo/MARCHI.md --check
+schede-esclusivi.py --pkhex _notes/fonti/cloni/pkhex --ace _notes/fonti/cloni/ace-builder --check
+schede-esemplari.py --pkhex _notes/fonti/cloni/pkhex --ace _notes/fonti/cloni/ace-builder --check
+schede-esemplari-gen4.py --pkhex _notes/fonti/cloni/pkhex --check
+
+# Documenti e dati generati che dicono in testa «si rigenera dopo ogni giro» e non avevano un --check: dal 2026-12-23 lo
+# hanno, confrontano senza scrivere e scrivono con rigenera_sicuro. Leggono il giudizio corrente sotto _notes/lavoro/, e
+# elenco-produzione anche i rapporti JSON delle copie per HOME; in un clone si fermano. I sette JSON di data/ sono quelli
+# che controllo-prima-di-bank.py --scrivi rigenera prima del verdetto, più i due documenti gemelli.
+copertura-lotti.py --check
+elenco-produzione.py --check
+fiocchi-e-sfere-prima-di-bank.py --check
+complemento-rubino-md.py --check
+sfide-bank.py --check
+mosse-perdute.py --check
+ottenibilita-titoli.py --pkhex _notes/fonti/cloni/pkhex --markdown pokedex-home-completo/OTTENIBILITA-TITOLI.md --check
+condizionati-in-home.py --check
+verifica-decompilati.py --check
+confronta-bank-exclusives.py --check
+confronta-foglio-greenpangolin.py --check
+statici-per-gioco.py --check
+cromatici-da-doni.py --check
+elenco-giro20.py --check
+
+# Prove interne dei generatori e dei lettori (2026-12-23): sono il controllo indipendente che ADR-081 tiene accanto ai
+# generatori, e nessuno le lanciava. Durano un secondo o meno ciascuna; carica-lotto-gen3 scrive i suoi file di prova
+# nella cartella temporanea del sistema e non più in tools/.
+carica-lotto-gen3.py --self-test
+censimento-condizionati.py --self-test
+censimento-scambi.py --self-test
+confronta-foglio-livingdex.py --self-test
+confronta-livingdex-pokepc.py --self-test
+converti-salvataggio-vc.py --autotest
+enumera-differenze-sesso.py --self-test
+fiocchi.py --self-test
+genera-evento-gb.py --self-test
+genera-evento-gen3.py --self-test
+genera-evento-gen4.py --self-test
+genera-evento-gen5.py --self-test
+genera-incontro-gen3.py --self-test
+genera-incontro-gen4.py --self-test
+genera-scambio-gen3.py --self-test
+genera-scambio-gen4.py --self-test
+genera-scambio-gen5.py --self-test
+indice-fonti-unico.py --self-test
+leggi-deposito-gen6.py --self-test
+leggi-foglio-google.py --self-test
+leggi-serebii-eventi.py --self-test
+# la suite del pacchetto pokebridge (206 prove il 2026-12-23), dal 2026-12-23: più di venti strumenti di tools/ e di
+# gba-save-extraction-smeraldo/tools/ lo importano, fra cui mosse-mn.py e mosse-perdute.py qui sopra, e la suite la
+# lanciava solo chi si ricordava di rileggerla; una modifica che rompeva le prove passava chiudi in verde
+prove-pokebridge.py

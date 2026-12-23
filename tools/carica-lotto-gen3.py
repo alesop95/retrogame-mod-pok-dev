@@ -41,6 +41,7 @@ import glob
 import io
 import os
 import sys
+import tempfile
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PONTE = os.path.join(RADICE, "pokemon-gen12-gen3-bridge-original-hardware")
@@ -182,7 +183,9 @@ def self_test():
     # Controllo negativo sul quarto presidio: un record con il checksum guastato va rifiutato.
     guasto = bytearray(record)
     guasto[0x1C] ^= 0xFF
-    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_prova_guasta.tmp")
+    # I file di prova stanno nella cartella temporanea del sistema, non in tools/: la prova gira
+    # dentro chiudi e non deve lasciare residui nell'albero se cade a meta'.
+    percorso = os.path.join(tempfile.gettempdir(), "_prova_guasta_%d.tmp" % os.getpid())
     io.open(percorso, "wb").write(bytes(guasto))
     try:
         letto, motivo = leggi_esemplare(percorso)
@@ -192,7 +195,7 @@ def self_test():
         os.remove(percorso)
 
     # E un file di lunghezza sbagliata non entra nemmeno in lettura.
-    percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_prova_corta.tmp")
+    percorso = os.path.join(tempfile.gettempdir(), "_prova_corta_%d.tmp" % os.getpid())
     io.open(percorso, "wb").write(b"\x00" * 17)
     try:
         letto, motivo = leggi_esemplare(percorso)

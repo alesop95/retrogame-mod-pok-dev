@@ -571,7 +571,7 @@ La regola operativa è quindi da promuovere da osservazione a criterio: fra il g
 
 ### La soluzione, che era nei byte e non nel ragionamento
 
-La contraddizione fra la lingua giapponese e un nome latino si scioglie per un fatto delle due tabelle che nessuno dei due aveva guardato: sui caratteri latini esse sono allineate. Il byte che nella tabella internazionale rende la lettera A rende nella giapponese la medesima lettera a larghezza intera, e così per tutto l'alfabeto. Ne segue che un nome latino scritto dal gioco internazionale, riletto con la tabella giapponese, non da' spazzatura ma il medesimo nome in larghezza intera.
+La contraddizione fra la lingua giapponese e un nome latino si scioglie per un fatto delle due tabelle che nessuno dei due aveva guardato: sui caratteri latini esse sono allineate. Il byte che nella tabella internazionale rende la lettera A rende nella giapponese la medesima lettera a larghezza intera, e così per tutto l'alfabeto. Ne segue che un nome latino scritto dal gioco internazionale, riletto con la tabella giapponese, non dà spazzatura ma il medesimo nome in larghezza intera.
 
 È ciò che accadeva sulla cartuccia, e la spiegazione è semplice quando si separano due cose che avevo confuso: il byte della lingua e la tabella con cui i byte sono stati scritti. In un uovo il primo vale giapponese per costruzione del formato, mentre il secondo è quello del gioco che consegna l'uovo, che può essere internazionale. Il generatore sceglie ora la tabella del nome guardando il nome, cioè provando quella che sa scriverlo, e si rifiuta se nessuna delle due lo sa: un nome mutilo è un rilievo del verificatore e non un difetto estetico.
 

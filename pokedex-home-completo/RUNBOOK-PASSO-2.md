@@ -1,6 +1,8 @@
-# Passo 2: i giri 2, 3 e 4 di Rubino Omega, 721, 915 e 929 esemplari
+# Passo 2: i giri verso HOME, dal 2 al 24
 
-> Documento autorato, scritto il 2026-11-04 su richiesta del proprietario, nella stessa forma di `RUNBOOK-PASSO-1.md`, che resta il riferimento per il perché di ogni punto. Applica `rules/hardware-and-perimeter.md`: prima di ogni scrittura sulla console una copia di riserva in due copie su due percorsi distinti e verificata, e dopo ogni scrittura una rilettura confrontata sui byte. I passi segnati «agente» li esegue l'agente, con la scheda SD inserita nel PC. Il tratto da Pokémon Bank in poi resta del proprietario e fuori dall'assistenza, come dice la stessa regola: questo documento si ferma prima della banca e riprende con la verifica in HOME. I due giri si fanno uno dopo l'altro, e il secondo comincia solo quando il primo è registrato in HOME.
+> Documento autorato, scritto il 2026-11-04 su richiesta del proprietario, nella stessa forma di `RUNBOOK-PASSO-1.md`, che resta il riferimento per il perché di ogni punto. Applica `rules/hardware-and-perimeter.md`: prima di ogni scrittura sulla console una copia di riserva in due copie su due percorsi distinti e verificata, e dopo ogni scrittura una rilettura confrontata sui byte. I passi segnati «agente» li esegue l'agente, con la scheda SD inserita nel PC. Il tratto da Pokémon Bank in poi lo esegue il proprietario. Quando questa premessa fu scritta era anche fuori dall'assistenza; dal 2026-11-17 (ADR-132) Pokémon Bank e Transporter sono dentro l'assistenza come ogni altro passo, e le sezioni dei giri scritte prima di quella data lo dicono con il testo di allora. I giri si fanno uno dopo l'altro, e il successivo comincia solo quando il precedente è registrato in HOME.
+
+Giri ancora da fare al 2026-12-23: il 20, il 21 e il 22, dopo la liberazione delle voci vecchie e delle copie doppie, poi il 23 e il 24 con la coda e la copia giapponese, preceduti dal parcheggio nei giochi per Switch se il proprietario lo decide. Lo stato e i totali di HOME attesi dopo ciascun passo stanno nel gruppo A del registro `.claude/memory/pending.md`, che è la sola fonte: le sezioni qui sotto dicono come si fa ciascun giro.
 
 ## Che cosa si porta e in che stato è
 
@@ -594,8 +596,8 @@ PRIMA DEL GIRO, la liberazione delle 996 voci e delle 279 copie doppie con i due
 I nomi delle cartelle e delle riserve portano la data del giorno in cui si fa il giro, scritta come nei giri precedenti, per esempio `20261210`; qui sotto è `GIORNO`.
 
 1. Proprietario: spegni il 3DS del tutto.
-2. Proprietario: SD nel PC, e dimmi la lettera.
-3. Agente: copia di `/3ds/Checkpoint/saves/` nelle due riserve, con lo SHA-256 di ogni file.
+2. Proprietario: SD nel PC e disco J: collegato, e dimmi le lettere.
+3. Agente: copia di `/3ds/Checkpoint/saves/` nelle due riserve, `_notes/salvataggi/console/sd-checkpoint-<data>/` e `J:/backup-sd-3ds/<data>/`, con lo SHA-256 di ogni file sulla SD e nelle due copie, verificate con `sha256sum -c`; senza il disco J: o con un'impronta diversa l'agente si ferma.
 4. Agente: cartella `GIORNO-giro20` di Pokémon Ultra Moon con la copia di nome `main`, riletta dalla SD.
 5. Proprietario: espelli la SD e rimettila nel 3DS.
 6. Proprietario: avvia Checkpoint.
@@ -611,7 +613,7 @@ I nomi delle cartelle e delle riserve portano la data del giorno in cui si fa il
 16. Proprietario: il passaggio alla banca e a HOME, box per box nell'ordine dei numeri. Se qualcuno resta nei box, lascialo lì e dimmi box e posto.
 17. Proprietario: foto del totale di HOME, che è quello di prima più 610 (7984 se prima c'erano i 7374 dopo la liberazione). Poi, nel Pokédex di HOME, guarda Victini, Greninja, Floette e Hoopa e dimmi se compare la forma cromatica (Greninja di Ash, Floette Fiore Eterno, Hoopa vincolato e libero). Se non c'è, si riprova al giro 21 con le stesse scansioni del punto 15 del giro 20.
 18. Agente: GIRO20 «in HOME» in `tools/stampa-collezione.py`, giudizio nuovo, documenti rigenerati come al giro 19.
-19. Proprietario: nel GTS dai il Cranidos o lo Shieldon del box 24, posti 28 e 29, a chi offre l'altro, come nel foglio `coppie-gts`, e guarda «Trade Cranidos and Shieldon!».
+19. Proprietario, solo se la via della voce (8) del registro non ha funzionato, cioè cercare Cranidos nel GTS, riceverlo dando un Pokémon che non è della collezione e poi darlo a chi offre Shieldon: dai una delle due riserve del giro 20 a chi offre l'altro, come nel foglio `coppie-gts`. Le riserve sono il Cranidos maschio di livello 15 e lo Shieldon femmina di livello 15 con allenatore Alessio, ID 878221, gioco d'origine Ultrasole, incontrati al Percorso 8 (box 24, posti 28 e 29 di Ultraluna, che in HOME non si vedono). Prima di darne una controlla nella scheda di HOME il gioco d'origine e il luogo d'incontro: lo Shieldon femmina di livello 15 dello stesso allenatore ma di Sole è della collezione e non si dà, e lo stesso vale, dopo il giro 24, per i Cranidos maschi di livello 15 di Luna e di Ultraluna e per tutti quelli di livello diverso da 15, come i due di livello 1 dello stesso box 24. Se la scheda di HOME non mostra gioco d'origine e luogo, la riserva non si dà e resta la via della voce (8). Dopo lo scambio guarda il contatore di «Trade Cranidos and Shieldon!».
 
 Storia: la versione precedente di questa sezione, del 2026-12-02, descriveva la copia da 2 con i soli Cranidos e Shieldon; resta nella storia di git.
 
@@ -642,8 +644,8 @@ Scritto il 2026-12-07 su richiesta del proprietario dello stesso giorno: aggiung
 | 17 | Bidoof | HeartGold | 42 |
 
 1. Proprietario: spegni il 3DS del tutto.
-2. Proprietario: SD nel PC, e dimmi la lettera.
-3. Agente: copia di `/3ds/Checkpoint/saves/` nelle due riserve, con lo SHA-256 di ogni file.
+2. Proprietario: SD nel PC e disco J: collegato, e dimmi le lettere.
+3. Agente: copia di `/3ds/Checkpoint/saves/` nelle due riserve, `_notes/salvataggi/console/sd-checkpoint-<data>/` e `J:/backup-sd-3ds/<data>/`, con lo SHA-256 di ogni file sulla SD e nelle due copie, verificate con `sha256sum -c`; senza il disco J: o con un'impronta diversa l'agente si ferma.
 4. Agente: cartella `GIORNO-giro21` di Pokémon Ultra Moon con la copia di nome `main`, riletta dalla SD.
 5. Proprietario: espelli la SD e rimettila nel 3DS.
 6. Proprietario: avvia Checkpoint.
@@ -662,7 +664,7 @@ Scritto il 2026-12-07 su richiesta del proprietario dello stesso giorno: aggiung
 
 ## Giro 22, una cartuccia per volta, pronto il 2026-12-09
 
-Scritto il 2026-12-09 per ADR-164: il primo giro dei 2523 esemplari che il proprietario ha voluto il 2026-12-09, cioè un esemplare per ogni singola cartuccia e uno per ogni simbolo d'origine mancante (`pokedex-home-completo/PARCHEGGIO-SWITCH.md`). Le richieste le scrive `tools/giri-adr164-richieste.py` dalla misura su HOME dopo il giro 20; `tools/pkhex-produci-elenco` ne ha prodotti 2417 conformi su 2523 (i 106 non riusciti sono nella voce delle pendenze). Questo giro porta i primi 650 nell'ordine di produzione, tutti voci per cartuccia, perché è quanto sta nei posti liberi di HOME dopo il giro 21 senza parcheggio: HOME passa da 8295 a 8945 e restano 55 posti. I giri successivi chiedono prima il parcheggio nei giochi per Switch.
+Scritto il 2026-12-09 per ADR-164: il primo giro dei 2523 esemplari che il proprietario ha voluto il 2026-12-09, cioè un esemplare per ogni singola cartuccia e uno per ogni simbolo d'origine mancante (`pokedex-home-completo/PARCHEGGIO-SWITCH.md`). Le richieste le scrive `tools/giri-adr164-richieste.py` dalla misura su HOME dopo il giro 20; `tools/pkhex-produci-elenco` ne ha prodotti 2417 conformi su 2523 (i 106 non riusciti sono nella voce delle pendenze). Questo giro portava i primi 650 nell'ordine di produzione, tutti voci per cartuccia, perché era quanto stava nei posti liberi di HOME dopo il giro 21 senza parcheggio (allora HOME da 8295 a 8945, con 55 posti). Dal 2026-12-10 porta 638 Pokémon, con la copia `ultraluna-giro-22-v2`, cioè i primi 650 meno i 12 posti svuotati qui sotto: HOME passa da 8001 a 8639 e restano 361 posti, secondo la catena del 2026-12-22 della voce A(5) del registro `.claude/memory/pending.md`, che è la fonte dei totali. I giri successivi chiedono prima il parcheggio nei giochi per Switch.
 
 La copia da usare dal 2026-12-10 è `_notes/salvataggi/prove/per-home/ultraluna-giro-22-v2/main`, 638 Pokémon, 445440 byte, SHA-256 `c8233cae3b3a0abe0dda8d1935d485b9289cbff4a7207eb9df035ea75ecb044b`: è la copia qui sotto con 12 posti svuotati da `tools/pkhex-togli-posti`, per la stessa ragione e con la stessa verifica del giro 20 (638 conformi su 638, altri posti identici byte per byte). Restano dei posti vuoti nei box 10, 11, 12, 13 e 14. La copia di partenza era `_notes/salvataggi/prove/per-home/ultraluna-giro-22/main`, 650 Pokémon, 445440 byte, SHA-256 `fd9bd7746a184886669475f2c525953502caf31e448cf68887505faabce7c74e`, scritta da `tools/pkhex-scrivi-salvataggio` sulla copia del giro 21 svuotata, con `--svuota --includi-mn --regione-dal-salvataggio --data-poke-transfer --box-per-gioco`: 650 scritti, nessun escluso, riletti identici; giudicata 650 conformi su 650 nel contesto di Ultraluna (`_notes/lavoro/giudizi-copie/giro22-20261209.json`). Simulazione di HOME dopo i giri 20, 21 e 22, con i vecchi liberati: le voci per singola cartuccia scendono da 1845 a 1192, cioè 653 in meno, tre più dei 650 perché qualche esemplare chiude due voci; i simboli d'origine restano quelli di prima, perché il giro non ne porta. File di misura ripristinati identici dopo la simulazione.
 
@@ -685,8 +687,8 @@ La copia da usare dal 2026-12-10 è `_notes/salvataggi/prove/per-home/ultraluna-
 Si fa DOPO il giro 21. I Pokémon di GO che il proprietario manda in HOME occupano gli stessi posti: con 361 posti liberi dopo questo giro, se le catture da mandare sono più di 361 si mandano dopo il parcheggio.
 
 1. Proprietario: spegni il 3DS del tutto.
-2. Proprietario: SD nel PC, e dimmi la lettera.
-3. Agente: copia di `/3ds/Checkpoint/saves/` nelle due riserve, con lo SHA-256 di ogni file.
+2. Proprietario: SD nel PC e disco J: collegato, e dimmi le lettere.
+3. Agente: copia di `/3ds/Checkpoint/saves/` nelle due riserve, `_notes/salvataggi/console/sd-checkpoint-<data>/` e `J:/backup-sd-3ds/<data>/`, con lo SHA-256 di ogni file sulla SD e nelle due copie, verificate con `sha256sum -c`; senza il disco J: o con un'impronta diversa l'agente si ferma.
 4. Agente: cartella `GIORNO-giro22` di Pokémon Ultra Moon con la copia di nome `main`, riletta dalla SD.
 5. Proprietario: espelli la SD e rimettila nel 3DS.
 6. Proprietario: avvia Checkpoint.
@@ -707,7 +709,7 @@ Si fa DOPO il giro 21. I Pokémon di GO che il proprietario manda in HOME occupa
 
 Scritti la notte del 2026-12-09, su richiesta del proprietario («ora puoi fare 10 e 11»): tutto ciò che di ADR-164 resta dopo il giro 22, in quattro copie. Le voci vengono dalla simulazione di HOME dopo i giri 20, 21 e 22 (`tools/controllo-prima-di-bank.py --esito`: 1777 da portare) e dai residui trovati simulando anche questi giri: le voci di incontri fissi con più livelli nello stesso gioco, che la chiave della misura non distingueva (`tools/giri-adr164-residui.py`, 60 esemplari in più, `_notes/lotti/lotto-adr164/residui*`), e il Graveler con il simbolo Game Boy. Tolte invece le voci che non esistono o che in HOME non si distinguono (`tools/cartucce-senza-incontro.py`, quattro classi, 136 voci). Simulazione di HOME dopo i giri 20-24 con i vecchi liberati: l'esito unico dice «mancano 0», con a parte la sfida di Cranidos e Shieldon da fare nel GTS con le riserve del giro 20 e le due voci coreane di Bianco da decidere.
 
-Prima di questi giri serve il PARCHEGGIO: dopo il giro 22 HOME ha 55 posti liberi, e questi giri ne chiedono 1792. Si spostano nei giochi per Switch almeno 842 Pokémon prima del giro 23 e 1737 in tutto (`PARCHEGGIO-SWITCH.md`, elenco preparato dall'agente). Bank chiude il 25 febbraio alle 19:00 dell'ora del Pacifico, cioè le 04:00 italiane del 26: l'ultima sera utile è il 25.
+Prima di questi giri serve il PARCHEGGIO. Al 2026-12-22 dopo il giro 22 HOME ha 361 posti liberi, e questi giri portano 1787 Pokémon (892 + 867 + 4 + 24, con la copia v2 del giro 23): mancano 1426 posti, di cui almeno 531 da liberare prima del giro 23 (892 meno 361) e 895 prima del giro 24. La fonte è la voce A(6) del registro `.claude/memory/pending.md`, con le quote in `SERVONO` di `tools/censimento-parcheggio.py`; l'elenco preparato dall'agente sta in `PARCHEGGIO-SWITCH.md`. Il parcheggio si può fare nel Violetto che il proprietario ha dal 2026-12-20, e la decisione resta sua (voce A(6)). I valori scritti qui il 2026-12-09 erano 55 posti, 1792 Pokémon, 842 prima del giro 23 e 1737 in tutto, con la copia v1 del giro 23 e prima delle copie senza doppioni. Bank chiude il 25 febbraio alle 19:00 dell'ora del Pacifico, cioè le 04:00 italiane del 26: l'ultima sera utile è il 25.
 
 | Copia | Gioco | Pokémon | SHA-256 |
 |---|---|---|---|
@@ -749,8 +751,8 @@ Giro 24, `ultraluna-giro-24`:
 
 Coda del giro 24, `ultraluna-giro-24-coda`: box 1, quattro Pokémon, da Crabrawler a Graveler (Ultraluna e Rosso). Copia giapponese, `luna-giappone-giro-24`: box 1 Verde e box 2 Blu, 12 ciascuno, da Nidoran♂ a Clefable.
 
-Ogni copia segue i passi del giro 22 qui sopra, con i nomi del giorno (`prima23`, `rilett23`, e così via) e questi controlli al punto 9: giro 23, il box 1 comincia con Alakazam, il box 32 finisce con Bisharp; giro 24, il box 1 comincia con Froakie, il box 32 finisce con Zygarde; coda, il box 1 ha quattro Pokémon; copia giapponese, in Pokémon Moon come al giro 11, il box 1 comincia con Nidoran♂. Il totale di HOME dopo ciascuna è quello di prima più 897, 867, 4 e 24. Ordine: parcheggio, giro 23, altro parcheggio se serve, giro 24, coda, copia giapponese, poi l'agente rigenera il controllo prima di Bank e l'esito unico deve dire «completo».
+Ogni copia segue i passi del giro 22 qui sopra, con i nomi del giorno (`prima23`, `rilett23`, e così via) e questi controlli al punto 9: giro 23, il box 1 comincia con Alakazam, il box 32 finisce con Bisharp; giro 24, il box 1 comincia con Froakie, il box 32 finisce con Zygarde; coda, il box 1 ha quattro Pokémon; copia giapponese, in Pokémon Moon come al giro 11, il box 1 comincia con Nidoran♂. Il totale di HOME dopo ciascuna è quello di prima più 892, 867, 4 e 24. Ordine: parcheggio, giro 23, altro parcheggio se serve, giro 24, coda, copia giapponese, poi l'agente rigenera il controllo prima di Bank e l'esito unico deve dire «completo».
 
-## Dopo il giro 4
+## La partita vera di Rubino Omega, dopo l'ultimo giro
 
-La partita vera di Rubino Omega, `20260821-backsic`, resta fuori dalla console fino al passo 6. I giri successivi sono nella tabella in testa a `ROADMAP.md`: il 5 (HOME8, `oras-giro-5-carte-mn5`, 256) e il 6 (HOME9, `oras-giro-6-statici-eventi-4`, 695, di cui 689 in HOME e i sei Pikachu Cosplay rimasti in Rubino Omega) sono ancora di Rubino Omega e seguono questa procedura con i nomi del giorno; dal 7 si passa a Luna e Ultraluna, e al giro 8, il primo di Ultraluna, la copia di riserva di Checkpoint crea la cartella del gioco.
+Nota scritta dopo il giro 4 e riletta il 2026-12-23. La partita vera di Rubino Omega, `20260821-backsic`, resta fuori dalla console fino a dopo l'ultimo giro, che la roadmap di allora chiamava passo 6. Quando la nota fu scritta i giri 5 e 6 stavano soltanto nella tabella in testa a `ROADMAP.md`; oggi hanno la loro sezione qui sopra, come tutti i giri fino al 24. Il 5 (HOME8, `oras-giro-5-carte-mn5`, 256) e il 6 (HOME9, `oras-giro-6-statici-eventi-4`, 695, di cui 689 in HOME e i sei Pikachu Cosplay rimasti in Rubino Omega) sono di Rubino Omega; dal 7 si passa a Luna e Ultraluna, e al giro 8, il primo di Ultraluna, la copia di riserva di Checkpoint crea la cartella del gioco.

@@ -20,10 +20,10 @@ L'identificativo del canale si ottiene attivando la modalità sviluppatore nelle
 
 ## L'invocazione dell'export
 
-La versione a riga di comando sta in `E:\[TBC] discord-chat-exporter`. L'esportazione di un canale in JSON, che è il formato che il lettore preferisce perché conserva i metadati, si fa con il comando seguente, dove l'intervallo di date serve a non scaricare anni di conversazione quando interessa una settimana.
+La versione a riga di comando sta nella cartella condivisa degli strumenti, fuori dal repository (`<cartella condivisa degli strumenti>\dce`, secondo la convenzione di `docs/22-strumenti.md`). L'esportazione di un canale in JSON, che è il formato che il lettore preferisce perché conserva i metadati, si fa dalla radice del progetto con il comando seguente, dove l'intervallo di date serve a non scaricare anni di conversazione quando interessa una settimana.
 
 ```powershell
-DiscordChatExporter.Cli.exe export -t "<token>" -c "<id del canale>" -f Json --after "2024-01-01" -o "E:\retrogame-mod-pok-dev\_notes\fonti\discord-<server>-<canale>.json"
+DiscordChatExporter.Cli.exe export -t "<token>" -c "<id del canale>" -f Json --after "2024-01-01" -o "_notes/fonti/discord-<server>-<canale>.json"
 ```
 
 La destinazione è `_notes/fonti/`, che è ignorato da git: il contenuto di una chat non entra nel repository, esattamente come non vi entra un dump di cartuccia. Ciò che entra è la sintesi in `SOURCES.md` e nella nota della fonte, con l'attribuzione a chi ha scritto il messaggio.

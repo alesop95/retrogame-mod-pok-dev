@@ -48,9 +48,15 @@ Uso
 ---
     python tools/conteggio-doni-moderni.py --pkhex <clone di PKHeX>
     python tools/conteggio-doni-moderni.py --pkhex <clone> --markdown <file>
+    python tools/conteggio-doni-moderni.py --pkhex <clone> --markdown <file> --check
+
+Con `--check` non scrive niente: confronta byte per byte il documento con quello che scriverebbe ed esce con 1 se
+differiscono. Fino al 2026-12-23 lo strumento non lo aveva e nessun controllo di chiusura lo guardava, e il documento
+è rimasto alle cifre della libreria precedente dopo due aggiornamenti, 26.10.18 e 26.12.02.
 """
 
 import argparse
+import contextlib
 import io
 import os
 import re
@@ -411,6 +417,11 @@ def stampa(righe, antichi, difetti):
 
 
 def scrivi_markdown(percorso, righe, antichi):
+    io.open(percorso, "w", encoding="utf-8", newline="").write(testo_markdown(righe, antichi))
+
+
+def testo_markdown(righe, antichi):
+    """Il documento come testo: lo stesso serve alla scrittura e al confronto di --check."""
     r = []
     r.append("# Conteggio dei doni segreti dalla quarta alla nona generazione")
     r.append("")
@@ -516,7 +527,7 @@ def scrivi_markdown(percorso, righe, antichi):
                  "Fra le sei generazioni con eventi sotto scadenza, queste due sono le meno "
                  "costose e non le più costose, contro ogni intuizione." % len(antiche))
         r.append("")
-    io.open(percorso, "w", encoding="utf-8", newline="").write("\n".join(r) + "\n")
+    return "\n".join(r) + "\n"
 
 
 def main():
@@ -524,8 +535,26 @@ def main():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--pkhex", required=True, help="clone di PKHeX")
     p.add_argument("--markdown", help="scrive il conteggio come documento tracciato")
+    p.add_argument("--check", action="store_true",
+                   help="con --markdown: non scrive, esce con 1 se il documento differisce da quello che scriverebbe")
     a = p.parse_args()
     righe, antichi, difetti = conta(a.pkhex)
+    if a.check:
+        if not a.markdown:
+            p.error("--check vuole --markdown con il documento da confrontare")
+        uscita = io.StringIO()
+        with contextlib.redirect_stdout(uscita):
+            esito = stampa(righe, antichi, difetti)
+        if difetti:
+            print(uscita.getvalue())
+            return 1
+        atteso = testo_markdown(righe, antichi).encode("utf-8")
+        presente = open(a.markdown, "rb").read() if os.path.exists(a.markdown) else b""
+        if presente != atteso:
+            print("conteggio-doni-moderni: %s non segue la libreria, si rigenera con --markdown" % a.markdown)
+            return 1
+        print("conteggio-doni-moderni: %s allineato" % a.markdown)
+        return esito
     esito = stampa(righe, antichi, difetti)
     if a.markdown and not difetti:
         scrivi_markdown(a.markdown, righe, antichi)

@@ -7,13 +7,56 @@ giocatore legge altro, e la distanza fra le due grafie è la ragione per cui un 
 sembrare irriconoscibile. Accoppiare le due liste nella stessa posizione dello stesso esemplare
 produce la corrispondenza senza alcuna inferenza.
 
+Il documento prodotto è tracciato e pubblico, e dichiara le due fonti della corsa. Per questo i
+percorsi non si scrivono come arrivano dalla riga di comando: si scrivono relativi alla radice del
+repository, e un file che sta fuori dal repository o in una cartella temporanea viene rifiutato,
+perché la fonte dichiarata sparirebbe con la cartella e il percorso porterebbe nel documento
+pubblico la postazione e l'identificativo di una sessione. Un catalogo ricavato dalla storia, per
+esempio con `git show <revisione>:<percorso>`, si passa insieme a `--catalogo-origine`, che dice
+da quale file e da quale revisione viene ed è ciò che il documento scrive al suo posto.
+
 Uso: python tools/parco_lotta_glossario_mosse.py --catalogo <json> --dump <csv> --out <md>
+     [--catalogo-origine "<file> alla revisione <hash>"]
 """
 
 import argparse
 import csv
 import io
 import json
+import os
+import tempfile
+
+RADICE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+
+
+def _temporanea(percorso):
+    assoluto = os.path.normcase(os.path.abspath(percorso))
+    radici = {tempfile.gettempdir()}
+    for nome in ("TEMP", "TMP", "TMPDIR"):
+        if os.environ.get(nome):
+            radici.add(os.environ[nome])
+    for r in radici:
+        r = os.path.normcase(os.path.abspath(r))
+        if assoluto == r or assoluto.startswith(r + os.sep):
+            return True
+    parti = assoluto.replace("\\", "/").split("/")
+    return "scratchpad" in parti
+
+
+def percorso_dichiarabile(percorso, cosa):
+    """Restituisce il percorso relativo alla radice, con le barre in avanti, o interrompe."""
+    if _temporanea(percorso):
+        raise SystemExit("%s sta in una cartella temporanea (%s): la fonte dichiarata nel documento "
+                         "sparirebbe con la cartella" % (cosa, percorso))
+    assoluto = os.path.abspath(percorso)
+    try:
+        relativo = os.path.relpath(assoluto, RADICE)
+    except ValueError:
+        relativo = None
+    if relativo is None or relativo == ".." or relativo.startswith(".." + os.sep):
+        raise SystemExit("%s sta fuori dal repository (%s): il documento pubblico non può "
+                         "dichiararlo" % (cosa, percorso))
+    return relativo.replace(os.sep, "/")
 
 
 def principale():
@@ -21,7 +64,18 @@ def principale():
     p.add_argument("--catalogo", required=True)
     p.add_argument("--dump", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--catalogo-origine", default=None,
+                   help="file e revisione da cui il catalogo è stato ricavato, per un catalogo "
+                        "estratto dalla storia del repository")
     a = p.parse_args()
+
+    if a.catalogo_origine:
+        origine_catalogo = a.catalogo_origine.strip()
+        if not origine_catalogo or ":/" in origine_catalogo or ":\\" in origine_catalogo:
+            raise SystemExit("--catalogo-origine dichiara file e revisione, non un percorso assoluto")
+    else:
+        origine_catalogo = "`%s`" % percorso_dichiarabile(a.catalogo, "il catalogo")
+    origine_dump = "`%s`" % percorso_dichiarabile(a.dump, "il dump")
 
     catalogo = json.loads(io.open(a.catalogo, encoding="utf-8").read())
     righe = list(csv.DictReader(io.open(a.dump, encoding="utf-8-sig")))
@@ -64,7 +118,7 @@ def principale():
     fuori = io.open(a.out, "w", encoding="utf-8", newline="\n")
     fuori.write("# Glossario delle mosse del lotto, inglese del catalogo contro italiano sullo schermo\n\n")
     fuori.write("Documento generato da `tools/parco_lotta_glossario_mosse.py`, che non traduce nulla: accoppia le due liste di mosse dello stesso esemplare nella stessa posizione, prendendo l'inglese dal catalogo e l'italiano dal dump dei box di PKHeX. Serve a una domanda sola, cioè riconoscere sulla cartuccia italiana l'insieme che il catalogo dichiara in inglese, perché la distanza fra le due grafie è la ragione per cui un insieme giusto può sembrare irriconoscibile: Frana e Rock Slide sono la stessa mossa, e Breccia e Brick Break anche.\n\n")
-    fuori.write("Le due fonti di questa corsa sono il catalogo %s e il dump %s. La coppia conta, perché un dump esportato prima di una modifica del catalogo produrrebbe corrispondenze sfasate di una mossa: quando il catalogo cambia, il glossario si rigenera sul dump corrispondente, e per un giro già archiviato lo si rigenera sul catalogo di quel giro preso dalla storia del repository.\n\n" % (a.catalogo, a.dump))
+    fuori.write("Le due fonti di questa corsa sono il catalogo %s e il dump %s. La coppia conta, perché un dump esportato prima di una modifica del catalogo produrrebbe corrispondenze sfasate di una mossa: quando il catalogo cambia, il glossario si rigenera sul dump corrispondente, e per un giro già archiviato lo si rigenera sul catalogo di quel giro preso dalla storia del repository.\n\n" % (origine_catalogo, origine_dump))
     fuori.write("| Nome nel catalogo | Nome sullo schermo in italiano |\n|---|---|\n")
     for en in sorted(glossario):
         fuori.write("| %s | %s |\n" % (en, glossario[en]))

@@ -1,12 +1,10 @@
 # Sottoprogetto: esecuzione di codice arbitrario come via di generazione
 
-Studiare e, se la decisione lo consentirà, impiegare l'esecuzione di codice arbitrario nei giochi di terza generazione per scrivere dati di Pokemon direttamente nel salvataggio, come via per ottenere ciò che nessuna via di gioco può più dare. Il track nasce il 2026-08-31 su richiesta dell'utente e serve l'obiettivo dichiarato del progetto, cioè la collezione più completa possibile in Pokemon Home.
-
-Studia, e se una decisione del proprietario lo consentirà impiega, l'esecuzione di codice arbitrario nei giochi di terza generazione per scrivere i dati di un esemplare direttamente nel salvataggio, come via per ottenere ciò che nessuna via di gioco può più dare. Aperto il 2026-08-31, serve l'obiettivo di collezione in HOME per una strada diversa dalla ricreazione delle distribuzioni: la stessa tecnica che il ponte fra generazioni usa per trasferire diventa qui strumento di generazione. Non c'è codice e probabilmente non ce ne sarà, perché gli strumenti esistono e li mantiene la comunità.
+Studia, e se una decisione del proprietario lo consentirà impiega, l'esecuzione di codice arbitrario nei giochi di terza generazione per scrivere i dati di un esemplare direttamente nel salvataggio, come via per ottenere ciò che nessuna via di gioco può più dare. Aperto il 2026-08-31 su richiesta del proprietario, serve l'obiettivo di collezione in HOME per una strada diversa dalla ricreazione delle distribuzioni: la stessa tecnica che il ponte fra generazioni usa per trasferire diventa qui strumento di generazione. Non c'è codice e probabilmente non ce ne sarà, perché gli strumenti esistono e li mantiene la comunità.
 
 ## Dove siamo
 
-Al 2026-11-30 la scheda [[contesto/sub-poke-ace]] dà tre studi scritti e il track fermo su una decisione dell'utente; l'[[memoria/index|indice di stato]] non ne porta novità. La verifica pratica era impossibile prima di ottobre 2026, quando la compatibilità con HOME avrebbe dovuto renderla testabile.
+Lo stato del track sta nella scheda [[contesto/sub-poke-ace]] e nell'[[memoria/index|indice di stato]], e questa pagina non lo ripete (ADR-153). Ciò che non cambia è questo: gli studi sono tre e il track è fermo su una decisione del proprietario.
 
 ## Che cosa conta
 

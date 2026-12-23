@@ -2,21 +2,181 @@
 
 <!-- generato da allinea-dal-template.py -->
 
-Commit a monte: `b68a687eb9037ff6127bff0c7c93f75cb8ab857d`. File interessati dalla passata: 4. Commit e push del progetto restano manuali.
+Commit a monte: `4964ff7d952a61645df11192d697fcc34d1ad520`. File interessati dalla passata: 162. Commit e push del progetto restano manuali.
 
 | Esito | File |
 |---|---|
+| VECCHIO | `.claude/PROJECT-SYSTEM.md` |
+| VECCHIO | `.claude/norme/chat-non-e-memoria.md` |
+| VECCHIO | `.claude/norme/git-commands-format.md` |
+| VECCHIO | `.claude/norme/recupero-dei-fatti.md` |
+| VECCHIO | `.claude/rules/artefatti-temporanei.md` |
+| MERGE | `.claude/rules/chat-non-e-memoria.md` |
+| VECCHIO | `.claude/rules/recupero-dei-fatti.md` |
+| NUOVO | `.claude/rules/revisione-del-codice.md` |
+| VECCHIO | `.claude/skills/analisi-codice/SKILL.md` |
+| MERGE | `.claude/skills/craft-apps/SKILL.md` |
+| MERGE | `.claude/skills/fonti-non-recuperabili/RIFERIMENTO.md` |
+| VECCHIO | `.claude/skills/identita-git/RIFERIMENTO.md` |
+| VECCHIO | `.claude/skills/init-project-system/SKILL.md` |
+| NUOVO | `.claude/skills/prove-che-misurano/FONTI-E-ARTEFATTI.md` |
 | VECCHIO | `.claude/skills/prove-che-misurano/RIFERIMENTO.md` |
-| VECCHIO | `.claude/templates/analisi-codice/tools/dove-usato.py` |
+| NUOVO | `.claude/skills/riprendi/CONSEGNE.md` |
+| MERGE | `.claude/skills/riprendi/SKILL.md` |
+| VECCHIO | `.claude/templates/AGENTS.md` |
+| VECCHIO | `.claude/templates/CLAUDE.md` |
+| MERGE | `.claude/templates/PACKAGES.md` |
+| VECCHIO | `.claude/templates/academic-researcher/RICOGNIZIONE-FEYNMAN.md` |
+| VECCHIO | `.claude/templates/agenti-terminale/README.md` |
+| VECCHIO | `.claude/templates/agenti-terminale/comunicazione-fra-sessioni.md` |
+| VECCHIO | `.claude/templates/agenti-terminale/tests/test-installatori-idempotenti.ps1` |
+| NUOVO | `.claude/templates/agenti-terminale/tests/test_token_economy.py` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/Consumo-Agenti.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/Installa-Agenti.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/Installa-Claude.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/Installa-Codex.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/Installa-Comandi.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/Installa-Plugin.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/Posta-Sessioni.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/Pulisci-Codex.ps1` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/codex-account.py` |
+| NUOVO | `.claude/templates/agenti-terminale/tools/codex-plugin-stato.py` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/merge-claude-settings.js` |
+| NUOVO | `.claude/templates/agenti-terminale/tools/posta-hook.py` |
+| VECCHIO | `.claude/templates/agenti-terminale/tools/posta-sessioni.py` |
+| NUOVO | `.claude/templates/agents-blocco.md` |
+| NUOVO | `.claude/templates/analisi-codice/COMPATIBILITA.md` |
+| VECCHIO | `.claude/templates/analisi-codice/README.md` |
+| VECCHIO | `.claude/templates/analisi-codice/assets/documento.css` |
+| NUOVO | `.claude/templates/analisi-codice/tests/test-indice-gerarchico.py` |
+| NUOVO | `.claude/templates/analisi-codice/tests/test-report-universale.py` |
+| VECCHIO | `.claude/templates/analisi-codice/tools/documento-estrai.py` |
+| VECCHIO | `.claude/templates/analisi-codice/tools/documento-genera.py` |
+| NUOVO | `.claude/templates/analisi-codice/tools/indice-gerarchico.py` |
+| NUOVO | `.claude/templates/analisi-codice/tools/report-universale.py` |
+| VECCHIO | `.claude/templates/analisi-codice/tools/ricerca.py` |
+| VECCHIO | `.claude/templates/analisi-codice/tools/sorgenti.py` |
+| VECCHIO | `.claude/templates/anonymization/README.md` |
+| NUOVO | `.claude/templates/anonymization/tools/test_eccezioni.py` |
+| VECCHIO | `.claude/templates/comandi-ragionamento/skills/artefatto/SKILL.md` |
+| MERGE | `.claude/templates/craft-apps/README.md` |
+| NUOVO | `.claude/templates/craft-apps/stili/design-system-lavoro.esempio.json` |
+| VECCHIO | `.claude/templates/craft-apps/tools/craft-apps.py` |
+| VECCHIO | `.claude/templates/craft-apps/tools/craft-documento.py` |
+| VECCHIO | `.claude/templates/craft-apps/tools/craft_apps_comune.py` |
+| VECCHIO | `.claude/templates/craft-apps/tools/test-craft-apps.py` |
+| VECCHIO | `.claude/templates/documentazione-didattica/README.md` |
+| VECCHIO | `.claude/templates/documentazione-didattica/tools/indice-refactor.py` |
+| VECCHIO | `.claude/templates/documentazione-didattica/tools/lint-didattica.py` |
+| NUOVO | `.claude/templates/documento-stampa/README.md` |
+| NUOVO | `.claude/templates/documento-stampa/tools/documento-stampa.py` |
+| VECCHIO | `.claude/templates/fix-typography/tools/fix-accents.py` |
+| VECCHIO | `.claude/templates/fix-typography/tools/fix-missing-accents.py` |
+| VECCHIO | `.claude/templates/fix-typography/tools/test-tipografia.py` |
+| VECCHIO | `.claude/templates/fonti-a-monte.json` |
+| VECCHIO | `.claude/templates/fonti-a-monte.md` |
+| MERGE | `.claude/templates/gancio-globale/README.md` |
+| NUOVO | `.claude/templates/gancio-globale/hooks/commit-msg` |
+| VECCHIO | `.claude/templates/gancio-globale/hooks/pre-commit` |
+| NUOVO | `.claude/templates/hook-progetto.json` |
+| VECCHIO | `.claude/templates/hooks-starter/README.md` |
+| VECCHIO | `.claude/templates/hooks-starter/hooks/apertura-sessione.ps1` |
+| VECCHIO | `.claude/templates/hooks-starter/hooks/apertura-sessione.sh` |
+| VECCHIO | `.claude/templates/hooks-starter/hooks/protect-sensitive-files.ps1` |
+| VECCHIO | `.claude/templates/hooks-starter/hooks/session-context.ps1` |
+| VECCHIO | `.claude/templates/instradamento-modelli/tools/installa-instradamento.ps1` |
+| VECCHIO | `.claude/templates/lavoro-a-lotti/rules/lavoro-a-lotti.md` |
+| VECCHIO | `.claude/templates/learning-agent/LEARNER_PROFILE.md` |
+| VECCHIO | `.claude/templates/learning-agent/README.md` |
 | VECCHIO | `.claude/templates/lezioni-recepite.json` |
+| VECCHIO | `.claude/templates/memoria-di-progetto/README.md` |
+| VECCHIO | `.claude/templates/memoria-di-progetto/tools/lint-memoria.py` |
+| VECCHIO | `.claude/templates/micro-passi/README.md` |
+| VECCHIO | `.claude/templates/pacchetti-istanza.json` |
+| VECCHIO | `.claude/templates/parita-client.json` |
+| NUOVO | `.claude/templates/plugin-progetto.json` |
+| VECCHIO | `.claude/templates/readme-sync/githooks/pre-commit` |
+| VECCHIO | `.claude/templates/readme-sync/githooks/pre-commit.d/identita-personali` |
+| NUOVO | `.claude/templates/readme-sync/githooks/pre-commit.d/revisione` |
+| NUOVO | `.claude/templates/readme-sync/githooks/pre-commit.d/segreti` |
+| VECCHIO | `.claude/templates/riferimento-voci.json` |
+| VECCHIO | `.claude/templates/tools/README.md` |
+| VECCHIO | `.claude/templates/tools/allinea-dal-template.py` |
+| VECCHIO | `.claude/templates/tools/check-copie-modelli.py` |
+| VECCHIO | `.claude/templates/tools/check-eol.py` |
+| VECCHIO | `.claude/templates/tools/chiudi-allineamento.ps1` |
+| VECCHIO | `.claude/templates/tools/chiudi-sessione.ps1` |
+| VECCHIO | `.claude/templates/tools/chiudi-sessione.sh` |
+| VECCHIO | `.claude/templates/tools/codex-ponte.py` |
+| NUOVO | `.claude/templates/tools/consegne-progetto.py` |
+| VECCHIO | `.claude/templates/tools/identita-forme-ammesse.txt` |
+| NUOVO | `.claude/templates/tools/installa-plugin.py` |
+| NUOVO | `.claude/templates/tools/manutenzione.py` |
+| NUOVO | `.claude/templates/tools/memoria-sessione.py` |
+| VECCHIO | `.claude/templates/tools/passata-in-sospeso.py` |
+| NUOVO | `.claude/templates/tools/presidio-segreti.py` |
+| VECCHIO | `.claude/templates/tools/pulisci-scratchpad.py` |
+| VECCHIO | `.claude/templates/tools/render-diagrams.mjs` |
+| NUOVO | `.claude/templates/tools/revisione-registro.py` |
+| NUOVO | `.claude/templates/tools/riscrittura-storia.py` |
+| VECCHIO | `.claude/templates/tools/scrub-claude-json.js` |
 | VECCHIO | `.claude/templates/tools/session-end-wipe.ps1` |
+| VECCHIO | `.claude/templates/tools/session-end-wipe.sh` |
+| VECCHIO | `.claude/templates/tools/stato-template.py` |
+| NUOVO | `.claude/templates/tools/tema_progetto.py` |
+| NUOVO | `.claude/templates/tools/test-apertura-consegne.py` |
+| VECCHIO | `.claude/templates/tools/test-identita-personali.py` |
+| VECCHIO | `.claude/templates/tools/test-parita.py` |
+| NUOVO | `.claude/templates/tools/test_consegne.py` |
+| NUOVO | `.claude/templates/tools/tests/test_adopzioni_normative.py` |
+| NUOVO | `.claude/templates/tools/tests/test_agents_blocco.py` |
+| VECCHIO | `.claude/templates/tools/tests/test_allinea_dal_template.py` |
+| NUOVO | `.claude/templates/tools/tests/test_ancore_ripresa.py` |
+| NUOVO | `.claude/templates/tools/tests/test_archivia_cronologia.py` |
+| NUOVO | `.claude/templates/tools/tests/test_check_eol_ps1.py` |
+| VECCHIO | `.claude/templates/tools/tests/test_chiudi_linux.py` |
+| NUOVO | `.claude/templates/tools/tests/test_chiudi_ps_unico.py` |
+| NUOVO | `.claude/templates/tools/tests/test_chiudi_stessi_controlli.py` |
+| NUOVO | `.claude/templates/tools/tests/test_hook_git_progetto.py` |
+| NUOVO | `.claude/templates/tools/tests/test_hook_progetto.py` |
+| NUOVO | `.claude/templates/tools/tests/test_hooks_starter.py` |
+| NUOVO | `.claude/templates/tools/tests/test_installa_plugin.py` |
+| NUOVO | `.claude/templates/tools/tests/test_lint_memoria.py` |
+| NUOVO | `.claude/templates/tools/tests/test_manutenzione.py` |
+| NUOVO | `.claude/templates/tools/tests/test_memoria_dovuta.py` |
+| VECCHIO | `.claude/templates/tools/tests/test_milestone_scope.py` |
+| VECCHIO | `.claude/templates/tools/tests/test_package_instances.py` |
+| VECCHIO | `.claude/templates/tools/tests/test_parita_passata.py` |
+| NUOVO | `.claude/templates/tools/tests/test_plugin_progetto.py` |
+| NUOVO | `.claude/templates/tools/tests/test_prova_chiusura.py` |
+| VECCHIO | `.claude/templates/tools/tests/test_session_alignment.py` |
+| NUOVO | `.claude/templates/tools/tests/test_solo_bundle.py` |
+| VECCHIO | `.claude/templates/tools/verifica-milestone.py` |
+| VECCHIO | `.claude/templates/tools/verifica-pacchetti.py` |
+| VECCHIO | `.claude/templates/tools/verifica-parita.py` |
+| VECCHIO | `.claude/templates/tools/verifica-portabilita.py` |
+| VECCHIO | `.claude/templates/tools/verifica-ripresa.py` |
+| VECCHIO | `.claude/templates/verifica-link/README.md` |
+| VECCHIO | `.claude/templates/voicestudio/README.md` |
+| RIMOSSO | `.claude/templates/craft-apps/stili/aziendale-design-system.esempio.json` |
+| RIMOSSO | `.claude/templates/hooks-starter/settings.hooks.windows.json` |
+| MERGE | `tools/chiudi-sessione.ps1` |
+| VECCHIO | `tools/chiudi-sessione.sh` |
+| VECCHIO | `tools/fix-accents.py` |
+| VECCHIO | `tools/fix-missing-accents.py` |
+| VECCHIO | `tools/indice-refactor.py` |
+| VECCHIO | `tools/lint-didattica.py` |
+| VECCHIO | `tools/verifica-milestone.py` |
+| VECCHIO | `tools/verifica-ripresa.py` |
 
-Conflitti ancora da risolvere: 0.
+Conflitti ancora da risolvere: 8.
+
+`.claude/templates/anonymization/tools/Test-Anonymization.py` `.claude/templates/tools/allinea-tutti.ps1` `tools/lint-memoria.py` `tools/proponi-covers-paths.py` `tools/Test-Anonymization.py` `tools/test-tipografia.py` `tex-packages.txt` `AGENTS.md`
 
 ## Gate dei pacchetti
 
-Gate dovuto: 106 voci del catalogo su 106 non sono mai state viste dal gate né decise (nessuna tornata registrata). La tornata la avvia /riprendi, oppure /gate-pacchetti.
+Gate dovuto: 3 voci del catalogo su 109 non sono mai state viste dal gate né decise (ultima tornata registrata il 2026-12-07). La tornata la avvia /riprendi, oppure /gate-pacchetti.
 
 La riga si ricalcola in ogni momento con `python .claude/templates/tools/verifica-pacchetti.py --gate`. Una tornata dovuta si dice al proprietario nella prima risposta della sessione, perché l'agente non può lanciare `/gate-pacchetti` da sé.
 
-Voci mai viste: `academic-researcher`, `academix`, `agent-catalog`, `agenti-terminale`, `alignment`, `anatomy`, `andrej-karpathy-skills`, `anki-mcp`, `anonymization`, `anti-slop`, `arxiv-cli`, `automation-starter`, `blender-skills`, `book-bib-extract`, `book-to-skill`, `caveman`, `ccusage`, `claude-code-handoff`, `claude-code-router`, `claude-mem`, `code-context`, `code-simplifier`, `codebase-learning`, `codebase-memory-mcp`, `comandi-ragionamento`, `community-sources`, `context-mode`, `context7`, `craft-apps`, `cyber-lab`, `deepwiki-mcp`, `deepwiki-skill`, `dev-skills`, `diagram-design`, `diagrams`, `discord-mcp`, `doc-ingest`, `documentazione-didattica`, `docx-to-docs`, `drawio-skill`, `feynman`, `figma-mcp`, `fix-typography`, `gancio-globale`, `github-mcp`, `graphify`, `grc-skills`, `grobid`, `guardia-pubblicazione`, `hallmark`, `headroom`, `hermes-agent`, `hooks-starter`, `humanizer`, `impeccable`, `instradamento-modelli`, `knowledge-mcp`, `knowledge-wiki`, `latex`, `lavoro-a-lotti`, `learning-agent`, `linear-mcp`, `llm-local`, `matt-pocock-skills`, `md-unwrap`, `memoria-di-progetto`, `micro-passi`, `mods-claude-code`, `multiclaude`, `nimbalyst`, `notebooklm-bridge`, `openalex`, `operations-log`, `paperqa2`, `pipeline-app`, `playwright-mcp`, `ponytail`, `psmux`, `rea`, `readme-sync`, `refchecker-mcp`, `repomix`, `roadmap`, `rtk`, `scientific-skills`, `security-audit`, `semantic-scholar-mcp`, `sentry-mcp`, `serena`, `stack-profiles`, `stratega-impresa`, `subagent-template`, `superpowers`, `taste-skill`, `timeline-progetto`, `tmux-claude-hatch`, `vault-di-progetto`, `veeam-linux`, `vercel-mcp`, `verifica-link`, `voicestudio`, `voicestudio-mcp`, `voltagent-subagents`, `vps-baseline`, `wshobson-agents`, `zotero-mcp`.
+Voci mai viste: `claude-seo`, `obsidian-skills`, `web-design-guidelines`.

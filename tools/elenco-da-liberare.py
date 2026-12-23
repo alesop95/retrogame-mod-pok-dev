@@ -27,6 +27,7 @@ Uso
     python tools/elenco-da-liberare.py            scrive i file tracciati
     python tools/elenco-da-liberare.py --stampa   e scrive l'elenco Markdown e il PDF da stampare
     python tools/elenco-da-liberare.py --check    esce con 1 se i file tracciati non sono allineati
+    python tools/elenco-da-liberare.py --foto N   dal totale N di una foto di HOME, quanti risultano liberati (dedotto)
 """
 
 import argparse
@@ -171,7 +172,10 @@ def componi():
          "| Dopo il giro 19 (GIRO19, %d esemplari, entrato il 2026-12-02 prima della liberazione) | %d |" % (GIRO19_CROMATICI, dopo19),
          "| Dopo i %d Tatsugiri portati in Leggende Z-A il 2026-12-20 | %d |" % (USCITI_ZA, dopo_za),
          "| Dopo i %d doni del collegamento con Leggende Z-A ritirati il 2026-12-22 (Chikorita, Tepig, Totodile) | %d |" % (REGALI_ZA, inizio),
-         "| Dopo la liberazione di tutte le %d voci | %d |" % (len(sostituzioni) + len(ALTRI_DA_LIBERARE), finale), "",
+         # Dal 2026-12-23 la riga conta solo le voci ancora da liberare: con i «ウッツ?» già liberati scriveva 999, mentre
+         # inizio meno finale fa 996, perché i tre sono già sottratti alla riga che li registra.
+         ("| Dopo la liberazione delle %d voci rimaste | %d |" % (len(sostituzioni), finale) if ALTRI_LIBERATI else
+          "| Dopo la liberazione di tutte le %d voci | %d |" % (len(sostituzioni) + len(ALTRI_DA_LIBERARE), finale)), "",
          "Il totale cresce di %d rispetto a prima dei giri: sono i due Jirachi cromatici, che non sostituiscono nessuno, i %d di Diamante, i %d di Verde Foglia, i %d di Zaffiro, i %d del giro 17, i %d del giro 18 e i %d del giro 19, meno i %d di «ウッツ?» e i %d Tatsugiri portati in Leggende Z-A, più i %d doni di Leggende Z-A ritirati da HOME. Gli scambi del giro 18 non lo cambiano, perché ogni scambio porta un Pokémon in cambio." % (finale - HOME_OGGI, GIRO14_DIAMANTE, GIRO15_VERDEFOGLIA, GIRO16_ZAFFIRO, GIRO17_CHIUSURA, GIRO18_SCAMBI, GIRO19_CROMATICI, len(ALTRI_DA_LIBERARE), USCITI_ZA, REGALI_ZA), "",
          "## Riepilogo per etichetta, nell'ordine di liberazione", "",
          "| Etichetta | Voci | Totale prima | Totale dopo |", "|---|---|---|---|"]
@@ -278,7 +282,7 @@ def pdf(c):
 \pagestyle{plain}
 \newcommand{\V}[1]{\par\hangindent=4mm\hangafter=1\noindent$\square$\,#1\par}
 \begin{document}
-{\DStitoli\bfseries\fontsize{15}{18}\selectfont\color{DSrosso} Da liberare in HOME}\hfill{\DSdati\small %(n)d Pok\'emon in %(righe)d righe \textbullet\ HOME con tutti i giri fino al 18, prima di liberare: \textbf{%(d13)d} \textbullet\ a liberazione finita: \textbf{%(fin)d}}\par\smallskip
+{\DStitoli\bfseries\fontsize{15}{18}\selectfont\color{DSrosso} Da liberare in HOME}\hfill{\DSdati\small %(n)d Pok\'emon in %(righe)d righe \textbullet\ HOME prima di liberare: \textbf{%(d13)d} \textbullet\ a liberazione finita: \textbf{%(fin)d}}\par\smallskip
 {\footnotesize\textbf{Come si libera in sicurezza.} 1) In HOME scegli l'etichetta \textbf{Bank N} del riquadro e cerca la specie. 2) Apri la scheda: allenatore, ID e livello devono essere quelli della riga, e la data di incontro (\emph{fateful encounter on\dots}) deve essere la \textbf{data da liberare}. 3) Solo allora libera. Dopo la freccia ci sono l'etichetta e la data del sostituto, identico salvo la data: una scheda con quella data è il sostituto e non si tocca. Dove è scritto \textbf{stessa data}, vecchio e sostituto differiscono solo per il gioco d'origine e decide l'etichetta: si libera quello sotto la Bank del riquadro. Le date sono scritte come le mostra HOME, mese/giorno/anno. Un \textbf{\texttimes 2} significa due esemplari identici nella stessa etichetta: si liberano entrambi, e la riga conta due nel totale. $\bigstar$ = cromatico.}\par\smallskip
 \hrule\smallskip
 \begin{multicols}{2}\footnotesize
@@ -332,14 +336,58 @@ def pdf(c):
     return os.path.splitext(sorgente)[0] + ".pdf"
 
 
+CENSIMENTO = os.path.join(RADICE, "pokedex-home-completo", "data", "censimento-parcheggio.json")
+
+
+def foto(c, n):
+    """A che punto è la liberazione secondo il totale di una foto, con le costanti dei movimenti qui sopra (2026-12-23).
+
+    Fino al 2026-12-23 la sottrazione si faceva a mano e si ricopiava nel registro. È un conto dal totale e non dice quali
+    voci sono state liberate: un'entrata che le costanti non registrano, da GO o dal GTS, non si distingue da una
+    liberazione in meno. Per questo non indica una «prossima voce» e si ferma soltanto quando il totale non è compatibile
+    con nessun numero di liberati."""
+    inizio, finale = c["totali"][2], c["totali"][3]
+    voci = inizio - finale
+    doppie = 0
+    if os.path.exists(CENSIMENTO):
+        doppie = json.load(open(CENSIMENTO, encoding="utf-8"))["in_home"]
+    print("Totale atteso senza liberazioni, dalle costanti dei movimenti di questo strumento: %d." % inizio)
+    print("Totale della foto: %d." % n)
+    if n > inizio:
+        print("Il totale della foto supera l'atteso di %d: c'è un'entrata che le costanti non registrano (GO, GTS, un regalo"
+              " di HOME), da scrivere qui prima di dedurre i liberati." % (n - inizio))
+        return 1
+    if n >= finale:
+        lib = inizio - n
+        print("Liberati dedotti dal totale: %d su %d del foglio «Da liberare in HOME»; ne restano %d, e liberati tutti HOME"
+              " arriva a %d." % (lib, voci, voci - lib, finale))
+    elif n >= finale - doppie:
+        lib = finale - n
+        print("Il totale è sotto %d, il traguardo dei %d: se sono tutti liberati, come vuole l'ordine della roadmap, le copie"
+              " doppie liberate sono %d su %d, ne restano %d, e liberate tutte HOME arriva a %d." % (
+                  finale, voci, lib, doppie, doppie - lib, finale - doppie))
+    else:
+        print("Il totale è sotto %d, cioè sotto ciò che resta dopo i %d e le %d copie doppie: un'uscita che le costanti non"
+              " registrano, da scrivere qui prima di dedurre i liberati." % (finale - doppie, voci, doppie))
+        return 1
+    print("È un conto dal totale: non dice quali voci sono state liberate, e un'entrata non registrata, da GO o dal GTS,"
+          " si confonde con una liberazione in meno. Nel registro va con la provenienza «dedotto dal totale con"
+          " elenco-da-liberare.py --foto».")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--stampa", action="store_true",
                     help="scrive anche l'elenco Markdown e compila il PDF da stampare, che non si tengono")
     ap.add_argument("--forza", action="store_true")
+    ap.add_argument("--foto", type=int, metavar="N",
+                    help="il totale di HOME letto da una foto: dice quanti esemplari risultano liberati, per sottrazione")
     a = ap.parse_args()
     c = componi()
+    if a.foto is not None:
+        return foto(c, a.foto)
     # Dal 2026-11-16 l'elenco Markdown e il PDF si producono solo a richiesta: il proprietario li stampa e li cancella,
     # perché si rigenerano dai dati. Restano tracciati e controllati soltanto i due file di dati, che i pedigree usano.
     coppie = ((USCITA_JSON, c["json"]), (USCITA_ESITI, c["esiti"]))

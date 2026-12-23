@@ -24,6 +24,7 @@ Uso
     python tools/sfide-bank.py                       sulle copie del giudizio corrente di tools/in_home.py, contando i soli esemplari in HOME
     python tools/sfide-bank.py --giudizio FILE.json  su un altro esito di pkhex-elenco-copie
     python tools/sfide-bank.py --scrivi              scrive anche pokedex-home-completo/SFIDE-BANK.md, generato
+    python tools/sfide-bank.py --check               esce con 1 se quel documento non è allineato, senza scrivere
 """
 import argparse
 import json
@@ -33,6 +34,7 @@ import sys
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import in_home  # noqa: E402  dal 2026-11-25: i gruppi in HOME e il giudizio corrente
+import rigenera_sicuro  # noqa: E402
 GIUDIZIO = in_home.GIUDIZIO_CORRENTE
 
 KANTO_VC = {"RD", "GN", "BU", "YW"}
@@ -142,10 +144,38 @@ def soddisfa(x, numero, giochi, cromatico, forme=None, eventi=None):
             and (eventi is None or any(e in x.get("evento", "") for e in eventi)))
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--giudizio", default=GIUDIZIO)
     p.add_argument("--scrivi", action="store_true")
+    p.add_argument("--check", action="store_true", help="confronta il documento generato senza scriverlo")
     a = p.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -191,7 +221,7 @@ def main():
     for t in scoperte:
         print("  - " + t)
     print("Non controllabile dai dati: «Move Pokémon from Pokémon Bank», già fatta il 2026-11-03.")
-    if a.scrivi:
+    if a.scrivi or a.check:
         uscita = os.path.join(RADICE, "pokedex-home-completo", "SFIDE-BANK.md")
         fonte = os.path.relpath(a.giudizio, RADICE).replace(os.sep, "/")
         testa = [
@@ -208,9 +238,8 @@ def main():
             "| Sfida | Nascosta | Stato |",
             "|---|---|---|",
         ]
-        with open(uscita, "w", encoding="utf-8", newline="\n") as f:
-            f.write("\n".join(testa + righe) + "\n")
-        print("Scritto " + os.path.relpath(uscita, RADICE))
+        return confronta_o_scrivi(uscita, "\n".join(testa + righe) + "\n", a.check, "tools/sfide-bank.py --scrivi",
+                                  schema=r"^#{1,6} ")
     return 0
 
 

@@ -22,6 +22,7 @@ Uso
 ---
     python tools/fiocchi-e-sfere-prima-di-bank.py            riepilogo
     python tools/fiocchi-e-sfere-prima-di-bank.py --scrivi   scrive i due documenti generati
+    python tools/fiocchi-e-sfere-prima-di-bank.py --check    esce con 1 se uno dei due non è allineato, senza scrivere
 """
 import argparse
 import collections
@@ -36,6 +37,7 @@ SFERE = os.path.join(LAVORO, "sfere-prima-di-bank.json")
 FIOCCHI = os.path.join(LAVORO, "fiocchi-prima-di-bank.json")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import in_home  # noqa: E402  dal 2026-11-25: i gruppi in HOME e il giudizio corrente
+import rigenera_sicuro  # noqa: E402
 COPIE = in_home.GIUDIZIO_CORRENTE
 BULBA = os.path.join(RADICE, "_notes", "fonti", "raccolte", "bulbapedia-2026-11-04", "List_of_Ribbons_in_the_games.json")
 DOC_SFERE = os.path.join(RADICE, "pokedex-home-completo", "SFERE-PRIMA-DI-BANK.md")
@@ -171,9 +173,37 @@ def misura_maestro():
     return r
 
 
+def confronta_o_scrivi(percorso, testo, check, comando, schema=None):
+    """Con --check confronta senza scrivere; altrimenti scrive con rigenera_sicuro.
+
+    Aggiunto il 2026-12-23 nell'audit dei controlli: il documento dice in testa che si rigenera,
+    ma nessun controllo se ne accorgeva quando nessuno lo rigenerava. Il --check rifà il testo
+    come la scrittura, lo confronta con il file sul disco ed esce con 1 se diverge, dicendo come
+    si rigenera; la scrittura archivia prima la versione precedente.
+    """
+    rel = os.path.relpath(percorso, RADICE)
+    if check:
+        vecchio = None
+        if os.path.exists(percorso):
+            with open(percorso, "rb") as f:
+                vecchio = f.read().decode("utf-8").replace("\r\n", "\n")
+        if vecchio == testo:
+            print("allineato: " + rel)
+            return 0
+        print("disallineato: %s; si rigenera con: python %s" % (rel, comando))
+        if vecchio is not None:
+            print(rigenera_sicuro.avviso(percorso, vecchio, testo, schema))
+        return 1
+    if rigenera_sicuro.scrivi(percorso, testo, schema=schema):
+        return 1
+    print("scritto " + rel)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scrivi", action="store_true")
+    p.add_argument("--check", action="store_true", help="confronta i due documenti generati senza scriverli")
     a = p.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -233,7 +263,7 @@ def main():
     maestri = [m for m in fio["maestri"] if not m["giochi_switch_assenti"]]
     print("Fiocco Maestro dalla purificazione: %d voci, da %d specie Ombra" % (len(maestri), len({m["ombra"] + m["origine"] for m in maestri})))
 
-    if not a.scrivi:
+    if not (a.scrivi or a.check):
         return 0
     r = ["# Le combinazioni di specie e Poké Ball che si perdono con la chiusura di Bank", "",
          "> Documento generato da `tools/fiocchi-e-sfere-prima-di-bank.py --scrivi`. Non si modifica a mano. Le coppie perse "
@@ -259,8 +289,8 @@ def main():
     r += ["| %d | %s | %s | %s | %s | %s |" % (n, nome, "sì" if crom else "no", s, g, "sì" if c else "no") for n, nome, crom, s, g, c in righe_foglio]
     r += ["", "Il foglio aggiunge due voci generali: un Fiocco Maestro di Colosseum o XD in una sfera che quei giochi danno, e un "
           "Pokémon Ombra in Premier Ball. Sono trattate in `FIOCCHI-PRIMA-DI-BANK.md`."]
-    with open(DOC_SFERE, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(r) + "\n")
+    comando = "tools/fiocchi-e-sfere-prima-di-bank.py --scrivi"
+    esito = confronta_o_scrivi(DOC_SFERE, "\n".join(r) + "\n", a.check, comando, schema=r"^#{1,6} ")
 
     r = ["# I fiocchi che si perdono con la chiusura di Bank, il Fiocco Maestro e il set minimo", "",
          "> Documento generato da `tools/fiocchi-e-sfere-prima-di-bank.py --scrivi`. Non si modifica a mano. L'elenco dei fiocchi "
@@ -321,10 +351,8 @@ def main():
           "Country e World sono fiocchi di distribuzioni di terza e quarta generazione fuori dalla base delle carte: Country da "
           "Pokémon Festa 2004, 2005 e 2007; le copie per HOME portano Country in %d esemplari e World in %d. Regional Champion e National Champion non hanno luoghi su Bulbapedia; la loro "
           "distribuzione resta da verificare." % (portati.get("RibbonCountry", 0), portati.get("RibbonWorld", 0))]
-    with open(DOC_FIOCCHI, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(r) + "\n")
-    print("Scritti " + os.path.relpath(DOC_SFERE, RADICE) + " e " + os.path.relpath(DOC_FIOCCHI, RADICE))
-    return 0
+    esito |= confronta_o_scrivi(DOC_FIOCCHI, "\n".join(r) + "\n", a.check, comando, schema=r"^#{1,6} ")
+    return esito
 
 
 if __name__ == "__main__":

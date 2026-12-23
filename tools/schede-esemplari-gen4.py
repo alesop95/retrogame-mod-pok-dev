@@ -61,6 +61,9 @@ def carica_generatore():
 USCITA = os.path.join(RADICE, "recreate-pokemon-distributions-events",
                       "SCHEDE-ESEMPLARI-GEN4.md")
 GIUDIZI = os.path.join(RADICE, "recreate-pokemon-distributions-events", "giudizi-esterni.json")
+# Il registro delle provenienze di quarta generazione non esiste ancora (verificato il 2026-12-23: mai
+# presente nella storia). La costante resta perché il registro venga letto quando sarà scritto dalle
+# fonti; finché manca, componi lo dice su stderr con il numero di voci il cui gruppo si legge dal dato.
 PROVENIENZE = os.path.join(RADICE, "recreate-pokemon-distributions-events",
                            "provenienze-eventi-gen4.json")
 MANIFESTO = os.path.join(RADICE, "_notes", "lotti", "lotto-eventi-gen4", "impronte.json")
@@ -452,6 +455,11 @@ def componi(pkhex):
     if errore:
         return None, errore
     provenienze = carica_json(PROVENIENZE, {})
+    if not os.path.exists(PROVENIENZE):
+        derivate = sum(1 for v in voci if gruppo_di(v, provenienze)[2] == "derivata")
+        sys.stderr.write("avviso: manca il registro delle provenienze %s; %d voci su %d hanno il gruppo "
+                         "letto dal dato e non da una fonte\n"
+                         % (os.path.relpath(PROVENIENZE, RADICE), derivate, len(voci)))
     registro = carica_json(GIUDIZI, {})
     giudizi = registro.get("giudizi", []) if isinstance(registro, dict) else registro
     manifesto = carica_json(MANIFESTO, {})

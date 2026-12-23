@@ -1,6 +1,6 @@
 # Sottoprogetto: trading wireless locale fra PC e Nintendo Switch
 
-Scambio di Pokemon fra un PC Linux e una Nintendo Switch attraverso LDN, il protocollo wireless locale proprietario di Nintendo, con una copia di FireRed o LeafGreen in esecuzione sulla console. Il PC simula la seconda console. È un proof of concept dimostrativo e non un tool finito.
+Scambio di Pokemon fra un PC e una Nintendo Switch attraverso LDN, il protocollo wireless locale proprietario di Nintendo, con una copia di FireRed o LeafGreen in esecuzione sulla console. Il PC simula la seconda console. Le implementazioni del protocollo sono due: la libreria `kinnay/LDN` su Linux e il demone `ldnd` su Windows con un adattatore USB, che è la piattaforma scelta da ADR-015. È un proof of concept dimostrativo e non un tool finito.
 
 L'handoff `HANDOFF_frlg-ldn-trade.md` è conservato identico in `archivio/handoff/gba-switch-pokemon-trading/` dal 2026-11-23 (ADR-137); la procedura d'uso, il comando e i rimedi dopo un crash sono stati travasati nella scheda del track. Contiene contesto, glossario, architettura, i due repository su cui il lavoro si appoggia, la procedura operativa in sei fasi, i comandi annotati, i rischi e un elenco onesto delle lacune ancora aperte.
 
@@ -14,7 +14,7 @@ Al 2026-11-30 la scheda [[contesto/sub-gba-switch-trading]] dà il track in rice
 
 ## Che cosa conta
 
-Il lavoro si appoggerebbe a due progetti della comunità: la libreria Python del protocollo e un proof of concept di scambio per i due giochi. Il lato gioco dipende dalla decompilazione comunitaria di Rosso Fuoco, quindi un aggiornamento del gioco sulla console potrebbe romperne la compatibilità. Il vincolo che decide se il track è praticabile è una scheda Wi-Fi che supporti la modalità monitor: le schede USB esterne adatte risultano affidabili, alcune interne moderne sono più lente e soggette a deadlock. Il codice dei due progetti non è ancora stato letto, perché la ricerca poggia su README e metadati.
+Il lavoro si appoggerebbe a due progetti della comunità: la libreria Python del protocollo e un proof of concept di scambio per i due giochi. Il lato gioco dipende dalla decompilazione comunitaria di Rosso Fuoco, quindi un aggiornamento del gioco sulla console potrebbe romperne la compatibilità. Il computer fisso del progetto non ha alcuna interfaccia Wi-Fi, quindi l'hardware radio va procurato, e le scelte sono due: un adattatore USB adatto alla via `ldnd` su Windows (ADR-015), oppure la scheda ESP32-S3 della via GB-Link, che entra nella sessione LDN al posto di una scheda in modalità monitor; per la GB-Link resta la riserva di perimetro della scheda del track, cioè verificare sul sorgente che le `prod.keys` restino nel browser e sulla scheda. Per la sola via Linux le fonti dichiarano affidabili le schede USB esterne adatte, e più lente e soggette a deadlock alcune interne moderne. Il codice dei due progetti non è ancora stato letto, perché la ricerca poggia su README e metadati.
 
 Il track non è una via verso HOME né una sovrapposizione con il 3DS, come si era pensato a cartella vuota. Il 27 febbraio 2026 è l'arrivo dei giochi su Switch e ottobre 2026 il collegamento con HOME, due fatti distinti (verifica del 2026-11-23). Il progetto che automatizza i giochi su Switch ha programmi per Rosso Fuoco e Verde Foglia: la sovrapposizione con [[poke-automation-study]] riguarda quindi il titolo oltre che la piattaforma.
 
@@ -31,11 +31,11 @@ Il track non è una via verso HOME né una sovrapposizione con il 3DS, come si e
 
 ## Che cosa serve, per come lo dichiarano le due fonti portanti
 
-Un sistema Linux con Python 3.12 o successivo, il privilegio `CAP_NET_ADMIN`, NetworkManager fermo, le chiavi della console, e soprattutto una scheda Wi-Fi capace di ricevere e trasmettere action frame in modalità monitor. Su quest'ultimo punto il proof of concept dichiara affidabili la ALFA AWUS036ACHM e la Realtek RTL8821CE, e poco affidabile la AMD RZ616: è la lista che decide se il track sia praticabile su questa macchina.
+Un sistema Linux con Python 3.12 o successivo, il privilegio `CAP_NET_ADMIN`, NetworkManager fermo, le chiavi della console, e soprattutto una scheda Wi-Fi capace di ricevere e trasmettere action frame in modalità monitor. Su quest'ultimo punto il proof of concept dichiara affidabili la ALFA AWUS036ACHM e la Realtek RTL8821CE, e poco affidabile la AMD RZ616: è il requisito che le fonti dichiarano per la via Linux. La via Windows di ADR-015 accetta soltanto adattatori USB, con una compatibilità che non coincide con quella della via Linux (scheda del track, sezione sulla via Windows).
 
 La specifica del protocollo non sta nel README della libreria ma nel wiki di NintendoClients, che `SOURCES.md` indicizza: action frame vendor-specific ogni 100 millisecondi con OUI 00:22:AA, canali 1, 6 e 11 in banda 2.4 GHz, advertisement documentato campo per campo, tre livelli di cifratura con chiavi derivate da quelle di console, e indirizzi assegnati nella forma 169.254.X.Y con l'host sempre a 169.254.X.1.
 
-Due avvertenze prima di iniziare, entrambe motivate nell'handoff. Il fattore critico è la scheda Wi-Fi, che deve supportare la modalità monitor, e da quale scheda è disponibile dipende se il track sia praticabile. Le `prod.keys` della console sono materiale di chiave proprietario e non redistribuibile: non entrano nel version control, e il `.gitignore` le esclude insieme ai file di dati `.pk3`.
+Due avvertenze prima di iniziare. L'hardware radio va procurato, perché il fisso non ha Wi-Fi, e quale serve dipende dalla via, come detto in «Che cosa conta». Le `prod.keys` della console servono a tutte le vie lette, perché le chiavi del protocollo derivano da quelle di console, e si estraggono solo da una console modificata, quindi il track dipende anche da [[switch-modding]]; sono materiale di chiave proprietario e non redistribuibile: non entrano nel version control, e il `.gitignore` le esclude insieme ai file di dati `.pk3`.
 
 ## Decisioni
 

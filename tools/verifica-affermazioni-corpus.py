@@ -8,7 +8,7 @@ Gli estratti di Ollama dal residuo del corpus, letto il 2026-10-01, sono in gran
 nome dell'allenatore originale e l'identificativo, presi dalle liste di Bulbapedia. Rileggerli a mano uno per uno
 consuma token e sbaglia; la domanda che pongono è deterministica: quella distribuzione è in una delle nostre copie? Lo
 strumento estrae dagli estratti ogni coppia allenatore e ID con la specie della stessa riga, e la cerca fra gli
-esemplari di `_notes/lavoro/giudizi-copie/dopo-bfe89c7-pedigree.json`, l'esito di `tools/pkhex-elenco-copie` sulle copie attuali, per specie, allenatore senza distinzione di maiuscole e ID a cinque cifre.
+esemplari del giudizio corrente, cioè `GIUDIZIO_CORRENTE` di `tools/in_home.py`, l'esito di `tools/pkhex-elenco-copie` sulle copie dopo l'ultimo giro passato a HOME, per specie, allenatore senza distinzione di maiuscole e ID a cinque cifre. Fino al 2026-12-23 il giudizio era fissato nel codice su quello del 2026-11-05 (`dopo-bfe89c7-pedigree.json`, 11 copie), che il docstring chiamava «le copie attuali» quando il giudizio corrente ne contava 21.
 
 Che cosa fa
 -----------
@@ -19,6 +19,7 @@ perché la libreria la respinge, perché è nel gruppo a parte, o perché l'estr
 Uso
 ---
     python tools/verifica-affermazioni-corpus.py
+    python tools/verifica-affermazioni-corpus.py --uscita <file di prova>
 """
 
 import collections
@@ -27,16 +28,21 @@ import io
 import json
 import os
 import re
+import sys
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARTELLA = os.path.join(RADICE, "_notes", "fonti", "corpus-residuo")
-COPIE = os.path.join(RADICE, "_notes", "lavoro", "giudizi-copie", "dopo-bfe89c7-pedigree.json")
+sys.path.insert(0, os.path.join(RADICE, "tools"))
+import in_home  # noqa: E402  il giudizio corrente, aggiornato al punto 18 di ogni giro
+COPIE = in_home.GIUDIZIO_CORRENTE
+USCITA = os.path.join(CARTELLA, "verifica-ot-id.md")
 NOMI_EN = os.path.join(RADICE, "_notes", "fonti", "cloni", "pkhex", "PKHeX.Core", "Resources", "text", "other", "en",
                        "text_Species_en.txt")
 COPPIA = re.compile(r"OT[:\s]+[\"“]?([A-Za-z0-9.&'\-ァ-ヶぁ-んー一-龯]{2,12})[\"”]?[\s,]+(?:and\s+)?(?:Trainer\s+)?ID(?:\s+No\.)?[:\s]+[\"“]?(\d{4,6})")
 
 
 def main():
+    uscita = sys.argv[sys.argv.index("--uscita") + 1] if "--uscita" in sys.argv else USCITA
     nomi = [r.rstrip("\r") for r in io.open(NOMI_EN, encoding="utf-8").read().split("\n")]
     per_nome = sorted(((n, i) for i, n in enumerate(nomi) if i and n), key=lambda x: -len(x[0]))
     nostre = collections.defaultdict(list)
@@ -57,7 +63,7 @@ def main():
                 else:
                     mancanti.setdefault(chiave, (os.path.basename(f), riga.strip()[:200]))
     r = ["# Distribuzioni con allenatore e ID nominate dal corpus, verificate sulle copie", "",
-         "> Generato da `tools/verifica-affermazioni-corpus.py` dagli estratti in `_notes/fonti/corpus-residuo/`.", "",
+         "> Generato da `tools/verifica-affermazioni-corpus.py` dagli estratti in `_notes/fonti/corpus-residuo/`, sulle copie del giudizio `%s`." % os.path.basename(COPIE), "",
          "Coppie trovate nelle copie: %d. Non trovate: %d." % (len(trovate), len(mancanti)), "",
          "## Non trovate", "", "| Specie | Allenatore | ID | Estratto | Riga |", "|---|---|---|---|---|"]
     for (s, ot, tid), (f, riga) in sorted(mancanti.items()):
@@ -65,7 +71,7 @@ def main():
     r += ["", "## Trovate", "", "| Specie | Allenatore | ID | Copia |", "|---|---|---|---|"]
     for (s, ot, tid), dove in sorted(trovate.items()):
         r.append("| %s | %s | %05d | %s |" % (nomi[s], ot, tid, dove))
-    io.open(os.path.join(CARTELLA, "verifica-ot-id.md"), "w", encoding="utf-8").write("\n".join(r) + "\n")
+    io.open(uscita, "w", encoding="utf-8").write("\n".join(r) + "\n")
     print("trovate", len(trovate), "non trovate", len(mancanti))
 
 

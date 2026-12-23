@@ -20,9 +20,11 @@ Poi leggi la scheda `.claude/context/sub-<slug>.md` del solo sottoprogetto perti
 
 Se il lavoro tocca più track o l'infrastruttura, leggi `.claude/context/current-work.md`. La conoscenza tecnica invece non è stato e non si rilegge a ogni sessione: le fonti stanno in `SOURCES.md` e il percorso di studio in `docs/index.md`, e si aprono quando servono al task. Prima di dare per buona una scheda, se ci sono stati commit dall'ultima verifica, invoca `sync-context`.
 
+Il vault di Obsidian `_vaultretrogame-mod-pok-dev/` è il second brain del progetto: le note dell'agente stanno dentro di esso, in `_vaultretrogame-mod-pok-dev/brain/`, e non più in una cartella `brain/` alla radice (ADR-169). Se il vault esiste su questa macchina, perché è locale e un clone non lo ha (ADR-154), leggi `_vaultretrogame-mod-pok-dev/brain/INIZIO.md` e, solo se pertinente al task, la nota di oggetto o di concetto che lo riguarda: si legge a richiesta, non tutto il cervello. Le undici note scritte a mano, cioè l'ingresso, le quattro di oggetti e le sei di concetti, si aggiornano nel giro in cui cambia ciò che descrivono; le quattro generate (`giri-verso-home.md`, `decisioni.md`, `strumenti.md`, `fonti.md`) non si scrivono a mano ma si rigenerano con `python tools/brain.py genera`.
+
 ## Se non si trova un documento
 
-`MAPPA-DOCUMENTI.md` alla radice dice che cosa è ciascun file Markdown del progetto, chi lo scrive e se qualcuno lo debba ancora aprire. Serve a una domanda sola e la risolve in una lettura: distinguere i file generati, che sono i più grossi e che nessuno legge in sequenza, da quelli autorati, che sono pochi e sono dove sta il ragionamento. Porta anche i candidati alla rimozione con il loro perché.
+`MAPPA-DOCUMENTI.md` alla radice è una pagina per cartella: dice a che cosa serve ciascuna cartella, quali file si aprono e quali sono generati, con lo strumento che li produce. Serve a una domanda sola e la risolve in una lettura: distinguere i file generati, che sono i più grossi e che nessuno legge in sequenza, da quelli autorati, che sono pochi e sono dove sta il ragionamento. La mappa precedente, quella file per file con i candidati alla rimozione, è conservata identica in `archivio/MAPPA-DOCUMENTI-fino-al-2026-11-20.md`.
 
 `README.md` alla radice è l'ingresso pubblico: presenta i risultati tecnici senza duplicare lo stato delle schede e collega il registro e la mappa delle fonti. Quando cambia un risultato tecnico, si aggiorna la sua prosa nello stesso giro; quando nasce o cambia un sottoprogetto, si esegue `python tools/aggiorna-readme.py` per rigenerare l'indice dei track. Prima di consegnare i comandi Git si eseguono `python tools/aggiorna-readme.py --check`, `python tools/build-source-map.py --check`, `python tools/Test-Anonymization.py`, `python tools/lint-memoria.py` e `python tools/lint-didattica.py`, e sui file di prosa cambiati `python tools/lint-prosa.py`, che segnala senza bloccare; `python tools/indice-fonti-unico.py --check` si esegue quando la tesi locale è disponibile, perché senza i suoi capitoli non si può ricostruire la colonna delle citazioni.
 
@@ -69,13 +71,13 @@ Fuori da `.claude/`, alla radice e nelle cartelle dei sottoprogetti, stanno la c
 
 ```
 <slug>/<slug>.md                              pagina di ciascun sottoprogetto, nota di cartella; l'unico README e' alla radice
-MAPPA-DOCUMENTI.md                            che cosa e' ciascun file Markdown, chi lo scrive, se va aperto
-brain/INIZIO.md                               ingresso del vault: note locali dell'agente, non versionate (ADR-153, ADR-154)
+MAPPA-DOCUMENTI.md                            per ogni cartella a che cosa serve, quali file aprire, quali sono generati
+_vaultretrogame-mod-pok-dev/brain/INIZIO.md  ingresso del vault, il second brain: note locali dell'agente, non versionate (ADR-153, ADR-154, ADR-169)
 README.md                                    ingresso pubblico ai risultati tecnici, ai track e alle fonti
 SOURCES.md                                    registro delle fonti, con il sottoprogetto servito da ciascuna
 docs/index.md                                 indice del percorso di studio tecnico, leggibile come vault Obsidian
 docs/separazione-ambienti/, docs/anti-slop/     guide e fonti dei pacchetti omonimi, copiate intere dal template
-archivio/                                     documenti tolti dall'uso il 2026-11-20 e conservati identici: mappa precedente, wiki mai popolata, handoff
+archivio/                                     documenti tolti dall'uso dal 2026-11-20 e conservati identici: mappa precedente, nota sul debito di lettura del 2026-10-01, handoff, sezioni superate di pokedex-home-completo
 docs/mappa-fonti/index-fonti.md                     mappa relazionale delle fonti, con abstract e grafo
 tesi/                                         documento composto locale, escluso da Git; non disponibile in un clone
 scripts/, tex-packages.txt, .latexmkrc          ambiente LaTeX riproducibile della tesi, skill latex-build

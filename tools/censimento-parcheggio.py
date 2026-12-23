@@ -33,6 +33,10 @@ Uso
 ---
     python tools/censimento-parcheggio.py            stampa il conto e scrive pokedex-home-completo/data/censimento-parcheggio.json
     python tools/censimento-parcheggio.py --check    esce con 1 se il file scritto non è allineato
+    python tools/censimento-parcheggio.py --autotest la simulazione dei giri non conta due volte un giro già in HOME
+
+Dopo il punto 18 di un giro, cioè dopo averne segnato il gruppo «in HOME» e portato il giudizio nuovo in `in_home.py`,
+il censimento si rilancia e le copie in più devono restare uguali o scendere: se salgono, il giro è contato due volte.
 """
 import collections
 import json
@@ -43,7 +47,8 @@ import sys
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
 GIUDIZI = os.path.join(RADICE, "_notes", "lavoro", "giudizi-copie")
-# HOME come sarà dopo la liberazione e i giri 20, 21 e 22, cioè al momento del primo parcheggio
+# HOME come sarà dopo la liberazione e i giri 20, 21 e 22, cioè al momento del primo parcheggio; i gruppi del giudizio
+# simulato già segnati «in HOME» li toglie in_home.py (2026-12-23), quindi questa riga non cambia al punto 18 di un giro
 os.environ["HOME_SIMULA_GIRO"] = "GIRO20=" + os.path.join(GIUDIZI, "sim-giri20-22-senza-doppioni.json")
 os.environ["HOME_SIMULA_LIBERATI"] = "1"
 sys.path.insert(0, QUI)
@@ -55,6 +60,17 @@ SV = "Scarlatto o Violetto"
 # HOME dopo il giro 22 con le copie senza doppioni e le 279 liberate: 8639, 8636 dal 2026-12-20 dopo i 3 Tatsugiri portati in
 # Leggende Z-A, 8639 dal 2026-12-22 dopo i 3 doni di Z-A ritirati da HOME (restano 361 posti); il giro 23 ne porta 892 (copia v2 senza 5 doppioni), il 24 con coda e copia giapponese 895
 SERVONO = {"prima del giro 23": 531, "prima del giro 24": 895}
+# Il nome dei giri simulati si legge dai gruppi che la simulazione aggiunge davvero (`in_home.GRUPPI_SIMULATI`): un giro
+# segnato «in HOME» al punto 18 esce dalla simulazione da solo, e con lui da queste etichette (2026-12-23). SERVONO
+# invece resta scritto a mano, perché dipende dal totale di HOME della foto, che nessun giudizio contiene.
+_GIRI_SIM = in_home.numeri_simulati()
+NEI_GIRI = ("nei " if len(_GIRI_SIM) > 1 else "nel ") + in_home.nome_giri_simulati() if _GIRI_SIM else "nei giri simulati"
+if len(_GIRI_SIM) > 1:
+    PERIMETRO_GIRI = " e i giri " + ", ".join(map(str, _GIRI_SIM[:-1])) + " e " + str(_GIRI_SIM[-1])
+elif _GIRI_SIM:
+    PERIMETRO_GIRI = " e il giro %d" % _GIRI_SIM[0]
+else:
+    PERIMETRO_GIRI = ", senza giri da simulare (quelli del giudizio simulato sono già in HOME)"
 
 
 ORIGINALI = ("VERDEFOGLIA", "DIAMANTE", "SMERALDO", "RUBINO")
@@ -104,19 +120,83 @@ def censimento():
         for g, x in m[1:]:
             if g.startswith(ORIGINALI):
                 continue
-            voci.append({"dove": "nei giri 20-22" if g == "GIRO20" else "in HOME", "gruppo": g, "box": x["box"], "posto": x["posto"],
+            voci.append({"dove": NEI_GIRI if g in in_home.GRUPPI_SIMULATI else "in HOME", "gruppo": g, "box": x["box"], "posto": x["posto"],
                          "impronta": x["impronta"], "specie": x["specie"], "forma": x["forma"], "gioco": x["gioco"], "sfera": x["sfera"],
                          "livello": x["livello"], "data_incontro": x["data_incontro"], "accetta_sv": SV in giochi.get((x["numero"], x["forma_n"]), []),
                          "gemello": {"gruppo": t[0], "box": t[1]["box"], "posto": t[1]["posto"]}})
     voci.sort(key=lambda v: (v["dove"], v["gruppo"], v["box"], v["posto"]))
     conta = collections.Counter(v["dove"] for v in voci)
-    return {"perimetro": "HOME simulata dopo la liberazione e i giri 20, 21 e 22 (%d esemplari in HOME); %s secondo "
-                         "PersonalTable.SV di PKHeX.Core" % (len(esemplari), SV),
-            "in_home": conta["in HOME"], "nei_giri": conta["nei giri 20-22"], "accettate_sv": sum(v["accetta_sv"] for v in voci),
+    return {"perimetro": "HOME simulata dopo la liberazione%s (%d esemplari in HOME); %s secondo "
+                         "PersonalTable.SV di PKHeX.Core" % (PERIMETRO_GIRI, len(esemplari), SV),
+            "in_home": conta["in HOME"], "nei_giri": conta[NEI_GIRI], "accettate_sv": sum(v["accetta_sv"] for v in voci),
             "servono": SERVONO, "totale": len(voci), "copie": voci}
 
 
+# Il figlio dell'autotest: importa in_home con la simulazione dell'ambiente e conta i doppi con la chiave di qui.
+_FIGLIO = """
+import importlib.util, json, os, sys
+qui = sys.argv[1]
+sys.path.insert(0, qui)
+import in_home
+s = importlib.util.spec_from_file_location("cp", os.path.join(qui, "censimento-parcheggio.py"))
+cp = importlib.util.module_from_spec(s)
+s.loader.exec_module(cp)
+es = in_home.esemplari_in_home(json.load(open(in_home.GIUDIZIO_CORRENTE, encoding="utf-8"))["copie"])
+print(json.dumps({"doppi": sum(len(m) - 1 for m in cp.gruppi(es)), "simulati": sorted(in_home.GRUPPI_SIMULATI),
+                  "esemplari": len(es)}))
+"""
+
+
+def autotest():
+    """La simulazione dei giri non conta due volte un giro già in HOME, e non nasconde un gemello vero (2026-12-23).
+
+    Primo caso: un gruppo segnato «in HOME» e presente nel giudizio corrente, rimesso nella simulazione, non aggiunge
+    nessun doppio. Secondo caso: un esemplare di un giro pronto identico a uno già in HOME resta un doppio, cioè il filtro
+    lavora per gruppo e non per impronta. Ogni caso gira in un processo a sé, con la simulazione nell'ambiente e la cartella
+    temporanea in una cartella di prova che si toglie alla fine."""
+    import tempfile
+    base_p = in_home.GIUDIZIO_SENZA_SIMULAZIONE
+    if not os.path.isfile(base_p):
+        print("censimento-parcheggio: giudizio corrente assente (clone?), autotest saltato")
+        return 0
+    base = json.load(open(base_p, encoding="utf-8"))["copie"]
+    reali = frozenset(g for g, (_, t) in in_home._sc.STATO_GRUPPO.items() if t == "in HOME")
+    gia = [c for c in base if c["gruppo"] in reali][-1]
+    prova = next((c["gruppo"], x) for c in base if c["gruppo"] in reali and not c["gruppo"].startswith(ORIGINALI)
+                 for x in c["esemplari"] if in_home._sc.resta_in_console(x) is None and not in_home._sc.da_scambiare(c["gruppo"], x))
+    with tempfile.TemporaryDirectory(prefix="censimento-collaudo-", ignore_cleanup_errors=True) as d:
+        def corsa(sim=None, etichetta=None):
+            env = {k: v for k, v in os.environ.items() if not k.startswith("HOME_SIMULA_")}
+            env.update(TEMP=d, TMP=d, TMPDIR=d)
+            if sim is not None:
+                p = os.path.join(d, etichetta + ".json")
+                with open(p, "w", encoding="utf-8") as f:
+                    json.dump({"copie": sim}, f, ensure_ascii=False)
+                env["HOME_SIMULA_GIRO"] = etichetta + "=" + p
+            r = subprocess.run([sys.executable, "-c", _FIGLIO, QUI], env=env, capture_output=True, text=True, encoding="utf-8")
+            if r.returncode:
+                raise SystemExit("censimento-parcheggio: autotest, il processo di prova è caduto: " + r.stderr[-600:])
+            return json.loads(r.stdout.strip().splitlines()[-1])
+        zero = corsa()
+        a = corsa([gia], gia["gruppo"])
+        b = corsa([{"gruppo": "GIROPROVA", "copia": "prova", "esemplari": [prova[1]]}], "GIROPROVA")
+    esiti = [
+        ("un gruppo già in HOME (%s) non rientra nella simulazione" % gia["gruppo"], a["simulati"] == []),
+        ("e non aggiunge doppi né esemplari", (a["doppi"], a["esemplari"]) == (zero["doppi"], zero["esemplari"])),
+        ("un giro pronto entra nella simulazione con il suo gruppo", b["simulati"] == ["GIROPROVA"]),
+        ("un gemello vero di un esemplare in HOME resta un doppio", b["doppi"] == zero["doppi"] + 1),
+        ("la cartella di prova non resta nella cartella temporanea", not os.path.exists(d)),
+    ]
+    for nome, ok in esiti:
+        print(("  ok   " if ok else "  FALLITO ") + nome)
+    falliti = sum(not ok for _, ok in esiti)
+    print("censimento-parcheggio: autotest %s (%d casi)" % ("verde" if not falliti else "rosso", len(esiti)))
+    return 1 if falliti else 0
+
+
 def main():
+    if "--autotest" in sys.argv:
+        return autotest()
     c = censimento()
     testo = json.dumps(c, ensure_ascii=False, indent=1) + "\n"
     if "--check" in sys.argv:
@@ -127,8 +207,8 @@ def main():
         print("censimento del parcheggio allineato: %d copie secondarie" % c["totale"])
         return 0
     open(USCITA, "w", encoding="utf-8", newline="\n").write(testo)
-    print("copie secondarie: %d (in HOME %d, nei giri 20-22 %d), accettate da %s %d; posti che servono ai giri 23 e 24: %d" % (
-        c["totale"], c["in_home"], c["nei_giri"], SV, c["accettate_sv"], sum(SERVONO.values())))
+    print("copie secondarie: %d (in HOME %d, %s %d), accettate da %s %d; posti che servono ai giri 23 e 24: %d" % (
+        c["totale"], c["in_home"], NEI_GIRI, c["nei_giri"], SV, c["accettate_sv"], sum(SERVONO.values())))
     return 0
 
 

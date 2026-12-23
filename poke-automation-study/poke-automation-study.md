@@ -1,8 +1,6 @@
 # Sottoprogetto: studio dell'automazione dei giochi Pokemon
 
-Studiare il progetto Pokemon Automation, che automatizza le parti ripetitive dei giochi Pokemon su Nintendo Switch pilotando la console con un microcontrollore e leggendo lo schermo con visione artificiale. Oggi è uno studio e non una costruzione: la cartella contiene un collegamento, e il primo passo è decidere che cosa questo track debba essere.
-
-Studia il progetto Pokemon Automation, che automatizza le parti ripetitive dei giochi Pokémon su Nintendo Switch pilotando la console con un microcontrollore e leggendo lo schermo con la visione artificiale. Aggiunto il 2026-08-26, nasce come studio per curiosità e senza impegno di costruzione: la cartella contiene un solo collegamento e il primo passo è capire che cosa di quel progetto sia riusabile qui.
+Studia il progetto Pokemon Automation, che automatizza le parti ripetitive dei giochi Pokémon su Nintendo Switch pilotando la console con un microcontrollore e leggendo lo schermo con la visione artificiale. Aggiunto il 2026-08-26, nasce come studio per curiosità e senza impegno di costruzione: la cartella contiene soltanto questa pagina di studio, e il primo passo è decidere che cosa questo track debba essere e che cosa di quel progetto sia riusabile qui.
 
 ## Dove siamo
 
@@ -12,11 +10,11 @@ Al 2026-11-30 la scheda [[contesto/sub-poke-automation]] dà il track come studi
 
 La macchina ha tre strati: attuazione, percezione e decisione. L'hardware richiesto è un computer con scheda di acquisizione video e un controller su microcontrollore (ESP32, ESP32-S3 o Raspberry Pi Pico W) collegato via Bluetooth o USB. Il progetto copre molti titoli, da Spada e Scudo a Leggende Z-A e Pokémon Casa, con oltre cento programmi, letti il 2026-08-26.
 
-Le letture possibili del track sono tre: studio puro, riuso della parte di controllo su microcontrollore (che si sovrappone all'opzione del ponte hardware di ADR-008) o automazione vera su Switch come obiettivo indipendente. Finché non si decide, il track è un collegamento e non un obiettivo. La sovrapposizione con [[gba-switch-pokemon-trading]] è più concreta del previsto perché i programmi coprono anche Rosso Fuoco e Verde Foglia su Switch, benché i due approcci siano opposti: quello parla il protocollo di rete, questo pilota il controller e guarda lo schermo.
+Le letture possibili del track sono tre: studio puro, riuso della parte di controllo su microcontrollore (che si sovrappone all'opzione del ponte hardware di ADR-008) o automazione vera su Switch come obiettivo indipendente. Finché non si decide, il track è uno studio e non un obiettivo. La sovrapposizione con [[gba-switch-pokemon-trading]] è più concreta del previsto perché i programmi coprono anche Rosso Fuoco e Verde Foglia su Switch, benché i due approcci siano opposti: quello parla il protocollo di rete, questo pilota il controller e guarda lo schermo.
 
 ## Che cosa contiene
 
-Un collegamento a `https://pokemonautomation.github.io/`, che è il punto di ingresso della documentazione del progetto. La sua sintesi, letta il 2026-08-26, sta nella nota `docs/mappa-fonti/pokemon-automation.md`, con il motivo per cui è in archivio e i punti del progetto che tocca.
+La cartella contiene solo questa pagina; il file di collegamento `.url` è stato tolto il 2026-10-06 (commit `9e07e52`). L'ingresso della documentazione del progetto è `https://pokemonautomation.github.io/`, e la sua sintesi, letta il 2026-08-26, sta nella nota `docs/mappa-fonti/pokemon-automation.md`, con il motivo per cui è in archivio e i punti del progetto che tocca.
 
 ## Che cosa è quel progetto, in breve
 
@@ -37,7 +35,7 @@ Lo stato canonico del track vive nella scheda, e il quadro d'insieme di tutti i 
 
 L'automazione dei giochi in rete tocca i termini di servizio dei servizi online. Il perimetro di questo track va deciso e registrato prima di costruire qualcosa, con la stessa esplicitezza usata per il modding della console in `.claude/rules/hardware-and-perimeter.md`.
 
-La sovrapposizione con gli altri track è minore di quanto sembri. Con lo scambio fra GBA e Switch condivide la piattaforma e nient'altro, perché quello parla un protocollo di rete e questo preme tasti. Con il ponte fra generazioni condivide il microcontrollore, ma là serve a parlare un protocollo seriale a livello di bit e qui a emulare un controller: il codice non si riusa, l'esperienza di allestimento sì.
+La sovrapposizione con gli altri track va misurata caso per caso. Con lo scambio fra GBA e Switch condivide la piattaforma e il titolo, Rosso Fuoco e Verde Foglia per Switch, ma con approcci opposti: quello parla un protocollo di rete, questo preme tasti. Con il ponte fra generazioni condivide il microcontrollore, ma là serve a parlare un protocollo seriale a livello di bit e qui a emulare un controller: il codice non si riusa, l'esperienza di allestimento sì.
 
 ## Studio 01: architettura di Pokemon Automation, e il suo perimetro
 

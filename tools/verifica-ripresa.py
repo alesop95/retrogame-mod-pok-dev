@@ -294,7 +294,10 @@ def commit_dichiarato(percorso):
         return None
     with io.open(percorso, encoding="utf-8", errors="replace") as f:
         testa = "".join(next(f, "") for _ in range(RIGHE_INTESTAZIONE))
-    m = re.search(r"(?:Commit di riferimento|last-verified(?:-commit)?|generated-from-commit)\s*:?\s*"
+    # Fra etichetta e hash si ammettono anche apici inversi e asterischi: un'ancora scritta in
+    # Markdown, «Commit di riferimento: `a159fef`», tornava None e il controllo diceva assente
+    # un'ancora dichiarata (/code-review del 2026-12-23).
+    m = re.search(r"(?:Commit di riferimento|last-verified(?:-commit)?|generated-from-commit)[\s:*`]*"
                   r"([0-9a-f]{7,40}|PENDING-FIRST-COMMIT)", testa)
     return m.group(1) if m else None
 
@@ -462,6 +465,37 @@ def confronta(radice=None):
         if vecchia.get("scritto"):
             note.append("ultima registrazione: " + str(vecchia["scritto"]))
 
+    # Il file di ripresa piu' vecchio dell'ultima voce del work-log (L-026 di un progetto istanziato,
+    # 2026-12-23): l'impronta confronta commit e albero, non il contenuto, e un file fermo da giorni
+    # mentre il work-log cresceva si leggeva come presente. La data e' la piu' recente scritta nella
+    # testa del file, sopra la prima linea: la data di modifica non serve, perche' --registra e la
+    # memoria di sessione riscrivono l'impronta in coda e la rinnovano senza che nessuno abbia
+    # toccato il racconto (/code-review del 2026-12-23). Una testa senza date non si giudica.
+    p_log = os.path.join(radice or ".", PROGRESSO)
+    if os.path.isfile(p_log):
+        date_voci = re.findall(r"^## (\d{4}-\d{2}-\d{2})", io.open(p_log, encoding="utf-8", errors="replace").read(), re.MULTILINE)
+        # utf-8-sig: con il BOM, che PowerShell 5 scrive, il front matter non si riconosceva e la
+        # testa restava vuota (/code-review del 2026-12-23).
+        racconto = io.open(percorso, encoding="utf-8-sig", errors="replace").read()
+        # Fuori l'impronta, che --registra riscrive con la data di oggi, e il front matter, che
+        # altrimenti farebbe vuota la testa (/code-review del 2026-12-23).
+        racconto = re.sub(re.escape(APERTURA) + r".*?" + re.escape(CHIUSURA), "", racconto, flags=re.S)
+        racconto = re.sub(r"\A---\s*\n.*?\n---\s*\n", "", racconto, flags=re.S)
+        testa_ripresa = re.split(r"(?m)^---\s*$", racconto, maxsplit=1)[0]
+        # Anche una data seguita da un orario (2026-12-23T10:00); fuori le date future, che in testa
+        # sono scadenze e piani e non la data di scrittura (/code-review del 2026-12-23).
+        oggi = time.strftime("%Y-%m-%d")
+        date_testa = [d for d in re.findall(r"(?<!\d)(20\d{2}-\d{2}-\d{2})(?!\d)", testa_ripresa) if d <= oggi]
+        scritto_il = max(date_testa) if date_testa else None
+        # Lo stesso filtro sul work-log: una voce datata nel futuro, un piano o un orario UTC dopo
+        # mezzanotte, faceva una divergenza che nessuna riscrittura chiudeva (/code-review 2026-12-23).
+        date_voci = [d for d in date_voci if d <= oggi]
+        if scritto_il and date_voci and max(date_voci) > scritto_il:
+            divergenze.append(
+                "il file di ripresa e' stato scritto il %s e il work-log ha voci fino al %s: "
+                "lo stato che racconta e' piu' vecchio del lavoro registrato. Riscriverlo prima "
+                "di riprendere da li'." % (scritto_il, max(date_voci)))
+
     # I documenti di memoria che una sessione chiusa bene avrebbe toccato.
     for documento, ruolo in SORVEGLIATI:
         p = os.path.join(radice or ".", documento)
@@ -469,6 +503,24 @@ def confronta(radice=None):
             note.append("manca " + documento + ", che è " + ruolo)
             continue
         dichiarato = commit_dichiarato(p)
+        # Dal 2026-12-22 (M6f dell'audit) un'ancora assente nello snapshot e un'ancora che non
+        # esiste nella storia non tacciono piu': 9 progetti su 11 non dichiaravano niente, e il
+        # controllo che doveva dire se lo stato letto per primo era vecchio non diceva nulla.
+        if dichiarato is None and documento == INDICE:
+            divergenze.append(
+                documento + " non dichiara nessun commit di riferimento («Commit di riferimento: <hash>» "
+                "nelle prime righe): " + ruolo + ", e senza ancora non si può sapere se è più vecchio "
+                "del codice. Va scritta l'ancora al prossimo aggiornamento dello snapshot.")
+            continue
+        if dichiarato and dichiarato != "PENDING-FIRST-COMMIT":
+            try:
+                git("cat-file", "-e", dichiarato + "^{commit}", radice=radice)
+            except Errore:
+                divergenze.append(
+                    documento + " dichiara il commit " + dichiarato + ", che nella storia di questo "
+                    "repository non esiste: " + ruolo + ", ancorato a un riferimento che nessuno può "
+                    "confrontare.")
+                continue
         if dichiarato and dichiarato != "PENDING-FIRST-COMMIT" \
                 and not adesso["commit"].startswith(dichiarato):
             if ancora_solo_indietro_di_memoria(dichiarato, radice=radice):
@@ -562,14 +614,32 @@ def consegna_in_sospeso(radice=None):
         if not os.path.isfile(percorso):
             return 0
         with io.open(percorso, encoding="utf-8-sig") as f:
-            voci = [v for v in json.load(f).get("file", []) if isinstance(v, str) and v]
+            marcatore = json.load(f)
+        voci = [v for v in marcatore.get("file", []) if isinstance(v, str) and v]
         s = subprocess.run(["git", "-C", base, "status", "--porcelain=v1", "-z", "--untracked-files=all"],
                            capture_output=True)
         sporchi = [x[3:].decode("utf-8", "replace") for x in s.stdout.split(b"\0") if len(x) > 3]
     except (OSError, ValueError, AttributeError):
         return 0
     cartelle = tuple(v for v in voci if v.endswith("/"))
-    return sum(1 for p in sporchi if p in voci or (cartelle and p.startswith(cartelle)))
+    attivi = [p for p in sporchi if p in voci or (cartelle and p.startswith(cartelle))]
+    impronte = marcatore.get("impronte")
+    if isinstance(impronte, dict):
+        # Lo stesso filtro di verifica-milestone: un file che il progetto ha cambiato dopo la passata
+        # e' lavoro suo, e chiudi lo committa; dirlo del template lo lasciava fuori da ogni commit
+        # (/code-review del 2026-12-23).
+        def com_era(p):
+            f = os.path.join(base, p)
+            try:
+                with open(f, "rb") as h:
+                    attuale = hashlib.sha256(h.read()).hexdigest()
+            except OSError:
+                attuale = "<assente>"
+            if p not in impronte:
+                return p in voci
+            return impronte.get(p) == attuale
+        attivi = [p for p in attivi if com_era(p)]
+    return len(attivi)
 
 
 TETTO_TESTA_RIPRESA = 6000
@@ -597,6 +667,34 @@ def dopo_azzeramento(radice, sorgente):
     caratteri. Qui si stampa la testa del file di ripresa, cioè la sezione più recente fino alla
     prima linea orizzontale, entro un tetto, con l'istruzione di riprendere da lì. All'avvio
     ordinario non stampa niente: lì la procedura è la skill riprendi, che prima verifica."""
+    # Dal 2026-12-18 la ripresa passa da memoria-sessione.py, accanto a questo file: punti fermi
+    # per intero a ogni apertura, testa del file di ripresa senza tagli silenziosi, storico di ogni
+    # versione. L'hook di account dello stesso strumento tace nei progetti la cui copia porta questa
+    # marca, così il testo non entra due volte. Sotto resta il comportamento precedente, per una
+    # copia isolata di questo file.
+    # Nel template i due strumenti stanno nella stessa cartella; in un progetto questo file è
+    # copiato in tools/ e memoria-sessione.py resta in .claude/templates/tools/, una cartella sopra.
+    qui = os.path.dirname(os.path.abspath(__file__))
+    memoria = next((c for c in (os.path.join(qui, "memoria-sessione.py"),
+                                os.path.join(qui, os.pardir, ".claude", "templates", "tools", "memoria-sessione.py"))
+                    if os.path.isfile(c)), "")
+    if memoria:
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("memoria_sessione", memoria)
+            modulo = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(modulo)
+            r = modulo.radice_da(radice or ".")
+            # dal 2026-12-21 il progetto porta il proprio aggancio a memoria-sessione: quello fa
+            # storico e iniezione, e qui non si ripete lo stesso testo una seconda volta
+            if r is not None and getattr(modulo, "progetto_ha_aggancio", lambda _r: False)(r):
+                return ""
+            if r is not None:
+                modulo.salva(r, origine="apertura")
+                testo = modulo.contesto(r, sorgente)
+                return (testo + "\n") if testo else ""
+        except Exception:  # noqa: BLE001 - si ricade sul comportamento precedente
+            pass
     if sorgente not in ("clear", "compact"):
         return ""
     base = radice or "."
@@ -837,6 +935,27 @@ def self_test():
         shutil.rmtree(altro, ignore_errors=True)
         shutil.rmtree(tmp, ignore_errors=True)
 
+        # Il file di ripresa piu' vecchio dell'ultima voce del work-log (L-026).
+        tmp = repo()
+        # La data si legge nella testa del racconto (/code-review del 2026-12-23): il file ne porta una.
+        io.open(os.path.join(tmp, RIPRESA), "w", encoding="utf-8").write("# Stato 2026-01-01\n")
+        registra(radice=tmp)
+        log = os.path.join(tmp, PROGRESSO)
+        io.open(log, "w", encoding="utf-8").write("# Work-log\n\n## 2000-01-01 - Vecchia\n")
+        div, note = confronta(radice=tmp)
+        prova("negativo: una voce piu' vecchia del file di ripresa non diverge",
+              not any("work-log ha voci fino al" in d for d in div), str(div))
+        io.open(log, "a", encoding="utf-8").write("\n## 2026-06-01 - Successiva\n")
+        div, note = confronta(radice=tmp)
+        prova("un work-log piu' nuovo del file di ripresa e' una divergenza",
+              any("work-log ha voci fino al 2026-06-01" in d for d in div), str(div))
+        io.open(os.path.join(tmp, RIPRESA), "w", encoding="utf-8").write("# Stato\n\nSenza date.\n")
+        registra(radice=tmp)
+        div, note = confronta(radice=tmp)
+        prova("negativo: una testa senza date non si giudica, neanche con la data dell'impronta",
+              not any("work-log ha voci fino al" in d for d in div), str(div))
+        shutil.rmtree(tmp, ignore_errors=True)
+
         # Un repository senza file di ripresa: lo dice invece di fallire.
         tmp = repo()
         os.remove(os.path.join(tmp, RIPRESA))
@@ -886,12 +1005,16 @@ def self_test():
               "lavoro in corso sul modulo X" in uscita and "ISTRUZIONE PER L'AGENTE" in uscita, uscita)
         prova("dopo /clear la cronologia sotto la linea resta fuori", "non deve comparire" not in uscita, uscita)
         prova("dopo una compattazione vale lo stesso", "lavoro in corso sul modulo X" in dopo_azzeramento(d, "compact"))
-        prova("negativo: all'avvio ordinario non stampa niente", dopo_azzeramento(d, "startup") == "" and dopo_azzeramento(d, "") == "")
+        # dal 2026-12-18 anche all'avvio ordinario entra lo stato, con il rimando alla verifica: nei
+        # progetti senza hook di ripresa non entrava niente e la sessione ripartiva senza decisioni
+        avvio = dopo_azzeramento(d, "startup")
+        prova("all'avvio ordinario entra lo stato con il rimando alla verifica",
+              "lavoro in corso sul modulo X" in avvio and "riprendi" in avvio, avvio)
         with io.open(os.path.join(d, RIPRESA), "w", encoding="utf-8", newline="\n") as f:
             f.write("## Testa lunga\n\n" + ("riga di stato\n" * 2000))
         lunga = dopo_azzeramento(d, "clear")
-        prova("una testa oltre il tetto viene tagliata e lo dichiara",
-              len(lunga) < TETTO_TESTA_RIPRESA + 1000 and "testa tagliata" in lunga, str(len(lunga)))
+        prova("una testa oltre il tetto non si taglia in silenzio: dichiara quanto resta fuori e ordina di leggere",
+              len(lunga) <= 10000 and "ne restano fuori" in lunga and "per intero" in lunga, str(len(lunga)))
         os.remove(os.path.join(d, RIPRESA))
         prova("senza file di ripresa non stampa niente", dopo_azzeramento(d, "clear") == "")
     finally:
@@ -907,6 +1030,30 @@ def self_test():
     print("")
     print("%d prove, %d fallite." % (len(esiti), falliti))
     return 1 if falliti else 0
+
+
+
+def segnala_consegne(radice=None):
+    """Le consegne sono del progetto, non della sessione che le ha prodotte."""
+    base = Path(radice or ".").resolve()
+    candidati = [Path(__file__).with_name("consegne-progetto.py"), base / ".claude/templates/tools/consegne-progetto.py"]
+    helper = next((p for p in candidati if p.is_file()), None)
+    if helper is None:
+        if (base / ".claude/memory/consegne").exists():
+            print("consegne: helper mancante, registro non verificato")
+            return True
+        return False
+    try:
+        spec = importlib.util.spec_from_file_location("consegne_progetto", helper)
+        modulo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modulo)
+        righe, pendenti = modulo.opening(base)
+        for riga in righe:
+            print(riga)
+        return pendenti
+    except Exception as exc:
+        print("consegne: controllo non eseguito (%s)" % type(exc).__name__)
+        return True
 
 
 def main():
@@ -927,6 +1074,7 @@ def main():
         return self_test()
 
     if a.dopo_azzeramento:
+        segnala_consegne(a.radice)
         testo = dopo_azzeramento(a.radice, a.sorgente if a.sorgente is not None else sorgente_da_stdin())
         if testo:
             sys.stdout.write(testo)
@@ -934,6 +1082,8 @@ def main():
 
     if a.hook:
         a.breve = True
+
+    consegne_pendenti = segnala_consegne(a.radice) if not a.registra else False
 
     if not a.registra:
         base = Path(a.radice or ".").resolve()
@@ -962,7 +1112,7 @@ def main():
                 print("ripresa: %d divergenze fra il file di ripresa e lo stato reale" % len(divergenze))
             else:
                 print("ripresa: il file di ripresa descrive lo stato corrente")
-            return 1 if divergenze else 0
+            return 1 if divergenze or consegne_pendenti else 0
 
         if divergenze:
             print("Fra l'ultima registrazione e adesso è successo qualcosa che il file di")
@@ -981,7 +1131,7 @@ def main():
         print("Questo controllo legge fatti di git e non giudizi: non sa se il lavoro fatto fosse")
         print("giusto, e soprattutto non sa se una decisione presa a voce sia stata scritta, che")
         print("è il buco che la regola sulla persistenza previene a monte invece di rilevare qui.")
-        return 1 if divergenze else 0
+        return 1 if divergenze or consegne_pendenti else 0
     except Errore as e:
         sys.stderr.write(str(e) + "\n")
         return 2

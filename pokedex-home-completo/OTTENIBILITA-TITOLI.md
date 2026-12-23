@@ -17,7 +17,7 @@ Qui la presenza è sostituita dall'incontro. Per ciascun titolo si leggono le ta
 | SV | Scarlatto e Violetto | 733 | 664 | 698 |
 | Z-A | Leggende Z-A | 377 | 357 | 365 |
 
-A questi si aggiungono le 130 specie consegnate come dono nelle generazioni che parlano al deposito direttamente, cioè l'ottava, la nona e i due titoli di Let's Go. Vanno contate, e la ragione va detta perché il primo tentativo di questa misura le aveva dimenticate: un dono non è un incontro e nessuna tabella degli incontri lo dichiara, ma un esemplare consegnato in quelle generazioni arriva al deposito senza toccare la banca. Che la distribuzione sia chiusa da anni lo rende difficile da procurarsi, non lo rende vincolato dalla scadenza, e le due cose non si confondono.
+A questi si aggiungono le 134 specie consegnate come dono nelle generazioni che parlano al deposito direttamente, cioè l'ottava, la nona e i due titoli di Let's Go. Vanno contate, e la ragione va detta perché il primo tentativo di questa misura le aveva dimenticate: un dono non è un incontro e nessuna tabella degli incontri lo dichiara, ma un esemplare consegnato in quelle generazioni arriva al deposito senza toccare la banca. Che la distribuzione sia chiusa da anni lo rende difficile da procurarsi, non lo rende vincolato dalla scadenza, e le due cose non si confondono.
 
 L'unione delle specie presenti nei dati dei sei titoli è 1025 su 1025, ed è il numero da cui veniva il risultato vecchio. L'unione delle specie ottenibili in gioco è 1021, e con i doni a via diretta sale a 1025. La differenza fra la presenza e l'ottenibilità è 0: sono le specie che esistono nei dati di un gioco moderno senza che quel gioco le sappia consegnare in alcun modo.
 

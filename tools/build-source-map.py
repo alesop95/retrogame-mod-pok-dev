@@ -690,7 +690,7 @@ FONTI = [
 
     ("bulbapedia-island-scan", "La scansione dell'isola, l'enciclopedia", "https://bulbapedia.bulbagarden.net/wiki/QR_Scanner", 2, True, ["PKD"],
      "Pagina enciclopedica letta il 2026-09-12. Descrive il meccanismo che, accumulati cento punti, rende disponibile per un'ora una specie non nativa della regione, diversa per isola e per giorno della settimana, e ne enumera quarantasette fra le due coppie di titoli della settima generazione. Dichiara che ciascuna conosce una mossa che a quel livello non avrebbe, e che natura, abilità e dati si rigenerano a ogni incontro se si fugge.",
-     "Da' al progetto un insieme che non aveva, e che contiene i capostipiti di ogni regione precedente: è quindi una via alla loro cattura dentro la settima generazione invece che un trasferimento. La mossa che l'esemplare porta è la traccia che lo rende distinguibile da una cattura ordinaria.",
+     "Dà al progetto un insieme che non aveva, e che contiene i capostipiti di ogni regione precedente: è quindi una via alla loro cattura dentro la settima generazione invece che un trasferimento. La mossa che l'esemplare porta è la traccia che lo rende distinguibile da una cattura ordinaria.",
      [("[[LETTURA-DEL-CORPUS]]", "il lotto del 2026-09-12, settima generazione")],
      []),
 

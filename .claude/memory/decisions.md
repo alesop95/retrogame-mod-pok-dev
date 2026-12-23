@@ -958,7 +958,7 @@ L'alternativa scartata, e perché. Una squadra sola, o due squadre per gruppi di
 
 Data: 2026-09-21. Stato: accettata.
 
-Il problema. La lettura integrale delle fonti del Parco Lotta ha lasciato fuori una sola voce su circa quaranta: la discussione Smogon numero 2246, che risponde quattrocentotre' anche con uno user agent da browser perché sta in un forum archiviato del sito. Non è un muro di credenziali, quindi le vie che `web-sources-not-fetchable.md` elenca dopo il recupero locale non si applicano nel modo consueto: l'archivio pubblico di terzi non copre quel dominio, `claude-in-chrome` aprirebbe una scheda su una pagina che rifiuta anche a un browser a meno che l'utente non abbia accesso a quell'archivio, e la consegna manuale richiederebbe che l'utente possa aprirla, che è precisamente ciò che non si sa.
+Il problema. La lettura integrale delle fonti del Parco Lotta ha lasciato fuori una sola voce su circa quaranta: la discussione Smogon numero 2246, che risponde 403 anche con uno user agent da browser perché sta in un forum archiviato del sito. Non è un muro di credenziali, quindi le vie che `web-sources-not-fetchable.md` elenca dopo il recupero locale non si applicano nel modo consueto: l'archivio pubblico di terzi non copre quel dominio, `claude-in-chrome` aprirebbe una scheda su una pagina che rifiuta anche a un browser a meno che l'utente non abbia accesso a quell'archivio, e la consegna manuale richiederebbe che l'utente possa aprirla, che è precisamente ciò che non si sa.
 
 La decisione, dell'utente. Si abbandona. La voce resta nel registro delle fonti etichettata come non letta con il proprio motivo, secondo la prescrizione che vieta di degradare in silenzio una fonte a nota a margine, e non si tenta alcuna via ulteriore. Il debito di lettura del fronte Parco Lotta si dichiara quindi chiuso con questa sola eccezione dichiarata, e nessuna sessione futura deve riaprirlo credendo che qualcosa sia stato dimenticato.
 
@@ -2245,7 +2245,7 @@ Lezione per il template: L-023.
 
 ## ADR-164: sì alla singola cartuccia, ai simboli d'origine per specie e alle voci cromatiche con lo scanner QR; i posti di HOME diventano il vincolo
 
-Data: 2026-12-09. Stato: accettata per le tre scelte; aperto il modo di trovare i posti.
+Data: 2026-12-09. Stato: accettata per le tre scelte; il modo di trovare i posti è deciso in ADR-165.
 
 Il proprietario, dopo il resoconto della campagna di organizzazione, ha risposto alle tre decisioni aperte di ADR-162 e ADR-163: per la singola cartuccia «si li vorrei», chiedendo come fare se i posti non bastano, perché «non possiamo tenere tutto nel pokèdex»; per i simboli d'origine per specie ha chiesto quali Pokémon siano e li vuole; per le voci cromatiche del Pokédex con lo scanner QR «li vorrei pure questi».
 
@@ -2254,3 +2254,53 @@ Misura del 2026-12-09, presa su `pokedex-home-completo/data/giro20-elenco.json`,
 Conseguenze. Liberare non è una via, perché qui il valore è l'esemplare con il suo pedigree e non la voce del Pokédex. Le vie da misurare sono due. La prima: ciò che deve avvenire prima del 2027-02-26 è il passaggio da Bank, non la permanenza in HOME; dopo l'arrivo un esemplare si può spostare nei box di un gioco per Switch che accetta la specie e ritornare in HOME quando serve, e il proprietario compra i giochi originali. L'agente misura quali specie entrano in quali giochi e quanti posti hanno i loro box, da fonte letta. La seconda: un secondo account HOME; se Bank si possa collegare a più di un account HOME non è verificato, e l'agente lo verifica su una fonte ufficiale prima di proporlo. Le voci con lo scanner QR si fanno in Sole, Luna, Ultrasole o Ultraluna con codici che non sono distribuzioni ufficiali (ADR-161); il modo in cui la registrazione arriva al Pokédex di HOME è quello della pagina «Bank-Exclusive Entities» e va riletto prima di scrivere la procedura. La lingua delle carte evento (847 esemplari) resta una decisione aperta e si somma agli stessi posti.
 
 Seguito dello stesso giorno. Il proprietario: per la singola cartuccia «dobbiamo trovare un modo per farli vivere», i simboli d'origine «necessario averli senza doppioni», le voci QR «finisci di studiare è necessario averli», e la via del parcheggio nei giochi per Switch «va assolutamente bene». Misure, in `pokedex-home-completo/PARCHEGGIO-SWITCH.md`: unione senza doppioni sopra HOME dopo il giro 20, 2523 esemplari (1845 per cartuccia, 679 simboli, un doppione), contro 705 posti dopo il giro 21, quindi 1818 posti da trovare; la stima di 162 doppioni scritta sopra era sbagliata (gioco letto nella posizione errata della chiave per doni e scambi). Parcheggio: Diamante Lucente e Perla Splendente, 1200 posti ciascuno, accettano 6377 degli esemplari giudicati in HOME; Scarlatto e Violetto 960 ciascuno, 5861; Spada e Scudo esclusi perché nel modello di HOME della libreria scrivono il lato dei dati d'origine degli esemplari fino al 3DS. Voci QR: il contenuto dei cinque codici è scritto e verificato da `tools/pkhex-qr-pokedex`; l'immagine richiede la libreria QRCoder, il cui scaricamento è stato negato dai permessi della sessione e resta una decisione del proprietario. Strumenti nuovi: `tools/pkhex-qr-pokedex`, `tools/pkhex-parcheggio-switch`.
+
+## ADR-165: niente secondo account di HOME, parcheggio nei giochi per Switch e liberazione delle copie doppie
+
+Data: 2026-12-10, scritta il 2026-12-22. Stato: accettata; chiude la parte aperta di ADR-164.
+
+Contesto. ADR-164 lasciava aperto come trovare i posti per i giri 23 e 24, con due vie: il parcheggio nei box di un gioco per Switch e un secondo account di HOME. Le scelte del proprietario del 2026-12-10 stavano solo nel work log (voci del 2026-12-10 in `progress.md`), e il controllo profondo del 2026-12-22 le ha trovate senza ADR.
+
+Decisione. Il secondo account di HOME non si usa: il proprietario lo ha escluso e ha ripetuto «LASCIA PERDERE IL SECONDO ACCOUNT HOME». I posti si trovano con il parcheggio in Scarlatto o Violetto, con le copie meno importanti, e liberando le 279 copie doppie (foglio «Copie doppie da liberare», HOME 7374 dopo la liberazione delle 996). Dal 2026-12-20 il proprietario ha Violetto, che gioca sulla Switch 2, e il parcheggio si fa lì. Resta al proprietario la decisione se fare davvero i giri 23 e 24 con il parcheggio, voce (6) del registro.
+
+Conseguenze. Misura del 2026-12-22 con `tools/pkhex-parcheggio-switch` sugli esemplari di `_notes/lavoro/giudizi-copie/sim-giri20-24-senza-doppioni.json`: dei giri 23 e 24 (1787 Pokémon) Violetto ne accetta al massimo 1165, contro 1426 posti da trovare, quindi almeno 261 posti si liberano parcheggiando Pokémon dei giri 20 e 22, di cui Violetto ne accetta 814. Il primo parcheggio prende Pokémon già in HOME, perché dopo il giro 22 restano 361 posti. Un Pokémon parcheggiato non ha copia di riserva, perché nessun gioco Pokémon per Switch ha la copia nel cloud.
+
+## ADR-166: la fase Switch dopo Bank, cioè iniezione, sfide con metà da Switch e raid dalla comunità; i tre Alfa di Z-A ritirati prima
+
+Data: 2026-12-21 e 2026-12-22, scritta il 2026-12-22. Stato: accettata. Supera, per i tre Alfa di Z-A, la frase di ADR-144 «Il primo deposito da Z-A, con le tre Alfa, si fa dopo Bank».
+
+Contesto. Fra il 2026-12-20 e il 2026-12-22 il proprietario ha comprato Violetto, ha collegato Leggende Z-A a HOME e ha deciso più cose sulla fase Switch; stavano nelle voci 12, 24b e 24d del registro e nel work log, senza ADR.
+
+Decisione. L'iniezione su Switch serve ed è approvata per dopo la chiusura di Bank, con lo schema dello studio 02 di `switch-modding/switch-modding.md`: una cartuccia di Scarlatto, che il proprietario cerca, per il salvataggio d'iniezione; la console modificata, ancora originale e senza microSD, scarica la versione 4.0.0 di Scarlatto prima che si crei la copia del sistema, che la eredita; i server restano bloccati; i Pokémon passano al Violetto della Switch 2 con lo Scambio link in locale. Fino alla chiusura di Bank non si portano Pokémon da Violetto in HOME, perché quei posti servono ai giri (risposta del 2026-12-22). Le 31 sfide di scambio con una metà da un gioco per Switch vanno dopo Bank (voce 24b). Iron Leaves e Walking Wake si prendono dalla comunità dopo Bank, perché il proprietario non avanza abbastanza in Violetto entro il 7 gennaio (voce 12). I tre starter Alfa di Z-A, che ADR-144 metteva dopo Bank, il proprietario li ha ritirati il 2026-12-22 (foto HOME 8644).
+
+Conseguenze. Le voci 12, 24b e 24d del registro citano questa ADR; il ritiro anticipato dei tre Alfa ha portato la catena a 7653, 7374, 7984, 8001 e 8639 (`tools/elenco-da-liberare.py`, `REGALI_ZA`).
+
+## ADR-167: il porta-pila con pile nude per le cartucce Game Boy, e le cartucce DS oltre Diamante da ignorare
+
+Data: 2026-09-01 e 2026-11-30, scritta il 2026-12-22. Stato: accettata.
+
+Contesto. Due decisioni del proprietario stavano solo nel work log, nelle voci «2026-09-01 Il porta-pila deciso» e del 2026-11-30 in `progress.md`, e nella scheda `sub-cart-battery.md`.
+
+Decisione. Per il cambio della pila tampone di Rosso e Argento si monta un porta-pila con pile nude, scelto perché guiderà anche le cartucce future; la variante con linguette da saldare non serve più per loro. Resta aperto se la saldatura del porta-pila la faccia il proprietario o un servizio della comunità. Il 2026-11-30 il proprietario ha detto che le cartucce DS oltre Diamante non contengono niente e vanno ignorate.
+
+Conseguenze. La voce (24) del registro dice al proprietario il porta-pila e la decisione aperta sulla saldatura; le pile CR1616 a linguette restano buone per le cartucce GBA come Smeraldo.
+
+## ADR-168: correzioni del controllo profondo ad ADR precedenti, e il criterio del lotto scelto per Switch
+
+Data: 2026-12-23. Stato: accettata per le correzioni; il criterio del lotto è una scelta dell'agente che attua ADR-118, e il proprietario può cambiarla.
+
+Correzione ad ADR-082. La frase secondo cui `parco_amici.py` resta nel pacchetto del ponte con la sua suite è smentita dalla misura: in `pokemon-gen12-gen3-bridge-original-hardware/tests/` nessuna prova lo esercita, e nella storia del repository non esiste un file di prova per quel modulo. La decisione se correggerlo o dichiararlo superato è nel registro, sezione dei track minori.
+
+Correzione alla frase di una ADR di settembre secondo cui «La riga di eccezione per tracciarlo esiste già, commentata, nel `.gitignore`»: la riga non esiste. Il commento sopra `*.pdf` spiega che servono due mosse, riportare il PDF dentro l'albero di progetto e aggiungere `!<percorso>`; finché il file sta sotto `_notes/media/` nessuna eccezione lo recupera. La decisione se versionarlo resta al proprietario.
+
+Il lotto scelto per Switch. Il criterio «un esemplare per carta», scelto dall'agente il 2026-10-01 e mai deciso dal proprietario, lasciava fuori 34 combinazioni di carta, specie, forma e cromatico. Dal 2026-12-23 il criterio è un esemplare per carta, specie, forma e cromatico per le carte di dono, e uno per tipo di distribuzione, specie e forma per le distribuzioni senza carta, come vuole ADR-118 (tutte le varianti, cromatici compresi). Lo attua `tools/scegli-eventi-switch.py`: lotto scelto da 707 a 741, confronto con Bulbapedia 220 su 234 con 0 da esaminare. Il lavoro è della fase Switch e non toglie posti ai giri.
+
+## ADR-169: il vault di Obsidian è il second brain; le note di `brain/` si spostano dentro il vault
+
+Data: 2026-12-23. Stato: accettata. Precisa ADR-153 e ADR-154 sul posto delle note.
+
+Contesto. Dal 2026-11-30 le note dell'agente stavano in `brain/` alla radice, e il vault `_vaultretrogame-mod-pok-dev/`, fatto di collegamenti, la mostrava come una cartella fra le altre. Il proprietario, il 2026-12-23: le due cartelle «SONO RIDONDANTI, PERCHÈ il vault funge da brain».
+
+Decisione. Le quindici note sono spostate dentro il vault, in `_vaultretrogame-mod-pok-dev/brain/`, come cartella vera e non come collegamento; nella radice resta solo il vault. `tools/brain.py` scrive e controlla lì (costanti `VAULT` e `CERVELLO`), e `vault` non crea più il collegamento `brain`. Restano locali e fuori da git, come prescrive ADR-154; una copia di prima dello spostamento è stata fatta nello scratchpad della sessione.
+
+Conseguenze. `CLAUDE.md`, `MAPPA-DOCUMENTI.md` e `.gitignore` nominano il percorso nuovo. `vault-progetto.py togli` si ferma davanti alla cartella vera, che è la protezione voluta: il vault non è più soltanto una vista ricreabile, perché contiene le note. Il template chiama oggi i vault `_vault-<nome>` con il trattino; questo progetto tiene il nome vecchio, che lo strumento accetta finché è il solo vault, per non toccare la configurazione di Obsidian.
